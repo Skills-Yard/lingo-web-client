@@ -2,13 +2,14 @@
 
 import { useReducer } from "react";
 import { ANIMATIONS } from "./character";
-import { TOUR, TOUR_REST_ID } from "./show";
+import { TOUR } from "./show";
 
 type ShowState = {
   animationId: string;
   /** Bumped to start the animation over, including when it is the one already playing. */
   runToken: number;
   playing: boolean;
+  finished: boolean;
   /** How many times the animation has played through since it started. */
   loops: number;
   /** Where "Play all" is, as an index into `TOUR`; null when the visitor picked the animation. */
@@ -29,6 +30,7 @@ const INITIAL: ShowState = {
   animationId: ANIMATIONS[0].id,
   runToken: 0,
   playing: true,
+  finished: false,
   loops: 0,
   step: null,
 };
@@ -38,14 +40,17 @@ const start = (state: ShowState, animationId: string, step: number | null): Show
   animationId,
   step,
   playing: true,
+  finished: false,
   loops: 0,
   runToken: state.runToken + 1,
 });
 
-/** The next stop of "Play all", or, after the last, rest. */
+const finish = (state: ShowState): ShowState => ({ ...state, step: null, playing: false, finished: true });
+
+/** Advance through the tour and hold the pose when it ends. */
 const advance = (state: ShowState, step: number): ShowState => {
   const next = TOUR[step + 1];
-  return next ? start(state, next.id, step + 1) : start(state, TOUR_REST_ID, null);
+  return next ? start(state, next.id, step + 1) : finish(state);
 };
 
 const show = (state: ShowState, action: ShowAction): ShowState => {
@@ -57,7 +62,7 @@ const show = (state: ShowState, action: ShowAction): ShowState => {
     case "stopTour":
       return { ...state, step: null };
     case "togglePlaying":
-      return { ...state, playing: !state.playing };
+      return state.finished ? start(state, state.animationId, null) : { ...state, playing: !state.playing };
     case "loop": {
       const loops = state.loops + 1;
       const needed = state.step === null ? undefined : TOUR[state.step]?.loops;
@@ -66,10 +71,8 @@ const show = (state: ShowState, action: ShowAction): ShowState => {
         : { ...state, loops };
     }
     case "voiceEnded":
-      // Played through: go on, or (picked by the visitor) say it again. A voice that
-      // can't play is left silent, rather than retried in a loop.
       if (state.step !== null) return advance(state, state.step);
-      return action.failed ? state : start(state, state.animationId, null);
+      return action.failed ? state : finish(state);
   }
 };
 

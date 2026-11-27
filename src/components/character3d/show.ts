@@ -50,9 +50,6 @@ export const TOUR: readonly TourStep[] = [
   { id: "talking" },
 ];
 
-/** What the character goes back to once "Play all" has run through. */
-export const TOUR_REST_ID = "idle-b";
-
 /** The voice that "Play all" gets to, if any of its steps has one. */
 export const TOUR_VOICE: string | undefined = TOUR.flatMap(({ id }) => SCENES[id]?.voice ?? [])[0];
 

@@ -1,6 +1,7 @@
 import {
   AnimationClip,
   AnimationMixer,
+  AnimationUtils,
   Box3,
   Group,
   ImageBitmapLoader,
@@ -30,7 +31,7 @@ type AnimationSpec =
    * `lipSync` names another of its clips, one that only moves the mouth (the face's
    * morph targets); it plays together with this one.
    */
-  | (AnimationBase & { clip: string; lipSync?: string })
+  | (AnimationBase & { clip: string; lipSync?: string; still?: boolean })
   /** A Mixamo animation exported "without skin", in a file of its own. */
   | (AnimationBase & { src: string });
 
@@ -101,12 +102,12 @@ const MODELS: Readonly<Record<CharacterId, Model>> = {
   },
   boy: {
     src: "/animations/Male.glb",
-    bytes: 131_637_660,
+    bytes: 145_262_216,
     textureSize: 1024,
-    animations: clipsOf(
-      { "idle-b": "Pose_A_Pose", talking: "RGBMoCap_Body_Recording" },
-      { talking: "RGBMoCap_Face_Recording" },
-    ),
+    animations: [
+      { ...ANIMATIONS[0], clip: "Boy_Retargeted_Animation", still: true },
+      { ...ANIMATIONS[1], clip: "RGBMoCap_Body_Recording", lipSync: "LipSync_Clip_0" },
+    ],
   },
   anime: {
     src: "/animations/Male_anime.glb",
@@ -115,9 +116,12 @@ const MODELS: Readonly<Record<CharacterId, Model>> = {
     lights: FLAT_LIGHTS,
   },
   "anime-girl": {
-    src: "/animations/Female_anime_1.glb",
-    bytes: 15_788_716,
-    animations: clipsOf({ "idle-b": "Breathing", talking: "Talking" }, { talking: "Face.002-LipSyncAction" }),
+    src: "/animations/Anime_girl.glb",
+    bytes: 36_384_312,
+    animations: [
+      { ...ANIMATIONS[0], clip: "idle" },
+      { ...ANIMATIONS[1], src: "/animations/RGBMoCap_Body_Recording.glb" },
+    ],
     lights: FLAT_LIGHTS,
   },
 };
@@ -277,7 +281,10 @@ const retarget = (clip: AnimationClip, source: Object3D, target: Object3D, id: s
   // A character whose hips stand lower moves its hips proportionally less.
   const fromHeight = from.getWorldPosition(new Vector3()).y;
   const toHeight = to.getWorldPosition(new Vector3()).y;
-  const hipsScale = fromHeight > 0 && toHeight > 0 ? toHeight / fromHeight : 1;
+  const heightRatio = fromHeight > 0 && toHeight > 0 ? toHeight / fromHeight : 1;
+  const fromScale = from.parent?.getWorldScale(new Vector3()).y ?? 1;
+  const toScale = to.parent?.getWorldScale(new Vector3()).y ?? 1;
+  const hipsScale = heightRatio * fromScale / toScale;
 
   const hipsRotations = (values: ArrayLike<number>) => {
     const out = new Float32Array(values.length);
@@ -327,7 +334,11 @@ const loadAnimations = async (specs: readonly AnimationSpec[], source: string, m
           }
           return found;
         };
-        return { id, label, clip: named(spec.clip), lipSync: spec.lipSync ? named(spec.lipSync) : null };
+        const clip = named(spec.clip);
+        // Keep the first pose on models that ship without a separate idle clip.
+        const body = spec.still ? AnimationUtils.subclip(clip, id, 0, 1) : clip;
+        if (spec.still) body.duration = 1;
+        return { id, label, clip: body, lipSync: spec.lipSync ? named(spec.lipSync) : null };
       }
       const buffer = files.get(spec.src);
       if (!buffer) throw new Error(`${spec.src} was not downloaded.`);
