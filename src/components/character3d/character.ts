@@ -98,7 +98,10 @@ const MODELS: Readonly<Record<CharacterId, Model>> = {
     src: "/animations/girl.glb",
     bytes: 15_253_060,
     textureSize: 2048,
-    animations: clipsOf({ "idle-b": "mixamo.com", talking: "mixamo.com" }),
+    animations: [
+      { ...ANIMATIONS[0], clip: "Armature|mixamo.com|Layer0" },
+      { ...ANIMATIONS[1], src: "/animations/RGBMoCap_Body_Recording.glb" },
+    ],
   },
   boy: {
     src: "/animations/Male.glb",
