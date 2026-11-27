@@ -10,7 +10,7 @@ import { MentorStage } from "./MentorStage";
 /*
  * `/choose-character` — "Select your Mentor". The battery's hold menu ("Change character", see
  * `BatteryMenu`) opens it. One mentor at a time, the arrows go to the next and the one before
- * (round the three), and "Choose …" makes it the character on the screens and returns to where
+ * (wrapping at either end), and "Choose …" makes it the character on the screens and returns to where
  * the learner came from (`onClose`). The character is the real 3D model, idling (`MentorStage`),
  * loaded when its mentor first comes up (a spinner until then).
  *
@@ -36,6 +36,11 @@ const THEMES: Record<CharacterId, Theme> = {
     accent: "#17A294",
     light: "linear-gradient(180deg,#C9E8F3 0%,#E6EEFB 52%,#FDF6FB 100%)",
     dark: "linear-gradient(180deg,#17414A 0%,#1B2D3E 55%,#17181F 100%)",
+  },
+  "anime-girl": {
+    accent: "#B24787",
+    light: "linear-gradient(180deg,#F7CFE7 0%,#FBE8F4 52%,#FFFAFD 100%)",
+    dark: "linear-gradient(180deg,#512843 0%,#382337 55%,#17181F 100%)",
   },
   anime: {
     accent: "#EE8438",
@@ -108,7 +113,7 @@ export function ChooseCharacterScreen({ onClose }: ChooseCharacterScreenProps) {
               className="rounded-full bg-white px-5 py-1 text-[15px] leading-5 font-semibold shadow-[0_1px_4px_rgba(0,0,0,0.12)] dark:bg-[#1A1C22]"
               style={{ color: theme.accent }}
             >
-              {mentor.name}
+              {mentor.name === mentor.label ? mentor.label : `${mentor.name} ? ${mentor.label}`}
             </motion.span>
           </AnimatePresence>
         </div>

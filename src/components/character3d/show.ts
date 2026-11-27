@@ -1,3 +1,5 @@
+import { SEQUENCE_STEP_ONE_AUDIO } from "@/lib/moduleAudio";
+
 export type Picture = {
   src: string;
   alt: string;
@@ -32,8 +34,7 @@ export const SCENES: Readonly<Record<string, Scene>> = {
       { src: "/bg/variable.png", alt: "A variable", width: 252, height: 254 },
     ],
   },
-  // Any clip will do; the mouth follows the model's own lip-sync clip, so it matches best a line it was made for.
-  talking: { voice: "/audios/sequenceModuleAudios/Lets_get_ready_again_Your_shoes_are_already_on.mp3" },
+  talking: { voice: SEQUENCE_STEP_ONE_AUDIO },
 };
 
 type TourStep = {

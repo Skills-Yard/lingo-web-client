@@ -3,6 +3,7 @@ import {
   AnimationMixer,
   Box3,
   Group,
+  ImageBitmapLoader,
   Mesh,
   MeshStandardMaterial,
   Quaternion,
@@ -87,33 +88,36 @@ type Model = {
   animations: readonly AnimationSpec[];
   /** The light it is seen in; the original rig when left out. */
   lights?: LightRig;
+  /** Decode oversized square textures at this resolution to limit memory use. */
+  textureSize?: number;
 };
 
-/**
- * The characters the learner can pick (see `characterLook.ts`). The anime girl uses her embedded idle clip for both states and has no lip-sync clip. The boy (`Male.glb`) is a Mixamo rig too,
- * with no morph targets (no lip-sync) and his own clips: `Breathing.001` and `Talking`
- * (the file also has `Head Nod` and a few `mixamo.com` clips, unused). The anime
- * character is a VRoid-style model, not a Mixamo one: its bones are `J_Bip_…`, so
- * `retarget` can't be used for him, only the clips of his own file. That file also has
- * 57 face morph targets and a `Face.001-LipSyncAction` clip (spelt `Face-LipSyncAction` before the file was replaced on 2026-11-21; 39.5 s, mouth shapes only, made
- * for some line we don't have, so a stand-in) that plays with his Talking. `Male.glb` and
- * `Male_anime.glb` are spelt exactly so: a host that cares about case needs it.
- */
 const MODELS: Readonly<Record<CharacterId, Model>> = {
   girl: {
-    src: "/animations/Anime_girl.glb",
-    bytes: 36_384_312,
-    animations: clipsOf({ "idle-b": "idle", talking: "idle" }),
+    src: "/animations/girl.glb",
+    bytes: 15_253_060,
+    textureSize: 2048,
+    animations: clipsOf({ "idle-b": "mixamo.com", talking: "mixamo.com" }),
   },
   boy: {
     src: "/animations/Male.glb",
-    bytes: 7_526_420,
-    animations: clipsOf({ "idle-b": "Breathing.001", talking: "Talking" }),
+    bytes: 131_637_660,
+    textureSize: 1024,
+    animations: clipsOf(
+      { "idle-b": "Pose_A_Pose", talking: "RGBMoCap_Body_Recording" },
+      { talking: "RGBMoCap_Face_Recording" },
+    ),
   },
   anime: {
     src: "/animations/Male_anime.glb",
-    bytes: 11_394_316,
+    bytes: 14_799_124,
     animations: clipsOf({ "idle-b": "Breathing", talking: "Talking" }, { talking: "Face.001-LipSyncAction" }),
+    lights: FLAT_LIGHTS,
+  },
+  "anime-girl": {
+    src: "/animations/Female_anime_1.glb",
+    bytes: 15_788_716,
+    animations: clipsOf({ "idle-b": "Breathing", talking: "Talking" }, { talking: "Face.002-LipSyncAction" }),
     lights: FLAT_LIGHTS,
   },
 };
@@ -213,7 +217,23 @@ const nextPaint = () =>
   new Promise<void>((resolve) => requestAnimationFrame(() => setTimeout(resolve, 0)));
 
 /** Parses a GLB; resolves once its textures have decoded, so the character never appears untextured. */
-const parseGlb = (buffer: ArrayBuffer) => new GLTFLoader().parseAsync(buffer, "");
+const parseGlb = (buffer: ArrayBuffer, textureSize?: number) => {
+  const loader = new GLTFLoader();
+  if (textureSize !== undefined) {
+    loader.register((parser) => {
+      if (parser.textureLoader instanceof ImageBitmapLoader) {
+        parser.textureLoader.setOptions({
+          premultiplyAlpha: "none",
+          resizeWidth: textureSize,
+          resizeHeight: textureSize,
+          resizeQuality: "high",
+        });
+      }
+      return { name: "CharacterTextureSize" };
+    });
+  }
+  return loader.parseAsync(buffer, "");
+};
 
 /**
  * The hips bone. Files name it `mixamorig_Hips`, `mixamorig1_Hips` or `mixamorig:Hips`;
@@ -403,7 +423,7 @@ const stand = (model: Group, pose: AnimationClip | undefined) => {
 };
 
 export const loadCharacter = async ({ id, signal, onProgress }: LoadOptions): Promise<Character> => {
-  const { src, bytes, animations: specs, lights = DEFAULT_LIGHTS } = MODELS[id];
+  const { src, bytes, animations: specs, lights = DEFAULT_LIGHTS, textureSize } = MODELS[id];
   // The small animation files first: one that's missing fails now, not after the big model.
   const files = new Map<string, ArrayBuffer>();
   for (const spec of specs) {
@@ -424,7 +444,7 @@ export const loadCharacter = async ({ id, signal, onProgress }: LoadOptions): Pr
   await nextPaint();
   signal.throwIfAborted();
 
-  const gltf = await parseGlb(modelBuffer);
+  const gltf = await parseGlb(modelBuffer, textureSize);
   removeProps(gltf.scene);
   applyMatteDefaults(gltf);
   const animations = await loadAnimations(specs, src, gltf.scene, files, gltf.animations);

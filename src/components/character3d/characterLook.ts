@@ -8,34 +8,28 @@ import { useSyncExternalStore } from "react";
  * (which pulls in three.js) so that menu, which is on nearly every screen, doesn't.
  */
 
-export const CHARACTER_CHOICES = [
-  { id: "girl", label: "Girl" },
-  { id: "boy", label: "Boy" },
-  { id: "anime", label: "Anime" },
+export const MENTORS = [
+  { id: "boy", name: "Rio", label: "Normal Male" },
+  { id: "girl", name: "Veena", label: "Normal Female" },
+  { id: "anime", name: "Zane", label: "Anime Male" },
+  { id: "anime-girl", name: "Anime Female", label: "Anime Female" },
 ] as const;
 
-export type CharacterId = (typeof CHARACTER_CHOICES)[number]["id"];
-
-/** The mentors `/choose-character` (the battery's hold menu, "Change character") offers, in the order its arrows go. */
-export const MENTORS = [
-  { id: "boy", name: "Rio" },
-  { id: "girl", name: "Veena" },
-  { id: "anime", name: "Zane" },
-] as const satisfies readonly { id: CharacterId; name: string }[];
+export type CharacterId = (typeof MENTORS)[number]["id"];
 
 type Look = { character: CharacterId };
 
-const DEFAULT_LOOK: Look = { character: "girl" };
+const DEFAULT_LOOK: Look = { character: "boy" };
 const STORAGE_KEY = "lingo.character-look";
 
-const isCharacterId = (value: unknown): value is CharacterId => CHARACTER_CHOICES.some(({ id }) => id === value);
+const isCharacterId = (value: unknown): value is CharacterId => MENTORS.some(({ id }) => id === value);
 
 const read = (): Look => {
   try {
     const saved: unknown = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "null");
     if (typeof saved !== "object" || saved === null) return DEFAULT_LOOK;
     const { character } = saved as Record<string, unknown>;
-    // "male" was the anime model's id before there were three choices.
+    // "male" was the anime model's id in older saved selections.
     if (character === "male") return { character: "anime" };
     return { character: isCharacterId(character) ? character : DEFAULT_LOOK.character };
   } catch {
