@@ -1,7 +1,6 @@
 import {
   AnimationClip,
   AnimationMixer,
-  AnimationUtils,
   Box3,
   Group,
   ImageBitmapLoader,
@@ -49,15 +48,6 @@ export const ANIMATIONS = [
 type AnimationId = (typeof ANIMATIONS)[number]["id"];
 
 /**
- * The clips of a character's own file that play for each of `ANIMATIONS`, and (for the
- * ones that have it) the clip that moves the mouth with them.
- */
-const clipsOf = (
-  clips: Readonly<Record<AnimationId, string>>,
-  lipSync: Readonly<Partial<Record<AnimationId, string>>> = {},
-): AnimationSpec[] => ANIMATIONS.map(({ id, label }) => ({ id, label, clip: clips[id], lipSync: lipSync[id] }));
-
-/**
  * The light a character is seen in: a hemisphere light (`ambient`, from above in white, from
  * below in `ground`), a key lamp from the front right and a teal rim lamp from behind. The
  * numbers are three's light intensities.
@@ -91,6 +81,8 @@ type Model = {
   lights?: LightRig;
   /** Decode oversized square textures at this resolution to limit memory use. */
   textureSize?: number;
+  /** Exported root node to keep when the GLB contains multiple characters. */
+  rigRoot?: string;
 };
 
 const MODELS: Readonly<Record<CharacterId, Model>> = {
@@ -114,8 +106,12 @@ const MODELS: Readonly<Record<CharacterId, Model>> = {
   },
   anime: {
     src: "/animations/Male_anime.glb",
-    bytes: 14_799_124,
-    animations: clipsOf({ "idle-b": "Breathing", talking: "Talking" }, { talking: "Face.001-LipSyncAction" }),
+    bytes: 53_904_004,
+    rigRoot: "Armature.001",
+    animations: [
+      { ...ANIMATIONS[0], clip: "Armature.001|mixamo.com|Layer0", still: true },
+      { ...ANIMATIONS[1], clip: "Armature.001|mixamo.com|Layer0" },
+    ],
     lights: FLAT_LIGHTS,
   },
   "anime-girl": {
@@ -339,8 +335,9 @@ const loadAnimations = async (specs: readonly AnimationSpec[], source: string, m
         };
         const clip = named(spec.clip);
         // Keep the first pose on models that ship without a separate idle clip.
-        const body = spec.still ? AnimationUtils.subclip(clip, id, 0, 1) : clip;
-        if (spec.still) body.duration = 1;
+        const body = spec.still
+          ? new AnimationClip(id, 1, clip.tracks.map((track) => track.clone().trim(track.times[0], track.times[0]).shift(-track.times[0])))
+          : clip;
         return { id, label, clip: body, lipSync: spec.lipSync ? named(spec.lipSync) : null };
       }
       const buffer = files.get(spec.src);
@@ -437,7 +434,7 @@ const stand = (model: Group, pose: AnimationClip | undefined) => {
 };
 
 export const loadCharacter = async ({ id, signal, onProgress }: LoadOptions): Promise<Character> => {
-  const { src, bytes, animations: specs, lights = DEFAULT_LIGHTS, textureSize } = MODELS[id];
+  const { src, bytes, animations: specs, lights = DEFAULT_LIGHTS, textureSize, rigRoot } = MODELS[id];
   // The small animation files first: one that's missing fails now, not after the big model.
   const files = new Map<string, ArrayBuffer>();
   for (const spec of specs) {
@@ -459,6 +456,11 @@ export const loadCharacter = async ({ id, signal, onProgress }: LoadOptions): Pr
   signal.throwIfAborted();
 
   const gltf = await parseGlb(modelBuffer, textureSize);
+  if (rigRoot) {
+    const rig = gltf.scene.children.find((child) => child.userData.name === rigRoot);
+    if (!rig) throw new Error(`${src} has no "${rigRoot}" root node.`);
+    gltf.scene.clear().add(rig);
+  }
   removeProps(gltf.scene);
   applyMatteDefaults(gltf);
   const animations = await loadAnimations(specs, src, gltf.scene, files, gltf.animations);
