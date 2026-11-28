@@ -382,6 +382,136 @@ right (panel, confetti, face and bubble leave on a check); 15 wrong → right; 5
 the 27 full run to the end, the Variable interactions' later stages (6, 7, 13, 16 second stage) by hand, `next build`, and the other characters
 (only the default one was in the browser).
 
+### The Command module with the 3D character (`/module/commands`, in place), 2026-11-27
+
+The user asked for the Variable module's kind of title screen plus the character on some question screens ("screen 3, 9, 11", three design
+pictures). Only those four screens changed; Hex and the robot stay on every other screen.
+
+- `src/app/module/commands/layout.tsx` wraps the route in `VariableCharacterGate` (loading bar until the shared character and canvas have drawn) and `CharacterFace`
+  (`sequenceFlow.tsx`: **only** the `HexStandInProvider` with `CharacterAvatar framing="face"` + `HexStandInKeepsBubble`, 2026-11-27 on request: "replace the bubble Hex too").
+  So **every `HexBubble` of the module (screens 2, 4, 5, 7, 8) shows the character's face in the small box with the bubble beside it**; the robot and the result panel's Hex
+  are unchanged. **Screens 12 and 13 ("Imagine Teacher Says..", "What teacher is doing?"; one `TeacherFlow`, so one Hex across both) too (2026-11-27, "replace hex on screen 12 too")**:
+  `TeacherSpeech` draws `useHexStandIn()` in Hex's 130 px slot (centred across, standing on the slot's bottom so the box clears the teacher's bubble, no float) instead of `OnboardingHex`;
+  it comes up beside the bubble at "open your notebook", stays through the pick and sinks behind the options on Check, as Hex did. Checked in headless Chrome 390×844 (girl, anime): 12, Continue → 13,
+  pick + Check → panel. Not checked: the intro moment (the face standing below the picture before the cue; the 14 s waits had already passed it), dark mode, a phone. Screens 14-16
+  (examples, video, Hex's game) still have Hex. **Not `CharacterLook`**: that also sets the 3D flow's flags (bounce, design slots, next/previous), which this module doesn't want.
+  **The face box has its own framing (`"face"` in `portraitHost.tsx`, `CharacterAvatar` `framing="face"`):** the avatar's default crop (head and shoulders cut from the full-length picture) put
+  the face small and, with the idle sway, off to the left; `face` is a camera at 1.75 m, level at y 1.62 and following the head bone's x (`HEAD_NAME`), showing 1.0 m of height, the slot 201 px
+  tall at top −53 so the 94 px inside the box show about 0.47 m (hair to chin about 0.33 m on all three characters, measured, with neck and collar under). Looked at zoomed (4×) for girl, boy and
+  anime on screen 4. **The Sequence 3D and Variable avatars still use the default crop** (not asked for); `<CharacterAvatar framing="face" />` would give them the same.
+  The box is the module-wide 100 px (`HEX_SLOT` − 10); the user's reference picture drew it smaller (about 80 px at 390 wide), not copied.
+- **Step 0 = "Let's Learn Commands"** (`CommandIntroScreen`: `CharacterIntro` alone. **No terminal tag on it: it sat over the character's hair and the user asked for it gone**;
+  `CommandTag` is still on screen 9). Step 0 on purpose, as in Variable:
+  screens keep their numbers, `MODULE_STEPS` stays 16, the bar starts empty, the battery spends from screen 1. `/module/commands` with no `?step` and the home path
+  (`HomeRoutes`, `commandsHref(0)`) open it; screen 1's Back goes to it.
+- **Screens 3 and 11** = `CharacterQuizScreen` (`level-two/`), the Sequence tray look (pattern backdrop, close-up character that opens low and rises as the answers come
+  in at 75 % of the voice, grey `AnswerTray`, three 76 px rows, rows go on Check) with the Command module's rules: `noteAnswer` / `nextAfter`
+  (a miss is not retried, it is asked again in the review), Check then Continue. **(2026-11-27, asked for) There is no main button until an answer is picked**
+  (`ctaHidden` on `LevelOneShell` / `ActionRow`, a new optional prop: faded and dropped 24 px, `inert`, slides up on the pick; no other screen passes it), and **the hint is the unchanged
+  `HintButton` (57 px, orange bulb, badge) standing over the tray's top right** (right edge 16 from the column's, 16 over the tray's top edge, popped in with the tray, folds
+  away on Check), not beside the main button. So the shell gets no `hint` here: the button is the full-width one and `withHint` is false in every `aboveButtons` call of the screen
+  (rows and tray stand about 7 px higher than the Sequence tray's). Screen 3's answers have no full stops (the design's), its icons are the old `step-4.x.svg`;
+  screen 11 keeps its rows and result texts and the old `/images/level-one/*.png` icons, with the title "Instructions are…" and no question badge. No robot move plays on screen 3 any more (there is no robot).
+- **Screen 9** = `MeetCommand3DScreen`: title, the pale circle (`IntroBackdrop` now exported with a `circle` prop), the character head to belt fading into the voice clip's pill,
+  the tag at the upper right. The design has no sentence under the clip, so "In Programming Languages, instructions are known as command." is only in the clip now.
+  The character only stands: no thumbs-up clip exists (as for Variable's intro), and it does not talk while the clip plays.
+- `MeetCommandScreen`, `InstructionQuizScreen` and `WHAT_JUST_HAPPENED` (`levelTwo.ts`) are no longer used by the route; left in place.
+- Checked in headless Chrome (girl, light, battery unlimited): 0, 3, 9, 11 at 390×844 (3 and 9 also 360×640); 3 right → panel → Continue → 4; 11 wrong → panel → Continue → 12;
+  `/module/commands` → 0 → Continue → 1; 9 → Continue → 10; 4 unchanged. `tsc` and eslint on the touched files pass (eslint reports `react-hooks/immutability` on `LevelOneShell.tsx` line 165, `stageScaleRef.current = …`: old, not from this work).
+  The hidden button and the hint over the tray were looked at on 3 and 11 at 390×844 (open: no button, hint in place; pick → Check up; Check → panel, hint gone; the hint pressed on 11: hand + tint on Command) and 3 at 360×640.
+  **Not checked:** dark mode, Boy/Anime, the voices
+  (headless has no sound), the review pass for a missed 3 / 11, Back from 1 to 0, a real phone, `next build`.
+
+### The Data Types module with the 3D character (`/module/datatypes`, in place), 2026-11-27
+
+The user asked "do all the similar things with the datatypes too, replace hex everywhere with bubble with the character and also add an intro screen" (a picture of
+the "Let's Learn Data types" title screen: character with arms crossed, no tag). Same recipe as the Command module, no new character pieces:
+
+- `src/app/module/datatypes/layout.tsx` = `VariableCharacterGate` + `CharacterFace` (only the bubbles' Hex becomes the face box with its bubble beside it; **not** `CharacterLook`, so no
+  bounce / design-slot / next-previous flags: the module keeps its own flow, its adaptive `datatypesNext`). Every `HexBubble` of the module (the line under the title on every screen)
+  picks the face up through the context; none was edited.
+- **`SceneTourStage` (screen 4, "Group A-D")** had its own floating `OnboardingHex`: it now draws `useHexStandIn()` in that box when there is one. The face box is full to its edges (no
+  air above it as Hex had), so **with the stand-in the face is beside the bubble for every group** (left for A and B, right for C and D, the pair moving 0-24 px across with each) and the tour's
+  row is one box tall (110): a first try with the face over the bubble made the row 196 and the groups stood 35 px (390×844) to 86 px (360×640) over the artboard. `GroupTourStage` (the older tour
+  with `HexBubble`) is not on any screen. **Screen 4's quiz** ("Same kind" / "Different kinds") has the icons `all.svg` / `different.svg` (`P.lookSame` / `lookDifferent`, as screen 2).
+- **Step 0 = "Let's Learn Data types"** (`DataTypesIntroScreen` = `CharacterIntro` alone, word "Data types"). Step 0 on purpose (as Variable / Commands): the screens keep their numbers 1-30,
+  `DATATYPES_STEPS` stays 30, the bar starts empty, the battery spends from screen 1 (`STEP.intro` = 0; `isDatatypesStep` takes 0). `/module/datatypes` with no `?step` and the level
+  path (`HomeRoutes`, `datatypesHref(0)`) open it. `datatypesPrevious`: 0 → `/level`, 1 → 0, the rest as the adaptive flow. `datatypesNext(0)` goes to 1 through the same flow (no skip or detour touches 0).
+- **Screen 2 ("Meet Aarav!") has three answers as a column of rows with icons (2026-11-27, asked for):** "All the same", "Different kinds", "All numbers" ("All words" is gone; the right one is still
+  "Different kinds"), icons `public/animations/svg/datatype-module/{all,different,numbers}.svg` (the user added them, untracked until committed; 1.2 MB each, raster inside) via `P.lookSame` /
+  `lookDifferent` / `allNumbers`. `layout: "rows"` on the stage (an existing `QuizStage` field, which the Data Types screens had not used) makes `DataTypesScreen` use `AnswerCards` (the module's
+  56 px rows, 40 px icons) instead of `OptionGrid`, and `answersHeight(options, false, asRows)` counts them as rows (196 px) so the scene gives them room. Which word to drop was my choice
+  (the three icon names say numbers / different / all). Checked in headless Chrome 390×844: open, wrong ("Not quite" panel, rows rise) → Try again → right ("Exactly!") → Next → 3; 360×640: rows fit,
+  but the scene is cut at its floor (the form's "Permission" row is hidden, 70 px less room than the old 2×2 cards left it). Not checked: dark mode, the hint's hand on a row, a real phone.
+- **Screen 1 ("Let's organise our event!") has picture cards that hang from the artboard (2026-11-27, from a design picture):** four tinted cards two by two, each a picture over its word —
+  Name (blue), Age (pink), Height (cream), All (lavender; `CARD_TINTS`), with the app's raised 3D edge (`RAISED`) and the module's picked / right / wrong looks and bounce. The words are the
+  design's short ones ("Name", not "Student's name"); ids and the right answer ("all") are as before, so the form scene still outlines the picked row. `layout: "pictures"` on the stage →
+  `PictureGrid` / `PICTURE_CARD` (108 × 92, 14 apart, 52 × 40 picture, centred, narrower than the 340 column as in the design) in `OptionCards.tsx`; `answersHeight(options, three, layout)` counts them (198 px).
+  **Icons:** Age and Height are `public/animations/svg/datatype-module/age.svg` and `measure.svg` (the user's new files); that folder has **no icon for Name or All**, so those stay the first set
+  (`public/images/datatypes/datatypeModule-1.1.svg` person, `1.4` grid, `P.needName` / `P.needAll`), which is what the design picture shows (its All is the 2×2 grid; the folder's `all.svg` is the three
+  cards, used on screen 2). Checked in headless Chrome 390×844: open, wrong ("Not quite"), Try again, right ("Exactly!") → Next → 2, the hint (hand on All, orange tint); 360×640 open and wrong.
+  Not checked: dark mode, a real phone, the card sizes against the design to the pixel (read off a 218 px wide picture: 108 wide, gap 14 are estimates).
+- **Screen 5's question (5.2) has three picture cards in one row (2026-11-27, asked for):** Quantities (right), People's names, Yes/no answers ("Colours" removed); lavender / blue / green tints.
+  `PictureGrid` goes three across for exactly three options (equal columns of the 340 px, 110 tall = `OPTION.pictureHeight`, a two-line room for the words, every picture fitted in 52 × 40). Icons:
+  `datatype-module/quantities.svg` (the user's), the person `P.needName`, the Boolean type's traffic light `P.boolean` (**the folder has no icon for names or yes/no**; the traffic light looks thin).
+  5.1's three info rows are unchanged. Checked 390×844 and 360×640: wrong → Try again → right → Continue → 6.
+- **Screen 6's question (6.2) is the same three picture cards (2026-11-27, asked for):** Height (cream, `datatype-module/measure.svg`), Weight (blue, the user's new `datatype-module/weight.svg`),
+  Both (lavender, right). **The folder has no icon for "Both"**: it uses `variable-module/both.svg` (the plus), `P.pickBoth`. Ids are unchanged, so the pick still glows `sel3` / `sel4` in the lab.
+  Checked 390×844 and 360×640: open, wrong → Try again → right → Next → the third stage.
+- **Screen 14 ("Let's check attendance!") is three picture cards too (2026-11-27, asked for):** Person's name (blue, `P.needName`), A quantity (lavender, `P.quantities`), Yes/no status (green, right,
+  `P.boolean`: screen 5's three pictures). "A measurement" was removed (my choice: it overlaps "A quantity"). The ids and `correctId` `at(2)` are unchanged. Checked 390×844 and 360×640: wrong → Try
+  again → right → Next → 15.
+- **Screen 18's question (18.2, "Why is Student ID text…?") is three picture cards (2026-11-27, asked for):** Identifies someone (blue, `P.needName`, right), A decimal number (lavender, `P.allNumbers`
+  = `datatype-module/numbers.svg`), True or False (green, `P.boolean`). "A height" was removed (my choice: the weakest wrong answer). 18.1 (the sorting stage with four type buttons) is unchanged. Checked
+  390×844 and 360×640: wrong → Try again → right; Next then went to 17, which is the adaptive flow's detour after a miss on 18, not a bug.
+- **Screen 19's two uses were made picture cards and that was undone on request (2026-11-27):** `SceneSortStage`'s `cards` mode, `SORT_CARD` and the bucket `tint` are gone; the two buttons are as before
+  (the stage's usual tinted buttons with the cube and document pictures). Screen 19 is not a picture-card screen. **Screen 20 was tried the same way (three type cards, Boolean dropped) and undone on
+  request too:** it is the four-type sorting with its five values again; the sorting stages (19, 20) are not picture-card screens.
+- **Screen 23 ("Can you find the mistake?") has three picture cards in both stages (2026-11-27; the user pasted a summary line that said "Screen 23", and answered a popup with "both stages, 3 cards"):**
+  23.1 (the question): Age (pink, `age.svg`), Height (cream, `measure.svg`, right), Is_present (green, traffic light); **"Name" was dropped (my choice)**; `layout: "pictures"`, ids unchanged so the pick
+  still lights its row of the record. **23.2 (replace the wrong type) first got three type cards with Boolean dropped, then (same day, see "The four types look the same everywhere" below) went back to all four types two by two
+  in the sorting buttons' format: the `cards` prop of `ChooseTypeStage` is gone.** The stage keeps its cards above the result panel (`keepOptions`) and the hint stands under them. Checked 390×844: open,
+  wrong, right → Next → 23.2 open, wrong (red + hint), right ("Fixed!"). Not checked: dark mode, a real phone.
+- **Screen 24's question (24.2, "Why is Player ID a String rather than an Integer?") is three picture cards (2026-11-27, asked for):** Identifies players (blue, `P.needName`, right), A yes/no value (green,
+  `P.boolean`), A big number (lavender, `P.allNumbers`); **"A decimal number" was dropped (my choice: "A big number" is the better wrong answer against Integer)**. 24.1 (the five-value sorting with four
+  type buttons) is unchanged: sorting stages are not picture-card screens (screens 19 and 20 were undone). Checked 390×844 and 360×640: wrong → Try again → right → Next (went to 20: the adaptive flow's
+  detour after a miss on 24).
+- **Screen 27's question ("Student ID “0045”: why is it treated as text?") is three picture cards (2026-11-27, asked for):** the same three as screen 18's: Identifies someone (blue, `P.needName`, right),
+  A decimal number (lavender, `P.allNumbers`), True or False (green, `P.boolean`); **"A height" was dropped (my choice, as on 18)**. Checked 390×844 and 360×640: wrong → Try again → right ("Correct!") →
+  Next (went to 12: the adaptive flow's detour after a miss on 27).
+- **The four types look the same everywhere they are chosen (2026-11-27, "change the icons for all types … everywhere the types are options … same format as screen 20; if there is a value above them keep them flex
+  (a row), if not 2 by 2"):**
+  - **Icons:** `P.integer` / `float` / `string` / `boolean` (`pictures.ts`) are now the user's `public/animations/svg/datatype-module/{intiger,float,string,boolean}.svg` (orange #, green =, purple quotes, blue ✓✗;
+    the Integer file is spelt `intiger`). They replace the cube, coins, alphabet and traffic-light pictures everywhere `P.*` is used, including the yes/no picture cards (screens 5, 14, 18, 24, 27, 23.1), screen 16's TRUE
+    button, screen 17's four cards, screen 19's "Calculate a total" (`P.integer`) and the tabs of screen 29's drag board.
+  - **A value above them** (the sorting stages: 3, 9, 18, 20, 21, 22, 24.1): the buttons in a row, `SceneSortStage`'s stacked format (screen 20's); the icon is 32 px (was 24). **Screens 3 and 9 were words-only 2×2
+    plain buttons and now have the row with icons** (3: four across; 9: its two types side by side); `withoutIcons`, `SIMILAR_BUCKETS` and the `plain` / `columns` props there are gone.
+  - **No value above them** (type quizzes 8.2, 25, 26, 28 and the type picker 23.2): two by two. The quizzes are `layout: "pictures"` with `typeOptions()` (each type's icon and its sorting button's tint: Integer blue,
+    Float lavender, String green, Boolean cream; all four types, same colour wherever); 23.2's `ChooseTypeStage` has the sorting buttons' own look (68 px, icon over word, 13 px) two by two.
+  - Not changed: screen 17's tap-to-see cards (four across, they are not an answer), screen 29's drag board (spots with the type's tab, not buttons), screen 4's groups. The quiz cards (108 × 92) and the
+    sorting buttons (81 × 68) are the same family but not the same size.
+  - Checked in headless Chrome: 390×844 every screen above opened (positions measured: sorting rows 4 px under the artboard, quizzes 12), 25 wrong → right → Next (went to 7: the adaptive detour), 23.2 wrong (red) →
+    right ("Fixed!"); 360×640 3, 9, 18, 20, 22, 24, 25, 26, 28, 23.1: all clear of the main button. Not checked: dark mode, 8.2 at 360×640 (opened while still bouncing in), a real phone.
+- **Every option hangs under what is above it, not on the main button (2026-11-27, "every options should attached to the artboard … if no artboard to the bubble … if no bubble to the question, header";
+  replaces the 2026-11-15 "docked above Continue" rule).** Data Types only (Sequence and Variable already did this; Commands, Operators, Conditions were not touched).
+  - Questions: all answer kinds hang at `answersTop` (`DataTypesScreen`): `underAbove(above + 12 + question)`, `above` = the scene's bottom, with no scene the bubble's, with no bubble the title's; never
+    lower than the button row; checked, they rise with the scene by CSS `top` (`liftCss`) and never lower than the old place above the result panel. A `quiz.question` hangs between. `OptionGrid` got
+    optional `top` / `move` (Operators, which shares it, passes neither) and `AnswerCards` optional `move`.
+  - The scene is cut at its floor only where the answers cannot hang under it: before a check not on a 390×844 phone, after a check by what the risen answers need (eased, `SceneBackdrop` `cutMove`).
+  - Interactions: `UnderScene` is one flex column to the button line with a spacer as tall as the scene that shrinks when the screen is short (so no measuring for the position), `SCENE_GAP` 4; the stage is
+    counted at least `DOCK_MIN_H` 186. A risen scene is cut `sceneLift` less. `follow` / `HangingUnderScene` are gone (only screen 4 used them; it is an ordinary stage now).
+  - What a stage says now stands **under** its buttons (`ScenePickStage`, `SceneRevealStage`, `ChooseTypeStage`). Sorting stages keep the card to place and "Tap the bin…" above the bins: that block hangs.
+  - Screen 29 (no scene) hangs from the bubble already; `SortStage` lost its 8 px top padding.
+  - Checked in headless Chrome by a script that opens every screen and stage (stage set through React's state) and measures: at 390×844, 360×640 and 390×932 questions are 12 stage px under the artboard
+    and interactions 4, and nothing is under the main button; stages hit by dev reloads during the run, and 4 and 29 after their fixes, were run again. Contact sheets looked at for 390×844 and 360×640.
+    On 360×640 the cut hides the lowest part of some artboards (screens 18 and 20 lose the bins' type tags; the formula is the same as before this change). Not checked: dark mode, Boy/Anime, a real phone,
+    desktop widths, finishing every interaction by hand.
+- The result panel's Hex (thumbs-up robot) and "Lesson complete" stay, as in the other modules ("everywhere" was read as every place Hex stands beside a bubble).
+- Checked in headless Chrome (girl, light, CDP): 0 at 390×844 (title, character, Continue → 1; battery 100 → 100 on 0, → 95 on 1); 1, 2, 3, 5, 6, 9, 10, 13, 14, 17, 19, 22, 24, 25, 29, 30 at rest
+  (face + bubble on all that have a line); 4 through all four groups at 390×844 and the middle two at 360×640; 1 right answer → "Exactly!" panel (Hex robot) → Next → 2. `tsc` and eslint on the touched files pass.
+  **Not checked:** dark mode, Boy/Anime, the Back arrow 1 → 0 (it is the battery hold menu's Back, read in code only), the other screens' interactions (drag and sort stages) end to end, voices
+  (headless has no sound), a real phone, `next build`.
+
 ## Assets (`public/`)
 
 Used: `animations/Character_Final.glb` (3.9 MB, Blender export; 9 textured materials; 17 morph targets named
