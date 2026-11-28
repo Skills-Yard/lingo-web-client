@@ -14,7 +14,7 @@ import { useSequenceFlow } from "./sequenceFlow";
 export type ArrangeCardDef = { id: string; kind: string; text: string; art?: ReactNode; tint: string };
 
 type Point = { x: number; y: number };
-
+  
 /** The slots, first slot first; `null` is an open one, else the id of the card in it. */
 export type Slots = readonly (string | null)[];
 

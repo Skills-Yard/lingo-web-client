@@ -512,6 +512,111 @@ the "Let's Learn Data types" title screen: character with arms crossed, no tag).
   **Not checked:** dark mode, Boy/Anime, the Back arrow 1 → 0 (it is the battery hold menu's Back, read in code only), the other screens' interactions (drag and sort stages) end to end, voices
   (headless has no sound), a real phone, `next build`.
 
+### The Operators module with the 3D character + picture cards (`/module/operators`, in place), 2026-11-28
+
+The user asked "do the same to the operator module as the other modules: first intro screen, replace the hex with bubble with the character everywhere" (task 1) and "add icons in all
+the screens where it needs from `operator-module/` (or datatype-module / others), and fetch the UI reference for 2, 3 or 4 options from the datatype module" (task 2).
+
+- **Task 1 = the Data Types recipe, no new character pieces.** `src/app/module/operators/layout.tsx` = `VariableCharacterGate` + `CharacterFace` (every `HexBubble` of `OperatorsScreen`
+  shows the face box with the bubble beside it; the result panel's Hex robot, the recap and "Lesson complete" are as they were; **not** `CharacterLook`). **Step 0 =
+  "Let's Learn Operators"** (`OperatorsIntroScreen` = `CharacterIntro` alone, word "Operators"); `STEP.intro = 0`, `OPERATORS_STEPS` stays 40, bar starts empty, battery spends from screen 1;
+  `/module/operators` with no `?step` and the level path (`HomeRoutes`, `operatorsHref(0)`) open it; `operatorsPrevious`: 0 → `/level`, 1 → 0, rest as the adaptive flow. Checked: default URL
+  shows the title, Continue → `?step=1`; face + bubble seen on 2, 3, 4, 6, 7, 8, 11, 12, 13, 18, 26, 31 (390×844; 2 and 8 also 360×640). The bubble shrinks to the row (110 box + about 248), as in Data Types.
+- **Task 2: picture cards.** A quiz stage with `layout: "pictures"` (new helpers `cardQuiz`, `cards`, `cardsOf`, `operatorCards`, `dress`, `yesNoCards`, `trueFalseCards` in `operators/helpers.ts`;
+  the old `options` / `neutral` / `yesNo` / `trueFalse` are **unchanged** because `ConditionsScreen` imports them) draws Data Types' `PictureGrid`: **2 answers = two 108×92 cards side by side,
+  3 = three across (110 tall), 4 = two by two**, each an icon over its word with a tint (`CARD_TINTS`), the app's raised edge, picked / right / wrong looks, right-card bounce, hint hand
+  (`data-hint`). They come in with the usual fade/rise (`ANSWERS_IN`, a `motion.div` wrapper) and, after a check, **stay** (no fade, unlike the old row answers) and sit above the result panel.
+  `answersHeight(options, cards, layout)` counts them so the picture's room shrinks (the picture is scaled down, as before). `layout: "rows"` is a list of 56px rows **with** icons
+  (4.3 and 34.2: icons name what the row names; rows still fade on check). Every quiz without a layout is as before: words only (`wordsOnly` blanks the data's icons).
+- **Every quiz's answers hang under the artboard (2026-11-28, "all options should attached to the artboard"; cards, mini cards, picture cards and rows alike, Data Types' rule).** `OperatorsScreen`
+  works out `answersTop` (a CSS `top`, like `DataTypesScreen`): `underAbove(above + 12 + question)`, `above` = the picture's bottom (`titleEnd` + Hex's row + the column's 8px gap + `pictureHeight` ×
+  `fit`), with no picture the bubble's bottom, with no bubble (it has left) the title's; never lower than the button row (`underAbove`), so spare room on a tall phone is between the answers and the
+  button. `lineHeight` (Hex's row, measured through `lineRef` on a div inside the folding row, so it keeps its height while the row folds) and `pictureHeight` are the measured parts.
+  After a check cards rise with the picture (Hex's line leaves, the picture moves up) and never lower than above the result panel (`min(hangingTop, standingTop - answersRise)`, `liftCss("top")`);
+  rows still fade where they stand (`rowsAway`: they keep the place they had, `lineOpen` ignores `lineGone`). The `question` line hangs between (`top` = answers' top - `questionRoom`).
+  `OptionGrid` / `AnswerCards` get `top` / `move` and `rise={0}` (the y rise is gone); `PictureGrid` as before. The room above is still sized as if the answers stood on the button (`bodyBottom`),
+  so the picture is scaled the same as before. **A quiz with no picture (31, 38, ...) has its answers under the bubble, and after the check, when the bubble leaves, they move up under the title** (the
+  rule's fallback; the panel then has empty space above it). Interactions are not changed (their controls already sit under their own picture in the same column).
+  Checked in headless Chrome: 3, 7.1, 13.1, 31.1 at 390×844 (open and right); 11.4, 23.1 (rows), 16.1 (a `bleed` artboard), 4.3 (`keepLine`) open; 360×640: 2, 13.1, 31.1; 390×932: 7.1.
+  Not checked: wrong → Try again on a hanging card (the line comes back and they move down), dark mode, the hint's hand, the other quizzes (same code).
+- **Icons** (`pictures.ts`, `ICON` and `OPERATOR_ICON`): `operator-module/` money (₹70-style answers), spending money (wallet, ₹ left), chocolate (chocolate answers, remainders), calculate / compare
+  (screen 6, "Calculate" results), multiply, division, variables (the blue cube = the chairs of 8.2); `variable-module/add.svg` (+), `yes.svg` / `nothing.svg` (Yes/No, True/False);
+  `datatype-module/numbers.svg` (counts), `intiger.svg` / `float.svg` (9.3's 5 / 5.0 / 4.0). **Minus is the user's `operator-module/substraction.svg` (added 2026-11-28, spelt so; `ICON.subtract`, used through `OPERATOR_ICON["-"]` on every subtraction card: screens 2, 7.3, 7.4, 8.3, 18, 31, 37.4).
+  There is still no `//`, `%`, `**` or comparison icon in any folder: `OPERATOR_ICON` draws them as round "coins" in an SVG data address (peach for arithmetic, lavender for comparisons) in the folder's
+  multiply / division style. They are not files; if the user adds real ones, swap them there.**
+  Rule used: an icon labels what the answer names (the money, the chocolates, the operator, the type), it never shows the idea an answer only describes (no icon on "Finds the cost of equal items").
+- **Which quizzes are cards** (all by the rule above): screen 2 (4 cards, all four), 3, 6.3, 7 (all four), 8.2, 8.3, 9.1, 9.3, 10.2, 10.3, 12.2, 13 (all four), 14.1, 14.3, 16.1, 18 (all four),
+  19 (both), 20 (all four), 26.4, 30.2 (True/False of every read-then-evaluate pair), 31 (all nine, four operators each), 32.2, 36.1, 37 (all five). **Wording changes (mine):** operator answers lost their
+  symbol prefix because the coin shows it ("+ Add" → "Add", "// Whole groups" → "Floor", "> Greater than" → "Above", "Add (+)" → "Add"); 26.4's `>` / `<` became "Greater" / "Less"; yes/no lost
+  their full stops. "Whole groups" and "Greater than" wrapped to two lines and overflowed the 92px card (the 2×2 / 2-card labels are one 24px line), which is why they are single words.
+  **Left as words only (sentence answers, no honest icon):** 4.3 and 34.2 got icon rows instead; 11.4, 12.1, 15.2, 17.3, 22.3, 23 (all six), 25.2 (the symbols `=`, `==`, `!=` are the answer), 29.2, 30.1,
+  33.2, 35.1, 38 (all six). Interactions (token builders, tap stages, studio / shop artboards) are untouched.
+- Checked in headless Chrome (girl, battery unlimited), 390×844: 0; 2 (open, and dark mode open); 3; 4.3 (open, right); 6.3 (open, wrong, right); 7.1-7.4 (open; 7.1 wrong + right, 7.2 right,
+  7.3 right, 7.4 wrong); 8.3 (open); 11.4 and 12.1 (rows, unchanged); 12.2; 13.1 and 13.4 (open, 13.4 right); 18.1 and 18.3 (open); 20.4 (open); 26.4 (open, wrong); 30.2 (open, right); 31.1 (open, right),
+  31.4 (open, wrong), 31.5 (open); 36.1 (open, wrong); 37.4 (open). 360×640: 2 (open), 8.2 (open, wrong), 8.3 (open): cards clear of the main button, the picture scaled down.
+  `tsc` and eslint pass (eslint only suggests `z-[1]` → `z-1`, as in the old code). **Not checked:** Boy / Anime, a real phone, `next build`, on screen 8.2 at 390×844, 9, 10, 14, 16, 19, 25, 32, 37.1-37.3,
+  37.5 and 31.2-31.3, 31.6-31.9 (same components as the checked ones), the hint's hand on a picture card, dark mode beyond screen 2, the Back arrow 1 → 0 (read in code only), voices (headless has no
+  sound). `?step=41` still answers 200 in dev (Next streams its 404 page), as before.
+- **Screen 12 ("Not Enough for Even One Group?") has the `OP_A02_Arithmetic` artboard in `mode` 4 (`OPERATOR_ARITH.mode.remainders`, 2026-11-28, asked for):** both stages take
+  `<OperatorScene scene="arithmetic" values={{ mode: 4 }} />` as `visual`. 12.1 (was `ShareScene` with 1 chocolate and 2 empty trays) and 12.2 (was `ValueCards` "1 / 2 = 0.5", "1 // 2 = 0", "1 % 2 = ?")
+  lost their pictures; `ShareScene` and `ValueCards` imports left `screensA.tsx` (both still used elsewhere). Mode 4 = "Remainder Challenges ( % )": "1 Chocolate / 2 Trays" (a plate row,
+  "Needs 2 to make a full group!", "1 // 2 = 0", "1 % 2 = 1", "1 = (2 * 0) + 1") and a "Modulo Challenge Quiz" list (7 % 3 = 1, 5 % 2 = 1, 3 % 5 = 3, 12 % 4 = 0). **The picture already shows both
+  answers** (0 groups, remainder 1), as the earlier arithmetic screens do. The old 12.2 card with the hidden "?" is gone. Mode 4 was NOT probed for static-ness (fields, triggers): the screen
+  sets only `mode`, and the picture looked the same open and after the check. 12.1's three sentence answers stay rows, so the picture is shrunk to about 0.78 on 390×844 and about 0.57 on a 1366×650
+  window (not fixed on purpose, as on screen 11: `threeCards` would wrap "0 complete groups." in a 104px card; shorter answers would be the cleaner fix). 12.2's cards leave the picture full width.
+  Checked in headless Chrome at 390×844, 360×640 and 1366×650 (12.1 right, 12.2 open / wrong / right), no console errors, `tsc` and eslint pass. Not checked: dark mode, the hint's hand, Try again after a wrong 12.1.
+- **Every chocolate quiz has that same mode-4 artboard (2026-11-28, "use the same artboard every where in chocolate quiz", answered by popup: "Har chocolate quiz" + "Mode 4 sab jagah"):** 13.1-13.3
+  (were `GroupsPicture`), 13.4 (was mode 2, now 4), 18.3-18.4 ("17 chocolates", were `StudioVisual`: the OP_Studio card that lifted the picked key and played right / wrong, now plain `cardQuiz` with
+  the scene, so `operatorQuiz`'s `none` / `divide` key lists for them are gone; the popup wrongly said 18.3-18.4 had no artboard, the user was told afterwards) and 31's two chocolate questions
+  (`whichOperator` got an optional 6th `visual` arg, `chocolates` in `screensC.tsx`). Left as they were on purpose: 9, 10, 11 (modes 2 / 3, the user's earlier choice) and 2.2 ("20 chocolates to
+  share", the OP_Studio situations artboard that reacts to the pick). The picture's numbers (1 chocolate / 2 trays, 7 % 3, 12 % 4) do not match the question's (7, 5, 3, 12, 17 chocolates), as on 13.4 before.
+  Checked in headless Chrome 390×844: 13.1 (open), 13.4 (right), 18.3 (right), 18.4 (open), 31.5 (open / wrong / right), 31.6 (right); 360×640: 31.5, 13.1. `tsc` and eslint pass, no console errors.
+- **Screens 15-18 use the new `OP_A03B_CombiningCases` artboard, one mode per screen, on every stage (2026-11-28, "from screen 15 to 18 use OP_A03B_CombiningCases this artboard according to the modes";
+  the user replaced `public/animations/sequence.riv` first, it had no such artboard before; the new file also has an unused `OP_A05_Apply`).** `CombiningCases_SM`, view model `OpCombiningCasesScene`
+  (`mode`, `step`, `highlight`, `say`, `correct`, `wrong`), registered as scene `cases` / `OPERATOR_CASES` (`runtime.ts`, with the modes: 0 bill = 3 notebooks + 2 pens = ₹80, 1 order = `2 + 3 * 4` vs
+  `( 2 + 3 ) * 4`, 2 bundles = gifts vs bundles ₹120 / ₹140, 3 situations = ₹200 - ₹75 / 6 boxes x 8 / 17 // 5 & %; 4 up is the empty room). Static (step 0-3, highlight 1-3 and both triggers change
+  nothing but the idle frame, probed on modes 0 and 3). No `bleed` (it draws inside its 390×306). `screensB.tsx` has `caseScene(mode)`:
+  **15** = mode 0 on 15.1 (the `ExpressionStage` build is KEPT, the artboard is its `lead` in place of `ShopCounter`; the picture already says "= ₹80") and 15.2 (`visual`); **16** = mode 1 on 16.1 (`visual`)
+  and 16.2 / 16.3 (`SceneTurn scene="cases"`), replacing the old `combining` scene + its `COMPARE_BOTH` / `MULTIPLY_FIRST` text rewrites (deleted: the new artboard has both expressions itself);
+  **17** = mode 2 on 17.1 and 17.2 (build kept, artboard as `lead` in place of the `ValueCards`) and 17.3; **18** = mode 3 on all four quizzes. 18.1-18.2 were `operatorQuiz` (the OP_Studio card that lifted
+  the picked key, helper deleted) and 18.3-18.4 were the arithmetic mode 4 of the chocolate step above, which this replaces (the newer instruction). `ShopCounter` is now used only by 32.1 (screensC);
+  the `combining` scene (`OPERATOR_COMBINING`) is no longer used by any screen. Not touched: 31's chocolate questions (still arithmetic mode 4). The pictures show the answers (₹80, 14 vs 20, ₹120 / ₹140,
+  200 - 75), and the build stages' "= ?" slot under them still asks for the same thing. The numbers never match the 17 // 5 chocolates exactly ("17 / 5 Kids" card = "17 // 5 & %").
+  Checked in headless Chrome 390×844: 15.1 (open + built) and 15.2 (open / right); 16.1 (open / wrong / right), 16.2 (open), 16.3; 17.1 (open), 17.2 (built), 17.3 (open / right); 18.1-18.4 (open / wrong /
+  right); 360×640: 17.1 and 15.1. `tsc` and eslint pass, no console errors. Not checked: dark mode, the hint's hand, 1366×650, Try again after a wrong answer, a real phone.
+- **Screen 19 ("Who Is Older?") has the `OP_CompareLab` artboard, mode 0, on both quizzes (2026-11-28, "OP_CompareLab screen 19 artboard"; no mode was named, 0 is the one with the teacher and the kid).**
+  `CompareLab_SM`, view model `OpCompareLabScene` (`mode`, `step`, `highlight`, `say`, `correct`, `wrong`), scene `compareLab` / `OPERATOR_COMPARE_LAB` in `runtime.ts` with its modes: 0 "True or False? Everyday
+  Statements" (four cards: Teacher 35 > Kid 13 True, Bicycle > Walker True, Bag > Pencil True, 5m < 2m Rope False), 1 "Words to Symbols" ("Twenty is greater than ten", 20 > 10 True), 2 "Maximum Limit: height
+  <= 150 cm" (gauge + three children), 3 "Comparison Returns True or False" (Read / Understand / Evaluate, 120 >= 100 True, 80 >= 100 False); 4+ empty room. Static (step 0 / 3 and highlight 1-3 on mode 0
+  changed only the bicycle's idle bob; the triggers and the other modes were not probed). `screensB.tsx` has `compareLab(mode)`: 19.1 and 19.2 lost their `Versus` (Teacher 35 years / Student 13 years) picture.
+  The picture already shows "Teacher 35 > Kid 13: True", the answer of 19.1. Screen 20 still has its four `Versus` pictures (mode 0's four cards are exactly its four statements); modes 1-3 fit later comparison
+  screens, none was asked for. Checked in headless Chrome 390×844 (19.1 open / right, 19.2 open / wrong / right), 360×640 (19.1), 1366×650 (19.1 opens); `tsc` and eslint pass, no console errors.
+- **Screens 21-26 use the `OP_A04_Compare` artboard, a mode per screen, on every stage (2026-11-28, "OP_A04_Compare, use this artboard according to the mode from 21 to 26 screen"; the modes were not
+  named, I chose them).** `Compare_SM`, view model `OpCompareScene` (`mode` (3 by default), `step`, `highlight`, `valA` 35, `valB` 13, `isTrue`, `say`, `correct`, `wrong`), scene `compare` / `OPERATOR_COMPARE`
+  (`runtime.ts`, modes: 0 `scale` = "Comparison Operators ( > )", a seesaw with 35 and 13 books, "35 > 13", True lit; 1 `reading` = "Read Left to Right: 150 > 140", two children; 2 `six` = "Six Comparison
+  Operators", the six keys; 3 `numberLine` = "Number Line (0 to 10): 8 > 5"; 4+ empty room). Static: `valA` / `valB`, `isTrue` false, `step`, `highlight` changed only the idle frame (triggers not fired); the
+  numbers are text runs, so the pictures always say 35 > 13 / 150 > 140 / 8 > 5. `screensB.tsx` has `compareScene(mode)`. **21** = mode 0, **22** = 3 on 22.1 and 22.2 (the user then said "on screen 22 use mode 3"; first I had 1; 23 first had 1 too, then the user said "on screen 23 use mode 3 too") but 22.3 ("6 < 11") has NO artboard (user: "when the 6 and 11 compare comes, remove the artboard and attach the options to the bubble"; its two row answers hang under Hex's bubble, and fade out on a check as every row quiz does), **23** = 3 on 23.1 ("8 > 5", the picture's own expression) only; 23.2-23.6 have NO artboard (user: "where it is not for 8 > 5 remove artboard, attach options up, do not make options disappear on right or wrong, just play OG bounce"): their expression stays in the `question` strip, the rows hang under Hex's bubble, `keepLine` + the new `keepAnswers` (`QuizStage`, `screen.ts`; `rowsAway` in `OperatorsScreen` is off for it) leave the bubble and the rows where they are after a check, and `AnswerCards` now gets `bounceRight` on every Operators rows quiz (the right row plays `RightBounce`; rows that fade still do not bounce; measured on 23.3 and 23.6: the right row jumps about 36px and squashes, then settles), **24** = 2 (my pick: the neutral six keys,
+  since the five sentences use both `<` and `>`), **25** = 2, **26** = 3. What changed per stage: the tap-each-symbol / tap-through-steps stages (21, 22.1, 22.2, 25.1: `SymbolStage` / `StepStage`) became
+  `SceneTurn`s with a Hex line that carries the key fact (as on screens 8-11 and 14), so the six symbol explanations and the stepping are gone from those stages (the finish panels too); the builds (24.1-24.5,
+  26.1-26.3: `ExpressionStage`) are KEPT with the artboard as `lead` (24 had none, 26 had a `LineScale`); the quizzes (22.3, 23.1-23.6, 25.2, 26.4) take it as `visual`, and 23's big `ExprBig` expression moved into
+  the quiz's `question` line under the picture (22.3 and 26.4 already say it in their line / `question`). **Mismatches (static picture):** 22.2 and the `<` / other expressions of 23 sit under a picture that says 8 > 5 (22.3 has none),
+  23's expressions are mostly not 8 > 5, 26.2-26.4 ask about 3 and 7, 9 and 2, 4 and 6 under a number line that shows 8 and 5. `LineScale` is still used by 27+; `StepStage` is now used by no screen,
+  `SymbolStage` only by 27+; `CompareDemo` / `ExprBig` are unused in `screensB.tsx` (still imported by `screensC.tsx`). Checked in headless Chrome 390×844: 21; 22.1-22.3 (22.3 right); 23.1 (open, right) and 23.6
+  (open / wrong / right); 24.1 (built), 24.5 (open + built); 25.1, 25.2 (open / wrong / right); 26.1 (built), 26.2 (open + built), 26.4 (open / wrong / right); 360×640: 24.1. `tsc` and eslint pass, no console errors.
+  Not checked: dark mode, the hint's hand, 1366×650, 22.2, 23.2-23.5, 24.2-24.4, 26.3, Try again, a real phone.
+- **Screen 34 ("Build a Budget Checker") has the `OP_A05_Apply` artboard, mode 4, on both stages (2026-11-28, "on screen 34 OP_A05_Apply apply this artboard with mode 4").** `Apply_SM`, view model `OpApplyScene` (`mode` 0 default,
+  `step` 1, `highlight`, `say`, `correct`, `wrong`), scene `apply` / `OPERATOR_APPLY` (`runtime.ts`, modes: 0 payment = shop bill + wallet, ₹150 -> +₹20, ₹120 -> -₹10; 1 calculator = the 3 numbered steps, `final_bill`; 2 budget = bars ₹450 / ₹500 / ₹550 against
+  a LIMIT ₹500 line; 3 decision = Total Bill -> Compare <= Budget -> True: Continue / False: Warning; 4 toolkit = "Your Operator Toolkit (13 Operators)", Calculate (7) and Compare (6); 5+ empty room). Static-ness not probed. `screensC.tsx` has
+  `applyScene(mode)`: 34.1 (`SymbolStage` tap-each-bill) is KEPT, the artboard is its `header` in place of the `ExprBig total_bill <= 500` / per-tap `CompareDemo` (the detail card under the bills still says each bill's True / False), 34.2 takes it as
+  `visual` (its three icon rows stay). The picture is the operator toolkit, so it names "Compare (6)" next to the question "which kind of operator checks the bill"; mode 2 is the one that is literally the budget checker (not used,
+  the user said mode 4). Checked in headless Chrome 390×844: 34.1 (open, all three bills tapped), 34.2 (open, right); 360×640: 34.1. `tsc` and eslint pass, no console errors. Not checked: dark mode, the hint's hand, 1366×650, 34.2 wrong, the other modes' static-ness.
+- **Screen 37 ("Plan a Class Trip") has the `OP_BusTrip` artboard, mode 1, on all five quizzes (2026-11-28, "use this artboard OP_BusTrip on screen 37 with mode 1").** `BusTrip_SM`, view model `OpBusTripScene` (`mode` 0 default, `step`,
+  `highlight`, `students` 32, `seats` 10, `costPer` 2000, `totalCost` 8000, `say`, `correct`, `wrong`), scene `busTrip` / `OPERATOR_BUS_TRIP` (`runtime.ts`, modes: 0 cost = clipboard "Trip Facts (32 Students)", bus, `4 * 2000 = ₹8,000`, choices ₹6,000 / ₹8,000 ✓ / ₹7,000;
+  1 grouping = 32 dots (30 blue in three rows of ten, 2 red), a bus, "32 // 10 = 3 Full", "32 % 10 = 2 Left", "4 Buses · 8000 <= 7000 -> False"; 2 toolkit = three cards * % //, "8000 <= 7000 is False (₹1k over)"; 3+ empty room).
+  Static-ness not probed (the screen sets only `mode`; the numeric data fields were not tried, the dots may follow `students` / `seats`). `screensC.tsx` has `busTripScene(mode)`; the old `TripFacts` clipboard (still in `visuals.tsx`) is no longer used.
+  The picture already shows the answers of 37.1, 37.2 and 37.5 (3 full, 2 left, "8000 <= 7000 -> False"). Checked in headless Chrome 390×844: 37.1 (open, right), 37.4 (open / wrong / right), 37.5 (open / wrong / right); 360×640: 37.1.
+  `tsc` and eslint pass, no console errors. Not checked: dark mode, the hint's hand, 1366×650, 37.2, 37.3, Try again.
+
 ## Assets (`public/`)
 
 Used: `animations/Character_Final.glb` (3.9 MB, Blender export; 9 textured materials; 17 morph targets named
