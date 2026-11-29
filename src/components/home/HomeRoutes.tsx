@@ -4,7 +4,7 @@ import { useMemo, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import { resetReview } from "@/lib/moduleReview";
 import { parseOnboardingAnswers, readOnboardingAnswersJson } from "@/lib/onboardingAnswers";
-import { conditionsHref, datatypesHref, energyReturnPath, commandsHref, onboardingHref, operatorsHref, variableHref } from "@/lib/routes";
+import { chooseCharacterHref, conditionsHref, datatypesHref, energyReturnPath, commandsHref, onboardingHref, operatorsHref, variableHref } from "@/lib/routes";
 import { resetLevelOneScore } from "@/components/level-one/levelOneScore";
 import { SEQUENCE_LEVEL } from "@/components/sequence/sequence";
 import { sequence3dHref } from "@/components/sequence/sequence3d";
@@ -29,7 +29,7 @@ import { ProfileScreen } from "./ProfileScreen";
 
 const subscribeNever = () => () => {};
 
-/** `/level` — the learner's path. */
+/** `/level` — the learner's path. Starting a module goes through the mentor picker. */
 export function LevelRoute() {
   const router = useRouter();
   return (
@@ -57,7 +57,8 @@ export function LevelRoute() {
                   : module === SEQUENCE_LEVEL
                     ? sequence3dHref(1)
                     : commandsHref(0);
-        router.push(open);
+        // Every module starts on "Select your Mentor": "Choose …" goes on to the module, Back returns here.
+        router.push(chooseCharacterHref(open, "/level"));
       }}
     />
   );

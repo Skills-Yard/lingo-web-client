@@ -255,7 +255,7 @@ Built from the "6. Conditions" spec: one step for each of its 38 screens (the st
 
 | Route | Page |
 |---|---|
-| `/level` | Level path (home), where onboarding ends |
+| `/level` | Level path (home), where onboarding ends. Starting a module opens `/choose-character?from=<module>&back=/level` ("Select your Mentor") first: "Choose …" goes on to the module, Back returns to the path. The button waits until the character has loaded, and no loading screen follows. A module opened by its own URL does not show the picker |
 | `/profile` | Profile |
 | `/hex` | `hex.riv` animation viewer |
 | `/character` | 3D character viewer: the picked character, `public/animations/girl.glb` (default) or `Male.glb` (textured, Mixamo rig; picked from the menu opened by holding the battery; see `character3d/CONTEXT.md`), shown as "Idle" and "Talking" (both loop; no lip-sync, the models have no morph targets; the old Character_Final animations are gone). The stage always has the `public/bg/bg.webp` backdrop (a resized copy of `bg.png`). Talking plays a voice clip. "Play all" runs Idle, Talking in turn; the chips play one animation on its own. Pause, auto-rotate, reset view; drag to rotate (no zoom); three.js via React Three Fiber. Add an animation in `ANIMATIONS` (`components/character3d/character.ts`), and its backdrop, pictures, voice or place in the tour in `show.ts` |

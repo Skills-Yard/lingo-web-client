@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { PortraitHost, usePortraitDrawn } from "@/components/character3d/portraitHost";
 import { preloadCharacter, useSharedCharacter } from "@/components/character3d/sharedCharacter";
 import { LoadingBar } from "@/components/rive/RiveLoading";
@@ -18,8 +18,11 @@ export function VariableCharacterGate({ children }: { children: ReactNode }) {
   useEffect(() => {
     preloadCharacter();
   }, []);
+  // One already loaded as the module opens (handed over by the mentor picker, or kept from an earlier module) is not held behind the
+  // bar for its canvas's first frames: no loading screen follows choosing a mentor.
+  const [arrivedLoaded] = useState(() => !!character.character);
   // Without a character (it could not be loaded) there is no canvas to wait for: the screens go on without it.
-  const ready = character.settled && (drawn || !character.character);
+  const ready = character.settled && (drawn || arrivedLoaded || !character.character);
   return (
     <>
       <PortraitHost />

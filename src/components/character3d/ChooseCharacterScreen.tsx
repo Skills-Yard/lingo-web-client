@@ -4,20 +4,18 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button3D } from "@/components/ui/Button3D";
-import { ALL_MENTORS_TEXTURE_SIZE, useCachedCharacters } from "./characterCache";
+import { BRIEF_KEEP_MS, handToScreens, useCachedCharacter } from "./characterCache";
 import { MENTORS, setCharacter, useCharacterLook, type CharacterId } from "./characterLook";
 import { MentorStage } from "./MentorStage";
 
 /*
- * `/choose-character` — "Select your Mentor". The battery's hold menu ("Change character", see
- * `BatteryMenu`) opens it. One mentor at a time, the arrows go to the next and the one before
- * (wrapping at either end), and "Choose …" makes it the character on the screens and returns to where
- * the learner came from (`onClose`). The character is the real 3D model, idling (`MentorStage`).
- * Every mentor's model is loaded together when the page opens, behind one spinner with the progress
- * of the lot, so the arrows never wait after it.
- *
- * It is a page of its own, so no shared character is on screen to wait for: the pick is stored
- * and the screen the learner returns to loads it (`sharedCharacter.ts`).
+ * `/choose-character` — "Select your Mentor". Starting a module from the level path opens it, and so does the battery's hold menu
+ * ("Change character", see `BatteryMenu`). One mentor at a time, the arrows go to the next and the one before
+ * (wrapping at either end), and "Choose …" makes it the character on the screens and goes on (`onClose`: into the module, or back to
+ * where the menu was opened). The character is the real 3D model, idling (`MentorStage`).
+ * Only the mentor in view is loaded (a spinner until then). All the loading is done here, so none
+ * follows "Choose …": the button waits for the model (and, on the way to the 3D Sequence, for its
+ * files, `lessonLoading`), and the model is then handed to the module screens (`handToScreens`).
  */
 
 type Theme = {
@@ -39,10 +37,11 @@ const THEMES: Record<CharacterId, Theme> = {
     light: "linear-gradient(180deg,#C9E8F3 0%,#E6EEFB 52%,#FDF6FB 100%)",
     dark: "linear-gradient(180deg,#17414A 0%,#1B2D3E 55%,#17181F 100%)",
   },
+  // The page is her jacket's mint (#85D8C8, read off its texture); the arrows and the name are a deeper shade of it, to stand out on it.
   "anime-girl": {
-    accent: "#B24787",
-    light: "linear-gradient(180deg,#F7CFE7 0%,#FBE8F4 52%,#FFFAFD 100%)",
-    dark: "linear-gradient(180deg,#512843 0%,#382337 55%,#17181F 100%)",
+    accent: "#198F7C",
+    light: "linear-gradient(180deg,#85D8C8 0%,#C4ECE4 52%,#F8FDFC 100%)",
+    dark: "linear-gradient(180deg,#3D766C 0%,#254541 55%,#17181F 100%)",
   },
   anime: {
     accent: "#EE8438",
@@ -53,14 +52,16 @@ const THEMES: Record<CharacterId, Theme> = {
 
 const SLIDE = { duration: 0.18, ease: "easeOut" } as const;
 
-const MENTOR_IDS: readonly CharacterId[] = MENTORS.map(({ id }) => id);
-
 type ChooseCharacterScreenProps = {
-  /** Leave the page: after "Choose …" (the pick is already stored) and on Back / Escape (nothing changed). */
+  /** Leave the page after "Choose …" (the pick is already stored). */
   onClose: () => void;
+  /** Leave on Back / Escape (nothing changed). */
+  onBack: () => void;
+  /** The next screen's own files are still loading: "Choose …" waits for them too. */
+  lessonLoading?: boolean;
 };
 
-export function ChooseCharacterScreen({ onClose }: ChooseCharacterScreenProps) {
+export function ChooseCharacterScreen({ onClose, onBack, lessonLoading = false }: ChooseCharacterScreenProps) {
   const { character } = useCharacterLook();
   // The mentor the arrows moved to; until they are used it is the one on the screens (read from
   // the store each render, so a page that was server-rendered shows the stored one once it is known).
@@ -69,10 +70,8 @@ export function ChooseCharacterScreen({ onClose }: ChooseCharacterScreenProps) {
   const index = Math.max(0, MENTORS.findIndex(({ id }) => id === (picked ?? character)));
   const mentor = MENTORS[index];
   const theme = THEMES[mentor.id];
-  const progress = useCachedCharacters(MENTOR_IDS, ALL_MENTORS_TEXTURE_SIZE);
-  // Stays true once they have all come in: a failed one that is tried again loads by itself.
-  const [allLoaded, setAllLoaded] = useState(false);
-  if (!allLoaded && progress === 1) setAllLoaded(true);
+  const preview = useCachedCharacter(mentor.id, BRIEF_KEEP_MS);
+  const ready = preview.status === "ready";
 
   const go = (step: number) => {
     setDirection(step);
@@ -81,13 +80,15 @@ export function ChooseCharacterScreen({ onClose }: ChooseCharacterScreenProps) {
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
+      if (event.key === "Escape") onBack();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [onClose]);
+  }, [onBack]);
 
   const choose = () => {
+    // Before the pick is stored: the screens' loader, told of a new pick, would otherwise load it all again.
+    handToScreens(mentor.id);
     if (mentor.id !== character) setCharacter(mentor.id);
     onClose();
   };
@@ -102,7 +103,7 @@ export function ChooseCharacterScreen({ onClose }: ChooseCharacterScreenProps) {
           <button
             type="button"
             aria-label="Back"
-            onClick={onClose}
+            onClick={onBack}
             className="absolute left-0 flex size-10 cursor-pointer items-center justify-center rounded-full bg-white/70 text-[#444444] shadow-[0_1px_4px_rgba(0,0,0,0.12)] active:scale-95 dark:bg-white/10 dark:text-white"
           >
             <ChevronLeft aria-hidden className="size-6" strokeWidth={2.5} />
@@ -129,15 +130,15 @@ export function ChooseCharacterScreen({ onClose }: ChooseCharacterScreenProps) {
         <div className="relative mt-3 min-h-0 flex-1">
           {/* The model is framed to the thighs: the canvas's straight bottom edge fades out instead of cutting it. */}
           <div className="absolute inset-0 [mask-image:linear-gradient(to_bottom,#000_82%,transparent)]">
-            <MentorStage id={mentor.id} name={mentor.name} accent={theme.accent} loadingAll={allLoaded ? null : progress} />
+            <MentorStage id={mentor.id} name={mentor.name} accent={theme.accent} preview={preview} />
           </div>
           <ArrowButton side="left" accent={theme.accent} onPress={() => go(-1)} />
           <ArrowButton side="right" accent={theme.accent} onPress={() => go(1)} />
         </div>
 
         <div className="mt-4 shrink-0">
-          <Button3D className="w-full" onClick={choose}>
-            {`Choose ${mentor.name}`}
+          <Button3D className="w-full" disabled={!ready || lessonLoading} onClick={choose}>
+            {ready && lessonLoading ? "Loading the lesson…" : `Choose ${mentor.name}`}
           </Button3D>
         </div>
       </div>

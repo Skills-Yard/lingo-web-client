@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { usePortraitDrawn } from "@/components/character3d/portraitHost";
 import { preloadCharacter, useSharedCharacter } from "@/components/character3d/sharedCharacter";
 import { SEQUENCE_3D_AUDIO } from "@/lib/moduleAudio";
@@ -95,10 +95,10 @@ const decodePicture = async (url: string) => {
   await image.decode();
 };
 
-const start = () => {
+/** Everything but the character: the bedroom, the voices, the sounds and the pictures. Only the first call does anything. */
+const startFiles = () => {
   if (started) return;
   started = true;
-  preloadCharacter();
   // The bedroom is made now (as the screens' boards will take it), not when the first screen opens.
   getRoomHost();
   void Promise.all([
@@ -108,13 +108,27 @@ const start = () => {
   ]).then(() => update({ settled: true }));
 };
 
-const subscribe = (listener: () => void) => {
+const subscribeFiles = (listener: () => void) => {
   listeners.add(listener);
-  start();
+  startFiles();
   return () => {
     listeners.delete(listener);
   };
 };
+
+const subscribe = (listener: () => void) => {
+  preloadCharacter();
+  return subscribeFiles(listener);
+};
+
+const subscribeNothing = () => () => {};
+
+/**
+ * For the mentor picker on the way to the 3D Sequence (`wanted`): loads the files ahead of its screens, so no loading bar follows;
+ * true once they are in (at once when they aren't wanted, and nothing is loaded). The character is the picker's to load.
+ */
+export const useSequence3dFiles = (wanted: boolean) =>
+  useSyncExternalStore(wanted ? subscribeFiles : subscribeNothing, () => !wanted || loaded.settled, () => !wanted);
 
 /**
  * How far everything is, 0 to 1, and whether all of it is in. Asking starts the loading.
@@ -124,8 +138,10 @@ export const useSequence3dAssets = () => {
   const { sounds, pictures, settled } = useSyncExternalStore(subscribe, () => loaded, () => INITIAL);
   const character = useSharedCharacter();
   const portraitDrawn = usePortraitDrawn();
+  // A character already loaded as the route opens (the mentor picker's, or an earlier module's) is not waited for on its canvas.
+  const [arrivedLoaded] = useState(() => !!character.character);
   // The character's canvas has drawn its first frames (without a character there is no canvas to wait for).
-  const ready = settled && character.settled && (portraitDrawn || !character.character);
+  const ready = settled && character.settled && (portraitDrawn || arrivedLoaded || !character.character);
   const downloaded = character.fraction * SHARE.character + sounds * SHARE.sounds + pictures * SHARE.pictures;
   // The last of the bar is the canvas's first frames, which are the slowest step: it doesn't say done before they are.
   return { ready, progress: ready ? 1 : Math.min(downloaded, 0.98) };

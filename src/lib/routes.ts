@@ -24,17 +24,24 @@ export const conditionsHref = (step: number | "complete") => `/module/conditions
 /** `/energy?from=` — the battery's screen; `from` is where its cross returns to. */
 export const energyHref = (from: string) => `/energy?from=${encodeURIComponent(from)}`;
 
-/** The `from` of a URL's query, if it is a path on this site. */
-const fromPath = (search: string) => {
-  const from = new URLSearchParams(search).get("from");
-  return from?.startsWith("/") && !from.startsWith("//") ? from : null;
+/** The `name` of a URL's query, if it is a path on this site. */
+const queryPath = (name: string) => (search: string) => {
+  const path = new URLSearchParams(search).get(name);
+  return path?.startsWith("/") && !path.startsWith("//") ? path : null;
 };
 
 /** The `from` of an `/energy` URL's query, if it is a path on this site. */
-export const energyReturnPath = fromPath;
+export const energyReturnPath = queryPath("from");
 
-/** `/choose-character?from=` — where the learner picks their mentor; `from` is where Back and Choose return to. */
-export const chooseCharacterHref = (from: string) => `/choose-character?from=${encodeURIComponent(from)}`;
+/**
+ * `/choose-character?from=&back=` — where the learner picks their mentor; "Choose …" goes to `from`. Back goes to `back`, or to `from`
+ * when there is none (the battery's menu returns to where it was opened; a module's start goes on to the module, or back to the path).
+ */
+export const chooseCharacterHref = (from: string, back?: string) =>
+  `/choose-character?from=${encodeURIComponent(from)}${back ? `&back=${encodeURIComponent(back)}` : ""}`;
 
 /** The `from` of a `/choose-character` URL's query, if it is a path on this site. */
-export const chooseCharacterReturnPath = fromPath;
+export const chooseCharacterReturnPath = queryPath("from");
+
+/** The `back` of a `/choose-character` URL's query, if it is a path on this site. */
+export const chooseCharacterBackPath = queryPath("back");

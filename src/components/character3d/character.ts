@@ -17,6 +17,7 @@ import {
   type Object3D,
 } from "three";
 import { GLTFLoader, type GLTF } from "three/addons/loaders/GLTFLoader.js";
+import { clone as cloneRig } from "three/addons/utils/SkeletonUtils.js";
 import type { CharacterId } from "./characterLook";
 
 type AnimationBase = {
@@ -157,8 +158,6 @@ type LoadOptions = {
   id: CharacterId;
   signal: AbortSignal;
   onProgress: (progress: LoadProgress) => void;
-  /** Textures are decoded no larger than this (square), whatever the model's own `textureSize`: for a screen that holds several characters. */
-  maxTextureSize?: number;
 };
 
 /**
@@ -435,9 +434,8 @@ const stand = (model: Group, pose: AnimationClip | undefined) => {
   return scene;
 };
 
-export const loadCharacter = async ({ id, signal, onProgress, maxTextureSize }: LoadOptions): Promise<Character> => {
-  const { src, bytes, animations: specs, lights = DEFAULT_LIGHTS, textureSize: ownSize, rigRoot } = MODELS[id];
-  const textureSize = maxTextureSize === undefined ? ownSize : Math.min(ownSize ?? maxTextureSize, maxTextureSize);
+export const loadCharacter = async ({ id, signal, onProgress }: LoadOptions): Promise<Character> => {
+  const { src, bytes, animations: specs, lights = DEFAULT_LIGHTS, textureSize, rigRoot } = MODELS[id];
   // The small animation files first: one that's missing fails now, not after the big model.
   const files = new Map<string, ArrayBuffer>();
   for (const spec of specs) {
@@ -468,6 +466,16 @@ export const loadCharacter = async ({ id, signal, onProgress, maxTextureSize }: 
   applyMatteDefaults(gltf);
   const animations = await loadAnimations(specs, src, gltf.scene, files, gltf.animations);
   return { scene: stand(gltf.scene, animations[0]?.clip), model: gltf.scene, animations, lights };
+};
+
+/**
+ * A second copy of a loaded character, for another canvas: nodes and bones of its own (an object can be in only one scene), but the
+ * same geometry, materials and textures, so nothing is loaded or decoded again. Freeing either one frees what both are drawn with.
+ */
+export const copyCharacter = (character: Character): Character => {
+  const scene = cloneRig(character.scene) as Group;
+  // `stand` puts the model alone in the scene.
+  return { ...character, scene, model: scene.children[0] as Group };
 };
 
 const materialsOf = (mesh: Mesh): Material[] =>

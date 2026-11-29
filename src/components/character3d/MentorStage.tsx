@@ -2,14 +2,13 @@
 
 import { Canvas } from "@react-three/fiber";
 import { AnimatedCharacter, SceneLights } from "./CharacterScene";
-import { ALL_MENTORS_TEXTURE_SIZE, progressOf, retryCachedCharacter, useCachedCharacter } from "./characterCache";
+import { retryCachedCharacter, type CachedCharacter } from "./characterCache";
 import type { CharacterId } from "./characterLook";
 
 /**
  * The selected 3D character idling, framed from the head to the thighs. One canvas for the whole
  * page, with the model swapped as the arrows move (a canvas made per mentor would make a
- * WebGL context each time). It shows the progress of the page's one load of every mentor
- * (`loadingAll`), and after that a model's own only if it is loaded again ("Try again").
+ * WebGL context each time). While a model loads it shows its progress.
  *
  * The camera is level and straight on, like the shared canvas's (`portraitHost.tsx`); every
  * model is 1.8 tall standing on y = 0, so this shows 1.38 of height: 0.56 to 1.94.
@@ -20,20 +19,21 @@ const NO_ROTATION: [number, number, number] = [0, 0, 0];
 /** The card only shows the character idling; it never loops into anything. */
 const ignoreLoop = () => {};
 
+/** Downloading is this much of the percentage; parsing and decoding the textures is the rest. */
+const DOWNLOAD_SHARE = 0.85;
+
 type MentorStageProps = {
   id: CharacterId;
   name: string;
   /** The card's colour, for the loading ring. */
   accent: string;
-  /** How far the load of all the mentors is (0 to 1) while it is going: no mentor is shown until it is over. `null` after it. */
-  loadingAll: number | null;
+  /** Where the model of `id` stands (the page asks for it, as its "Choose" button waits for it). */
+  preview: CachedCharacter;
 };
 
-export function MentorStage({ id, name, accent, loadingAll }: MentorStageProps) {
-  const preview = useCachedCharacter(id, ALL_MENTORS_TEXTURE_SIZE);
-  const character = loadingAll === null && preview.status === "ready" ? preview.character : null;
-  const failed = loadingAll === null && preview.status === "error";
-  const fraction = loadingAll ?? (preview.status === "loading" ? progressOf(preview) : 0);
+export function MentorStage({ id, name, accent, preview }: MentorStageProps) {
+  const character = preview.status === "ready" ? preview.character : null;
+  const fraction = preview.status === "loading" ? (preview.phase === "download" ? preview.fraction * DOWNLOAD_SHARE : DOWNLOAD_SHARE) : 0;
 
   return (
     <div className="absolute inset-0">
@@ -52,7 +52,7 @@ export function MentorStage({ id, name, accent, loadingAll }: MentorStageProps) 
 
       {!character && (
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-[14px] leading-5 font-medium text-[#444444] dark:text-white">
-          {failed ? (
+          {preview.status === "error" ? (
             <>
               <p>{name} didn&apos;t load.</p>
               <button
@@ -72,7 +72,7 @@ export function MentorStage({ id, name, accent, loadingAll }: MentorStageProps) 
                 style={{ borderTopColor: accent }}
               />
               <p>
-                Loading {loadingAll === null ? name : "your mentors"}…
+                Loading {name}…
                 {fraction > 0 ? ` ${Math.round(fraction * 100)}%` : ""}
               </p>
             </>

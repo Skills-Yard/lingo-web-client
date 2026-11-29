@@ -72,6 +72,18 @@ const show = (id: CharacterId) => {
   if (previous) setTimeout(() => disposeCharacter(previous.scene), FREE_AFTER_MS);
 };
 
+/** The loaded character `id`, if the screens hold it. */
+export const sharedCopyOf = (id: CharacterId) => entries.get(id)?.character ?? null;
+
+/**
+ * Takes a character loaded elsewhere (on the mentor picker) as the screens' `id` and puts it on them, so the screen that follows has
+ * nothing to load. The one that was on them is freed.
+ */
+export const adoptCharacter = (id: CharacterId, character: Character) => {
+  entries.set(id, { character, fraction: 1, failed: false });
+  show(id);
+};
+
 /** Makes `id` the character on show: at once if it is loaded, else once it has loaded. */
 const select = (id: CharacterId) => {
   // Already on show (also: picked back before the other one finished loading).
@@ -88,6 +100,8 @@ const select = (id: CharacterId) => {
     onProgress: ({ phase, fraction }) => patch(id, { fraction: phase === "download" ? fraction * DOWNLOAD_SHARE : DOWNLOAD_SHARE }),
   }).then(
     (character) => {
+      // The picker's copy got here first.
+      if (entries.get(id)?.character) return disposeCharacter(character.scene);
       // The learner picked another one meanwhile: this one is not wanted any more.
       if (getCharacterLook().character !== id) {
         entries.delete(id);
