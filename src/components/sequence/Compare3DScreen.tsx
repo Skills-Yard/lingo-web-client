@@ -16,6 +16,7 @@ import { FLAT_CARDS, PictureCards } from "./PictureCards";
 import type { SequenceQuiz } from "./sequence";
 import { SEQUENCE_3D_STEPS, sequence3dNext, sequence3dPrevious } from "./sequence3d";
 import { noteFirstTry, noteStruggle } from "./sequenceScore";
+import { PANEL_SPRING } from "@/components/level-one/panelMotion";
 
 /*
  * "Compare both attempts" (place 8 of the 3D flow, Figma `sequence_8`): the title, the two
@@ -35,7 +36,6 @@ const ANSWERS_GAP = 18;
 const CHECKED_PICTURES = { y: -40, scale: 0.9, opacity: 0 } as const;
 const ANSWERS_ATTACH_TOP = 178;
 const CHECKED_ANSWERS_RISE = PICTURES_TOP + FLAT_CARDS.height + ANSWERS_GAP - ANSWERS_ATTACH_TOP;
-const PANEL_SPRING = { type: "spring", stiffness: 360, damping: 32 } as const;
 
 /**
  * The question, the 3D way: `quiz` is `COMPARE_3D`. The main button checks the pick and the result

@@ -17,6 +17,7 @@ import { COLUMN_W } from "@/lib/questionColumn";
 import { vibrateForAnswer } from "@/lib/haptics";
 import { HEX_ONBOARDING_TRIGGER } from "@/lib/rive/runtime";
 import { conditionsHref } from "@/lib/routes";
+import { PANEL_SPRING, PANEL_LIFT_CLASS } from "@/components/level-one/panelMotion";
 import { CONDITIONS_STEPS, STEP, conditionsNext, conditionsPrevious } from "./conditions";
 import { noteAnswer, noteStruggle } from "./conditionsScore";
 import { OWN_ART, parseTitle, type InteractionStage, type QuizStage, type ScreenDef } from "./screen";
@@ -37,7 +38,6 @@ const LIST_RISE = 150;
 const PANEL_ROOM = 215;
 /** The least a picture is shrunk to fit its room. */
 const MIN_FIT = 0.6;
-const PANEL_SPRING = { type: "spring", stiffness: 360, damping: 32 } as const;
 /** The answers' own way in, so a question standing on them comes in with them. */
 const ANSWERS_IN = { opacity: { duration: 0.3, delay: 0.3 }, y: { type: "spring", stiffness: 110, damping: 13, delay: 0.3 } } as const;
 /** The title block (px): where it ends, one line or two. */
@@ -266,7 +266,7 @@ export function ConditionsScreen({ screen }: { screen: ScreenDef }) {
       </ScreenTitle>
 
       <div
-        className="absolute inset-x-0 flex flex-col items-center gap-2 transition-[padding] duration-500 ease-out"
+        className={`absolute inset-x-0 flex flex-col items-center gap-2 transition-[padding] ${PANEL_LIFT_CLASS}`}
         style={{ top: titleEnd, bottom: bodyBottom, paddingBottom: gone ? risen : 0 }}
       >
         {line && (

@@ -13,9 +13,8 @@ import { RightBounce } from "./RightBounce";
 import { SlotImage } from "./SlotImage";
 import { COLUMN_W } from "@/lib/questionColumn";
 import { COLUMN_LEFT, type Choice } from "./levelTwo";
+import { PANEL_SPRING } from "@/components/level-one/panelMotion";
 
-/** The result panel's own spring (see FeedbackPanel), so the cards rise as it arrives. */
-const PANEL_SPRING = { type: "spring", stiffness: 360, damping: 32 } as const;
 
 /** A row of cards' own height (px), for placing it (see `underAbove`): `cardHeight` where given, else the layout's. */
 export const TILE_HEIGHT: Record<"pair" | "tiles" | "badges", number> = { pair: 184, tiles: 110, badges: 119 };
@@ -91,7 +90,8 @@ export function TileCards({ layout, choices, correctId, selectedId, checked, fad
           ? PANEL_SPRING
           : { opacity: { duration: 0.3, delay: 0.3 }, y: { type: "spring", stiffness: 110, damping: 13, delay: 0.3 } }
       }
-      className={`pointer-events-auto absolute z-[1] ${look.box}`}
+      // Cards that fade away go under the result sheet as it rises, which covers them, instead of showing through over it.
+      className={`pointer-events-auto absolute ${fadeOut ? "z-0" : "z-[1]"} ${look.box}`}
       style={{ ...(top === undefined ? { bottom: aboveButtons(bottomGap, withHint) } : { top }), left: WIDTH[layout] ? `calc(50% - ${WIDTH[layout]! / 2}px)` : COLUMN_LEFT, width: WIDTH[layout] ?? COLUMN_W }}
     >
       {choices.map((choice, index) => {

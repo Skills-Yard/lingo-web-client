@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
-import { motion, type Transition } from "framer-motion";
+import { motion } from "framer-motion";
 import { HEX_SLOT } from "@/components/level-two/HexBubble";
+import { PANEL_SPRING, panelLift } from "@/components/level-one/panelMotion";
 import { VARIABLE_SCENES } from "@/lib/rive/runtime";
 import { attachScene, detachScene, setSceneValues, type SceneName } from "@/lib/rive/variableHost";
 
@@ -30,20 +31,13 @@ const BUBBLE_EDGE = 3;
 const SCENE_TOP = HEX_ROW_TOP + (HEX_SLOT - BUBBLE_HEIGHT) / 2 + BUBBLE_HEIGHT + BUBBLE_EDGE;
 /** How far a scene rises once a right answer has sent Hex and his bubble away (px): it takes the room they leave, until it starts where the bubble started, under the title. */
 export const SCENE_LIFT = SCENE_TOP - BELOW_TITLE;
-const LIFT_EASE = [0.22, 1, 0.36, 1] as const;
-const LIFT_UP_S = 0.55;
-const LIFT_UP_DELAY_S = 0.12;
-const LIFT_DOWN_S = 0.4;
-/** Its way up: it sets off as they do (the bubble and Hex are gone in about 0.3s) and settles after them. */
-const LIFT_UP: Transition = { duration: LIFT_UP_S, delay: LIFT_UP_DELAY_S, ease: [...LIFT_EASE] };
-/** And back down, for a stage that starts over. */
-const LIFT_DOWN: Transition = { duration: LIFT_DOWN_S, ease: [...LIFT_EASE] };
 /**
- * The same way up (or down) as a CSS transition of `property`, for what moves with the scene by its own `top` (the
- * answers, which hang under the scene's bottom edge): they set off and settle with it.
+ * The scene's way up (and back down, for a stage that starts over) is the result sheet's own spring, from the moment
+ * the sheet sets off (see `panelMotion`): what hangs under the scene, and the sheet itself, then move as one. This is
+ * that motion as a CSS transition of `property`, for what moves with the scene by its own `top` (the answers, which
+ * hang under the scene's bottom edge).
  */
-export const liftTransition = (property: string, lifted: boolean) =>
-  `${property} ${lifted ? LIFT_UP_S : LIFT_DOWN_S}s cubic-bezier(${LIFT_EASE.join(", ")}) ${lifted ? LIFT_UP_DELAY_S : 0}s`;
+export const liftTransition = panelLift;
 /** The widest a scene is drawn on screen (px), as for the Sequence room (see `SceneBackdrop`): a phone's width fills the screen, a wider one gets the plain background at its sides. */
 const MAX_SCREEN_W = 560;
 /** The scene's width on the stage (a CSS length): the stage's full width, up to `MAX_SCREEN_W` on screen (the stage is scaled, so what is capped in screen px is divided by its scale). */
@@ -90,7 +84,7 @@ function SceneFrame({ scene, lifted = false, children }: { scene?: SceneName; li
       aria-hidden
       initial={false}
       animate={{ y: lifted ? -SCENE_LIFT : 0 }}
-      transition={lifted ? LIFT_UP : LIFT_DOWN}
+      transition={PANEL_SPRING}
       className="pointer-events-none absolute inset-x-0 -z-10 flex justify-center"
       style={{ top: SCENE_TOP, maskImage: FADE, WebkitMaskImage: FADE }}
     >

@@ -13,6 +13,7 @@ import { RightBounce } from "./RightBounce";
 import { SlotImage } from "./SlotImage";
 import { COLUMN_W } from "@/lib/questionColumn";
 import { COLUMN_LEFT, type Choice } from "./levelTwo";
+import { PANEL_SPRING } from "@/components/level-one/panelMotion";
 
 /** What the cards rise by once the result panel is up, so it never covers them. */
 export const CARDS_RISE = 180;
@@ -20,8 +21,6 @@ export const CARDS_RISE = 180;
  * shell's button (and the hint beside it) is drawn taller, so they end this
  * far above it instead. */
 export const GAP_ABOVE_BUTTONS = 28;
-/** The result panel's own spring (see FeedbackPanel), so the cards rise as it arrives. */
-const PANEL_SPRING = { type: "spring", stiffness: 360, damping: 32 } as const;
 
 type AnswerCardsProps = {
   choices: readonly Choice[];
@@ -116,7 +115,8 @@ export function AnswerCards({ choices, correctId, selectedId, checked, fadeOut, 
               y: { type: "spring", stiffness: 110, damping: 13, delay: 0.3 },
             }
       }
-      className="pointer-events-auto absolute z-[1] flex flex-col"
+      // Rows that fade away go under the result sheet as it rises, which covers them, instead of showing through over it.
+      className={`pointer-events-auto absolute ${fadeOut ? "z-0" : "z-[1]"} flex flex-col`}
       // Rows that can fold away carry their own gap (a top margin), so a folded row leaves none behind.
       style={{ ...(top === undefined ? { bottom: aboveButtons(bottomGap, withHint) } : { top, transition: move }), left: width ? `calc(50% - ${width / 2}px)` : COLUMN_LEFT, width: width ?? COLUMN_W, gap: folding ? 0 : gap }}
     >

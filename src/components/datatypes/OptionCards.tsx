@@ -13,6 +13,7 @@ import { IDLE_LINE, IDLE_LOOK, OPTION } from "@/components/variable/quiz";
 import { vibrateForTap } from "@/lib/haptics";
 import { COLUMN_W } from "@/lib/questionColumn";
 import type { Option, QuizStage } from "./screen";
+import { PANEL_SPRING } from "@/components/level-one/panelMotion";
 
 /**
  * The answers of a Data Types question are the Variable module's: words only, the same size, gap, padding, corners
@@ -77,8 +78,6 @@ export const answersHeight = (options: readonly Option[], three = false, layout?
   return rows * OPTION.height + (rows - 1) * OPTION.gap;
 };
 
-/** The result panel's own spring (see FeedbackPanel), so the cards rise as it arrives. */
-const PANEL_SPRING = { type: "spring", stiffness: 360, damping: 32 } as const;
 /** The answers' own way in. */
 const ANSWERS_IN = { opacity: { duration: 0.3, delay: 0.3 }, y: { type: "spring", stiffness: 110, damping: 13, delay: 0.3 } } as const;
 
@@ -123,7 +122,8 @@ export function OptionGrid({
       initial={bounceIn ? false : { opacity: 0, y: 90 }}
       animate={{ opacity: fadeOut ? 0 : 1, y: checked ? -rise : 0 }}
       transition={checked ? { y: PANEL_SPRING, opacity: { duration: 0.4, ease: "easeOut" } } : ANSWERS_IN}
-      className="pointer-events-auto absolute z-[1] grid"
+      // Cards that fade away go under the result sheet as it rises, which covers them, instead of showing through over it.
+      className={`pointer-events-auto absolute ${fadeOut ? "z-0" : "z-[1]"} grid`}
       // Equal columns, always: every card on a screen is the same size (a card's own words never widen its column).
       style={{ ...(top === undefined ? { bottom: aboveButtons(OPTION.aboveButtons, withHint) } : { top, transition: move }), left: COLUMN_LEFT, width: COLUMN_W, gap: OPTION.gap, gridTemplateColumns: `repeat(${columnsFor(options.length)}, minmax(0, 1fr))` }}
     >

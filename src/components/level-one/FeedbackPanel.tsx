@@ -1,7 +1,7 @@
 "use client";
 
 import { HexBleed, HEX_BLEED } from "@/components/onboarding/robu/HexBleed";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { motion, type Transition } from "framer-motion";
 import { Alignment, Fit, Layout } from "@rive-app/canvas";
 import {
@@ -15,6 +15,7 @@ import {
 } from "@/lib/rive/runtime";
 import { useHexRive } from "@/components/onboarding/robu/useHexRive";
 import { useLevelVoice } from "./LevelVoice";
+import { PANEL_SPRING } from "./panelMotion";
 
 const HEX_LAYOUT = new Layout({ fit: Fit.Contain, alignment: Alignment.Center });
 
@@ -169,6 +170,57 @@ const GROUPED_SHEET = "min-h-[236px] border-[3px] pt-[15px] pb-[96px]";
 export const GROUPED_ROW = "mx-auto flex items-center gap-[34px]";
 export const GROUPED_TEXT = "flex shrink-0 flex-col gap-1.5 self-start";
 
+/** Stays this far clear of Hex's slot: the title may use its column plus the gap to Hex, less this. */
+const TITLE_HEX_CLEARANCE = 10;
+/** A title this size or bigger stays on one line; a longer one than fits at this size wraps to two lines instead. */
+const TITLE_MIN_SIZE = 16;
+const TITLE_MAX_SIZE = 22;
+
+/**
+ * The sheet's heading, kept off Hex. It is one line at 22px (`SHEET_TITLE_SIZE`) as long as it fits the room before
+ * him (the text column and the gap to Hex, less `TITLE_HEX_CLEARANCE`); a longer one shrinks to fit, and one that
+ * would need less than `TITLE_MIN_SIZE` wraps onto two lines at that size. The sheet's height only grows for
+ * those, by 12px. Measured on the real text (and again once the font is in), set straight on the element.
+ */
+function SheetTitle({ gap, className, children }: { gap: number; className: string; children: string }) {
+  const ref = useRef<HTMLHeadingElement>(null);
+  const reach = Math.max(0, gap - TITLE_HEX_CLEARANCE);
+  useLayoutEffect(() => {
+    const element = ref.current;
+    if (!element) return;
+    let current = true;
+    const fit = () => {
+      element.style.fontSize = "";
+      element.style.lineHeight = "";
+      element.style.whiteSpace = "nowrap";
+      const room = element.clientWidth;
+      const need = element.scrollWidth;
+      if (need <= room) return;
+      const size = Math.floor(TITLE_MAX_SIZE * (room / need) * 2) / 2 - 0.5;
+      if (size >= TITLE_MIN_SIZE) {
+        element.style.fontSize = `${size}px`;
+        return;
+      }
+      element.style.fontSize = `${TITLE_MIN_SIZE}px`;
+      element.style.lineHeight = "20px";
+      element.style.whiteSpace = "normal";
+    };
+    fit();
+    // The words are measured again once the font is loaded.
+    void document.fonts.ready.then(() => {
+      if (current) fit();
+    });
+    return () => {
+      current = false;
+    };
+  }, [children, reach]);
+  return (
+    <h2 ref={ref} style={{ width: `calc(100% + ${reach}px)`, textWrap: "balance" }} className={className}>
+      {children}
+    </h2>
+  );
+}
+
 const FEEDBACK = {
   correct: {
     title: "Correct!",
@@ -294,14 +346,20 @@ export function FeedbackPanel({
     <motion.div
       initial={{ y: "100%", visibility: "hidden" }}
       animate={open ? { y: 0, visibility: "visible" } : { y: "100%", transitionEnd: { visibility: "hidden" } }}
-      transition={{ type: "spring", stiffness: 360, damping: 32 }}
+      transition={PANEL_SPRING}
       // 5xl on screen, like the header; the stage is scaled, so divide.
       style={{ maxWidth: "calc(1024px / var(--stage-scale, 1))" }}
       className={`absolute inset-x-0 bottom-0 z-0 mx-auto border-b-0 ${open ? "" : "pointer-events-none"} ${centred ? CENTRED_SHEET : grouped ? `${GROUPED_SHEET} ${look.frame}` : `pt-5 pb-[140px] ${SHEET_INSET_THICK_BORDER} ${look.frame}`} ${look.panel}`}
     >
       <div className={centred ? CENTRED_ROW : grouped ? `${GROUPED_ROW} ${look.row}` : `flex w-full items-center justify-between ${SHEET_TEXT_GAP}`}>
         <div className={centred ? CENTRED_TEXT : grouped ? `${GROUPED_TEXT} ${look.column}` : "flex min-w-0 flex-1 flex-col gap-1.5"}>
-          <h2 className={`font-semibold tracking-[-0.1px] ${SHEET_TITLE_SIZE} ${look.titleColor} ${grouped ? "truncate" : centred ? "whitespace-nowrap" : ""}`}>{title ?? look.title}</h2>
+          {centred || grouped ? (
+            <SheetTitle gap={centred ? 24 : 34} className={`font-semibold tracking-[-0.1px] ${SHEET_TITLE_SIZE} ${look.titleColor}`}>
+              {title ?? look.title}
+            </SheetTitle>
+          ) : (
+            <h2 className={`font-semibold tracking-[-0.1px] ${SHEET_TITLE_SIZE} ${look.titleColor}`}>{title ?? look.title}</h2>
+          )}
           <p className={`text-[14px] text-[#444444] dark:text-white/80 [&_b]:font-semibold ${centred ? "font-medium leading-5" : look.text} ${grouped ? `${look.clamp} break-words` : ""} ${look.bold}`}>
             {children}
           </p>

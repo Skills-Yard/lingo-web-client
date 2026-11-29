@@ -20,6 +20,7 @@ import { MODULE_AUDIO } from "@/lib/moduleAudio";
 import { COLUMN_W } from "@/lib/questionColumn";
 import { commandsHref } from "@/lib/routes";
 import { LevelOneShell, levelOneHref, levelOneStep, TITLE_HEIGHT, TITLE_MARGIN_TOP } from "./LevelOneShell";
+import { PANEL_SPRING } from "@/components/level-one/panelMotion";
 
 export type Step = "says" | "quiz";
 
@@ -79,8 +80,6 @@ export const LOOKS: Record<OptionState, { edge: string; card: string }> = {
   },
 };
 
-/** The result panel's own spring (see FeedbackPanel). */
-const PANEL_SPRING = { type: "spring", stiffness: 360, damping: 32 } as const;
 const MORPH = { duration: 0.8, ease: [0.65, 0, 0.35, 1] } as const;
 
 /**

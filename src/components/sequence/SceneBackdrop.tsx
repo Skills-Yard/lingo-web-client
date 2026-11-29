@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { stageTop } from "@/components/level-two/LevelTwoShell";
 import { SequenceRoom, type RoomDress } from "./SequenceRoom";
+import { PANEL_SPRING } from "@/components/level-one/panelMotion";
 
 /** Where the room starts in the Figma frame, on every screen: Hex stands clear above the boy's head. */
 const FIGMA_TOP = 230;
@@ -24,8 +25,6 @@ const FEET_Y = "74%";
 /** As the answer cards rise, it slides up and shrinks, which leaves the boy whole between the title and them. */
 const LIFT = 105;
 const LIFTED_SCALE = 0.88;
-/** The result panel's own spring (see FeedbackPanel). */
-const PANEL_SPRING = { type: "spring", stiffness: 360, damping: 32 } as const;
 /** Fades the room into the page at its top and bottom only: its sides are left sharp, with no blur. */
 const FADE = "linear-gradient(180deg, transparent 0, #000 28px, #000 calc(100% - 70px), transparent 100%)";
 

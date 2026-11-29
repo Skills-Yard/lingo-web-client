@@ -4,6 +4,7 @@ import { useEffect, useLayoutEffect, useRef } from "react";
 import { motion, type Transition } from "framer-motion";
 import { attachScene, detachScene, playSceneIntro, showScene, type SceneIntro, type SceneTexts, type SceneValues } from "@/lib/rive/datatypesHost";
 import { DATATYPES_SCENES, type DatatypesSceneName } from "@/lib/rive/runtime";
+import { PANEL_SPRING, panelLift } from "@/components/level-one/panelMotion";
 
 /** How far Hex's row (him and his bubble) is lifted on a screen with a scene, up into the title's room (px): the Variable module's. */
 export const HEX_LIFT = 12;
@@ -23,10 +24,6 @@ const MAX_SCENE_W = 480;
 const SCENE_WIDTH = `min(var(--stage-w, ${DATATYPES_SCENES.width}px), calc(${MAX_SCREEN_W}px / var(--stage-scale, 1)), ${MAX_SCENE_W}px)`;
 /** Fades the scene into the page at its top and bottom only: its sides are left sharp. */
 const FADE = "linear-gradient(180deg, transparent 0, #000 28px, #000 calc(100% - 26px), transparent 100%)";
-/** Its way up once a right answer has sent Hex and his bubble away: it sets off as they do and settles after them. */
-export const LIFT_UP: Transition = { duration: 0.55, delay: 0.12, ease: [0.22, 1, 0.36, 1] };
-/** And back down, for a stage that starts over. */
-export const LIFT_DOWN: Transition = { duration: 0.4, ease: [0.22, 1, 0.36, 1] };
 
 /**
  * How large (times its own size) every scene is drawn on a stage with nothing under it, no options and no buttons (a
@@ -36,10 +33,11 @@ export const LIFT_DOWN: Transition = { duration: 0.4, ease: [0.22, 1, 0.36, 1] }
 export const LARGE_SCENE = 1.3;
 
 /**
- * `LIFT_UP` / `LIFT_DOWN` as a CSS transition of `property`, for what hangs from the scene (a question's answers, an interaction under
- * it): it sets off and settles with the scene.
+ * The scene rises into the room Hex's line leaves, and what hangs from it (a question's answers, an interaction under it) with it, up and back
+ * down, by the result sheet's own spring and from the moment it sets off (see `panelMotion`), so the sheet and what rises ahead of it move as
+ * one. This is that motion as a CSS transition of `property`.
  */
-export const liftCss = (property: string, lifted: boolean) => `${property} ${lifted ? 0.55 : 0.4}s cubic-bezier(0.22, 1, 0.36, 1) ${lifted ? 0.12 : 0}s`;
+export const liftCss = panelLift;
 
 /** How a scene's size changes from one stage to the next: slow and smooth, so it is watched settling. */
 const SCALE_EASE: Transition = { duration: 0.9, ease: [0.45, 0, 0.2, 1] };
@@ -127,7 +125,7 @@ export function SceneBackdrop({
       initial={false}
       // `scale`: how large it is drawn (1 is its own size), from its top edge; a change (a larger look at it on one stage, its own size on the next) is eased slowly.
       animate={{ y: lifted ? -sceneLift(titleEnd) : 0, scale }}
-      transition={{ ...(lifted ? LIFT_UP : LIFT_DOWN), scale: SCALE_EASE }}
+      transition={{ ...PANEL_SPRING, scale: SCALE_EASE }}
       className="pointer-events-none absolute inset-x-0 -z-10 flex justify-center overflow-hidden dark:brightness-[0.75]"
       style={{ top, maxHeight, transition: cutMove, maskImage: FADE, WebkitMaskImage: FADE, transformOrigin: "50% 0%" }}
     >

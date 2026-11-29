@@ -17,6 +17,7 @@ import { COLUMN_W } from "@/lib/questionColumn";
 import { vibrateForAnswer } from "@/lib/haptics";
 import { HEX_ONBOARDING_TRIGGER } from "@/lib/rive/runtime";
 import { COLUMN_STYLE, fittedColumn } from "./column";
+import { PANEL_LIFT_CLASS } from "@/components/level-one/panelMotion";
 import { OPERATORS_STEPS, operatorsNext, operatorsPrevious } from "./operators";
 import { noteAnswer, noteStruggle } from "./operatorsScore";
 import { parseTitle, type InteractionStage, type QuizStage, type ScreenDef } from "./screen";
@@ -305,7 +306,7 @@ export function OperatorsScreen({ screen }: { screen: ScreenDef }) {
   const standingTop = `calc(var(--stage-h, 844px) - ${answersBottom} - ${answersTall}px)`;
   const answersRisen = checked && !rowsAway;
   const answersTop = answersRisen ? `min(${hangingTop}, calc(${standingTop} - ${answersRise}px))` : hangingTop;
-  const answersMove = liftCss("top", answersRisen);
+  const answersMove = liftCss("top");
 
   return (
     <LevelTwoShell
@@ -360,7 +361,7 @@ export function OperatorsScreen({ screen }: { screen: ScreenDef }) {
       {/* Everything under the title is as wide as the top bar and the Continue button (see `column.ts`). */}
       <div className="contents" style={COLUMN_STYLE}>
       <div
-        className="absolute inset-x-0 flex flex-col items-center gap-2 transition-[padding,bottom] duration-500 ease-out"
+        className={`absolute inset-x-0 flex flex-col items-center gap-2 transition-[padding,bottom] ${PANEL_LIFT_CLASS}`}
         style={{ top: titleEnd, bottom: bodyEnd, paddingBottom: gone ? risen : 0 }}
       >
         {line && (
@@ -389,7 +390,7 @@ export function OperatorsScreen({ screen }: { screen: ScreenDef }) {
           have faded, when nothing stands under it. It is scaled from its top and its box shortened by what the scale takes (the negative
           margin), so its top edge is where it looks to be and the centring is true. */}
         <div ref={roomRef} className="flex min-h-0 w-full flex-1 flex-col items-center">
-          <div aria-hidden className="shrink-0 basis-0 transition-[flex-grow] duration-500 ease-out" style={{ flexGrow: answersGone ? 1 : 0 }} />
+          <div aria-hidden className={`shrink-0 basis-0 transition-[flex-grow] ${PANEL_LIFT_CLASS}`} style={{ flexGrow: answersGone ? 1 : 0 }} />
           <div
             ref={pictureRef}
             className="flex flex-col items-center gap-2"

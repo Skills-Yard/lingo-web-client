@@ -9,6 +9,7 @@ import { playClickSound } from "@/components/onboarding/clickSound";
 import { EDGE, RAISED_DRAG } from "@/components/ui/raised";
 import { vibrateForTap } from "@/lib/haptics";
 import { useSequenceFlow } from "./sequenceFlow";
+import { PANEL_SPRING } from "@/components/level-one/panelMotion";
 
 /** A card to drag: `kind` is what it is (two cards can be the same kind), `id` which one it is. */
 export type ArrangeCardDef = { id: string; kind: string; text: string; art?: ReactNode; tint: string };
@@ -154,7 +155,6 @@ const STARS = [
 /** A four-point star, drawn in the colour of the text around it. */
 const STAR_PATH = "M12 0C12.9 7.2 16.8 11.1 24 12C16.8 12.9 12.9 16.8 12 24C11.1 16.8 7.2 12.9 0 12C7.2 11.1 11.1 7.2 12 0Z";
 const CARD_SPRING = { type: "spring", stiffness: 420, damping: 34 } as const;
-const PANEL_SPRING = { type: "spring", stiffness: 360, damping: 32 } as const;
 
 /** The slot a card dropped with its corner at `at` lands in, if any. */
 const slotAt = (at: Point, geo: ArrangeGeometry) => {

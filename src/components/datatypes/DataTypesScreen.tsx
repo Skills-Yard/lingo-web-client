@@ -18,6 +18,7 @@ import { HEX_ONBOARDING_TRIGGER } from "@/lib/rive/runtime";
 import { DATATYPES_STEPS, datatypesNext, datatypesPrevious } from "./datatypes";
 import { noteAnswer, noteStruggle } from "./datatypesScore";
 import { acrossCards, answersHeight, optionFont, OptionGrid, PictureGrid } from "./OptionCards";
+import { PANEL_LIFT_CLASS } from "@/components/level-one/panelMotion";
 import { HEX_LIFT, LARGE_SCENE, liftCss, SceneBackdrop, sceneHeight, sceneLift, sceneTop } from "./scenes";
 import { parseTitle, type InteractionStage, type ScreenDef, type VisualContext } from "./screen";
 
@@ -104,11 +105,11 @@ function UnderScene({ titleEnd, lifted, hidden, rise, onHeight, children }: { ti
     };
   }, [onHeight]);
   return (
-    <div className="pointer-events-none absolute inset-x-0 top-0 flex flex-col" style={{ bottom: `calc(${aboveButtons(DOCK_GAP)} + ${rise}px)`, transition: liftCss("bottom", lifted) }}>
+    <div className="pointer-events-none absolute inset-x-0 top-0 flex flex-col" style={{ bottom: `calc(${aboveButtons(DOCK_GAP)} + ${rise}px)`, transition: liftCss("bottom") }}>
       <div
         aria-hidden
         className="min-h-0 shrink"
-        style={{ height: `calc(${sceneTop(titleEnd) - (lifted ? sceneLift(titleEnd) : 0) + SCENE_GAP}px + ${sceneHeight})`, transition: liftCss("height", lifted) }}
+        style={{ height: `calc(${sceneTop(titleEnd) - (lifted ? sceneLift(titleEnd) : 0) + SCENE_GAP}px + ${sceneHeight})`, transition: liftCss("height") }}
       />
       <div className="shrink-0" style={{ minHeight: rise > 0 ? 0 : DOCK_MIN_H }}>
         <motion.div ref={content} initial={false} animate={{ opacity: hidden ? 0 : 1 }} transition={{ duration: 0.3 }} className="flex justify-center" style={{ pointerEvents: hidden ? "none" : "auto" }}>
@@ -339,7 +340,7 @@ export function DataTypesScreen({ screen }: { screen: ScreenDef }) {
   const standingTop = `calc(var(--stage-h, 844px) - ${answersBottom} - ${answersTall}px)`;
   const restingTop = quiz?.visual && !scene ? standingTop : hangingTop;
   const answersTop = gone ? `min(${restingTop}, calc(${standingTop} - ${answersRise}px))` : restingTop;
-  const answersMove = liftCss("top", gone);
+  const answersMove = liftCss("top");
 
   return (
     <LevelTwoShell
@@ -349,7 +350,7 @@ export function DataTypesScreen({ screen }: { screen: ScreenDef }) {
       scene={
         <>
           <SoftBackdrop />
-          {scene && <SceneBackdrop scene={scene.scene} values={scene.values} texts={scene.texts} intro={scene.intro} titleEnd={titleEnd} lifted={gone} scale={lookOnly ? (scene.lookScale ?? LARGE_SCENE) : 1} maxHeight={sceneMaxHeight} cutMove={liftCss("max-height", gone)} />}
+          {scene && <SceneBackdrop scene={scene.scene} values={scene.values} texts={scene.texts} intro={scene.intro} titleEnd={titleEnd} lifted={gone} scale={lookOnly ? (scene.lookScale ?? LARGE_SCENE) : 1} maxHeight={sceneMaxHeight} cutMove={liftCss("max-height")} />}
           {screen.backdrop}
         </>
       }
@@ -399,7 +400,7 @@ export function DataTypesScreen({ screen }: { screen: ScreenDef }) {
       </ScreenTitle>
 
       <div
-        className="absolute inset-x-0 flex flex-col items-center gap-2 transition-[padding] duration-500 ease-out"
+        className={`absolute inset-x-0 flex flex-col items-center gap-2 transition-[padding] ${PANEL_LIFT_CLASS}`}
         style={{ top: scene ? titleEnd - HEX_LIFT : titleEnd, bottom: bodyBottom, paddingBottom: gone ? risen : 0 }}
       >
         {line && (

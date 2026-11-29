@@ -135,7 +135,7 @@ export function ThirstyScreen() {
         animate={{ opacity: 1, y: 0 }}
         transition={CARDS_IN}
         className="pointer-events-auto absolute z-[1] grid grid-cols-3"
-        style={{ top: answersTop(OPTION.pictureHeight, { withHint: true, lifted: checked }), transition: answersMove(checked), left: COLUMN_LEFT, width: COLUMN_W, gap: OPTION.gap }}
+        style={{ top: answersTop(OPTION.pictureHeight, { withHint: true, lifted: checked }), transition: answersMove(), left: COLUMN_LEFT, width: COLUMN_W, gap: OPTION.gap }}
       >
         {CHOICES.map((choice) => {
           const state = optionState(choice.id, selectedId, checked, CORRECT_ID);

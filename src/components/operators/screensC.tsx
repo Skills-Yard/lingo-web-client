@@ -2,13 +2,12 @@
 
 import { at, cardQuiz, cardsOf, neutral, operatorCards, options, quiz, trueFalseCards } from "./helpers";
 import { ExpressionStage, OrderStage, SymbolStage, sumOfProducts } from "./interactions";
-import { OPERATOR_APPLY, OPERATOR_ARITH, OPERATOR_BUS_TRIP } from "@/lib/rive/runtime";
+import { OPERATOR_APPLY, OPERATOR_ARITH, OPERATOR_BUS_TRIP, OPERATOR_CASES } from "@/lib/rive/runtime";
 import { OperatorScene } from "./OperatorScene";
 import { STEP } from "./operators";
 import { ICON, P, type OPERATOR_ICON } from "./pictures";
 import type { QuizStage, ScreenDef } from "./screen";
-import { ShopCounter } from "./ShopCounter";
-import { BillCard, CompareDemo, ExprBig, GateCard, ValueCards } from "./visuals";
+import { CompareDemo, ExprBig, GateCard, ValueCards } from "./visuals";
 
 /** Reads a question about an expression: Step 1 says it, Step 2 decides if it is True. */
 const readThenEvaluate = (
@@ -169,13 +168,7 @@ export const SCREENS_C: Readonly<Record<number, ScreenDef>> = {
         render: (api) => (
           <ExpressionStage
             api={api}
-            lead={
-              <ShopCounter
-                notebook={{ name: "4 Notebooks", price: "25" }}
-                pen={{ name: "3 Pens", price: "10" }}
-                board={api.finished ? { label: "Change", amount: "20" } : { label: "Pays", amount: "150" }}
-              />
-            }
+            lead={<OperatorScene scene="cases" values={{ mode: OPERATOR_CASES.mode.bill }} />}
             tokens={["150", "4", "25", "3", "10", "*", "*", "+", "-", "(", ")"]}
             accept={sumOfProducts(["4", "25"], ["3", "10"]).map((inner) => ["150", "-", "(", ...inner, ")"])}
             hint="Total the notebooks and the pens first, in parentheses. Then take it from 150."
@@ -295,14 +288,7 @@ export const SCREENS_C: Readonly<Record<number, ScreenDef>> = {
         line: "3 notebooks at ₹20 and 2 pens at ₹10. The app shows ₹35. What is wrong?",
         visual: () => (
           <div className="flex flex-col items-center gap-2">
-            <BillCard
-              wrong
-              total="₹35"
-              lines={[
-                ["3 notebooks at ₹20", ""],
-                ["2 pens at ₹10", ""],
-              ]}
-            />
+            <OperatorScene scene="cases" values={{ mode: OPERATOR_CASES.mode.bill }} />
             <ExprBig tokens={["3", "+", "20", "+", "2", "+", "10"]} size={20} />
           </div>
         ),
@@ -318,6 +304,7 @@ export const SCREENS_C: Readonly<Record<number, ScreenDef>> = {
         render: (api) => (
           <ExpressionStage
             api={api}
+            lead={<OperatorScene scene="cases" values={{ mode: OPERATOR_CASES.mode.bill }} />}
             tokens={["3", "20", "2", "10", "*", "*", "+"]}
             accept={sumOfProducts(["3", "20"], ["2", "10"])}
             hint="Multiply each item's quantity by its price, then add the two totals."

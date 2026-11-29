@@ -27,6 +27,7 @@ import { fireSceneTrigger } from "@/lib/rive/variableHost";
 import { TipCard } from "@/components/sequence/HexScreen";
 import { answersMove, answersTop, standingOn } from "./answersPlace";
 import { useBubbleSize } from "./bubbleWidth";
+import { PANEL_LIFT_CLASS } from "@/components/level-one/panelMotion";
 import { IDLE_LINE, IDLE_LOOK, MAX_OPTION_WORDS, OPTION, parseTitle, type InteractionStage, type Option, type QuizStage, type ScreenDef } from "./quiz";
 import { DRINK_HINT_STEPS, sceneOf, STEP, variableNext, variablePrevious, VARIABLE_STEPS, type SceneKind } from "./variable";
 import { noteAnswer, noteStruggle } from "./variableScore";
@@ -154,7 +155,7 @@ function ObjectGrid({
       transition={ANSWERS_IN}
       className="pointer-events-auto absolute z-[1] grid"
       // Equal columns, except that a card of words is never narrower than its words (`water_level` is wider than a third of the column at this size), so the text stays inside it.
-      style={{ top, transition: answersMove(checked), left: COLUMN_LEFT, width: COLUMN_W, gap: OPTION.gap, gridTemplateColumns: `repeat(${columnsFor(options.length)}, minmax(${pictures ? "0px" : "min-content"}, 1fr))` }}
+      style={{ top, transition: answersMove(), left: COLUMN_LEFT, width: COLUMN_W, gap: OPTION.gap, gridTemplateColumns: `repeat(${columnsFor(options.length)}, minmax(${pictures ? "0px" : "min-content"}, 1fr))` }}
     >
       {options.map((option) => {
         const state = optionState(option.id, selectedId, checked, correctId);
@@ -481,9 +482,9 @@ export function VariableQuizScreen({ screen }: { screen: ScreenDef }) {
       ) : quiz ? (
         <>
           <div
-            className="absolute inset-x-0 flex flex-col items-center gap-2 transition-[padding] duration-500 ease-out"
+            className={`absolute inset-x-0 flex flex-col items-center gap-2 transition-[padding] ${PANEL_LIFT_CLASS}`}
             // What stands on the cards moves with them (`bottom`); standing on the button row it rises by padding instead.
-            style={{ top: titleEnd, bottom: bodyBottom, paddingBottom: !hanging && checked ? OPTION.rise : 0, ...(hanging ? { transition: answersMove(checked).replace(/^top/, "bottom") } : {}) }}
+            style={{ top: titleEnd, bottom: bodyBottom, paddingBottom: !hanging && checked ? OPTION.rise : 0, ...(hanging ? { transition: answersMove().replace(/^top/, "bottom") } : {}) }}
           >
             <motion.div
               initial={false}

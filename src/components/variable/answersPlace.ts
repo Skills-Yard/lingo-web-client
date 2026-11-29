@@ -25,8 +25,8 @@ export function answersTop(height: number, { withHint, lifted, pictureHeight = 0
   return lifted ? `min(${hanging}, calc(var(--stage-h, 844px) - ${PANEL_H}px - ${GAP_BELOW_SCENE}px - ${height}px))` : hanging;
 }
 
-/** The answers' `top` moves with the scene: the same way up and down (see `liftTransition`). */
-export const answersMove = (lifted: boolean) => liftTransition("top", lifted);
+/** The answers' `top` moves with the scene, and with the result sheet: the same way up and down (see `liftTransition`). */
+export const answersMove = () => liftTransition("top");
 
 /** The CSS `bottom` of what stands on the answers (a picture): `PICTURE_GAP` above `top`, a value from `answersTop`. It moves with them (see `liftTransition`). */
 export const standingOn = (top: string) => `calc(var(--stage-h, 844px) - ${top} + ${PICTURE_GAP}px)`;

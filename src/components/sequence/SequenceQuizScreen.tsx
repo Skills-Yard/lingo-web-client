@@ -22,6 +22,7 @@ import type { RoomDress } from "./SequenceRoom";
 import type { SequenceQuiz } from "./sequence";
 import { useSequenceFlow } from "./sequenceFlow";
 import { noteFirstTry, noteStruggle } from "./sequenceScore";
+import { PANEL_SPRING } from "@/components/level-one/panelMotion";
 
 /** A list of answers only has to clear the result panel; there is a picture to keep in view above it. */
 const LIST_RISE = 150;
@@ -35,7 +36,6 @@ const PICTURES_RISE = 90;
 const ATTACH_TO_HEADER = 178;
 /** A single picture also shrinks (from its top) as it rises, so the raised answers don't reach it. */
 const CLOSE_UP_CHECKED_SCALE = 0.9;
-const PANEL_SPRING = { type: "spring", stiffness: 360, damping: 32 } as const;
 /** How long the cards take to rise and fade after a right answer, before the boy moves. */
 const CARDS_CLEAR_MS = 700;
 /**
