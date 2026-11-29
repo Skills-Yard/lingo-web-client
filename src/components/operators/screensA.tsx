@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { BAR_W } from "./column";
-import { at, LOOK_AGAIN, neutral, options, quiz, yesNo } from "./helpers";
+import { at, cardQuiz, cards, cardsOf, dress, LOOK_AGAIN, neutral, operatorCards, options, quiz, yesNoCards } from "./helpers";
 import { FlipCarouselStage } from "./FlipCarousel";
 import { ExpressionStage } from "./interactions";
 import type { OperatorItem } from "./OperatorCardsStage";
@@ -10,10 +10,9 @@ import { fireScene, type SceneTexts } from "@/lib/rive/operatorsHost";
 import { OPERATOR_ARITH, OPERATOR_INTRO, OPERATOR_SHOP, OPERATOR_STUDIO } from "@/lib/rive/runtime";
 import { OperatorScene } from "./OperatorScene";
 import { STEP } from "./operators";
-import { P } from "./pictures";
+import { ICON, OPERATOR_ICON, P } from "./pictures";
 import type { InteractionStage, ScreenDef } from "./screen";
 import { ArithmeticTurn, StudioJobs, StudioJobsTurn, StudioTurnStage, StudioVisual, type StudioCard } from "./StudioStage";
-import { GroupsPicture, ShareScene, ValueCards } from "./visuals";
 
 /** Which key of the studio each answer of "Explore the situations!" lifts, by the answer's place (Adding, Subtracting, Dividing, Comparing). Comparing has no key: the studio's keys are the four that calculate. */
 const ANSWER_KEY = [OPERATOR_STUDIO.pick.add, OPERATOR_STUDIO.pick.subtract, OPERATOR_STUDIO.pick.divide, OPERATOR_STUDIO.pick.none] as const;
@@ -51,7 +50,7 @@ const SWEETS_KEY = [OPERATOR_STUDIO.pick.multiply, OPERATOR_STUDIO.pick.subtract
  * Dividing, Comparing). Picking an answer lifts its key, and checking it plays the studio's right or wrong.
  */
 const situationQuiz = (card: StudioCard, stage: { line: string; correctId: string; right: string; wrong: string }) =>
-  quiz({
+  cardQuiz({
     ...stage,
     visual: ({ attempt, picked, checked, correct }) => (
       <StudioVisual
@@ -61,7 +60,13 @@ const situationQuiz = (card: StudioCard, stage: { line: string; correctId: strin
         attempt={attempt}
       />
     ),
-    options: neutral(["Adding", "Subtracting", "Dividing", "Comparing"]),
+    // Four picture cards two by two: each action's own icon.
+    options: cards([
+      ["Adding", OPERATOR_ICON["+"], "green"],
+      ["Subtracting", OPERATOR_ICON["-"], "pink"],
+      ["Dividing", ICON.divide, "blue"],
+      ["Comparing", ICON.compare, "lavender"],
+    ]),
     rightTitle: "Exactly!",
   });
 
@@ -229,10 +234,10 @@ export const SCREENS_A: Readonly<Record<number, ScreenDef>> = {
     step: STEP.remember,
     title: "Remember What We *Learned?*",
     stages: [
-      quiz({
+      cardQuiz({
         line: "We have ₹500 and the price of every item. Can we find the money left without doing anything?",
         visual: () => <OperatorScene scene="shop" values={SHOP_FACTS} texts={SHOP_TEXTS} />,
-        options: yesNo(),
+        options: yesNoCards(),
         correctId: at(1),
         rightTitle: "Correct!",
         right: "We have the information, but we still need an operation to find the result.",
@@ -292,7 +297,13 @@ export const SCREENS_A: Readonly<Record<number, ScreenDef>> = {
             width="290px"
           />
         ),
-        options: neutral(["Addition and subtraction.", "Multiplication and division.", "Only comparing."]),
+        // Long answers: rows, each with the icon of what it names.
+        layout: "rows",
+        options: options([
+          ["Addition and subtraction.", ICON.add],
+          ["Multiplication and division.", ICON.multiply],
+          ["Only comparing.", ICON.compare],
+        ]),
         correctId: at(0),
         rightTitle: "Exactly!",
         right: "We used operations to turn the information into a useful result.",
@@ -320,12 +331,12 @@ export const SCREENS_A: Readonly<Record<number, ScreenDef>> = {
     stages: [
       jobTurn(0),
       jobTurn(1),
-      quiz({
+      cardQuiz({
         line: "Which job answers the question “Which is greater?”",
         visual: () => <StudioJobs />,
-        options: options([
-          ["Calculate", P.order],
-          ["Compare", P.actions],
+        options: cards([
+          ["Calculate", ICON.calculate, "green"],
+          ["Compare", ICON.compare, "lavender"],
         ]),
         correctId: at(1),
         rightTitle: "Exactly!",
@@ -340,33 +351,25 @@ export const SCREENS_A: Readonly<Record<number, ScreenDef>> = {
     step: STEP.combine,
     title: "What Happens When Values *Come Together?*",
     stages: [
-      quiz({
+      cardQuiz({
         line: "You have ₹50. Your friend gives you ₹30. How much now?",
         visual: () => <OperatorScene scene="intro" values={{ mode: 1, situation: OPERATOR_INTRO.situation.money }} />,
-        options: options([
-          ["₹70", P.money],
-          ["₹80", P.money],
-          ["₹20", P.money],
-        ]),
+        options: cardsOf(ICON.money, "green", ["₹70", "₹80", "₹20"]),
         correctId: at(1),
         rightTitle: "Exactly!",
         right: "50 + 30 = 80. Addition combines values.",
         wrong: "The money joins what you already have.",
       }),
-      quiz({
+      cardQuiz({
         line: "Now you spend ₹20. How much is left?",
         visual: () => <OperatorScene scene="intro" values={{ mode: 1, situation: OPERATOR_INTRO.situation.wallet }} texts={WALLET_SPEND} />,
-        options: options([
-          ["₹100", P.money],
-          ["₹60", P.money],
-          ["₹80", P.money],
-        ]),
+        options: cardsOf(ICON.wallet, "orange", ["₹100", "₹60", "₹80"]),
         correctId: at(1),
         rightTitle: "Exactly!",
         right: "80 - 20 = 60. Subtraction finds the difference or what remains.",
         wrong: "Spending takes money out of the wallet.",
       }),
-      quiz({
+      cardQuiz({
         line: "You have 12 stickers and get 5 more. Which operation finds the total?",
         visual: ({ attempt, picked, checked, correct }) => (
           <StudioVisual
@@ -376,13 +379,17 @@ export const SCREENS_A: Readonly<Record<number, ScreenDef>> = {
             attempt={attempt}
           />
         ),
-        options: neutral(["Add (+)", "Subtract (-)", "Divide (/)"]),
+        options: operatorCards([
+          ["+", "Add"],
+          ["-", "Subtract"],
+          ["/", "Divide"],
+        ]),
         correctId: at(0),
         rightTitle: "Right!",
         right: "Addition combines values.",
         wrong: "You are getting more. Do the stickers join or go away?",
       }),
-      quiz({
+      cardQuiz({
         line: "You have 9 sweets and eat 4. Which operation finds how many are left?",
         visual: ({ attempt, picked, checked, correct }) => (
           <StudioVisual
@@ -392,7 +399,11 @@ export const SCREENS_A: Readonly<Record<number, ScreenDef>> = {
             attempt={attempt}
           />
         ),
-        options: neutral(["Multiply (*)", "Subtract (-)", "Add (+)"]),
+        options: operatorCards([
+          ["*", "Multiply"],
+          ["-", "Subtract"],
+          ["+", "Add"],
+        ]),
         correctId: at(1),
         rightTitle: "Right!",
         right: "Subtraction finds what remains.",
@@ -411,27 +422,25 @@ export const SCREENS_A: Readonly<Record<number, ScreenDef>> = {
         line: "4 rows, 5 chairs in each row. Now let's count them all.",
         render: (api) => <ArithmeticTurn api={api} mode={OPERATOR_ARITH.mode.groups} />,
       },
-      quiz({
+      cardQuiz({
         line: "Count the chairs in each row, then add all of them.",
         question: "How many chairs altogether?",
         visual: () => <OperatorScene scene="arithmetic" values={{ mode: OPERATOR_ARITH.mode.groups }} />,
-        options: options([
-          ["9", P.chair],
-          ["20", P.chair],
-          ["25", P.chair],
-        ]),
+        options: cardsOf(ICON.items, "blue", ["9", "20", "25"]),
         correctId: at(1),
         rightTitle: "Exactly!",
         right: "5 + 5 + 5 + 5 = 20 chairs.",
         wrong: "Add the chairs of all four rows.",
       }),
-      quiz({
+      cardQuiz({
         line: "There is a shortcut for adding equal groups.",
         question: "Which means 4 groups of 5?",
         visual: () => <OperatorScene scene="arithmetic" values={{ mode: OPERATOR_ARITH.mode.groups }} />,
-        options: neutral(["4 * 5", "4 + 5", "4 - 5"]),
-        // One row of mini cards (not three rows), so the picture over them is not shrunk to the least.
-        threeCards: true,
+        options: operatorCards([
+          ["*", "4 * 5"],
+          ["+", "4 + 5"],
+          ["-", "4 - 5"],
+        ]),
         correctId: at(0),
         rightTitle: "Exactly!",
         right: "4 * 5 = 20. Multiplication is a shortcut for adding equal groups.",
@@ -445,14 +454,10 @@ export const SCREENS_A: Readonly<Record<number, ScreenDef>> = {
     step: STEP.sharing,
     title: "Can Everyone Get the *Same Number?*",
     stages: [
-      quiz({
+      cardQuiz({
         line: "20 chocolates, 4 students. How many does each one get?",
         visual: () => <OperatorScene scene="arithmetic" values={{ mode: OPERATOR_ARITH.mode.sharing }} />,
-        options: options([
-          ["4", P.chocolate],
-          ["5", P.chocolate],
-          ["6", P.chocolate],
-        ]),
+        options: cardsOf(ICON.chocolate, "cream", ["4", "5", "6"]),
         correctId: at(1),
         rightTitle: "Good guess!",
         right: "Let's check it by sharing them out.",
@@ -463,10 +468,15 @@ export const SCREENS_A: Readonly<Record<number, ScreenDef>> = {
         line: "Shared equally, each student gets 5. Division shares a quantity equally.",
         render: (api) => <ArithmeticTurn api={api} mode={OPERATOR_ARITH.mode.sharing} />,
       },
-      quiz({
+      cardQuiz({
         line: "In Python, / gives a Float. What does 20 / 4 give?",
         visual: () => <OperatorScene scene="arithmetic" values={{ mode: OPERATOR_ARITH.mode.sharing }} />,
-        options: neutral(["5", "5.0", "4.0"]),
+        // Each answer has its data type's icon (5 is an Integer, 5.0 and 4.0 are Floats), as the Data Types module draws them.
+        options: cards([
+          ["5", ICON.integer, "blue"],
+          ["5.0", ICON.float, "lavender"],
+          ["4.0", ICON.float, "lavender"],
+        ]),
         correctId: at(1),
         rightTitle: "Exactly!",
         right: "20 / 4 = 5.0. The / operator gives a Float, not 5.",
@@ -485,22 +495,24 @@ export const SCREENS_A: Readonly<Record<number, ScreenDef>> = {
         line: "23 chocolates, 4 students. Each gets 5, and 3 are left over.",
         render: (api) => <ArithmeticTurn api={api} mode={OPERATOR_ARITH.mode.results} />,
       },
-      quiz({
+      cardQuiz({
         line: "How many does each student get, and how many are left?",
         visual: () => <OperatorScene scene="arithmetic" values={{ mode: OPERATOR_ARITH.mode.results }} />,
         // Non-breaking spaces inside each half, so a card's two lines break after the comma ("5 each," / "3 left.").
-        options: neutral(["5 each, 3 left.", "6 each, 0 left.", "5 each, 0 left."]),
-        threeCards: true,
+        options: dress(neutral(["5 each, 3 left.", "6 each, 0 left.", "5 each, 0 left."]), ICON.chocolate, "cream"),
         correctId: at(0),
         rightTitle: "Exactly!",
         right: "5 each, and 3 are left over.",
         wrong: "Count what is in each tray, then what is still in the heap.",
       }),
-      quiz({
+      cardQuiz({
         line: "Three results: 5.75, 5 and 3. Which expression gives the 3 left over?",
         visual: () => <OperatorScene scene="arithmetic" values={{ mode: OPERATOR_ARITH.mode.results }} />,
-        options: neutral(["23 / 4", "23 // 4", "23 % 4"]),
-        threeCards: true,
+        options: operatorCards([
+          ["/", "23 / 4"],
+          ["//", "23 // 4"],
+          ["%", "23 % 4"],
+        ]),
         correctId: at(2),
         rightTitle: "Exactly!",
         right: "23 % 4 = 3. 23 / 4 = 5.75 and 23 // 4 = 5 answer other questions.",
@@ -536,25 +548,17 @@ export const SCREENS_A: Readonly<Record<number, ScreenDef>> = {
     stages: [
       quiz({
         line: "1 chocolate, 2 students. How many complete groups of 2 can we make?",
-        visual: () => <ShareScene pile={1} trays={[0, 0]} />,
+        visual: () => <OperatorScene scene="arithmetic" values={{ mode: OPERATOR_ARITH.mode.remainders }} />,
         options: neutral(["0 complete groups.", "1 complete group.", "0.5 complete groups."]),
         correctId: at(0),
         rightTitle: "Right!",
         right: "No complete group of 2 can be made from 1 chocolate.",
         wrong: "A group needs 2 chocolates. Do we have 2?",
       }),
-      quiz({
+      cardQuiz({
         line: "1 / 2 = 0.5 and 1 // 2 = 0. What is 1 % 2?",
-        visual: () => (
-          <ValueCards
-            items={[
-              { label: "1 / 2", value: "0.5" },
-              { label: "1 // 2", value: "0" },
-              { label: "1 % 2", value: "?" },
-            ]}
-          />
-        ),
-        options: neutral(["0", "1", "2"]),
+        visual: () => <OperatorScene scene="arithmetic" values={{ mode: OPERATOR_ARITH.mode.remainders }} />,
+        options: cardsOf(ICON.chocolate, "cream", ["0", "1", "2"]),
         correctId: at(1),
         rightTitle: "Exactly!",
         right: "1 % 2 = 1. The whole chocolate is left, so 1 = (2 * 0) + 1.",
@@ -568,43 +572,41 @@ export const SCREENS_A: Readonly<Record<number, ScreenDef>> = {
     step: STEP.remainderDrill,
     title: "How Much *Remains?*",
     stages: [
-      quiz({
+      cardQuiz({
         line: "7 chocolates. Each group needs 3.",
         question: "7 // 3 = ? and 7 % 3 = ?",
-        visual: ({ attempt }) => <GroupsPicture replay={attempt} total={7} size={3} />,
-        options: neutral(["2 and 1", "3 and 1", "2 and 2"]),
+        visual: () => <OperatorScene scene="arithmetic" values={{ mode: OPERATOR_ARITH.mode.remainders }} />,
+        options: cardsOf(ICON.chocolate, "cream", ["2 and 1", "3 and 1", "2 and 2"]),
         correctId: at(0),
         rightTitle: "Exactly!",
         right: "2 complete groups, and 1 chocolate left.",
         wrong: "Count the complete groups of 3, then what is left.",
       }),
-      quiz({
+      cardQuiz({
         line: "5 chocolates. Each group needs 2.",
         question: "5 // 2 = ? and 5 % 2 = ?",
-        visual: ({ attempt }) => <GroupsPicture replay={attempt} total={5} size={2} />,
-        options: neutral(["2 and 0", "2 and 1", "3 and 1"]),
+        visual: () => <OperatorScene scene="arithmetic" values={{ mode: OPERATOR_ARITH.mode.remainders }} />,
+        options: cardsOf(ICON.chocolate, "cream", ["2 and 0", "2 and 1", "3 and 1"]),
         correctId: at(1),
         rightTitle: "Exactly!",
         right: "2 complete groups, and 1 chocolate left.",
         wrong: "Count the complete groups of 2, then what is left.",
       }),
-      quiz({
+      cardQuiz({
         line: "3 chocolates. Each group needs 5.",
         question: "3 // 5 = ? and 3 % 5 = ?",
-        visual: ({ attempt }) => <GroupsPicture replay={attempt} total={3} size={5} />,
-        options: neutral(["0 and 3", "1 and 0", "0 and 5"]),
+        visual: () => <OperatorScene scene="arithmetic" values={{ mode: OPERATOR_ARITH.mode.remainders }} />,
+        options: cardsOf(ICON.chocolate, "cream", ["0 and 3", "1 and 0", "0 and 5"]),
         correctId: at(0),
         rightTitle: "Exactly!",
         right: "No complete group, so all 3 remain.",
         wrong: "Can we make even one group of 5 from 3?",
       }),
-      quiz({
+      cardQuiz({
         line: "12 chocolates. Each group needs 4.",
         question: "12 // 4 = ? and 12 % 4 = ?",
-        visual: () => <OperatorScene scene="arithmetic" values={{ mode: OPERATOR_ARITH.mode.sharing }} />,
-        options: neutral(["3 and 4", "2 and 4", "3 and 0"]),
-        // One row of mini cards, so the picture over them keeps its size.
-        threeCards: true,
+        visual: () => <OperatorScene scene="arithmetic" values={{ mode: OPERATOR_ARITH.mode.remainders }} />,
+        options: cardsOf(ICON.chocolate, "cream", ["3 and 4", "2 and 4", "3 and 0"]),
         correctId: at(2),
         rightTitle: "Exactly!",
         right: "3 groups, nothing left. The remainder is always smaller than the divisor.",
@@ -618,11 +620,11 @@ export const SCREENS_A: Readonly<Record<number, ScreenDef>> = {
     step: STEP.growing,
     title: "Growing *Bigger, Faster!*",
     stages: [
-      quiz({
+      cardQuiz({
         line: "A square garden: 4 rows and 4 columns of plants.",
         question: "How many plants are there?",
         visual: () => <OperatorScene scene="arithmetic" values={{ mode: OPERATOR_ARITH.mode.power }} />,
-        options: neutral(["8", "16", "12"]),
+        options: cardsOf(ICON.numbers, "lavender", ["8", "16", "12"]),
         correctId: at(1),
         rightTitle: "Exactly!",
         right: "4 * 4 = 16. We can also write 4 ** 2 = 16.",
@@ -633,10 +635,10 @@ export const SCREENS_A: Readonly<Record<number, ScreenDef>> = {
         line: "** raises a number to a power, like 2 ** 3 = 8.",
         render: (api) => <ArithmeticTurn api={api} mode={OPERATOR_ARITH.mode.power} />,
       },
-      quiz({
+      cardQuiz({
         line: "What is 4 ** 2?",
         visual: () => <OperatorScene scene="arithmetic" values={{ mode: OPERATOR_ARITH.mode.power }} />,
-        options: neutral(["8", "16", "6"]),
+        options: cardsOf(ICON.calculate, "green", ["8", "16", "6"]),
         correctId: at(1),
         rightTitle: "Exactly!",
         right: "4 ** 2 = 4 * 4 = 16.",

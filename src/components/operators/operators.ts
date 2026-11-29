@@ -8,11 +8,16 @@ export const OPERATORS_STEPS = 40;
 /** Its place on the level path. */
 export const OPERATORS_LEVEL = 5;
 
-/** Whether `step` (the URL's) is one of the module's screens. */
-export const isOperatorsStep = (step: string) => step === "complete" || (/^\d+$/.test(step) && Number(step) >= 1 && Number(step) <= OPERATORS_STEPS);
+/** Whether `step` (the URL's) is one of the module's screens (0 is its title screen). */
+export const isOperatorsStep = (step: string) => step === "complete" || (/^\d+$/.test(step) && Number(step) >= STEP.intro && Number(step) <= OPERATORS_STEPS);
 
-/** Where each screen sits in the module (`/module/operators?step=`): the PDF's screen numbers. */
+/**
+ * Where each screen sits in the module (`/module/operators?step=`): the PDF's screen numbers. The title screen "Let's Learn Operators" is 0,
+ * before them: numbering it 0 keeps every other screen's number, the progress bar's total (it starts empty there) and the battery's count
+ * (it restarts at screen 1) as they were.
+ */
 export const STEP = {
+  intro: 0,
   everyday: 1,
   actions: 2,
   remember: 3,
@@ -110,8 +115,8 @@ const flow = createAdaptiveFlow({
 /** Where the main button goes after screen `step`: the next one, a repeat skipped for a strong learner, or back (once) to the screen that taught the idea for one who struggled. */
 export const operatorsNext = flow.next;
 
-/** Where the Back arrow goes from screen `step`. */
-export const operatorsPrevious = flow.previous;
+/** Where the Back arrow goes from screen `step`: the first screen goes back to the title screen, which goes to the path. */
+export const operatorsPrevious = (step: number) => (step <= STEP.intro ? "/level" : step === STEP.everyday ? operatorsHref(STEP.intro) : flow.previous(step));
 
 /** Forgets the pending detour (the module starts over). */
 export const resetOperatorsFlow = flow.reset;

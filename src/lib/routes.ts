@@ -15,7 +15,7 @@ export const variableHref = (step: number | "complete") => `/module/variable?ste
 /** `/module/datatypes?step=` — one screen of the Data Types module (0 is its title screen, 1-30 the rest, or `complete`). */
 export const datatypesHref = (step: number | "complete") => `/module/datatypes?step=${step}`;
 
-/** `/module/operators?step=` — one screen of the Operators module (1-based, or `complete`). */
+/** `/module/operators?step=` — one screen of the Operators module (0 is its title screen, 1-40 the rest, or `complete`). */
 export const operatorsHref = (step: number | "complete") => `/module/operators?step=${step}`;
 
 /** `/module/conditions?step=` — one screen of the Conditions module (1-based, or `complete`). */

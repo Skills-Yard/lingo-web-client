@@ -387,6 +387,91 @@ export const OPERATOR_COMBINING = {
 } as const;
 
 /**
+ * The Operators module's "combining cases" scenes: "OP_A03B_CombiningCases" of `sequence.riv` (390x306), played by `CombiningCases_SM`
+ * and bound to the `OpCombiningCasesScene` view model (read off the file 2026-11-28). Data: `mode`, `step`, `highlight` (numbers), `say`
+ * (a string, "3 * 20 + 2 * 10 = 80 (60 + 20)" by default) and the triggers `correct` / `wrong`. 35 text runs, no names.
+ *
+ * `mode` picks the picture (seen in headless Chrome 2026-11-28): 0 "Multiple Operations: 3 * 20 + 2 * 10" (3 notebooks @ ₹20 + 2 pens @ ₹10,
+ * "3 * 20 = 60", "2 * 10 = 20", "= ₹80"), 1 "Does Order Matter? Same Numbers, Different Result" (`2 + 3 * 4` = 14 beside `( 2 + 3 ) * 4` = 20, "14 != 20
+ * -> Order Changes Answer"), 2 "Arrange Calculation: Gifts vs Bundles" (2 boxes + 1 card, "2*50 + 20 = ₹120", beside 2 wrapped bundles,
+ * "2*(50+20) = ₹140"), 3 "Understand the Situation -> Pick Expression" (three cards: "Spend ₹75" / "200 - 75", "6 Boxes x 8" / "6 * 8",
+ * "17 / 5 Kids" / "17 // 5 & %"); 4 and up are the empty room. Static: `step` (0-3), `highlight` (1-3) and both triggers changed nothing but the idle
+ * frame (probed on modes 0 and 3). Its height is 306 and nothing is drawn below it (no `bleed`, unlike `OPERATOR_COMBINING`).
+ */
+export const OPERATOR_CASES = {
+  artboard: "OP_A03B_CombiningCases",
+  stateMachine: "CombiningCases_SM",
+  mode: { bill: 0, order: 1, bundles: 2, situations: 3 },
+} as const;
+
+/**
+ * The Operators module's class-trip scenes: "OP_BusTrip" of `sequence.riv` (390x306), played by `BusTrip_SM` and bound to the `OpBusTripScene` view model
+ * (read off the file 2026-11-28). Data: `mode` (0 by default), `step` (1), `highlight`, `students` (32), `seats` (10), `costPer` (2000), `totalCost` (8000)
+ * (numbers), `say` (a string, "4 buses * ₹2,000 = ₹8,000 (Budget ₹7,000 -> False)") and the triggers `correct` / `wrong`. 22 text runs, no names.
+ *
+ * `mode` picks the picture (seen in headless Chrome 2026-11-28): 0 "Plan a Class Trip: Total Cost" (a clipboard "Trip Facts (32 Students)", a bus, "4 * 2000 = ₹8,000",
+ * the choices ₹6,000 / ₹8,000 ✓ / ₹7,000), 1 "Bus Grouping & Budget ( // % <= )" (32 dots, 30 blue in three rows of ten and 2 red, a bus, "32 // 10 = 3 Full",
+ * "32 % 10 = 2 Left", "4 Buses · 8000 <= 7000 -> False"), 2 "Explain Your Thinking: Operator Toolkit" (three cards * Total Cost, % Leftover, // Full Buses, "8000 <= 7000
+ * is False (₹1k over)"); 3 and up are the empty room. Static-ness not probed (the screen sets only `mode`).
+ */
+export const OPERATOR_BUS_TRIP = {
+  artboard: "OP_BusTrip",
+  stateMachine: "BusTrip_SM",
+  mode: { cost: 0, grouping: 1, toolkit: 2 },
+} as const;
+
+/**
+ * The Operators module's "apply" scenes: "OP_A05_Apply" of `sequence.riv` (390x306), played by `Apply_SM` and bound to the `OpApplyScene` view model
+ * (read off the file 2026-11-28). Data: `mode` (0 by default), `step` (1), `highlight` (numbers), `say` (a string, "150 - (4 * 25 + 3 * 10) = 20; 120 - 130 = -10
+ * shortfall") and the triggers `correct` / `wrong`. 44 text runs, no names.
+ *
+ * `mode` picks the picture (seen in headless Chrome 2026-11-28): 0 "Payment & Change: 150 - (4*25 + 3*10)" (a shop bill, "Total = ₹130", a wallet, "Paid ₹150 -> +₹20
+ * Change", "Paid ₹120 -> -₹10 Shortfall"), 1 "Shopping Calculator: Variable Plan" (three numbered steps, "final_bill = notebooks + pens + pencils"), 2 "Budget
+ * Checker: total_bill <= ₹500" (bars for ₹450 True, ₹500 True, ₹550 False against a LIMIT ₹500 line), 3 "From Calculation to Decision" (Total Bill -> Compare
+ * <= Budget -> True: Continue Purchase / False: Show Warning), 4 "Your Operator Toolkit (13 Operators)" (Calculate (7): + - * / // % ** and Compare (6): = != > < >= <=,
+ * "Arithmetic Gives Values · Compare Gives True/False"); 5 and up are the empty room. Static not probed (the screen sets only `mode`).
+ */
+export const OPERATOR_APPLY = {
+  artboard: "OP_A05_Apply",
+  stateMachine: "Apply_SM",
+  mode: { payment: 0, calculator: 1, budget: 2, decision: 3, toolkit: 4 },
+} as const;
+
+/**
+ * The Operators module's comparison-operator scenes: "OP_A04_Compare" of `sequence.riv` (390x306), played by `Compare_SM` and bound to the
+ * `OpCompareScene` view model (read off the file 2026-11-28). Data: `mode` (3 by default), `step`, `highlight`, `valA` (35), `valB` (13) (numbers), `isTrue`
+ * (a boolean, true), `say` (a string, "35 > 13 evaluates to True") and the triggers `correct` / `wrong`. 22 text runs, no names.
+ *
+ * `mode` picks the picture (seen in headless Chrome 2026-11-28): 0 "Comparison Operators ( > )" (a seesaw with 35 and 13 books, "35 > 13", True / False pills,
+ * True lit), 1 "Read Left to Right: 150 > 140" (two children, 150 cm and 140 cm, a > key, "150 > 140 -> True"), 2 "Six Comparison Operators" (the keys = != > < >= <=,
+ * "Result is always: True or False"), 3 "Number Line (0 to 10): 8 > 5" (a pin on 8, the green stretch 5 to 10, "Farther right is greater"); 4 and up are the empty
+ * room. Static: `valA` / `valB` (8 / 5, 3 / 7), `isTrue` false, `step` (0-2) and `highlight` (1-2) changed nothing but the idle frame (probed on all four modes;
+ * the triggers were not fired). The numbers in it are text runs (18-20 the seesaw, 10-13 the children, 0-8 the number line), not data.
+ */
+export const OPERATOR_COMPARE = {
+  artboard: "OP_A04_Compare",
+  stateMachine: "Compare_SM",
+  mode: { scale: 0, reading: 1, six: 2, numberLine: 3 },
+} as const;
+
+/**
+ * The Operators module's comparison scenes: "OP_CompareLab" of `sequence.riv` (390x306), played by `CompareLab_SM` and bound to the
+ * `OpCompareLabScene` view model (read off the file 2026-11-28). Data: `mode`, `step`, `highlight` (numbers), `say` (a string, "True or
+ * False: real-world comparisons" by default) and the triggers `correct` / `wrong`. 40 text runs, no names.
+ *
+ * `mode` picks the picture (seen in headless Chrome 2026-11-28): 0 "True or False? Everyday Statements" (four cards: "Teacher 35 > Kid 13" True,
+ * "Bicycle > Walker" True, "Bag > Pencil" True, "5m < 2m Rope" False, under "Every Comparison Evaluates to True or False"), 1 "Words to Symbols:
+ * Read Before Evaluating" ("Twenty is greater than ten", 20 > 10 True, "Read first: "15 < 8" matches words, evaluates False"), 2 "Maximum
+ * Limit: height <= 150 cm" (a height gauge and three children, 145 True, 150 True, 155 False), 3 "Comparison Returns True or False" (Read /
+ * Understand / Evaluate over "120 >= 100" True and "80 >= 100" False, "Output Is Always Boolean (Never a Number)"); 4 and up are the empty room.
+ */
+export const OPERATOR_COMPARE_LAB = {
+  artboard: "OP_CompareLab",
+  stateMachine: "CompareLab_SM",
+  mode: { everyday: 0, words: 1, limit: 2, boolean: 3 },
+} as const;
+
+/**
  * The Operators module's scenes, as `operatorsHost` draws them: artboards of `sequence.riv` (390x306 each). `shop` is
  * the Variable module's own "VAR_Shop" (see `VARIABLE_SCENES`), used on screen 3 with other words; see `OPERATOR_SHOP`.
  */
@@ -398,6 +483,11 @@ export const OPERATOR_SCENES = {
   intro: { artboard: OPERATOR_INTRO.artboard, stateMachine: OPERATOR_INTRO.stateMachine },
   arithmetic: { artboard: OPERATOR_ARITH.artboard, stateMachine: OPERATOR_ARITH.stateMachine },
   combining: { artboard: OPERATOR_COMBINING.artboard, stateMachine: OPERATOR_COMBINING.stateMachine },
+  cases: { artboard: OPERATOR_CASES.artboard, stateMachine: OPERATOR_CASES.stateMachine },
+  compareLab: { artboard: OPERATOR_COMPARE_LAB.artboard, stateMachine: OPERATOR_COMPARE_LAB.stateMachine },
+  compare: { artboard: OPERATOR_COMPARE.artboard, stateMachine: OPERATOR_COMPARE.stateMachine },
+  apply: { artboard: OPERATOR_APPLY.artboard, stateMachine: OPERATOR_APPLY.stateMachine },
+  busTrip: { artboard: OPERATOR_BUS_TRIP.artboard, stateMachine: OPERATOR_BUS_TRIP.stateMachine },
   shop: { artboard: VARIABLE_SCENES.shop.artboard, stateMachine: VARIABLE_SCENES.shop.stateMachine },
 } as const;
 

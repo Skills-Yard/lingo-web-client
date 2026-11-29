@@ -49,7 +49,7 @@ export function LevelRoute() {
           module === CONDITIONS_LEVEL
             ? conditionsHref(1)
             : module === OPERATORS_LEVEL
-              ? operatorsHref(1)
+              ? operatorsHref(0)
               : module === DATATYPES_LEVEL
                 ? datatypesHref(0)
                 : module === VARIABLE_LEVEL
