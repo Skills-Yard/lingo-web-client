@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button3D } from "@/components/ui/Button3D";
+import { ALL_MENTORS_TEXTURE_SIZE, useCachedCharacters } from "./characterCache";
 import { MENTORS, setCharacter, useCharacterLook, type CharacterId } from "./characterLook";
 import { MentorStage } from "./MentorStage";
 
@@ -11,8 +12,9 @@ import { MentorStage } from "./MentorStage";
  * `/choose-character` — "Select your Mentor". The battery's hold menu ("Change character", see
  * `BatteryMenu`) opens it. One mentor at a time, the arrows go to the next and the one before
  * (wrapping at either end), and "Choose …" makes it the character on the screens and returns to where
- * the learner came from (`onClose`). The character is the real 3D model, idling (`MentorStage`),
- * loaded when its mentor first comes up (a spinner until then).
+ * the learner came from (`onClose`). The character is the real 3D model, idling (`MentorStage`).
+ * Every mentor's model is loaded together when the page opens, behind one spinner with the progress
+ * of the lot, so the arrows never wait after it.
  *
  * It is a page of its own, so no shared character is on screen to wait for: the pick is stored
  * and the screen the learner returns to loads it (`sharedCharacter.ts`).
@@ -51,6 +53,8 @@ const THEMES: Record<CharacterId, Theme> = {
 
 const SLIDE = { duration: 0.18, ease: "easeOut" } as const;
 
+const MENTOR_IDS: readonly CharacterId[] = MENTORS.map(({ id }) => id);
+
 type ChooseCharacterScreenProps = {
   /** Leave the page: after "Choose …" (the pick is already stored) and on Back / Escape (nothing changed). */
   onClose: () => void;
@@ -65,6 +69,10 @@ export function ChooseCharacterScreen({ onClose }: ChooseCharacterScreenProps) {
   const index = Math.max(0, MENTORS.findIndex(({ id }) => id === (picked ?? character)));
   const mentor = MENTORS[index];
   const theme = THEMES[mentor.id];
+  const progress = useCachedCharacters(MENTOR_IDS, ALL_MENTORS_TEXTURE_SIZE);
+  // Stays true once they have all come in: a failed one that is tried again loads by itself.
+  const [allLoaded, setAllLoaded] = useState(false);
+  if (!allLoaded && progress === 1) setAllLoaded(true);
 
   const go = (step: number) => {
     setDirection(step);
@@ -121,7 +129,7 @@ export function ChooseCharacterScreen({ onClose }: ChooseCharacterScreenProps) {
         <div className="relative mt-3 min-h-0 flex-1">
           {/* The model is framed to the thighs: the canvas's straight bottom edge fades out instead of cutting it. */}
           <div className="absolute inset-0 [mask-image:linear-gradient(to_bottom,#000_82%,transparent)]">
-            <MentorStage id={mentor.id} name={mentor.name} accent={theme.accent} />
+            <MentorStage id={mentor.id} name={mentor.name} accent={theme.accent} loadingAll={allLoaded ? null : progress} />
           </div>
           <ArrowButton side="left" accent={theme.accent} onPress={() => go(-1)} />
           <ArrowButton side="right" accent={theme.accent} onPress={() => go(1)} />

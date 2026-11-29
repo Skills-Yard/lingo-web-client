@@ -206,12 +206,13 @@ Built from the "5. Operators" spec: one step for each of its 40 screens (the ste
 
 ## Conditions module
 
-Built from the "6. Conditions" spec: one step for each of its 38 screens (the step number is the PDF's screen number; a screen with several parts has several stages on the one step). The design is the Sequence and Command modules': Hex's short line, option rows or tiles with a picture, and the Hex result panel. The wording is shortened from the PDF, and no `if`/`else` is taught. `step` numbers are `STEP` in `components/conditions/conditions.ts`.
+Built from the "6. Conditions" spec: one step for each of its 38 screens (the step number is the PDF's screen number; a screen with several parts has several stages on the one step). The design is the Sequence and Command modules': a short line, option rows or tiles with a picture, and the Hex result panel. The line is said by the chosen 3D character (its face in a small box beside the bubble, as in the Operators module), and a title screen with the character comes first (`step=0`). The wording is shortened from the PDF, and no `if`/`else` is taught. `step` numbers are `STEP` in `components/conditions/conditions.ts`.
 
 | Route | Screen |
 |---|---|
-| `/module/conditions?step=1` | "How Does a Computer Know It's Correct?" (marks vs the pass mark, then four test values) |
-| `/module/conditions?step=2` | "A Condition Is Something We Check" |
+| `/module/conditions?step=0` (also `/module/conditions`) | "Let's Learn Conditions" (the title screen, with the 3D character) |
+| `/module/conditions?step=1` | "How does computer know" (marks vs the pass mark: Yes / No cards and icon rows from `public/images/conditions/`, then four test values) |
+| `/module/conditions?step=2` | "Conditions we check first" (four money cards to tap, then what a condition is) |
 | `/module/conditions?step=3` | "Can a Statement Be True and False?" (reveal, then predict) |
 | `/module/conditions?step=4` | "Information Is Not a Condition" |
 | `/module/conditions?step=5` | "A Condition Is Constructed" (the seven-step path, then put the steps in order) |

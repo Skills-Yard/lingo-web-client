@@ -157,6 +157,8 @@ type LoadOptions = {
   id: CharacterId;
   signal: AbortSignal;
   onProgress: (progress: LoadProgress) => void;
+  /** Textures are decoded no larger than this (square), whatever the model's own `textureSize`: for a screen that holds several characters. */
+  maxTextureSize?: number;
 };
 
 /**
@@ -433,8 +435,9 @@ const stand = (model: Group, pose: AnimationClip | undefined) => {
   return scene;
 };
 
-export const loadCharacter = async ({ id, signal, onProgress }: LoadOptions): Promise<Character> => {
-  const { src, bytes, animations: specs, lights = DEFAULT_LIGHTS, textureSize, rigRoot } = MODELS[id];
+export const loadCharacter = async ({ id, signal, onProgress, maxTextureSize }: LoadOptions): Promise<Character> => {
+  const { src, bytes, animations: specs, lights = DEFAULT_LIGHTS, textureSize: ownSize, rigRoot } = MODELS[id];
+  const textureSize = maxTextureSize === undefined ? ownSize : Math.min(ownSize ?? maxTextureSize, maxTextureSize);
   // The small animation files first: one that's missing fails now, not after the big model.
   const files = new Map<string, ArrayBuffer>();
   for (const spec of specs) {

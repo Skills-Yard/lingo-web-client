@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
 import { ExprBig } from "@/components/operators/visuals";
 import { ExpressionStage } from "@/components/operators/interactions";
-import { PredictTestStage, type PredictRow } from "./interactions";
+import { PredictTestStage, type PredictRow, type TestLook } from "./interactions";
 import type { InteractionStage } from "./screen";
 
-export { at, neutral, options, quiz, trueFalse, yesNo } from "@/components/operators/helpers";
+export { at, cards, neutral, options, quiz, trueFalse, yesNo } from "@/components/operators/helpers";
 
 /** A condition written big, as the top of a test (its words and symbols are separated by spaces). */
 export const Condition = ({ text, size = 30 }: { text: string; size?: number }) => <ExprBig tokens={text.split(" ")} size={size} />;
@@ -37,11 +37,12 @@ export const predict = (config: {
   header?: ReactNode;
   choices?: readonly string[];
   prompt?: string;
+  look?: TestLook;
   panel?: { title: string; text: string };
 }): InteractionStage => ({
   kind: "interaction",
   line: config.line,
-  render: (api) => <PredictTestStage api={api} header={config.header} rows={config.rows} choices={config.choices} hint={config.hint} prompt={config.prompt} />,
+  render: (api) => <PredictTestStage api={api} header={config.header} rows={config.rows} choices={config.choices} hint={config.hint} prompt={config.prompt} look={config.look} />,
   finishPanel: config.panel,
 });
 

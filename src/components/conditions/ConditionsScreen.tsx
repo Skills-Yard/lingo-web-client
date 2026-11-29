@@ -19,12 +19,15 @@ import { HEX_ONBOARDING_TRIGGER } from "@/lib/rive/runtime";
 import { conditionsHref } from "@/lib/routes";
 import { CONDITIONS_STEPS, STEP, conditionsNext, conditionsPrevious } from "./conditions";
 import { noteAnswer, noteStruggle } from "./conditionsScore";
-import { parseTitle, type InteractionStage, type QuizStage, type ScreenDef } from "./screen";
+import { OWN_ART, parseTitle, type InteractionStage, type QuizStage, type ScreenDef } from "./screen";
 
 /** A row of the list of answers (a compact one, for words only), and the gap between rows (see `AnswerCards`). */
 const ROW_H = 76;
 const ROW_H_COMPACT = 56;
 const ROW_GAP = 6;
+/** A row with one of the module's own icons: a box the largest of them fits at its own size, and the design's space to the words. */
+const OWN_ART_ROW = { height: ROW_H, padX: 14, radius: 18, iconSize: 52 } as const;
+const OWN_ART_ROW_GAP = 14;
 /** The tiles: a card's height by how many there are, and the gap between rows. */
 const TILE_H = { 2: 184, 3: 110, 4: 104 } as const;
 const TILE_GAP = 14;
@@ -200,6 +203,7 @@ export function ConditionsScreen({ screen }: { screen: ScreenDef }) {
 
   // What stands under the line: the picture, the question and the answers (question stage), or the interaction.
   const tiles = !!quiz && quiz.layout === "grid";
+  const ownArt = !!quiz && quiz.options.every((option) => option.icon.startsWith(OWN_ART));
   const answersBottom = quiz ? aboveButtons(GAP_ABOVE_BUTTONS, hasHint) : "0px";
   const questionLines = quiz?.question ? Math.ceil(quiz.question.length / QUESTION_CHARS) : 0;
   const questionHeight = questionLines ? questionLines * 22 + 14 : 0;
@@ -311,7 +315,7 @@ export function ConditionsScreen({ screen }: { screen: ScreenDef }) {
           {tiles ? (
             <TileCards
               key={`tiles-${stageIndex}`}
-              layout={tileCount(quiz) === 2 ? "pair" : tileCount(quiz) === 3 ? "tiles" : "grid"}
+              layout={tileCount(quiz) === 2 ? (ownArt ? "natural" : "pair") : tileCount(quiz) === 3 ? "tiles" : "grid"}
               choices={quiz.options}
               correctId={checked && !correct ? "" : quiz.correctId}
               selectedId={selectedId}
@@ -332,7 +336,10 @@ export function ConditionsScreen({ screen }: { screen: ScreenDef }) {
               pointedId={answerHint.pointedId}
               withHint={hasHint}
               rise={LIST_RISE}
-              compact={quiz.compact}
+              // `compact` also leaves out the empty spot at a row's end, so the design's longer answers stay on one line; `tight` sets the height.
+              compact={ownArt || quiz.compact}
+              tight={ownArt ? OWN_ART_ROW : undefined}
+              iconGap={ownArt ? OWN_ART_ROW_GAP : undefined}
               onPick={pick}
             />
           )}

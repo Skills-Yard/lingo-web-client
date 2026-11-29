@@ -617,6 +617,37 @@ the screens where it needs from `operator-module/` (or datatype-module / others)
   The picture already shows the answers of 37.1, 37.2 and 37.5 (3 full, 2 left, "8000 <= 7000 -> False"). Checked in headless Chrome 390×844: 37.1 (open, right), 37.4 (open / wrong / right), 37.5 (open / wrong / right); 360×640: 37.1.
   `tsc` and eslint pass, no console errors. Not checked: dark mode, the hint's hand, 1366×650, 37.2, 37.3, Try again.
 
+### The Conditions module with the 3D character (`/module/conditions`, in place), 2026-11-29
+
+The user asked "use charcter in this module like pervious". Same recipe as Data Types / Operators, no new character pieces:
+
+- `src/app/module/conditions/layout.tsx` = `VariableCharacterGate` + `CharacterFace` (every `HexBubble` of `ConditionsScreen` shows the face box with its bubble beside it; the result
+  panel's Hex and "Lesson complete" are as they were). `ConditionsScreen`'s layout and answer cards are unchanged.
+- **Step 0 = "Let's Learn Conditions"** (`ConditionsIntroScreen` = `CharacterIntro` alone); `STEP.intro = 0`, `CONDITIONS_STEPS` stays 38; `/module/conditions` with no `?step` and the level
+  path (`HomeRoutes`, `conditionsHref(0)`) open it; `conditionsPrevious`: 0 → `/level`, 1 → 0, rest as the adaptive flow.
+- Checked in headless Chrome 390×844, dark: 0, Continue → 1, face + bubble on 1, 2, 3, 7, 18, 34; Start on level 6 of `/level` → `?step=0`; no console errors; `tsc` and eslint pass.
+  The dev server that was running kept serving the old `page.tsx` (default step 1) after the edit, so the bare URL needs a restart to be seen. Not checked: light mode, Try again with the face,
+  360×640, Boy/Anime, a real phone, `next build`.
+- Seen, not changed: in dark mode `TileCards` without a `tint` (the Conditions `layout: "grid"` questions) are white cards with white words (unreadable). Screen 1's have tints since its
+  own icons went in (same day, see `docs/conditions-art.md`), so it is right there; the others are not.
+
+### `/choose-character` loads every mentor at once, 2026-11-29
+
+The user asked for all characters to load in one go on the character screen. Taken to mean `/choose-character` (the one screen that shows them all; `/character` shows only the pick and
+is unchanged apart from the cache).
+
+- `useCachedCharacters` (`characterCache.ts`) asks for all four when the page opens; `MentorStage` shows one "Loading your mentors… N%" until every one is ready or has failed
+  (`loadingAll`), then the arrows wait for nothing. A failed one shows its own "Try again".
+- Inside that one loader the cache loads **one at a time** (`inTurn`), and a load not done is **stopped as soon as the page is left** (a loaded one is still kept `KEEP_MS`).
+- The page's textures are capped at **1024** (`ALL_MENTORS_TEXTURE_SIZE`, `loadCharacter`'s `maxTextureSize`; the module screens' shared character is not capped).
+- **Memory is the problem.** Files: `Male.glb` 145 MB, `Male_anime.glb` 54, `girl.glb` 51, `Anime_girl.glb` 36 (about 290 MB downloaded). Decoded textures at their own caps about 1.3 GB
+  (anime girl 11 x 4096, about 700 MB), about 340 MB at 1024; each 4096 image is still decoded whole before it is made smaller. On the dev machine (7.5 GB, 1-2 GB free) headless
+  Chrome with software GL ran free memory to nothing with the real files, with and without the cap. **Not shown to work with the real files, and likely too much for a phone.** The fix
+  worth doing is in the assets (textures 1024 in the files, mesh compression).
+- Checked in headless Chrome with copies of the models whose textures are tiny: one loader, files asked for one after another, four arrow taps with no spinner and no new request, no
+  console errors. `tsc` and eslint pass. Not checked: "Try again" (that run ran out of memory), how the capped textures look, a real phone, `next build`.
+- Seen, not changed: the name pill reads "Rio ? Normal Male" (`ChooseCharacterScreen`, a "?" where a dash or dot was meant).
+
 ## Assets (`public/`)
 
 Used: `animations/Character_Final.glb` (3.9 MB, Blender export; 9 textured materials; 17 morph targets named

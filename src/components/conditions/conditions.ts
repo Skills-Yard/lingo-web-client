@@ -8,11 +8,15 @@ export const CONDITIONS_STEPS = 38;
 /** Its place on the level path. */
 export const CONDITIONS_LEVEL = 6;
 
-/** Whether `step` (the URL's) is one of the module's screens. */
-export const isConditionsStep = (step: string) => step === "complete" || (/^\d+$/.test(step) && Number(step) >= 1 && Number(step) <= CONDITIONS_STEPS);
+/** Whether `step` (the URL's) is one of the module's screens (0 is its title screen). */
+export const isConditionsStep = (step: string) => step === "complete" || (/^\d+$/.test(step) && Number(step) >= STEP.intro && Number(step) <= CONDITIONS_STEPS);
 
-/** Where each screen sits in the module (`/module/conditions?step=`): the PDF's screen numbers. */
+/**
+ * Where each screen sits in the module (`/module/conditions?step=`): the PDF's screen numbers. The title screen "Let's Learn Conditions" is 0,
+ * before them, so every other screen keeps its number.
+ */
 export const STEP = {
+  intro: 0,
   why: 1,
   whatIs: 2,
   trueFalse: 3,
@@ -123,8 +127,8 @@ const flow = createAdaptiveFlow({
 /** Where the main button goes after screen `step`: the next one, a repeat skipped for a strong learner, or back (once) to the screen that taught the idea for one who struggled. */
 export const conditionsNext = flow.next;
 
-/** Where the Back arrow goes from screen `step`. */
-export const conditionsPrevious = flow.previous;
+/** Where the Back arrow goes from screen `step`: the first screen goes back to the title screen, which goes to the path. */
+export const conditionsPrevious = (step: number) => (step <= STEP.intro ? "/level" : step === STEP.why ? conditionsHref(STEP.intro) : flow.previous(step));
 
 /** Forgets the pending detour (the module starts over). */
 export const resetConditionsFlow = flow.reset;

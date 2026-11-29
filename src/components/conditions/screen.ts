@@ -9,5 +9,11 @@ import type { ScreenDef as OperatorsScreenDef } from "@/components/operators/scr
 export { parseTitle } from "@/components/operators/screen";
 export type { InteractionApi, InteractionStage, Option, QuizStage, Stage, VisualContext } from "@/components/operators/screen";
 
+/**
+ * The module's own icons. They are exported at the size the design draws them, so a question whose answers all use them draws each at its
+ * own size (see `ConditionsScreen`). `/images` is cached for a day (next.config.ts): give a replaced file a new name or a `?v=`.
+ */
+export const OWN_ART = "/images/conditions";
+
 /** A screen. With `finish: "gem"`, going on from its last stage opens the gem popup (then the module goes on to the next screen). */
 export type ScreenDef = OperatorsScreenDef & { finish?: "gem" };

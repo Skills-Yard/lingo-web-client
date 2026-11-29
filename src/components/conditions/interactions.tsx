@@ -31,6 +31,35 @@ export type PredictRow = {
 };
 
 /**
+ * How the rows of a test look: `compact` is the module's own (small cream cards), `large` a design's (screen 1): wider and taller white rows
+ * with both lines the same size, and larger True / False keys.
+ */
+const TEST_LOOKS = {
+  compact: {
+    stage: "w-[340px]",
+    list: "gap-1.5",
+    row: `min-h-[48px] gap-2 px-3 py-1.5 ${CARD}`,
+    idle: CREAM,
+    label: "text-[15px] leading-5",
+    sub: "text-[12px] leading-4 font-medium text-[#6B7480] dark:text-white/60",
+    keys: "gap-1.5",
+    key: "h-[34px] min-w-[52px] rounded-[8px] border-2 border-[#B8E0E0] text-[14px] [--edge:#9CCFCF]",
+  },
+  large: {
+    stage: "w-[356px]",
+    list: "gap-[7px]",
+    row: "min-h-[74px] gap-2 rounded-[18px] border-2 py-2 pr-2 pl-4 shadow-[0_2px_10px_rgba(31,42,68,0.09)]",
+    idle: "border-transparent bg-white dark:bg-[#15181E]",
+    label: "text-[16px] leading-[22px]",
+    sub: "text-[16px] leading-[22px] text-[#333333] dark:text-white/80",
+    keys: "gap-3",
+    key: "h-[38px] w-[58px] rounded-[10px] border-[1.5px] border-[#A8DEDA] text-[15px] [--edge:#B7E4E0]",
+  },
+} as const;
+
+export type TestLook = keyof typeof TEST_LOOKS;
+
+/**
  * Predict before the result shows: each row is a case with the answers to pick
  * from (True or False by default). A right pick turns the row green and shows
  * the answer; a wrong one shakes red with a hint (and counts as a slip). Done
@@ -43,6 +72,7 @@ export function PredictTestStage({
   choices = ["True", "False"],
   hint,
   prompt = "Predict each result.",
+  look = "compact",
 }: {
   api: InteractionApi;
   /** What stands above the rows (the condition, a picture). */
@@ -51,7 +81,9 @@ export function PredictTestStage({
   choices?: readonly string[];
   hint: string;
   prompt?: string;
+  look?: TestLook;
 }) {
+  const styles = TEST_LOOKS[look];
   const { slip, done, finished } = api;
   const [got, setGot] = useState<readonly number[]>([]);
   const [wrong, setWrong] = useState<number | null>(null);
@@ -75,9 +107,9 @@ export function PredictTestStage({
   };
 
   return (
-    <div className="pointer-events-auto flex w-[340px] flex-col items-center gap-2.5">
+    <div className={`pointer-events-auto flex flex-col items-center gap-2.5 ${styles.stage}`}>
       {header}
-      <div className="flex w-full flex-col gap-1.5">
+      <div className={`flex w-full flex-col ${styles.list}`}>
         {rows.map((row, index) => {
           const right = got.includes(index);
           return (
@@ -85,24 +117,24 @@ export function PredictTestStage({
               key={index}
               animate={{ x: wrong === index ? SHAKE : 0 }}
               transition={{ duration: 0.4 }}
-              className={`flex min-h-[48px] items-center gap-2 px-3 py-1.5 ${CARD} ${right ? LOOKS.correct.card : wrong === index ? LOOKS.wrong.card : CREAM}`}
+              className={`flex items-center ${styles.row} ${right ? LOOKS.correct.card : wrong === index ? LOOKS.wrong.card : styles.idle}`}
             >
               <div className="flex min-w-0 flex-1 flex-col">
-                <span className="text-[15px] leading-5 font-bold text-[#444444] dark:text-white">{row.label}</span>
-                {row.sub && <span className="text-[12px] leading-4 font-medium text-[#6B7480] dark:text-white/60">{row.sub}</span>}
+                <span className={`font-bold text-[#444444] dark:text-white ${styles.label}`}>{row.label}</span>
+                {row.sub && <span className={styles.sub}>{row.sub}</span>}
               </div>
               {right ? (
                 <motion.span initial={{ scale: 0.5, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className={`rounded-full px-3 py-0.5 text-[14px] leading-6 font-bold ${chipTone(row.answer)}`}>
                   {row.answer}
                 </motion.span>
               ) : (
-                <div className="flex gap-1.5">
+                <div className={`flex ${styles.keys}`}>
                   {choices.map((choice) => (
                     <button
                       key={choice}
                       type="button"
                       onClick={() => pick(index, choice)}
-                      className={`h-[34px] min-w-[52px] cursor-pointer rounded-[8px] border-2 border-[#B8E0E0] bg-white px-2 text-[14px] leading-none font-bold text-[#04908F] [--edge:#9CCFCF] dark:border-[#2F5D59] dark:bg-[#15181E] dark:text-[#7FD8CC] ${RAISED_SMALL}`}
+                      className={`cursor-pointer bg-white px-2 leading-none font-bold text-[#04908F] dark:border-[#2F5D59] dark:bg-[#15181E] dark:text-[#7FD8CC] ${styles.key} ${RAISED_SMALL}`}
                     >
                       {choice}
                     </button>

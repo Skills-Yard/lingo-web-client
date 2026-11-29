@@ -47,7 +47,7 @@ export function LevelRoute() {
         resetConditionsFlow();
         const open =
           module === CONDITIONS_LEVEL
-            ? conditionsHref(1)
+            ? conditionsHref(0)
             : module === OPERATORS_LEVEL
               ? operatorsHref(0)
               : module === DATATYPES_LEVEL
