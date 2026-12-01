@@ -639,9 +639,7 @@ export function ChooseTypeStage({
           </div>
         </WindowCard>
       )}
-      {/* The hint stands over the types, so they are the lowest thing: on the main button, as every screen's options are. */}
-      <p className="min-h-5 text-center text-[13px] leading-5 font-medium text-[#D42421]">{wrong ? hint : ""}</p>
-      {/* Every box is the same size: the bounce box fills its cell (`flex-1`), or each box would only be as wide as its words. */}
+      {/* The types two by two (there is no value above them), each as the sorting screens' buttons are: its picture over its word. Every box is the same size: the bounce box fills its cell (`flex-1`), or each box would only be as wide as its words. */}
       <div className="grid w-full grid-cols-2 gap-3.5">
         {TYPES.map((type, index) => (
           <RightBounce key={type.id} play={chosen === type.id} radius={8} className="flex min-w-0 flex-1">
@@ -651,16 +649,18 @@ export function ChooseTypeStage({
               animate={{ x: wrong === type.id ? SHAKE : 0 }}
               transition={{ duration: 0.35 }}
               whileTap={{ scale: 0.97 }}
-              className={`${CARD_BODY_FLAT} ${RAISED} h-[64px] min-w-0 flex-1 cursor-pointer gap-2 px-2 ${
+              className={`${CARD_BODY_FLAT} ${RAISED} h-[68px] min-w-0 flex-1 cursor-pointer flex-col gap-1.5 px-1 ${
                 chosen === type.id ? `${LOOKS.correct.card} ${LOOKS.correct.edge}` : wrong === type.id ? `${LOOKS.wrong.card} ${LOOKS.wrong.edge}` : `${tintAt(index)} ${EDGE_IDLE} ${EDGE.khaki}`
               }`}
             >
               <Pic src={type.icon} className="h-8 w-8" />
-              <span className={CARD_TEXT}>{type.label}</span>
+              <span className="text-[13px] leading-[110%] font-semibold text-[#444444] dark:text-white">{type.label}</span>
             </motion.button>
           </RightBounce>
         ))}
       </div>
+      {/* The hint stands under the types, so they hang right under the scene, as every screen's options do. */}
+      <p className="min-h-5 text-center text-[13px] leading-5 font-medium text-[#D42421]">{wrong ? hint : ""}</p>
     </div>
   );
 }

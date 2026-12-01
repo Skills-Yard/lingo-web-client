@@ -1,12 +1,14 @@
 "use client";
 
-import { at, neutral, quiz, trueFalse } from "./helpers";
+import { at, cardQuiz, cardsOf, neutral, operatorCards, options, quiz, trueFalseCards } from "./helpers";
 import { ExpressionStage, OrderStage, SymbolStage, sumOfProducts } from "./interactions";
+import { OPERATOR_APPLY, OPERATOR_ARITH, OPERATOR_BUS_TRIP } from "@/lib/rive/runtime";
+import { OperatorScene } from "./OperatorScene";
 import { STEP } from "./operators";
-import { P } from "./pictures";
+import { ICON, P, type OPERATOR_ICON } from "./pictures";
 import type { QuizStage, ScreenDef } from "./screen";
 import { ShopCounter } from "./ShopCounter";
-import { BillCard, CompareDemo, ExprBig, GateCard, TripFacts, ValueCards } from "./visuals";
+import { BillCard, CompareDemo, ExprBig, GateCard, ValueCards } from "./visuals";
 
 /** Reads a question about an expression: Step 1 says it, Step 2 decides if it is True. */
 const readThenEvaluate = (
@@ -26,10 +28,10 @@ const readThenEvaluate = (
     right: understood,
     wrong: "Read it from left to right: the left number, the symbol, then the right number.",
   }),
-  quiz({
+  cardQuiz({
     line: "Step 2: is the statement True or False?",
     visual: () => <ExprBig tokens={expression} size={44} />,
-    options: trueFalse(),
+    options: trueFalseCards(),
     correctId: at(truth ? 0 : 1),
     rightTitle: truth ? "True!" : "False!",
     right: evaluated,
@@ -37,25 +39,44 @@ const readThenEvaluate = (
   }),
 ];
 
-/** One operator as an answer: its symbol and what it does. */
+/** One operator as an answer: its symbol (the icon on its card) and what it does (its words). */
+type OperatorAnswer = readonly [symbol: keyof typeof OPERATOR_ICON, text: string];
 const OP = {
-  add: "+ Add",
-  sub: "- Subtract",
-  mul: "* Multiply",
-  div: "/ Divide",
-  floor: "// Whole groups",
-  mod: "% Remainder",
-  ge: ">= At least",
-  eq: "== Equal to",
-  lt: "< Below",
-  gt: "> Greater than",
-  le: "<= At most",
-  ne: "!= Not equal",
-} as const;
+  add: ["+", "Add"],
+  sub: ["-", "Subtract"],
+  mul: ["*", "Multiply"],
+  div: ["/", "Divide"],
+  floor: ["//", "Floor"],
+  mod: ["%", "Remainder"],
+  ge: [">=", "At least"],
+  eq: ["==", "Equal to"],
+  lt: ["<", "Below"],
+  gt: [">", "Above"],
+  le: ["<=", "At most"],
+  ne: ["!=", "Not equal"],
+} as const satisfies Record<string, OperatorAnswer>;
 
-/** A "which operator?" question: the situation, four operators and the right one's place. */
-const whichOperator = (line: string, choices: readonly string[], correct: number, right: string, wrong: string): QuizStage =>
-  quiz({ line, options: neutral(choices), correctId: at(correct), rightTitle: "Exactly!", right, wrong });
+/** One picture of the bus trip artboard (see `OPERATOR_BUS_TRIP`): screen 37 has its mode 1 (the bus grouping) on every stage. */
+const busTripScene = (mode: number) => <OperatorScene scene="busTrip" values={{ mode }} />;
+
+/** One picture of the apply artboard (see `OPERATOR_APPLY`): screen 34 has its mode 4 (the operator toolkit) on both stages. */
+const applyScene = (mode: number) => <OperatorScene scene="apply" values={{ mode }} />;
+
+/** The chocolate quizzes' picture: the arithmetic artboard in its remainders mode (the same on screens 12, 13 and 18.3-18.4). */
+const chocolates = () => <OperatorScene scene="arithmetic" values={{ mode: OPERATOR_ARITH.mode.remainders }} />;
+
+/**
+ * A "which operator?" question: the situation, four operators (picture cards two by two) and the right one's place. `visual` is its
+ * picture, if it has one (the chocolate questions).
+ */
+const whichOperator = (
+  line: string,
+  choices: readonly OperatorAnswer[],
+  correct: number,
+  right: string,
+  wrong: string,
+  visual?: QuizStage["visual"],
+): QuizStage => cardQuiz({ line, visual, options: operatorCards(choices), correctId: at(correct), rightTitle: "Exactly!", right, wrong });
 
 /** Screens 29-39 (comparison and Boolean, practice, debugging, transfer, reflection). */
 export const SCREENS_C: Readonly<Record<number, ScreenDef>> = {
@@ -129,8 +150,8 @@ export const SCREENS_C: Readonly<Record<number, ScreenDef>> = {
       whichOperator("Find the balance left after spending money.", [OP.mul, OP.sub, OP.add, OP.div], 1, "Subtracting finds what remains.", "Spending takes money away."),
       whichOperator("Find the total chairs in 4 equal rows of 5.", [OP.add, OP.div, OP.mul, OP.sub], 2, "Equal rows repeat: multiply.", "Equal groups call for a shortcut."),
       whichOperator("Share 10 litres of juice among 4 friends. Find the exact amount each.", [OP.floor, OP.div, OP.mod, OP.mul], 1, "Ordinary division gives the exact share, 2.5.", "You want the exact amount, decimals included."),
-      whichOperator("Share 17 chocolates among 5 students. Find the whole chocolates each.", [OP.div, OP.mod, OP.floor, OP.sub], 2, "Floor division gives complete groups: 3 each.", "Which operator counts complete groups?"),
-      whichOperator("Find how many chocolates remain after forming complete groups.", [OP.floor, OP.mod, OP.div, OP.add], 1, "Modulus gives the remainder.", "Which operator gives what is left over?"),
+      whichOperator("Share 17 chocolates among 5 students. Find the whole chocolates each.", [OP.div, OP.mod, OP.floor, OP.sub], 2, "Floor division gives complete groups: 3 each.", "Which operator counts complete groups?", chocolates),
+      whichOperator("Find how many chocolates remain after forming complete groups.", [OP.floor, OP.mod, OP.div, OP.add], 1, "Modulus gives the remainder.", "Which operator gives what is left over?", chocolates),
       whichOperator("Check whether a score reaches 100.", [OP.lt, OP.ge, OP.eq, OP.add], 1, ">= includes 100 itself: “at least 100”.", "Reaching 100 means 100 or more."),
       whichOperator("Check whether two values are equal.", [OP.gt, OP.eq, OP.lt, OP.ne], 1, "== checks equality.", "Which one asks “Is it the same?”"),
       whichOperator("Check that a value is below a limit. The limit itself is not allowed.", [OP.le, OP.lt, OP.ge, OP.eq], 1, "< leaves the limit out. <= would allow it.", "Is the limit itself allowed?"),
@@ -163,10 +184,10 @@ export const SCREENS_C: Readonly<Record<number, ScreenDef>> = {
         ),
         finishPanel: { title: "₹20 back!", text: "Notebooks 100 + pens 30 = 130. Then 150 - 130 = 20." },
       },
-      quiz({
+      cardQuiz({
         line: "What if the student pays only ₹120? What is 120 - 130?",
         visual: () => <ExprBig tokens={["120", "-", "130"]} size={36} />,
-        options: neutral(["10", "-10", "0"]),
+        options: cardsOf(ICON.calculate, "green", ["10", "-10", "0"]),
         correctId: at(1),
         rightTitle: "Exactly!",
         right: "120 - 130 = -10. The student is ₹10 short: a shortfall, not money back.",
@@ -232,11 +253,7 @@ export const SCREENS_C: Readonly<Record<number, ScreenDef>> = {
             api={api}
             big={false}
             prompt="Tap each bill."
-            header={(current) => {
-              if (!current) return <ExprBig tokens={["total_bill", "<=", "500"]} size={28} />;
-              const [left, symbol, right] = (current.example ?? "").split(" ");
-              return <CompareDemo left={left} symbol={symbol} right={right} result={current.result ?? true} />;
-            }}
+            header={() => applyScene(OPERATOR_APPLY.mode.toolkit)}
             groups={[
               {
                 columns: 3,
@@ -253,7 +270,14 @@ export const SCREENS_C: Readonly<Record<number, ScreenDef>> = {
       },
       quiz({
         line: "Which kind of operator checks the bill against the budget?",
-        options: neutral(["Comparison operators.", "Arithmetic operators.", "None of them."]),
+        visual: () => applyScene(OPERATOR_APPLY.mode.toolkit),
+        // Rows, each with the icon of what it names.
+        layout: "rows",
+        options: options([
+          ["Comparison operators.", ICON.compare],
+          ["Arithmetic operators.", ICON.calculate],
+          ["None of them.", ICON.no],
+        ]),
         correctId: at(0),
         rightTitle: "Exactly!",
         right: "The True or False result can later help a program allow or reject a purchase.",
@@ -310,7 +334,7 @@ export const SCREENS_C: Readonly<Record<number, ScreenDef>> = {
     step: STEP.boundaryBug,
     title: "The Boundary *Bug*",
     stages: [
-      quiz({
+      cardQuiz({
         line: "“At least 100” unlocks a level. A score of 100 stays locked. Which fix?",
         visual: () => (
           <div className="flex flex-col items-center gap-2">
@@ -318,7 +342,11 @@ export const SCREENS_C: Readonly<Record<number, ScreenDef>> = {
             <GateCard score={100} open={false} />
           </div>
         ),
-        options: neutral(["score < 100", "score >= 100", "score != 100"]),
+        options: operatorCards([
+          ["<", "score < 100"],
+          [">=", "score >= 100"],
+          ["!=", "score != 100"],
+        ]),
         correctId: at(1),
         rightTitle: "Exactly!",
         right: "score > 100 leaves out exactly 100. “At least 100” must include the boundary, so >=.",
@@ -332,46 +360,50 @@ export const SCREENS_C: Readonly<Record<number, ScreenDef>> = {
     step: STEP.trip,
     title: "Plan a *Class Trip*",
     stages: [
-      quiz({
+      cardQuiz({
         line: "How many complete groups of 10 students can we form? 32 // 10 = ?",
-        visual: () => <TripFacts />,
-        options: neutral(["3", "3.2", "4"]),
+        visual: () => busTripScene(OPERATOR_BUS_TRIP.mode.grouping),
+        options: cardsOf(ICON.numbers, "lavender", ["3", "3.2", "4"]),
         correctId: at(0),
         rightTitle: "Exactly!",
         right: "32 // 10 = 3 complete groups.",
         wrong: "// counts complete groups only.",
       }),
-      quiz({
+      cardQuiz({
         line: "How many students remain? 32 % 10 = ?",
-        visual: () => <TripFacts />,
-        options: neutral(["2", "3", "10"]),
+        visual: () => busTripScene(OPERATOR_BUS_TRIP.mode.grouping),
+        options: cardsOf(ICON.numbers, "lavender", ["2", "3", "10"]),
         correctId: at(0),
         rightTitle: "Exactly!",
         right: "32 % 10 = 2 students remain.",
         wrong: "% gives what is left after the complete groups.",
       }),
-      quiz({
+      cardQuiz({
         line: "3 buses are not enough. How many buses are actually needed?",
-        visual: () => <TripFacts />,
-        options: neutral(["3", "4", "5"]),
+        visual: () => busTripScene(OPERATOR_BUS_TRIP.mode.grouping),
+        options: cardsOf(ICON.numbers, "lavender", ["3", "4", "5"]),
         correctId: at(1),
         rightTitle: "Exactly!",
         right: "3 full groups plus 2 students left need a 4th bus.",
         wrong: "What happens to the 2 students who remain?",
       }),
-      quiz({
+      cardQuiz({
         line: "Each bus costs ₹2,000. Which expression finds the cost of 4 buses?",
-        visual: () => <TripFacts />,
-        options: neutral(["4 + 2000", "4 * 2000", "4 // 2000"]),
+        visual: () => busTripScene(OPERATOR_BUS_TRIP.mode.grouping),
+        options: operatorCards([
+          ["+", "4 + 2000"],
+          ["*", "4 * 2000"],
+          ["//", "4 // 2000"],
+        ]),
         correctId: at(1),
         rightTitle: "Exactly!",
         right: "4 * 2000 = 8000.",
         wrong: "Four buses, each with the same cost.",
       }),
-      quiz({
+      cardQuiz({
         line: "The budget is ₹7,000. What does 8000 <= 7000 give?",
-        visual: () => <TripFacts />,
-        options: trueFalse(),
+        visual: () => busTripScene(OPERATOR_BUS_TRIP.mode.grouping),
+        options: trueFalseCards(),
         correctId: at(1),
         rightTitle: "False!",
         right: "The school needs ₹8,000 but has ₹7,000, so the trip can't be arranged within budget.",

@@ -49,14 +49,14 @@ export function LevelRoute() {
           module === CONDITIONS_LEVEL
             ? conditionsHref(1)
             : module === OPERATORS_LEVEL
-              ? operatorsHref(1)
+              ? operatorsHref(0)
               : module === DATATYPES_LEVEL
-                ? datatypesHref(1)
+                ? datatypesHref(0)
                 : module === VARIABLE_LEVEL
                   ? variableHref(0)
                   : module === SEQUENCE_LEVEL
                     ? sequence3dHref(1)
-                    : commandsHref(1);
+                    : commandsHref(0);
         router.push(open);
       }}
     />
