@@ -4,10 +4,10 @@ import { OrderStage, ScenesStage } from "@/components/operators/interactions";
 import { P } from "@/components/operators/pictures";
 import { ValueCards } from "@/components/operators/visuals";
 import { STEP } from "./conditions";
-import { at, build, Condition, neutral, predict, quiz, testRows, yesNo } from "./helpers";
+import { at, build, cards, Condition, neutral, options, predict, quiz, testRows, yesNo } from "./helpers";
 import { PathStage, TableStage } from "./interactions";
-import type { ScreenDef } from "./screen";
-import { CheckFlow, ResultCards, ZeroLine } from "./visuals";
+import { OWN_ART as ART, type ScreenDef } from "./screen";
+import { AgeCheckCard, PassMarkCard, ResultCards, ZeroLine } from "./visuals";
 
 const MARKS = { pic: P.student, label: "Student's marks", value: "85" };
 
@@ -16,14 +16,18 @@ export const SCREENS_A: Readonly<Record<number, ScreenDef>> = {
   // 1. Why does a program need to check something?
   [STEP.why]: {
     step: STEP.why,
-    title: "How Does a Computer *Know It's Correct?*",
+    title: "How does *computer know*",
     stages: [
       quiz({
-        line: "A student scored 85. The pass mark is 40. Is 85 alone enough to tell?",
+        line: "A student scores 85. Pass mark: 40. Is that enough?",
         visual: ({ attempt }) => <ValueCards replay={attempt} items={[MARKS]} />,
         layout: "grid",
-        options: yesNo(),
+        options: cards([
+          ["Yes", `${ART}/screen-1.1.png`, "cream"],
+          ["No", `${ART}/screen1.2.png`, "pink"],
+        ]),
         correctId: at(1),
+        ctaLabel: "Continue",
         rightTitle: "Exactly!",
         right: "No. Knowing the marks alone is not enough.",
         wrong: "Does 85 say anything about the pass mark?",
@@ -31,8 +35,13 @@ export const SCREENS_A: Readonly<Record<number, ScreenDef>> = {
       quiz({
         line: "What else do we need to know?",
         visual: ({ attempt }) => <ValueCards replay={attempt} items={[MARKS]} />,
-        options: neutral(["The passing requirement.", "The student's name.", "The school's name."]),
+        options: options([
+          ["The passing requirement", `${ART}/screen2.1.png`],
+          ["The student's name", `${ART}/screen2.2.png`],
+          ["The school's name", `${ART}/screen2.3.png`],
+        ]),
         correctId: at(0),
+        ctaLabel: "Continue",
         rightTitle: "Exactly!",
         right: "The passing requirement: 40 marks.",
         wrong: "What do we compare the marks with?",
@@ -40,7 +49,11 @@ export const SCREENS_A: Readonly<Record<number, ScreenDef>> = {
       quiz({
         line: "Now what should the computer check?",
         visual: ({ attempt }) => <ValueCards replay={attempt} items={[MARKS, { pic: P.notebook, label: "Passing marks", value: "40" }]} />,
-        options: neutral(["Whether the marks are at least 40.", "Whether the marks are exactly 85.", "Whether the marks are below 40."]),
+        options: options([
+          ["Whether the marks are at least 40.", `${ART}/screen2.1.png`],
+          ["Whether the marks are exactly 85.", `${ART}/screen2.2.png`],
+          ["Whether the marks are below 40.", `${ART}/screen2.3.png`],
+        ]),
         correctId: at(0),
         rightTitle: "Exactly!",
         right: "It checks the marks against the requirement.",
@@ -48,7 +61,9 @@ export const SCREENS_A: Readonly<Record<number, ScreenDef>> = {
       }),
       predict({
         line: "Change the marks. Is the passing requirement satisfied?",
-        header: <Condition text="marks >= 40" />,
+        header: <PassMarkCard />,
+        look: "large",
+        prompt: "",
         rows: testRows([25, 39, 40, 85], (value) => value >= 40, (value) => `${value} >= 40`),
         hint: "Is the marks at least 40?",
         panel: { title: "Checked!", text: "A program often checks information against a requirement to see if it is satisfied." },
@@ -59,7 +74,7 @@ export const SCREENS_A: Readonly<Record<number, ScreenDef>> = {
   // 2. What is a condition?
   [STEP.whatIs]: {
     step: STEP.whatIs,
-    title: "A Condition Is *Something We Check*",
+    title: "*Conditions* we check first",
     stages: [
       {
         kind: "interaction",
@@ -67,12 +82,13 @@ export const SCREENS_A: Readonly<Record<number, ScreenDef>> = {
         render: (api) => (
           <ScenesStage
             api={api}
-            prompt="Tap each question."
+            look="big"
+            prompt=""
             scenes={[
-              { id: "positive", pic: P.question, label: "Is the number positive?", caption: "Whether the number is greater than zero." },
-              { id: "age", pic: P.question, label: "Is age at least 18?", caption: "Whether age is 18 or greater." },
-              { id: "even", pic: P.question, label: "Is the number even?", caption: "Whether the remainder after dividing by 2 is zero." },
-              { id: "verified", pic: P.question, label: "Is the account verified?", caption: "Whether the verification status is True." },
+              { id: "positive", pic: `${ART}/money-icon.png`, label: "Is the number positive?", caption: "Whether the number is greater than zero." },
+              { id: "age", pic: `${ART}/money-icon.png`, label: "Is the age at least 18?", caption: "Whether age is 18 or greater." },
+              { id: "even", pic: `${ART}/money-icon.png`, label: "Is the number even?", caption: "Whether the remainder after dividing by 2 is zero." },
+              { id: "verified", pic: `${ART}/money-icon.png`, label: "Is the account verified?", caption: "Whether the verification status is True." },
             ]}
           />
         ),
@@ -80,9 +96,14 @@ export const SCREENS_A: Readonly<Record<number, ScreenDef>> = {
       },
       quiz({
         line: "In programming, what is a condition?",
-        visual: ({ attempt }) => <CheckFlow replay={attempt} question="Is age at least 18?" />,
-        options: neutral(["An expression that is True or False.", "A number stored in a program.", "A name for a value."]),
+        visual: ({ attempt }) => <AgeCheckCard replay={attempt} />,
+        options: options([
+          ["An expression that is True or False", `${ART}/screen2.1.png`],
+          ["A number stored in a program", `${ART}/screen2.2.png`],
+          ["A name for a value", `${ART}/screen2.3.png`],
+        ]),
         correctId: at(0),
+        ctaLabel: "Continue",
         rightTitle: "Exactly!",
         right: "A condition checks whether a statement or requirement is True or False.",
         wrong: "A condition is something we can check, and the check gives an answer.",

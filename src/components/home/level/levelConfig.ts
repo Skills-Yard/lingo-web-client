@@ -254,6 +254,8 @@ const ROOF_ICONS: { level: number; roof: RoofIcon }[] = [
   { level: 3, roof: roofIcon("Icon_Roof_Variables.svg", "Variables", 77, 47, 6.4, 4.5) },
   { level: 4, roof: roofIcon("Icon_Roof_DataTypes.svg", "Data Types", 71, 47, 20, 5) },
   { level: 5, roof: roofIcon("Icon_Roof_Operators.svg", "Operators", 61, 38, 14.1, 8) },
+  // `?v=`: browsers keep `/images` for a day (next.config.ts), so raise it whenever this file is replaced.
+  { level: 6, roof: roofIcon("Icon_Roof_Conditions.svg?v=2", "Conditions", 73, 47, 19.7, 5.6) },
 ];
 
 /** The two building shells; `dx`/`dy` place one beside its tile, from the tile's centre. */

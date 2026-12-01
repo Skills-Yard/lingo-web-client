@@ -3,6 +3,7 @@ import {
   AnimationMixer,
   Box3,
   Group,
+  ImageBitmapLoader,
   Mesh,
   MeshStandardMaterial,
   Quaternion,
@@ -16,6 +17,7 @@ import {
   type Object3D,
 } from "three";
 import { GLTFLoader, type GLTF } from "three/addons/loaders/GLTFLoader.js";
+import { clone as cloneRig } from "three/addons/utils/SkeletonUtils.js";
 import type { CharacterId } from "./characterLook";
 
 type AnimationBase = {
@@ -29,7 +31,7 @@ type AnimationSpec =
    * `lipSync` names another of its clips, one that only moves the mouth (the face's
    * morph targets); it plays together with this one.
    */
-  | (AnimationBase & { clip: string; lipSync?: string })
+  | (AnimationBase & { clip: string; lipSync?: string; still?: boolean })
   /** A Mixamo animation exported "without skin", in a file of its own. */
   | (AnimationBase & { src: string });
 
@@ -45,15 +47,6 @@ export const ANIMATIONS = [
 ] as const;
 
 type AnimationId = (typeof ANIMATIONS)[number]["id"];
-
-/**
- * The clips of a character's own file that play for each of `ANIMATIONS`, and (for the
- * ones that have it) the clip that moves the mouth with them.
- */
-const clipsOf = (
-  clips: Readonly<Record<AnimationId, string>>,
-  lipSync: Readonly<Partial<Record<AnimationId, string>>> = {},
-): AnimationSpec[] => ANIMATIONS.map(({ id, label }) => ({ id, label, clip: clips[id], lipSync: lipSync[id] }));
 
 /**
  * The light a character is seen in: a hemisphere light (`ambient`, from above in white, from
@@ -87,36 +80,48 @@ type Model = {
   animations: readonly AnimationSpec[];
   /** The light it is seen in; the original rig when left out. */
   lights?: LightRig;
+  /** Decode oversized square textures at this resolution to limit memory use. */
+  textureSize?: number;
+  /** Exported root node to keep when the GLB contains multiple characters. */
+  rigRoot?: string;
 };
 
-/**
- * The characters the learner can pick (see `characterLook.ts`). The girl's file has no
- * morph targets, so no lip-sync clip. It has one clip, used for both (her bones' axes
- * differ from other Mixamo rigs', so clips of another file don't play on her: more of
- * hers must be exported from Mixamo for her). The boy (`Male.glb`) is a Mixamo rig too,
- * with no morph targets (no lip-sync) and his own clips: `Breathing.001` and `Talking`
- * (the file also has `Head Nod` and a few `mixamo.com` clips, unused). The anime
- * character is a VRoid-style model, not a Mixamo one: its bones are `J_Bip_…`, so
- * `retarget` can't be used for him, only the clips of his own file. That file also has
- * 57 face morph targets and a `Face.001-LipSyncAction` clip (spelt `Face-LipSyncAction` before the file was replaced on 2026-11-21; 39.5 s, mouth shapes only, made
- * for some line we don't have, so a stand-in) that plays with his Talking. `Male.glb` and
- * `Male_anime.glb` are spelt exactly so: a host that cares about case needs it.
- */
 const MODELS: Readonly<Record<CharacterId, Model>> = {
   girl: {
     src: "/animations/girl.glb",
     bytes: 15_253_060,
-    animations: clipsOf({ "idle-b": "mixamo.com", talking: "mixamo.com" }),
+    textureSize: 2048,
+    animations: [
+      { ...ANIMATIONS[0], clip: "Armature|mixamo.com|Layer0" },
+      { ...ANIMATIONS[1], src: "/animations/RGBMoCap_Body_Recording.glb" },
+    ],
   },
   boy: {
     src: "/animations/Male.glb",
-    bytes: 7_526_420,
-    animations: clipsOf({ "idle-b": "Breathing.001", talking: "Talking" }),
+    bytes: 145_262_216,
+    textureSize: 1024,
+    animations: [
+      { ...ANIMATIONS[0], clip: "Boy_Retargeted_Animation", still: true },
+      { ...ANIMATIONS[1], clip: "RGBMoCap_Body_Recording", lipSync: "LipSync_Clip_0" },
+    ],
   },
   anime: {
     src: "/animations/Male_anime.glb",
-    bytes: 11_394_316,
-    animations: clipsOf({ "idle-b": "Breathing", talking: "Talking" }, { talking: "Face.001-LipSyncAction" }),
+    bytes: 53_904_004,
+    rigRoot: "Armature.001",
+    animations: [
+      { ...ANIMATIONS[0], clip: "Armature.001|mixamo.com|Layer0", still: true },
+      { ...ANIMATIONS[1], clip: "Armature.001|mixamo.com|Layer0" },
+    ],
+    lights: FLAT_LIGHTS,
+  },
+  "anime-girl": {
+    src: "/animations/Anime_girl.glb",
+    bytes: 36_384_312,
+    animations: [
+      { ...ANIMATIONS[0], clip: "idle" },
+      { ...ANIMATIONS[1], src: "/animations/RGBMoCap_Body_Recording.glb" },
+    ],
     lights: FLAT_LIGHTS,
   },
 };
@@ -216,7 +221,23 @@ const nextPaint = () =>
   new Promise<void>((resolve) => requestAnimationFrame(() => setTimeout(resolve, 0)));
 
 /** Parses a GLB; resolves once its textures have decoded, so the character never appears untextured. */
-const parseGlb = (buffer: ArrayBuffer) => new GLTFLoader().parseAsync(buffer, "");
+const parseGlb = (buffer: ArrayBuffer, textureSize?: number) => {
+  const loader = new GLTFLoader();
+  if (textureSize !== undefined) {
+    loader.register((parser) => {
+      if (parser.textureLoader instanceof ImageBitmapLoader) {
+        parser.textureLoader.setOptions({
+          premultiplyAlpha: "none",
+          resizeWidth: textureSize,
+          resizeHeight: textureSize,
+          resizeQuality: "high",
+        });
+      }
+      return { name: "CharacterTextureSize" };
+    });
+  }
+  return loader.parseAsync(buffer, "");
+};
 
 /**
  * The hips bone. Files name it `mixamorig_Hips`, `mixamorig1_Hips` or `mixamorig:Hips`;
@@ -260,7 +281,10 @@ const retarget = (clip: AnimationClip, source: Object3D, target: Object3D, id: s
   // A character whose hips stand lower moves its hips proportionally less.
   const fromHeight = from.getWorldPosition(new Vector3()).y;
   const toHeight = to.getWorldPosition(new Vector3()).y;
-  const hipsScale = fromHeight > 0 && toHeight > 0 ? toHeight / fromHeight : 1;
+  const heightRatio = fromHeight > 0 && toHeight > 0 ? toHeight / fromHeight : 1;
+  const fromScale = from.parent?.getWorldScale(new Vector3()).y ?? 1;
+  const toScale = to.parent?.getWorldScale(new Vector3()).y ?? 1;
+  const hipsScale = heightRatio * fromScale / toScale;
 
   const hipsRotations = (values: ArrayLike<number>) => {
     const out = new Float32Array(values.length);
@@ -310,7 +334,12 @@ const loadAnimations = async (specs: readonly AnimationSpec[], source: string, m
           }
           return found;
         };
-        return { id, label, clip: named(spec.clip), lipSync: spec.lipSync ? named(spec.lipSync) : null };
+        const clip = named(spec.clip);
+        // Keep the first pose on models that ship without a separate idle clip.
+        const body = spec.still
+          ? new AnimationClip(id, 1, clip.tracks.map((track) => track.clone().trim(track.times[0], track.times[0]).shift(-track.times[0])))
+          : clip;
+        return { id, label, clip: body, lipSync: spec.lipSync ? named(spec.lipSync) : null };
       }
       const buffer = files.get(spec.src);
       if (!buffer) throw new Error(`${spec.src} was not downloaded.`);
@@ -406,7 +435,7 @@ const stand = (model: Group, pose: AnimationClip | undefined) => {
 };
 
 export const loadCharacter = async ({ id, signal, onProgress }: LoadOptions): Promise<Character> => {
-  const { src, bytes, animations: specs, lights = DEFAULT_LIGHTS } = MODELS[id];
+  const { src, bytes, animations: specs, lights = DEFAULT_LIGHTS, textureSize, rigRoot } = MODELS[id];
   // The small animation files first: one that's missing fails now, not after the big model.
   const files = new Map<string, ArrayBuffer>();
   for (const spec of specs) {
@@ -427,11 +456,26 @@ export const loadCharacter = async ({ id, signal, onProgress }: LoadOptions): Pr
   await nextPaint();
   signal.throwIfAborted();
 
-  const gltf = await parseGlb(modelBuffer);
+  const gltf = await parseGlb(modelBuffer, textureSize);
+  if (rigRoot) {
+    const rig = gltf.scene.children.find((child) => child.userData.name === rigRoot);
+    if (!rig) throw new Error(`${src} has no "${rigRoot}" root node.`);
+    gltf.scene.clear().add(rig);
+  }
   removeProps(gltf.scene);
   applyMatteDefaults(gltf);
   const animations = await loadAnimations(specs, src, gltf.scene, files, gltf.animations);
   return { scene: stand(gltf.scene, animations[0]?.clip), model: gltf.scene, animations, lights };
+};
+
+/**
+ * A second copy of a loaded character, for another canvas: nodes and bones of its own (an object can be in only one scene), but the
+ * same geometry, materials and textures, so nothing is loaded or decoded again. Freeing either one frees what both are drawn with.
+ */
+export const copyCharacter = (character: Character): Character => {
+  const scene = cloneRig(character.scene) as Group;
+  // `stand` puts the model alone in the scene.
+  return { ...character, scene, model: scene.children[0] as Group };
 };
 
 const materialsOf = (mesh: Mesh): Material[] =>

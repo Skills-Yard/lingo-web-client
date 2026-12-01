@@ -23,6 +23,8 @@ export const TILE_HEIGHT: Record<"pair" | "tiles" | "badges", number> = { pair: 
 /** Each layout's card height, the picture's box and the text's size. */
 const LAYOUT = {
   pair: { card: "h-[184px]", picture: "h-[83px] w-[95px]", text: "text-[16px] leading-none", box: "flex items-stretch gap-3.5", inner: "gap-3.5" },
+  /** `pair` with a box tall enough that art up to 95 x 90 is drawn at its own size (the Conditions module's Yes and No). */
+  natural: { card: "h-[184px]", picture: "h-[90px] w-[95px]", text: "text-[16px] leading-none", box: "flex items-stretch gap-3.5", inner: "gap-3" },
   tiles: { card: "h-[110px]", picture: "h-[46px] w-full", text: "text-[16px] leading-5", box: "flex items-stretch gap-3.5", inner: "gap-2" },
   /** Four answers, two across and two down. */
   grid: { card: "h-[104px]", picture: "h-[48px] w-[56px]", text: "text-[15px] leading-5", box: "grid grid-cols-2 gap-3.5", inner: "gap-1.5" },

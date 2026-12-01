@@ -2,29 +2,74 @@
 
 import { motion } from "framer-motion";
 import { Check, X } from "lucide-react";
-import { CARD, LAVENDER, WHITE } from "@/components/operators/visuals";
+import { CARD, WHITE } from "@/components/operators/visuals";
 
-/** A question going into a check and coming out as True or False (`result` undefined: not known yet). */
-export function CheckFlow({ question, result, replay = 0 }: { question: string; result?: boolean; replay?: number }) {
+/**
+ * Screen 1's "Marks ≥ 40": a clipboard card with books, a leaf and a sparkle. Drawn here from a design picture (its numbers are that
+ * picture's pixels) until there is art for it.
+ */
+export function PassMarkCard() {
   return (
-    <div key={replay} className="flex w-[316px] items-center gap-1.5">
-      <motion.div initial={{ opacity: 0, x: -14 }} animate={{ opacity: 1, x: 0 }} className={`flex min-h-[48px] flex-1 items-center justify-center px-2 py-1.5 text-center text-[14px] leading-5 font-semibold text-[#444444] dark:text-white ${CARD} ${LAVENDER}`}>
-        {question}
-      </motion.div>
-      <span className="text-[#08A4AD]">→</span>
-      <motion.div initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.3 }} className="rounded-[10px] bg-[#08A4AD] px-2.5 py-3 text-[12px] leading-4 font-bold text-white shadow-[0_3px_0_#067F86]">
-        CHECK
-      </motion.div>
-      <span className="text-[#08A4AD]">→</span>
-      <motion.span
-        initial={{ opacity: 0, scale: 0.5 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ delay: 0.7 }}
-        className={`min-w-[56px] rounded-full px-2.5 py-1 text-center text-[14px] leading-5 font-bold text-white ${result === undefined ? "bg-[#8A94A0]" : result ? "bg-[#01A17F]" : "bg-[#D42421]"}`}
-      >
-        {result === undefined ? "?" : result ? "True" : "False"}
-      </motion.span>
-    </div>
+    <svg role="img" aria-label="Marks at least 40" viewBox="74 211 190 112" className="w-[218px] shrink-0 dark:brightness-90">
+      <circle cx="237" cy="284" r="25" fill="#DCF0FB" />
+      <path d="M100 318C84 318 74 306 76 290C90 292 101 303 100 318Z" fill="#A9DC9C" />
+      <path d="M106 320C92 322 80 316 78 307C92 303 103 309 106 320Z" fill="#C6E9B8" />
+      <rect x="99" y="237" width="133" height="82" rx="12" fill="#FFFAF1" stroke="#9EDDD2" strokeWidth="5" />
+      <circle cx="166" cy="228" r="9" fill="#3DBFB0" />
+      <rect x="142" y="229" width="48" height="17" rx="6" fill="#3DBFB0" />
+      <circle cx="166" cy="227" r="3.5" fill="#FFFFFF" />
+      <text x="166" y="278" textAnchor="middle" textLength="112" lengthAdjust="spacingAndGlyphs" fontSize="21" fontWeight="700" fill="#17213C">
+        Marks <tspan fill="#00A3A8">≥</tspan> 40
+      </text>
+      <path d="M122 291H200M141 302H186" stroke="#F9CFBA" strokeWidth="4" strokeLinecap="round" />
+      <rect x="206" y="309" width="42" height="11" rx="3" fill="#4A9FE6" />
+      <rect x="210" y="299" width="36" height="10" rx="3" fill="#F7B83E" />
+      <rect x="204" y="290" width="37" height="9" rx="3" fill="#72C3F1" />
+      <path d="M212 314.5H245M215 304H243M209 294.5H238" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" />
+      <path d="M226 226L228 217M233 231L241 224M236 238L246 237" stroke="#F6C445" strokeWidth="3.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+/** The parts of `AgeCheckCard` come in one after the other: the question, the check, the answer. */
+const comesIn = (delay: number) => ({ initial: { opacity: 0 }, animate: { opacity: 1 }, transition: { duration: 0.3, delay } });
+const FLOW_ARROW = { stroke: "#12A592", strokeWidth: 3, strokeLinecap: "round", strokeLinejoin: "round", fill: "none" } as const;
+
+/**
+ * Screen 2's "a condition is checked": the question "Is age at least 18?" (with a page of code and its "18+") goes into a CHECK gear and
+ * comes out as a "?". Drawn here from a design picture until there is art for it.
+ */
+export function AgeCheckCard({ replay = 0 }: { replay?: number }) {
+  return (
+    <svg key={replay} role="img" aria-label="Is age at least 18? goes into a check" viewBox="0 0 352 121" className="w-[352px] shrink-0 dark:brightness-90">
+      <rect width="352" height="121" rx="16" fill="#E8F8F3" />
+      <motion.g {...comesIn(0)}>
+        <rect x="19" y="36" width="132" height="62" rx="12" fill="#FFFFFF" />
+        <g textAnchor="middle" fontSize="15" fontWeight="700" fill="#17213C">
+          <text x="85" y="65">Is age at least</text>
+          <text x="85" y="85">18?</text>
+        </g>
+        <rect x="52" y="7" width="29" height="34" rx="6" fill="#FFFFFF" stroke="#8FD8CC" strokeWidth="2" />
+        <text x="66.5" y="26" textAnchor="middle" fontSize="11" fontWeight="700" fill="#12A592">&lt;/&gt;</text>
+        <rect x="74" y="22" width="32" height="20" rx="6" fill="#FFC857" />
+        <text x="90" y="36" textAnchor="middle" fontSize="12" fontWeight="700" fill="#17213C">18+</text>
+      </motion.g>
+      <motion.g {...comesIn(0.3)}>
+        <path d="M158 67H173M168 62L173 67L168 72" {...FLOW_ARROW} />
+        <g fill="#1FAF98">
+          {[0, 45, 90, 135, 180, 225, 270, 315].map((turn) => (
+            <rect key={turn} x="209" y="35" width="16" height="16" rx="4" transform={`rotate(${turn} 217 67)`} />
+          ))}
+          <circle cx="217" cy="67" r="26" />
+        </g>
+        <text x="217" y="71" textAnchor="middle" fontSize="11" fontWeight="700" fill="#FFFFFF">CHECK</text>
+      </motion.g>
+      <motion.g {...comesIn(0.7)}>
+        <path d="M259 67H274M269 62L274 67L269 72" {...FLOW_ARROW} />
+        <rect x="282" y="41" width="56" height="52" rx="13" fill="#FFFFFF" stroke="#A8E0D6" strokeWidth="2" />
+        <text x="310" y="77" textAnchor="middle" fontSize="28" fontWeight="700" fill="#12A592">?</text>
+      </motion.g>
+    </svg>
   );
 }
 

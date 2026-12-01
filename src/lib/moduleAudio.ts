@@ -60,6 +60,8 @@ export const SEQUENCE_AUDIO = {
   guideHex: [sequenceAudio("Lets_guide_Hex.mp3")],
 } as const;
 
+export const SEQUENCE_STEP_ONE_AUDIO = "/audios/sequenceModuleAudios-1/step-1.wav";
+
 const sequence3dAudio = (file: string) => encodeURI(`/audios/3D-Screens/${file}`);
 
 /**
@@ -70,7 +72,7 @@ const sequence3dAudio = (file: string) => encodeURI(`/audios/3D-Screens/${file}`
  */
 export const SEQUENCE_3D_AUDIO = {
   screen1: {
-    question: [sequence3dAudio("Screen 1.m4a")],
+    question: [SEQUENCE_STEP_ONE_AUDIO],
     right: [sequence3dAudio("Screen 1 Correct.m4a")],
     wrong: [sequence3dAudio("Screen 1 Wrong.m4a")],
   },

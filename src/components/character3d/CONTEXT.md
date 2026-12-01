@@ -617,6 +617,36 @@ the screens where it needs from `operator-module/` (or datatype-module / others)
   The picture already shows the answers of 37.1, 37.2 and 37.5 (3 full, 2 left, "8000 <= 7000 -> False"). Checked in headless Chrome 390×844: 37.1 (open, right), 37.4 (open / wrong / right), 37.5 (open / wrong / right); 360×640: 37.1.
   `tsc` and eslint pass, no console errors. Not checked: dark mode, the hint's hand, 1366×650, 37.2, 37.3, Try again.
 
+### The Conditions module with the 3D character (`/module/conditions`, in place), 2026-11-29
+
+The user asked "use charcter in this module like pervious". Same recipe as Data Types / Operators, no new character pieces:
+
+- `src/app/module/conditions/layout.tsx` = `VariableCharacterGate` + `CharacterFace` (every `HexBubble` of `ConditionsScreen` shows the face box with its bubble beside it; the result
+  panel's Hex and "Lesson complete" are as they were). `ConditionsScreen`'s layout and answer cards are unchanged.
+- **Step 0 = "Let's Learn Conditions"** (`ConditionsIntroScreen` = `CharacterIntro` alone); `STEP.intro = 0`, `CONDITIONS_STEPS` stays 38; `/module/conditions` with no `?step` and the level
+  path (`HomeRoutes`, `conditionsHref(0)`) open it; `conditionsPrevious`: 0 → `/level`, 1 → 0, rest as the adaptive flow.
+- Checked in headless Chrome 390×844, dark: 0, Continue → 1, face + bubble on 1, 2, 3, 7, 18, 34; Start on level 6 of `/level` → `?step=0`; no console errors; `tsc` and eslint pass.
+  The dev server that was running kept serving the old `page.tsx` (default step 1) after the edit, so the bare URL needs a restart to be seen. Not checked: light mode, Try again with the face,
+  360×640, Boy/Anime, a real phone, `next build`.
+- Seen, not changed: in dark mode `TileCards` without a `tint` (the Conditions `layout: "grid"` questions) are white cards with white words (unreadable). Screen 1's have tints since its
+  own icons went in (same day, see `docs/conditions-art.md`), so it is right there; the others are not.
+
+### The mentor picker at every module's start, with no loading after it, 2026-11-29
+
+Asked for in turn: all characters loaded at once on the picker (built, then **replaced**: it did not fit in memory), the picker at the start of a module, and no loading screen after the
+pick. For the last the user chose (popup): "Choose" off until the character has loaded, and only the character in view is loaded.
+
+- `LevelRoute` (`HomeRoutes`) pushes `chooseCharacterHref(<module's first screen>, "/level")`. **"Choose …" goes on to the module; Back / Escape to `/level`** (`back` in the query). The battery
+  menu's use is unchanged (no `back`). Every start, all six modules; a module opened by its own URL does not show it.
+- **Copies pass between the picker and the module screens** (`copyCharacter`: `SkeletonUtils.clone`, shared geometry and textures; an object can be in one canvas only). On "Choose",
+  `handToScreens` gives a never-drawn copy to `sharedCharacter` (`adoptCharacter`), **before** `setCharacter`, so nothing is loaded twice. A mentor the screens already hold is shown on the picker at
+  once (`sharedCopyOf`). What the two share is freed by `sharedCharacter` alone (`Entry.shared`).
+- The picker keeps only the mentor in view (`BRIEF_KEEP_MS`), and a load nobody waits for is stopped. A failed one leaves "Choose" off (there is "Try again" and Back).
+- Both gates (`VariableCharacterGate`, `useSequence3dAssets`) show the screens at once when a character is already loaded as they mount, without waiting for the canvas's first frames, so
+  **the character can come up a moment after the screen**. On the way to the Sequence, the picker also loads its files (`useSequence3dFiles`) and "Choose" waits ("Loading the lesson…").
+- Memory, measured earlier the same day: decoded textures are about 76 MB (boy), 224 MB (girl), 306 MB (anime), 716 MB (anime girl); `Male.glb` is 145 MB. Smaller textures in the files are the fix.
+- Seen, not changed: the name pill reads "Rio ? Normal Male" (`ChooseCharacterScreen`, a "?" where a dash or dot was meant).
+
 ## Assets (`public/`)
 
 Used: `animations/Character_Final.glb` (3.9 MB, Blender export; 9 textured materials; 17 morph targets named

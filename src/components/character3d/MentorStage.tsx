@@ -2,12 +2,11 @@
 
 import { Canvas } from "@react-three/fiber";
 import { AnimatedCharacter, SceneLights } from "./CharacterScene";
-import { retryCachedCharacter, useCachedCharacter } from "./characterCache";
+import { retryCachedCharacter, type CachedCharacter } from "./characterCache";
 import type { CharacterId } from "./characterLook";
 
 /**
- * The 3D character on the `/choose-character` page: the real model (`Male.glb`, `girl.glb`,
- * `Male_anime.glb`), idling, framed from the head to the thighs. One canvas for the whole
+ * The selected 3D character idling, framed from the head to the thighs. One canvas for the whole
  * page, with the model swapped as the arrows move (a canvas made per mentor would make a
  * WebGL context each time). While a model loads it shows its progress.
  *
@@ -28,10 +27,11 @@ type MentorStageProps = {
   name: string;
   /** The card's colour, for the loading ring. */
   accent: string;
+  /** Where the model of `id` stands (the page asks for it, as its "Choose" button waits for it). */
+  preview: CachedCharacter;
 };
 
-export function MentorStage({ id, name, accent }: MentorStageProps) {
-  const preview = useCachedCharacter(id);
+export function MentorStage({ id, name, accent, preview }: MentorStageProps) {
   const character = preview.status === "ready" ? preview.character : null;
   const fraction = preview.status === "loading" ? (preview.phase === "download" ? preview.fraction * DOWNLOAD_SHARE : DOWNLOAD_SHARE) : 0;
 

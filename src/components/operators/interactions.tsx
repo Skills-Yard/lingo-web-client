@@ -6,6 +6,8 @@ import { LOOKS } from "@/components/level-one/TeacherFlow";
 import { playClickSound } from "@/components/onboarding/clickSound";
 import { vibrateForTap } from "@/lib/haptics";
 import { RightBounce, WAVE_ROLL_S } from "@/components/level-two/RightBounce";
+import { SlotImage } from "@/components/level-two/SlotImage";
+import { CARD_TINTS } from "@/components/variable/quiz";
 import { SeenBadge } from "./FlipCarousel";
 import type { InteractionApi } from "./screen";
 import { EDGE, RAISED, RAISED_SMALL } from "@/components/ui/raised";
@@ -743,11 +745,30 @@ const SCENE_TINTS = [TINT.lavender, TINT.cream, TINT.mint, TINT.blue] as const;
 /** A picture card to tap that shows a line under the row (used for "tap each scene"). */
 export type SceneItem = { id: string; pic: string; label: string; caption: string };
 
+/** The tints a design's big scene cards take in turn. */
+const BIG_SCENE_TINTS = [CARD_TINTS.lavender, CARD_TINTS.cream, CARD_TINTS.pink, CARD_TINTS.blue] as const;
+
 /**
  * Scenes to explore: tap each one and a line says what is going on in it. Done
  * once all have been tapped.
  */
-export function ScenesStage({ api, scenes, columns = 2, prompt = "Tap each scene." }: { api: InteractionApi; scenes: readonly SceneItem[]; columns?: 2 | 4; /** What the line says before anything is tapped. */ prompt?: string }) {
+export function ScenesStage({
+  api,
+  scenes,
+  columns = 2,
+  prompt = "Tap each scene.",
+  look = "small",
+}: {
+  api: InteractionApi;
+  scenes: readonly SceneItem[];
+  columns?: 2 | 4;
+  /** What the line says before anything is tapped. */
+  prompt?: string;
+  /** `small`: a picture in a white circle over its words. `big`: a design's cards, two across (163 x 184), each picture at its own size (up to 95 x 90) over its words. */
+  look?: "small" | "big";
+}) {
+  const big = look === "big";
+  const tints = big ? BIG_SCENE_TINTS : SCENE_TINTS;
   const { done, finished } = api;
   const [seen, setSeen] = useState<readonly string[]>([]);
   const [currentId, setCurrentId] = useState<string | null>(null);
@@ -764,8 +785,8 @@ export function ScenesStage({ api, scenes, columns = 2, prompt = "Tap each scene
   };
 
   return (
-    <div className="pointer-events-auto flex w-(--column-w) flex-col items-center gap-3">
-      <div className={`grid w-full gap-2.5 ${columns === 4 ? "grid-cols-4" : "grid-cols-2"}`}>
+    <div className={`pointer-events-auto flex flex-col items-center gap-3 ${big ? "w-[352px]" : "w-(--column-w)"}`}>
+      <div className={`grid w-full ${big ? "gap-[26px]" : "gap-2.5"} ${columns === 4 ? "grid-cols-4" : "grid-cols-2"}`}>
         {scenes.map((scene, index) => (
           <motion.button
             key={scene.id}
@@ -776,12 +797,18 @@ export function ScenesStage({ api, scenes, columns = 2, prompt = "Tap each scene
             transition={{ duration: 0.35, delay: currentId === scene.id ? 0 : index * 0.08 }}
             whileTap={{ scale: 0.97 }}
             aria-pressed={currentId === scene.id}
-            className={`relative flex min-h-[104px] cursor-pointer flex-col items-center justify-center gap-1.5 rounded-[10px] border-4 px-2 py-2 ${RAISED} ${SCENE_TINTS[index % SCENE_TINTS.length]} ${currentId === scene.id ? `border-[#08A4AD] ${EDGE.teal}` : `border-white dark:border-transparent ${EDGE.khaki}`}`}
+            className={`relative flex ${big ? "h-[184px] gap-3" : "min-h-[104px] gap-1.5"} cursor-pointer flex-col items-center justify-center rounded-[10px] border-4 px-2 py-2 ${RAISED} ${tints[index % tints.length]} ${currentId === scene.id ? `border-[#08A4AD] ${EDGE.teal}` : `border-white dark:border-transparent ${EDGE.khaki}`}`}
           >
-            <span className="flex size-14 items-center justify-center rounded-full bg-white shadow-[0_2px_6px_rgba(0,0,0,0.12)] dark:bg-[#15181E]">
-              <Pic src={scene.pic} className="size-9" />
-            </span>
-            <span className="text-[13px] leading-4 font-bold text-[#444444] dark:text-white">{scene.label}</span>
+            {big ? (
+              <span className="flex h-[90px] w-[95px] items-center justify-center">
+                <SlotImage file={scene.pic} className="max-h-full max-w-full object-contain" />
+              </span>
+            ) : (
+              <span className="flex size-14 items-center justify-center rounded-full bg-white shadow-[0_2px_6px_rgba(0,0,0,0.12)] dark:bg-[#15181E]">
+                <Pic src={scene.pic} className="size-9" />
+              </span>
+            )}
+            <span className={`font-bold text-[#444444] dark:text-white ${big ? "max-w-[132px] text-center text-[16px] leading-5 text-balance" : "text-[13px] leading-4"}`}>{scene.label}</span>
             {seen.includes(scene.id) && <SeenBadge className="top-1 right-1" />}
           </motion.button>
         ))}

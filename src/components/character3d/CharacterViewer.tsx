@@ -55,7 +55,7 @@ const AnimationPicker = ({ selectedId, onSelect }: AnimationPickerProps) => (
         }`}
       >
         {label}
-      </button>
+      </button> 
     ))}
   </div>
 );
