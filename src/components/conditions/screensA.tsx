@@ -1,15 +1,15 @@
 "use client";
 
 import { OrderStage, ScenesStage } from "@/components/operators/interactions";
-import { P } from "@/components/operators/pictures";
 import { ValueCards } from "@/components/operators/visuals";
 import { STEP } from "./conditions";
-import { at, build, cards, Condition, neutral, options, predict, quiz, testRows, yesNo } from "./helpers";
+import { at, build, cards, Condition, options, predict, quiz, testRows, yesNoIcons } from "./helpers";
+import { COND, OTHER } from "./pictures";
 import { PathStage, TableStage } from "./interactions";
 import { OWN_ART as ART, type ScreenDef } from "./screen";
 import { AgeCheckCard, PassMarkCard, ResultCards, ZeroLine } from "./visuals";
 
-const MARKS = { pic: P.student, label: "Student's marks", value: "85" };
+const MARKS = { pic: COND.mark85, label: "Student's marks", value: "85", art: true };
 
 /** Screens 1-12 (phases 1 and 2: why conditions exist, building conditions with numbers). */
 export const SCREENS_A: Readonly<Record<number, ScreenDef>> = {
@@ -36,9 +36,9 @@ export const SCREENS_A: Readonly<Record<number, ScreenDef>> = {
         line: "What else do we need to know?",
         visual: ({ attempt }) => <ValueCards replay={attempt} items={[MARKS]} />,
         options: options([
-          ["The passing requirement", `${ART}/screen2.1.png`],
-          ["The student's name", `${ART}/screen2.2.png`],
-          ["The school's name", `${ART}/screen2.3.png`],
+          ["The passing requirement", COND.mark40],
+          ["The student's name", COND.nameValue],
+          ["The school's name", COND.school],
         ]),
         correctId: at(0),
         ctaLabel: "Continue",
@@ -48,11 +48,11 @@ export const SCREENS_A: Readonly<Record<number, ScreenDef>> = {
       }),
       quiz({
         line: "Now what should the computer check?",
-        visual: ({ attempt }) => <ValueCards replay={attempt} items={[MARKS, { pic: P.notebook, label: "Passing marks", value: "40" }]} />,
+        visual: ({ attempt }) => <ValueCards replay={attempt} items={[MARKS, { pic: COND.mark40, label: "Passing marks", value: "40", art: true }]} />,
         options: options([
-          ["Whether the marks are at least 40.", `${ART}/screen2.1.png`],
-          ["Whether the marks are exactly 85.", `${ART}/screen2.2.png`],
-          ["Whether the marks are below 40.", `${ART}/screen2.3.png`],
+          ["Whether the marks are at least 40.", COND.mark40],
+          ["Whether the marks are exactly 85.", COND.mark85],
+          ["Whether the marks are below 40.", COND.markBelow40],
         ]),
         correctId: at(0),
         rightTitle: "Exactly!",
@@ -85,10 +85,10 @@ export const SCREENS_A: Readonly<Record<number, ScreenDef>> = {
             look="big"
             prompt=""
             scenes={[
-              { id: "positive", pic: `${ART}/money-icon.png`, label: "Is the number positive?", caption: "Whether the number is greater than zero." },
-              { id: "age", pic: `${ART}/money-icon.png`, label: "Is the age at least 18?", caption: "Whether age is 18 or greater." },
-              { id: "even", pic: `${ART}/money-icon.png`, label: "Is the number even?", caption: "Whether the remainder after dividing by 2 is zero." },
-              { id: "verified", pic: `${ART}/money-icon.png`, label: "Is the account verified?", caption: "Whether the verification status is True." },
+              { id: "positive", pic: COND.greaterThanZero, label: "Is the number positive?", caption: "Whether the number is greater than zero." },
+              { id: "age", pic: COND.age17, label: "Is the age at least 18?", caption: "Whether age is 18 or greater." },
+              { id: "even", pic: COND.equalToZero, label: "Is the number even?", caption: "Whether the remainder after dividing by 2 is zero." },
+              { id: "verified", pic: COND.accountActive, label: "Is the account verified?", caption: "Whether the verification status is True." },
             ]}
           />
         ),
@@ -98,9 +98,9 @@ export const SCREENS_A: Readonly<Record<number, ScreenDef>> = {
         line: "In programming, what is a condition?",
         visual: ({ attempt }) => <AgeCheckCard replay={attempt} />,
         options: options([
-          ["An expression that is True or False", `${ART}/screen2.1.png`],
-          ["A number stored in a program", `${ART}/screen2.2.png`],
-          ["A name for a value", `${ART}/screen2.3.png`],
+          ["An expression that is True or False", COND.trueChip],
+          ["A number stored in a program", COND.number12],
+          ["A name for a value", COND.nameValue],
         ]),
         correctId: at(0),
         ctaLabel: "Continue",
@@ -160,10 +160,10 @@ export const SCREENS_A: Readonly<Record<number, ScreenDef>> = {
             api={api}
             prompt="Tap each card."
             scenes={[
-              { id: "marks", pic: P.notebook, label: "Marks = 85", caption: "Are marks at least 40?" },
-              { id: "age", pic: P.student, label: "Age = 17", caption: "Is age at least 18?" },
-              { id: "number", pic: P.chair, label: "Number = 12", caption: "Is the number even?" },
-              { id: "account", pic: P.computer, label: "Account = Active", caption: "Is the account active?" },
+              { id: "marks", pic: COND.mark85, label: "Marks = 85", caption: "Are marks at least 40?" },
+              { id: "age", pic: COND.age17, label: "Age = 17", caption: "Is age at least 18?" },
+              { id: "number", pic: COND.number12, label: "Number = 12", caption: "Is the number even?" },
+              { id: "account", pic: COND.accountActive, label: "Account = Active", caption: "Is the account active?" },
             ]}
           />
         ),
@@ -171,7 +171,7 @@ export const SCREENS_A: Readonly<Record<number, ScreenDef>> = {
       quiz({
         line: "Does age = 17 check a requirement?",
         layout: "grid",
-        options: yesNo(),
+        options: yesNoIcons(),
         correctId: at(1),
         rightTitle: "Exactly!",
         right: "No. It only tells us what we have. age >= 18 would check a requirement.",
@@ -179,7 +179,11 @@ export const SCREENS_A: Readonly<Record<number, ScreenDef>> = {
       }),
       quiz({
         line: "What is the difference between information and a condition?",
-        options: neutral(["Information tells what we have; a condition checks a requirement.", "They are the same thing.", "A condition stores a number."]),
+        options: options([
+          ["Information tells what we have; a condition checks a requirement.", COND.data],
+          ["They are the same thing.", COND.equal],
+          ["A condition stores a number.", COND.stores],
+        ]),
         correctId: at(0),
         rightTitle: "Exactly!",
         right: "A condition checks whether information satisfies a requirement.",
@@ -243,7 +247,11 @@ export const SCREENS_A: Readonly<Record<number, ScreenDef>> = {
       quiz({
         line: "1, 2, 3, 4, 5 are positive numbers. Where are they compared with zero?",
         visual: () => <ZeroLine side="positive" />,
-        options: neutral(["After zero, on the right.", "Before zero, on the left.", "They are zero."]),
+        options: options([
+          ["After zero, on the right.", COND.afterZeroRight],
+          ["Before zero, on the left.", COND.beforeZeroLeft],
+          ["They are zero.", COND.zero],
+        ]),
         correctId: at(0),
         rightTitle: "Exactly!",
         right: "All positive numbers appear after zero on the number line.",
@@ -260,7 +268,11 @@ export const SCREENS_A: Readonly<Record<number, ScreenDef>> = {
       quiz({
         line: "Numbers to the right of zero are greater than zero. So a positive number must be…",
         visual: () => <ZeroLine side="positive" />,
-        options: neutral(["Greater than zero.", "Less than zero.", "Equal to zero."]),
+        options: options([
+          ["Greater than zero.", COND.greaterThanZero],
+          ["Less than zero.", COND.lessThanZero],
+          ["Equal to zero.", COND.equalToZero],
+        ]),
         correctId: at(0),
         rightTitle: "Exactly!",
         right: "A positive number is greater than zero.",
@@ -291,7 +303,11 @@ export const SCREENS_A: Readonly<Record<number, ScreenDef>> = {
       quiz({
         line: "-1, -2, -3… are on the left of zero. How do they compare with zero?",
         visual: () => <ZeroLine side="negative" />,
-        options: neutral(["They are smaller than zero.", "They are greater than zero.", "They are equal to zero."]),
+        options: options([
+          ["They are smaller than zero.", COND.smallerThanZeroDown],
+          ["They are greater than zero.", COND.greaterThanZeroUp],
+          ["They are equal to zero.", COND.equalToZero],
+        ]),
         correctId: at(0),
         rightTitle: "Exactly!",
         right: "Negative numbers are smaller than zero.",
@@ -320,9 +336,9 @@ export const SCREENS_A: Readonly<Record<number, ScreenDef>> = {
     stages: [
       quiz({
         line: "We want exactly 7. Is 8 acceptable?",
-        visual: ({ attempt }) => <ValueCards replay={attempt} items={[{ pic: P.question, label: "We want", value: "exactly 7" }]} />,
+        visual: ({ attempt }) => <ValueCards replay={attempt} items={[{ pic: COND.equal, label: "We want", value: "exactly 7", art: true }]} />,
         layout: "grid",
-        options: yesNo(),
+        options: yesNoIcons(),
         correctId: at(1),
         rightTitle: "Exactly!",
         right: "Only 7 is exactly equal to 7.",
@@ -352,9 +368,9 @@ export const SCREENS_A: Readonly<Record<number, ScreenDef>> = {
     stages: [
       quiz({
         line: "A game accepts every number except 7. Is 7 acceptable?",
-        visual: ({ attempt }) => <ValueCards replay={attempt} items={[{ pic: P.stop, label: "Not allowed", value: "7" }]} />,
+        visual: ({ attempt }) => <ValueCards replay={attempt} items={[{ pic: OTHER.no, label: "Not allowed", value: "7", art: true }]} />,
         layout: "grid",
-        options: yesNo(),
+        options: yesNoIcons(),
         correctId: at(1),
         rightTitle: "Exactly!",
         right: "Every number except 7 is fine. 7 is rejected.",
@@ -384,7 +400,7 @@ export const SCREENS_A: Readonly<Record<number, ScreenDef>> = {
     stages: [
       predict({
         line: "A competition needs a score of at least 10. Who can qualify?",
-        header: <ValueCards items={[{ pic: P.game, label: "Minimum score", value: "10" }]} />,
+        header: <ValueCards items={[{ pic: OTHER.numbers, label: "Minimum score", value: "10", art: true }]} />,
         rows: [
           { label: "Score 8", answer: "No" },
           { label: "Score 9", answer: "No" },
@@ -419,7 +435,7 @@ export const SCREENS_A: Readonly<Record<number, ScreenDef>> = {
     stages: [
       predict({
         line: "A bag holds at most 10 chocolates. Which amounts fit?",
-        header: <ValueCards items={[{ pic: P.chocolate, label: "Bag holds at most", value: "10" }]} />,
+        header: <ValueCards items={[{ pic: OTHER.sweets, label: "Bag holds at most", value: "10", art: true }]} />,
         rows: [
           { label: "8 chocolates", answer: "Yes" },
           { label: "9 chocolates", answer: "Yes" },

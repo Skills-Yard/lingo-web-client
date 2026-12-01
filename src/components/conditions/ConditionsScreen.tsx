@@ -19,7 +19,7 @@ import { HEX_ONBOARDING_TRIGGER } from "@/lib/rive/runtime";
 import { conditionsHref } from "@/lib/routes";
 import { CONDITIONS_STEPS, STEP, conditionsNext, conditionsPrevious } from "./conditions";
 import { noteAnswer, noteStruggle } from "./conditionsScore";
-import { OWN_ART, parseTitle, type InteractionStage, type QuizStage, type ScreenDef } from "./screen";
+import { isDrawnIcon, parseTitle, type InteractionStage, type QuizStage, type ScreenDef } from "./screen";
 
 /** A row of the list of answers (a compact one, for words only), and the gap between rows (see `AnswerCards`). */
 const ROW_H = 76;
@@ -203,7 +203,9 @@ export function ConditionsScreen({ screen }: { screen: ScreenDef }) {
 
   // What stands under the line: the picture, the question and the answers (question stage), or the interaction.
   const tiles = !!quiz && quiz.layout === "grid";
-  const ownArt = !!quiz && quiz.options.every((option) => option.icon.startsWith(OWN_ART));
+  const ownArt = !!quiz && quiz.options.every((option) => isDrawnIcon(option.icon));
+  // SVG icons (the icon folders' files) are drawn up to the tile's picture box; the module's own PNGs stay at their own size.
+  const svgArt = !!quiz && quiz.options.every((option) => option.icon.startsWith("/animations/svg/") || option.icon.startsWith("data:"));
   const answersBottom = quiz ? aboveButtons(GAP_ABOVE_BUTTONS, hasHint) : "0px";
   const questionLines = quiz?.question ? Math.ceil(quiz.question.length / QUESTION_CHARS) : 0;
   const questionHeight = questionLines ? questionLines * 22 + 14 : 0;
@@ -323,6 +325,8 @@ export function ConditionsScreen({ screen }: { screen: ScreenDef }) {
               fadeOut={false}
               pointedId={answerHint.pointedId}
               withHint={hasHint}
+              pictureWidth={svgArt && tileCount(quiz) === 2 ? 95 : undefined}
+              pictureHeight={svgArt && tileCount(quiz) === 2 ? 80 : undefined}
               onPick={pick}
             />
           ) : (

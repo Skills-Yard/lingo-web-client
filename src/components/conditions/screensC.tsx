@@ -2,11 +2,11 @@
 
 import { RevealStage } from "@/components/datatypes/interactions";
 import { SymbolStage } from "@/components/operators/interactions";
-import { P } from "@/components/operators/pictures";
 import { ValueCards } from "@/components/operators/visuals";
 import { STEP } from "./conditions";
-import { at, build, Condition, eitherOrder, neutral, predict, quiz, testRows, trueFalse, yesNo } from "./helpers";
+import { at, build, Condition, eitherOrder, options, predict, quiz, testRows, trueFalseIcons, yesNoIcons } from "./helpers";
 import { ComboStage, TableStage } from "./interactions";
+import { COIN, COND, OTHER } from "./pictures";
 import type { ScreenDef } from "./screen";
 
 /** `age >= 18`-style tests where the case is written out as words. */
@@ -25,7 +25,7 @@ export const SCREENS_C: Readonly<Record<number, ScreenDef>> = {
         render: (api) => (
           <ComboStage
             api={api}
-            inputs={[{ id: "ravi", label: "Ravi will come to class", pic: P.student, on: "True", off: "False" }]}
+            inputs={[{ id: "ravi", label: "Ravi will come to class", pic: OTHER.person, on: "True", off: "False" }]}
             rule={(states) => !states[0]}
             ask="“Ravi will NOT come to class.” Is this True?"
             yes="True"
@@ -78,7 +78,7 @@ export const SCREENS_C: Readonly<Record<number, ScreenDef>> = {
       quiz({
         line: "15 > 10 is True. What does not (15 > 10) give?",
         visual: () => <Condition text="not (15 > 10)" size={32} />,
-        options: trueFalse(),
+        options: trueFalseIcons(),
         correctId: at(1),
         rightTitle: "Exactly!",
         right: "False. not reverses the result of 15 > 10.",
@@ -111,12 +111,12 @@ export const SCREENS_C: Readonly<Record<number, ScreenDef>> = {
           <ValueCards
             replay={attempt}
             items={[
-              { pic: P.notebook, label: "Marks", value: "at least 40" },
-              { pic: P.student, label: "Attendance", value: "at least 75" },
+              { pic: COND.mark40, label: "Marks", value: "at least 40", art: true },
+              { pic: OTHER.calendar, label: "Attendance", value: "at least 75", art: true },
             ]}
           />,
         layout: "grid",
-        options: yesNo(),
+        options: yesNoIcons(),
         correctId: at(0),
         rightTitle: "Exactly!",
         right: "Yes. There are two requirements, and both are needed.",
@@ -151,7 +151,7 @@ export const SCREENS_C: Readonly<Record<number, ScreenDef>> = {
       quiz({
         line: "Reward if the score is exactly 100 OR all bonus tasks are done. Must both happen?",
         layout: "grid",
-        options: yesNo(),
+        options: yesNoIcons(),
         correctId: at(1),
         rightTitle: "Exactly!",
         right: "No. Either one is enough.",
@@ -217,7 +217,11 @@ export const SCREENS_C: Readonly<Record<number, ScreenDef>> = {
     stages: [
       quiz({
         line: "Age 15 to 20 AND registered, OR special permission. Which go together?",
-        options: neutral(["Age 15 to 20 and registration.", "Registration and special permission.", "Age 15 to 20 and special permission."]),
+        options: options([
+          ["Age 15 to 20 and registration.", COND.age17],
+          ["Registration and special permission.", COND.accountActive],
+          ["Age 15 to 20 and special permission.", COND.data],
+        ]),
         correctId: at(0),
         rightTitle: "Exactly!",
         right: "Age and registration must be met together. Special permission is a separate alternative.",
@@ -236,7 +240,7 @@ export const SCREENS_C: Readonly<Record<number, ScreenDef>> = {
       quiz({
         line: "A student has special permission but is outside the age range. Can they join?",
         layout: "grid",
-        options: yesNo(),
+        options: yesNoIcons(),
         correctId: at(0),
         rightTitle: "Exactly!",
         right: "Yes. Special permission can satisfy the condition on its own.",
@@ -259,7 +263,11 @@ export const SCREENS_C: Readonly<Record<number, ScreenDef>> = {
       quiz({
         line: "What is wrong with this condition?",
         visual: () => <Condition text="number > 10 and number < 20" size={22} />,
-        options: neutral(["It excludes both 10 and 20.", "It lets 21 in.", "It uses or instead of and."]),
+        options: options([
+          ["It excludes both 10 and 20.", COIN[">"]],
+          ["It lets 21 in.", OTHER.numbers],
+          ["It uses or instead of and.", OTHER.either],
+        ]),
         correctId: at(0),
         rightTitle: "Exactly!",
         right: "The requirement includes both boundaries, but this condition leaves them out.",
@@ -288,7 +296,11 @@ export const SCREENS_C: Readonly<Record<number, ScreenDef>> = {
       }),
       quiz({
         line: "5 and 25 are outside the range, yet get True. Why?",
-        options: neutral(["With or, one True comparison is enough.", "The numbers are too big.", "<= is the wrong symbol."]),
+        options: options([
+          ["With or, one True comparison is enough.", OTHER.either],
+          ["The numbers are too big.", OTHER.numbers],
+          ["<= is the wrong symbol.", COIN["<="]],
+        ]),
         correctId: at(0),
         rightTitle: "Exactly!",
         right: "One comparison can be True even when the number is outside the required range.",
@@ -423,9 +435,9 @@ export const SCREENS_C: Readonly<Record<number, ScreenDef>> = {
             api={api}
             columns={3}
             items={[
-              { id: "math", label: "Even number", icon: P.chair, caption: "number % 2 == 0" },
-              { id: "range", label: "Range", icon: P.game, caption: "number >= 10 and number <= 20" },
-              { id: "complex", label: "Complex", icon: P.gift, caption: "(age >= 18 and age <= 30) or special_permission" },
+              { id: "math", label: "Even number", icon: COND.equalToZero, caption: "number % 2 == 0" },
+              { id: "range", label: "Range", icon: OTHER.compare, caption: "number >= 10 and number <= 20" },
+              { id: "complex", label: "Complex", icon: COND.accountActive, caption: "(age >= 18 and age <= 30) or special_permission" },
             ]}
           />
         ),

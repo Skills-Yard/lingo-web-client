@@ -7,15 +7,16 @@ import { LevelTwoShell, ScreenTitle, SoftBackdrop } from "@/components/level-two
 import { CARD, LAVENDER } from "@/components/operators/visuals";
 import { conditionsHref } from "@/lib/routes";
 import { CONDITIONS_STEPS, STEP, conditionsPrevious } from "./conditions";
+import { COND } from "./pictures";
 import { parseTitle } from "./screen";
 
 const TITLE = parseTitle("What *Comes Next?*");
 
 /** Three conditions and what they came to: the questions a program can already ask. */
 const CARDS = [
-  { condition: "marks >= 40", question: "Has the student passed?", result: true },
-  { condition: "age >= 18", question: "Is the person eligible?", result: false },
-  { condition: "password == saved", question: "Is the password correct?", result: true },
+  { condition: "marks >= 40", question: "Has the student passed?", result: true, icon: COND.mark40 },
+  { condition: "age >= 18", question: "Is the person eligible?", result: false, icon: COND.age17 },
+  { condition: "password == saved", question: "Is the password correct?", result: true, icon: COND.accountActive },
 ] as const;
 
 const CAN = ["Construct simple conditions.", "Check mathematical requirements.", "Combine multiple conditions.", "Test and debug conditions."];
@@ -62,17 +63,16 @@ export function NextScreen() {
               transition={{ delay: 0.2 + index * 0.35 }}
               className={`flex items-center gap-2 px-3 py-2 ${CARD} ${LAVENDER}`}
             >
+              {/* The icon of what the condition is about, then the condition and its question, then the result chip. */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={card.icon} alt="" draggable={false} className="size-10 shrink-0 select-none" />
               <div className="flex min-w-0 flex-1 flex-col">
                 <span className="font-mono text-[15px] leading-5 font-bold text-[#08A4AD]">{card.condition}</span>
                 <span className="text-[12px] leading-4 font-medium text-[#6B7480] dark:text-white/60">{card.question}</span>
               </div>
-              <motion.span
-                initial={{ opacity: 0, scale: 0.5 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.6 + index * 0.35 }}
-                className={`rounded-full px-3 py-0.5 text-[14px] leading-6 font-bold text-white ${card.result ? "bg-[#01A17F]" : "bg-[#D42421]"}`}
-              >
-                {card.result ? "True" : "False"}
+              <motion.span initial={{ opacity: 0, scale: 0.5 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.6 + index * 0.35 }} className="flex shrink-0">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={card.result ? COND.trueChip : COND.falseChip} alt={card.result ? "True" : "False"} draggable={false} className="h-[32px] w-auto select-none" />
               </motion.span>
             </motion.div>
           ))}

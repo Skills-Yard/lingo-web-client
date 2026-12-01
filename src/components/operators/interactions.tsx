@@ -801,12 +801,11 @@ export function ScenesStage({
           >
             {big ? (
               <span className="flex h-[90px] w-[95px] items-center justify-center">
-                <SlotImage file={scene.pic} className="max-h-full max-w-full object-contain" />
+                <SlotImage file={scene.pic} className="h-full w-full object-contain" />
               </span>
             ) : (
-              <span className="flex size-14 items-center justify-center rounded-full bg-white shadow-[0_2px_6px_rgba(0,0,0,0.12)] dark:bg-[#15181E]">
-                <Pic src={scene.pic} className="size-9" />
-              </span>
+              // The icon is drawn at its own size, with no circle behind it (its file is the whole picture).
+              <Pic src={scene.pic} className="size-14" />
             )}
             <span className={`font-bold text-[#444444] dark:text-white ${big ? "max-w-[132px] text-center text-[16px] leading-5 text-balance" : "text-[13px] leading-4"}`}>{scene.label}</span>
             {seen.includes(scene.id) && <SeenBadge className="top-1 right-1" />}

@@ -1,8 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Check, X } from "lucide-react";
 import { CARD, WHITE } from "@/components/operators/visuals";
+import { COND } from "./pictures";
 
 /**
  * Screen 1's "Marks ≥ 40": a clipboard card with books, a leaf and a sparkle. Drawn here from a design picture (its numbers are that
@@ -81,9 +81,10 @@ export function ResultCards() {
         { label: "True", good: true },
         { label: "False", good: false },
       ].map((card) => (
-        <div key={card.label} className={`flex flex-1 items-center justify-center gap-2 px-2 py-2 ${CARD} ${card.good ? "bg-[#E3F6F3] dark:bg-[#0F2B28]" : "bg-[#FDECEC] dark:bg-[#3A1A1A]"}`}>
-          {card.good ? <Check aria-hidden className="size-6 text-[#01A17F]" strokeWidth={3} /> : <X aria-hidden className="size-6 text-[#D42421]" strokeWidth={3} />}
-          <span className="text-[18px] leading-6 font-bold text-[#444444] dark:text-white">{card.label}</span>
+        <div key={card.label} className={`flex flex-1 items-center justify-center px-2 py-2 ${CARD} ${card.good ? "bg-[#E3F6F3] dark:bg-[#0F2B28]" : "bg-[#FDECEC] dark:bg-[#3A1A1A]"}`}>
+          {/* The module's raised True / False chips (they carry their word). */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={card.good ? COND.trueChip : COND.falseChip} alt={card.label} draggable={false} className="h-[40px] w-auto select-none" />
         </div>
       ))}
     </div>
@@ -118,8 +119,16 @@ export function ZeroLine({ side }: { side: "positive" | "negative" | "none" }) {
         <span className="border-y-[5px] border-l-[8px] border-y-transparent border-l-[#C9CED6]" />
       </div>
       <div className="flex w-full justify-between text-[11px] leading-4 font-bold uppercase">
-        <span className="text-[#E8743B]">Before zero</span>
-        <span className="text-[#04908F]">After zero</span>
+        <span className="flex items-center gap-1 text-[#E8743B]">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={COND.beforeZeroLeft} alt="" draggable={false} className="size-7 select-none" />
+          Before zero
+        </span>
+        <span className="flex items-center gap-1 text-[#04908F]">
+          After zero
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={COND.afterZeroRight} alt="" draggable={false} className="size-7 select-none" />
+        </span>
       </div>
     </div>
   );

@@ -2,9 +2,25 @@ import type { ReactNode } from "react";
 import { ExprBig } from "@/components/operators/visuals";
 import { ExpressionStage } from "@/components/operators/interactions";
 import { PredictTestStage, type PredictRow, type TestLook } from "./interactions";
+import { cards } from "@/components/operators/helpers";
+import { OTHER } from "./pictures";
 import type { InteractionStage } from "./screen";
 
 export { at, cards, neutral, options, quiz, trueFalse, yesNo } from "@/components/operators/helpers";
+
+/** Yes and No as two tinted tiles, each with its tick or cross (the Variable module's icons). */
+export const yesNoIcons = () =>
+  cards([
+    ["Yes", OTHER.yes, "green"],
+    ["No", OTHER.no, "pink"],
+  ]);
+
+/** True and False as two tinted tiles, each with its tick or cross. */
+export const trueFalseIcons = () =>
+  cards([
+    ["True", OTHER.yes, "green"],
+    ["False", OTHER.no, "pink"],
+  ]);
 
 /** A condition written big, as the top of a test (its words and symbols are separated by spaces). */
 export const Condition = ({ text, size = 30 }: { text: string; size?: number }) => <ExprBig tokens={text.split(" ")} size={size} />;

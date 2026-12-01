@@ -1,9 +1,9 @@
 "use client";
 
-import { P } from "@/components/operators/pictures";
 import { STEP } from "./conditions";
-import { at, build, Condition, eitherOrder, neutral, options, predict, quiz, testRows } from "./helpers";
+import { at, build, cards, Condition, eitherOrder, options, predict, quiz, testRows } from "./helpers";
 import { ComboStage, PairUpStage, TableStage } from "./interactions";
+import { COND, OTHER } from "./pictures";
 import type { ScreenDef } from "./screen";
 import { RangeLine } from "./visuals";
 
@@ -24,7 +24,11 @@ export const SCREENS_B: Readonly<Record<number, ScreenDef>> = {
       },
       quiz({
         line: "What is common among even numbers like 6, 8 and 10?",
-        options: neutral(["They share into two equal groups with nothing left.", "They are all bigger than 5.", "They always leave one over."]),
+        options: options([
+          ["They share into two equal groups with nothing left.", COND.equalToZero],
+          ["They are all bigger than 5.", OTHER.compare],
+          ["They always leave one over.", OTHER.sweets],
+        ]),
         correctId: at(0),
         rightTitle: "Exactly!",
         right: "Even numbers are completely divisible by 2. There is no remainder.",
@@ -148,8 +152,8 @@ export const SCREENS_B: Readonly<Record<number, ScreenDef>> = {
           <ComboStage
             api={api}
             inputs={[
-              { id: "ice", label: "Ice cream", pic: P.chocolate, on: "Available", off: "Not available" },
-              { id: "pastry", label: "Pastry", pic: P.gift, on: "Available", off: "Not available" },
+              { id: "ice", label: "Ice cream", pic: OTHER.sweets, on: "Available", off: "Not available" },
+              { id: "pastry", label: "Pastry", pic: OTHER.food, on: "Available", off: "Not available" },
             ]}
             rule={(states) => states.every(Boolean)}
             ask="Is my complete dessert order satisfied?"
@@ -210,8 +214,8 @@ export const SCREENS_B: Readonly<Record<number, ScreenDef>> = {
           <ComboStage
             api={api}
             inputs={[
-              { id: "anjali", label: "Anjali", pic: P.student, on: "Comes", off: "Does not come" },
-              { id: "ravi", label: "Ravi", pic: P.person, on: "Comes", off: "Does not come" },
+              { id: "anjali", label: "Anjali", pic: OTHER.person, on: "Comes", off: "Does not come" },
+              { id: "ravi", label: "Ravi", pic: OTHER.person, on: "Comes", off: "Does not come" },
             ]}
             rule={(states) => states.some(Boolean)}
             ask="Can the extra class happen?"
@@ -286,9 +290,9 @@ export const SCREENS_B: Readonly<Record<number, ScreenDef>> = {
       quiz({
         line: "“Both items are required.” Which operator fits?",
         layout: "grid",
-        options: options([
-          ["and", P.order],
-          ["or", P.actions],
+        options: cards([
+          ["and", OTHER.both, "green"],
+          ["or", OTHER.either, "lavender"],
         ]),
         correctId: at(0),
         rightTitle: "Exactly!",
@@ -298,9 +302,9 @@ export const SCREENS_B: Readonly<Record<number, ScreenDef>> = {
       quiz({
         line: "“Either one is enough.” Which operator fits?",
         layout: "grid",
-        options: options([
-          ["and", P.order],
-          ["or", P.actions],
+        options: cards([
+          ["and", OTHER.both, "green"],
+          ["or", OTHER.either, "lavender"],
         ]),
         correctId: at(1),
         rightTitle: "Exactly!",
@@ -310,9 +314,9 @@ export const SCREENS_B: Readonly<Record<number, ScreenDef>> = {
       quiz({
         line: "Ice cream: True. Pastry: False. The order still counts. Which operator?",
         layout: "grid",
-        options: options([
-          ["and", P.order],
-          ["or", P.actions],
+        options: cards([
+          ["and", OTHER.both, "green"],
+          ["or", OTHER.either, "lavender"],
         ]),
         correctId: at(1),
         rightTitle: "Exactly!",
@@ -344,7 +348,11 @@ export const SCREENS_B: Readonly<Record<number, ScreenDef>> = {
       quiz({
         line: "What two requirements must a valid score meet?",
         visual: () => <RangeLine {...RANGE} />,
-        options: neutral(["At least 10 and at most 20.", "Less than 10 or more than 20.", "Equal to 10 and equal to 20."]),
+        options: options([
+          ["At least 10 and at most 20.", OTHER.both],
+          ["Less than 10 or more than 20.", OTHER.either],
+          ["Equal to 10 and equal to 20.", COND.equal],
+        ]),
         correctId: at(0),
         rightTitle: "Exactly!",
         right: "A range needs two comparisons: at least 10, and at most 20.",
@@ -444,7 +452,11 @@ export const SCREENS_B: Readonly<Record<number, ScreenDef>> = {
       }),
       quiz({
         line: "“At least 10 and at most 20.” Which condition?",
-        options: neutral(["number >= 10 and number <= 20", "number >= 10 and number < 20", "number > 10 and number < 20"]),
+        options: options([
+          ["number >= 10 and number <= 20", OTHER.both],
+          ["number >= 10 and number < 20", OTHER.both],
+          ["number > 10 and number < 20", OTHER.both],
+        ]),
         correctId: at(0),
         rightTitle: "Exactly!",
         right: ">= and <= include both boundaries.",
@@ -452,7 +464,11 @@ export const SCREENS_B: Readonly<Record<number, ScreenDef>> = {
       }),
       quiz({
         line: "“At least 10 but less than 20.” Which condition?",
-        options: neutral(["number > 10 and number < 20", "number >= 10 and number <= 20", "number >= 10 and number < 20"]),
+        options: options([
+          ["number > 10 and number < 20", OTHER.both],
+          ["number >= 10 and number <= 20", OTHER.both],
+          ["number >= 10 and number < 20", OTHER.both],
+        ]),
         correctId: at(2),
         rightTitle: "Exactly!",
         right: "The comparison symbols control whether the boundary values are included.",
@@ -489,7 +505,11 @@ export const SCREENS_B: Readonly<Record<number, ScreenDef>> = {
       }),
       quiz({
         line: "Why is OR the right word here?",
-        options: neutral(["A number can be outside on either side.", "Both comparisons must be True.", "It makes the range wider."]),
+        options: options([
+          ["A number can be outside on either side.", OTHER.either],
+          ["Both comparisons must be True.", OTHER.both],
+          ["It makes the range wider.", OTHER.compare],
+        ]),
         correctId: at(0),
         rightTitle: "Exactly!",
         right: "Outside the range means being on the left or on the right.",

@@ -9,7 +9,14 @@ import { P } from "./pictures";
 export { CARD, CARD_FACE, CREAM, LAVENDER, Pic, WHITE };
 
 /** A piece of information as a named card: what it is, and its value. */
-export type ValueCard = { pic?: string; label: string; value?: string; tone?: "plain" | "good" | "warn" };
+export type ValueCard = {
+  pic?: string;
+  label: string;
+  value?: string;
+  tone?: "plain" | "good" | "warn";
+  /** The picture is an icon drawn at its own size (a 44 px box, no white circle behind it), as the Conditions module's are. */
+  art?: boolean;
+};
 
 const TONE = {
   plain: LAVENDER,
@@ -43,7 +50,8 @@ export function ValueCards({ items, between, replay = 0, width = "var(--column-w
             transition={{ delay: 0.15 + index * 0.3, type: "spring", stiffness: 260, damping: 20 }}
             className={`flex min-w-0 flex-1 flex-col items-center gap-1 px-1.5 py-2 ${CARD} ${TONE[item.tone ?? "plain"]}`}
           >
-            {item.pic && (
+            {item.pic && item.art && <Pic src={item.pic} className="size-11" />}
+            {item.pic && !item.art && (
               <span className="flex size-9 items-center justify-center rounded-full bg-white shadow-[0_1px_4px_rgba(0,0,0,0.12)] dark:bg-[#15181E]">
                 <Pic src={item.pic} className="size-6" />
               </span>

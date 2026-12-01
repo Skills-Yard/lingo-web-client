@@ -7,6 +7,7 @@ import { playClickSound } from "@/components/onboarding/clickSound";
 import { vibrateForTap } from "@/lib/haptics";
 import { CARD, CARD_FACE, CREAM, LAVENDER, Pic, Pile, WHITE } from "@/components/operators/visuals";
 import { EDGE, RAISED, RAISED_SMALL } from "@/components/ui/raised";
+import { COND } from "./pictures";
 import type { InteractionApi } from "./screen";
 
 const SHAKE = [0, -7, 7, -5, 5, 0];
@@ -16,6 +17,15 @@ const PILL = "cursor-pointer rounded-full bg-[#08A4AD] px-6 py-2 text-[16px] lea
 
 /** What an answer looks like once it is shown: green for True/Yes, red for False/No, teal for anything else. */
 const chipTone = (answer: string) => (answer === "True" || answer === "Yes" ? "bg-[#01A17F] text-white" : answer === "False" || answer === "No" ? "bg-[#D42421] text-white" : "bg-[#08A4AD] text-white");
+
+/** The raised chip of a True or False answer (the module's own icons), or none for any other answer. */
+const booleanChip = (answer: string) => (answer === "True" ? COND.trueChip : answer === "False" ? COND.falseChip : null);
+
+/** A True or False chip as a picture (`className` sets its height); it carries its word. */
+function BooleanChip({ value, className }: { value: boolean; className: string }) {
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src={value ? COND.trueChip : COND.falseChip} alt={value ? "True" : "False"} draggable={false} className={`w-auto select-none ${className}`} />;
+}
 
 function Note({ children }: { children: ReactNode }) {
   return <p className="min-h-5 text-center text-[13px] leading-5 font-medium text-[#D42421]">{children}</p>;
@@ -44,6 +54,7 @@ const TEST_LOOKS = {
     sub: "text-[12px] leading-4 font-medium text-[#6B7480] dark:text-white/60",
     keys: "gap-1.5",
     key: "h-[34px] min-w-[52px] rounded-[8px] border-2 border-[#B8E0E0] text-[14px] [--edge:#9CCFCF]",
+    chip: "h-[34px]",
   },
   large: {
     stage: "w-[356px]",
@@ -54,6 +65,7 @@ const TEST_LOOKS = {
     sub: "text-[16px] leading-[22px] text-[#333333] dark:text-white/80",
     keys: "gap-3",
     key: "h-[38px] w-[58px] rounded-[10px] border-[1.5px] border-[#A8DEDA] text-[15px] [--edge:#B7E4E0]",
+    chip: "h-[38px]",
   },
 } as const;
 
@@ -124,21 +136,34 @@ export function PredictTestStage({
                 {row.sub && <span className={styles.sub}>{row.sub}</span>}
               </div>
               {right ? (
-                <motion.span initial={{ scale: 0.5, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className={`rounded-full px-3 py-0.5 text-[14px] leading-6 font-bold ${chipTone(row.answer)}`}>
-                  {row.answer}
-                </motion.span>
+                booleanChip(row.answer) ? (
+                  <motion.span initial={{ scale: 0.5, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="flex">
+                    <BooleanChip value={row.answer === "True"} className="h-[30px]" />
+                  </motion.span>
+                ) : (
+                  <motion.span initial={{ scale: 0.5, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className={`rounded-full px-3 py-0.5 text-[14px] leading-6 font-bold ${chipTone(row.answer)}`}>
+                    {row.answer}
+                  </motion.span>
+                )
               ) : (
                 <div className={`flex ${styles.keys}`}>
-                  {choices.map((choice) => (
-                    <button
-                      key={choice}
-                      type="button"
-                      onClick={() => pick(index, choice)}
-                      className={`cursor-pointer bg-white px-2 leading-none font-bold text-[#04908F] dark:border-[#2F5D59] dark:bg-[#15181E] dark:text-[#7FD8CC] ${styles.key} ${RAISED_SMALL}`}
-                    >
-                      {choice}
-                    </button>
-                  ))}
+                  {choices.map((choice) =>
+                    booleanChip(choice) ? (
+                      // True and False are the module's raised chips: the picture is the key.
+                      <button key={choice} type="button" aria-label={choice} onClick={() => pick(index, choice)} className="flex cursor-pointer transition-transform active:translate-y-px">
+                        <BooleanChip value={choice === "True"} className={styles.chip} />
+                      </button>
+                    ) : (
+                      <button
+                        key={choice}
+                        type="button"
+                        onClick={() => pick(index, choice)}
+                        className={`cursor-pointer bg-white px-2 leading-none font-bold text-[#04908F] dark:border-[#2F5D59] dark:bg-[#15181E] dark:text-[#7FD8CC] ${styles.key} ${RAISED_SMALL}`}
+                      >
+                        {choice}
+                      </button>
+                    ),
+                  )}
                 </div>
               )}
             </motion.div>
@@ -270,9 +295,7 @@ export function ComboStage({
 
 /** A table cell: True and False as chips, anything else as text. */
 function Cell({ value }: { value: string }) {
-  if (value === "True" || value === "False") {
-    return <span className={`rounded-full px-2.5 py-0 text-[13px] leading-5 font-bold ${value === "True" ? "bg-[#01A17F] text-white" : "bg-[#D42421] text-white"}`}>{value}</span>;
-  }
+  if (value === "True" || value === "False") return <BooleanChip value={value === "True"} className="h-[28px]" />;
   return <span className="text-[14px] leading-5 font-semibold text-[#444444] dark:text-white">{value}</span>;
 }
 
@@ -319,7 +342,9 @@ export function TableStage({ api, headers, rows, hidden, header }: { api: Intera
               {row.map((value, column) => (
                 <span key={column} className="flex items-center justify-center">
                   {hidden.includes(column) && !open ? (
-                    <span className="rounded-full border-2 border-dashed border-[#C9CED6] px-3 text-[13px] leading-5 font-bold text-[#8A94A0]">?</span>
+                    // The hidden result is the module's "?" chip.
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={COND.questionChip} alt="Hidden result" draggable={false} className="h-[28px] w-auto select-none" />
                   ) : (
                     <motion.span initial={hidden.includes(column) ? { scale: 0.5, opacity: 0 } : false} animate={{ scale: 1, opacity: 1 }}>
                       <Cell value={value} />
@@ -379,8 +404,10 @@ export function PathStage({ api, steps }: { api: InteractionApi; steps: readonly
         </AnimatePresence>
       </div>
       {!last && (
-        <button type="button" onClick={next} className={PILL}>
-          Next step
+        // The "Next" chip is the module's own picture.
+        <button type="button" onClick={next} aria-label="Next step" className="flex cursor-pointer transition-transform active:translate-y-px">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={COND.nextChip} alt="" draggable={false} className="h-[46px] w-auto select-none" />
         </button>
       )}
     </div>
