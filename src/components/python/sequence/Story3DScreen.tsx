@@ -1,9 +1,9 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { HEX_SLOT } from "@/components/level-two/HexBubble";
+import { HEX_SLOT } from "@/components/level-two/components/HexBubble";
 import { CentredRow, LevelTwoShell, ScreenTitle, stageTop, TitleText } from "@/components/level-two/LevelTwoShell";
-import type { TitleLines } from "@/components/level-two/levelTwo";
+import type { TitleLines } from "@/components/level-two/utils/levelTwo";
 import { CharacterAvatar } from "./CharacterAvatar";
 import { SceneBackdrop } from "./SceneBackdrop";
 import type { RoomDress } from "./SequenceRoom";

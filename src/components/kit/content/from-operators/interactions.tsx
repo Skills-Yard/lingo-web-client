@@ -2,8 +2,8 @@
 
 import { useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, animate, motion, useMotionValue } from "framer-motion";
-import { LOOKS } from "@/components/level-one/TeacherFlow";
-import { playClickSound } from "@/components/onboarding/clickSound";
+import { LOOKS } from "@/components/level-one/screens/TeacherFlow";
+import { playClickSound } from "@/utils/clickSound";
 import { vibrateForTap } from "@/lib/haptics";
 import { RightBounce, WAVE_ROLL_S } from "@/components/level-two/RightBounce";
 import { SeenBadge } from "./FlipCarousel";
@@ -11,6 +11,8 @@ import type { InteractionApi } from "./screen";
 import { EDGE, RAISED, RAISED_SMALL } from "@/components/ui/raised";
 import { TINT } from "./SituationsStage";
 import { CARD, CARD_FACE, CREAM, Pic, ExprBig, ShareScene, WHITE, isOperator } from "./visuals";
+import { PillButton } from "@/components/kit/buttons/PillButton";
+import { Note } from "@/components/kit/text/Prompt";
 
 const SHAKE = [0, -7, 7, -5, 5, 0];
 /** A wrong try shakes red for this long (ms). */

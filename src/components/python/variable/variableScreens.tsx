@@ -2,12 +2,11 @@
 
 import { useEffect, useRef } from "react";
 import { fireSceneTrigger, openBottleCap, rampBottleLevel, setBottleLevel, setSceneValues } from "@/lib/rive/variableHost";
-import { CARD } from "./visuals";
-import { BridgeStage, ClassifyStage, FillSliderStage, MatchPricesStage, NameValueStage, NamesStage } from "./interactions";
+import { CARD } from "../../kit/content/from-variable/visuals";
+import { BridgeStage, ClassifyStage, FillSliderStage, MatchPricesStage, NameValueStage, NamesStage } from "../../kit/content/from-variable/interactions";
 import { NAME_VALUE_CARDS, type VarCards } from "./scenes";
-import { CARD_TINTS, type Option, type QuizStage, type ScreenDef, type VisualContext } from "./quiz";
+import { CARD_TINTS, type Option, type QuizStage, type ScreenDef, type VisualContext } from "../../kit/content/from-variable/quiz";
 import { STEP } from "./variable";
-import { BottleChange, BottleStory, ClassroomChange, ExpenseTracker, DebugVisual, NameValueCards, AttendanceCards, ItemsDrive, ShoppingDrive, PenPriceDrive, ShopTotal, WalletDrive } from "@/components/kit/content/from-variable/screenVisuals";
 
 /* ───────────────────────── Screens ───────────────────────── */
 

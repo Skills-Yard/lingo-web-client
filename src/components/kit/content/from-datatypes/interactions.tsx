@@ -3,10 +3,10 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { animate, AnimatePresence, motion, useMotionValue } from "framer-motion";
 import { Check, FileText } from "lucide-react";
-import { LOOKS } from "@/components/level-one/TeacherFlow";
-import { BounceIn } from "@/components/level-two/BounceIn";
+import { LOOKS } from "@/components/level-one/screens/TeacherFlow";
+import { BounceIn } from "@/components/level-two/components/BounceIn";
 import { RightBounce } from "@/components/level-two/RightBounce";
-import { playClickSound } from "@/components/onboarding/clickSound";
+import { playClickSound } from "@/utils/clickSound";
 import { COLUMN_W } from "@/lib/questionColumn";
 import { vibrateForTap } from "@/lib/haptics";
 import { EDGE, RAISED, RAISED_DRAG } from "@/components/ui/raised";
@@ -14,6 +14,7 @@ import { CARD_BODY, CARD_BODY_FLAT, CARD_TEXT, EDGE_IDLE, EDGE_PICKED, EDGE_READ
 import { P } from "./pictures";
 import type { InteractionApi, SortApi } from "./screen";
 import { INFO_LAYOUT, InfoTileBody, Pic, type InfoTile } from "./visuals";
+import { WINDOW_ROW, WindowCard } from "./WindowCard";
 
 /** The four data types, as the places things are sorted into and the chips they are chosen from. */
 export const TYPES = [

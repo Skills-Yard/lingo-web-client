@@ -2,17 +2,18 @@
 
 import { useEffect } from "react";
 import { BAR_W } from "./column";
-import { at, cardQuiz, cards, cardsOf, dress, LOOK_AGAIN, neutral, operatorCards, options, quiz, yesNoCards } from "./helpers";
-import { FlipCarouselStage } from "./FlipCarousel";
-import { ExpressionStage } from "./interactions";
-import type { OperatorItem } from "./OperatorCardsStage";
+import { at, cardQuiz, cards, cardsOf, dress, LOOK_AGAIN, neutral, operatorCards, options, quiz, yesNoCards } from "../../kit/content/from-operators/helpers";
+import { FlipCarouselStage } from "../../kit/content/from-operators/FlipCarousel";
+import { ExpressionStage } from "../../kit/content/from-operators/interactions";
+import type { OperatorItem } from "../../kit/content/from-operators/OperatorCardsStage";
 import { fireScene, type SceneTexts } from "@/lib/rive/operatorsHost";
 import { OPERATOR_ARITH, OPERATOR_INTRO, OPERATOR_SHOP, OPERATOR_STUDIO } from "@/lib/rive/runtime";
 import { OperatorScene } from "./OperatorScene";
 import { STEP } from "./operators";
-import { ICON, OPERATOR_ICON, P } from "./pictures";
-import type { InteractionStage, ScreenDef } from "./screen";
+import { ICON, OPERATOR_ICON, P } from "../../kit/content/from-operators/pictures";
+import type { InteractionStage, ScreenDef } from "../../kit/content/from-operators/screen";
 import { ArithmeticTurn, StudioJobs, StudioJobsTurn, StudioTurnStage, StudioVisual, type StudioCard } from "./StudioStage";
+import { RevealCards } from "@/components/kit/inputs/RevealCards";
 
 /** Which key of the studio each answer of "Explore the situations!" lifts, by the answer's place (Adding, Subtracting, Dividing, Comparing). Comparing has no key: the studio's keys are the four that calculate. */
 const ANSWER_KEY = [OPERATOR_STUDIO.pick.add, OPERATOR_STUDIO.pick.subtract, OPERATOR_STUDIO.pick.divide, OPERATOR_STUDIO.pick.none] as const;

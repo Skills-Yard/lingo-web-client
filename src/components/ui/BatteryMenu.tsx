@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import type { HTMLMotionProps } from "framer-motion";
 import { ChevronLeft, Infinity as InfinityIcon, Maximize, Minimize, UserRound } from "lucide-react";
-import { setBatteryUnlimited, useBattery } from "@/components/home/batteryStore";
+import { setBatteryUnlimited, useBattery } from "@/services/batteryStore";
 import { useFullscreen } from "@/hooks/useFullscreen";
 import { chooseCharacterHref, energyHref } from "@/lib/routes";
 

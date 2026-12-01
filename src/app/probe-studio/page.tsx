@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { OperatorScene } from "@/components/operators/OperatorScene";
+import { OperatorScene } from "@/components/python/operators/OperatorScene";
 import { fireScene, type OperatorSceneName, type SceneValues } from "@/lib/rive/operatorsHost";
 
 export default function Probe() {

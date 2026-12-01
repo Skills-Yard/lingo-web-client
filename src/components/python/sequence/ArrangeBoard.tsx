@@ -3,9 +3,9 @@
 import { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { animate, motion, useMotionValue } from "framer-motion";
 import { PointedLook } from "@/components/level-one/answerHint";
-import { FILL_S, HintFloat } from "@/components/level-one/HintFloat";
+import { FILL_S, HintFloat } from "@/components/level-one/components/HintFloat";
 import { aboveButtons, underAbove } from "@/components/level-two/LevelTwoShell";
-import { playClickSound } from "@/components/onboarding/clickSound";
+import { playClickSound } from "@/utils/clickSound";
 import { EDGE, RAISED_DRAG } from "@/components/ui/raised";
 import { vibrateForTap } from "@/lib/haptics";
 import { useSequenceFlow } from "./sequenceFlow";

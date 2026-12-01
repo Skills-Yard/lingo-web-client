@@ -1,30 +1,30 @@
 import { notFound } from "next/navigation";
-import { ArrangeScreen } from "@/components/sequence/ArrangeScreen";
-import { Compare3DScreen } from "@/components/sequence/Compare3DScreen";
-import { DressArrangeScreen } from "@/components/sequence/DressArrangeScreen";
-import { FixScreen } from "@/components/sequence/FixScreen";
-import { HexIntroScreen } from "@/components/sequence/HexIntroScreen";
-import { HexOrderScreen } from "@/components/sequence/HexOrderScreen";
-import { Intro3DScreen } from "@/components/sequence/Intro3DScreen";
-import { Meet3DScreen } from "@/components/sequence/Meet3DScreen";
-import { OneCommandScreen } from "@/components/sequence/OneCommandScreen";
-import { PlanScreen } from "@/components/sequence/PlanScreen";
-import { PredictFollowUpScreen } from "@/components/sequence/PredictFollowUpScreen";
-import { PredictScreen } from "@/components/sequence/PredictScreen";
-import { PutOnScreen } from "@/components/sequence/PutOnScreen";
-import { RecapScreen } from "@/components/sequence/RecapScreen";
-import { RevealCardScreen } from "@/components/sequence/RevealCardScreen";
-import { SequenceCompleteScreen } from "@/components/sequence/SequenceCompleteScreen";
-import { SequenceQuiz3DScreen } from "@/components/sequence/SequenceQuiz3DScreen";
-import { SequenceQuizScreen } from "@/components/sequence/SequenceQuizScreen";
-import { Story3DScreen } from "@/components/sequence/Story3DScreen";
-import { Tea3DScreen } from "@/components/sequence/Tea3DScreen";
+import { ArrangeScreen } from "@/components/python/sequence/ArrangeScreen";
+import { Compare3DScreen } from "@/components/python/sequence/Compare3DScreen";
+import { DressArrangeScreen } from "@/components/python/sequence/DressArrangeScreen";
+import { FixScreen } from "@/components/python/sequence/FixScreen";
+import { HexIntroScreen } from "@/components/python/sequence/HexIntroScreen";
+import { HexOrderScreen } from "@/components/python/sequence/HexOrderScreen";
+import { Intro3DScreen } from "@/components/python/sequence/Intro3DScreen";
+import { Meet3DScreen } from "@/components/python/sequence/Meet3DScreen";
+import { OneCommandScreen } from "@/components/python/sequence/OneCommandScreen";
+import { PlanScreen } from "@/components/python/sequence/PlanScreen";
+import { PredictFollowUpScreen } from "@/components/python/sequence/PredictFollowUpScreen";
+import { PredictScreen } from "@/components/python/sequence/PredictScreen";
+import { PutOnScreen } from "@/components/python/sequence/PutOnScreen";
+import { RecapScreen } from "@/components/python/sequence/RecapScreen";
+import { RevealCardScreen } from "@/components/python/sequence/RevealCardScreen";
+import { SequenceCompleteScreen } from "@/components/python/sequence/SequenceCompleteScreen";
+import { SequenceQuiz3DScreen } from "@/components/python/sequence/SequenceQuiz3DScreen";
+import { SequenceQuizScreen } from "@/components/python/sequence/SequenceQuizScreen";
+import { Story3DScreen } from "@/components/python/sequence/Story3DScreen";
+import { Tea3DScreen } from "@/components/python/sequence/Tea3DScreen";
 import {
   FIRST_COMMAND,
   PUT_ON_FIRST,
   WHAT_DID_YOU_DO,
-} from "@/components/sequence/sequence";
-import { COMPARE_3D, FLOW_3D, positionOf, REFLECT_DECIDE_3D, REFLECT_ORDER_3D, WHAT_WILL_HAPPEN } from "@/components/sequence/sequence3d";
+} from "@/components/python/sequence/sequence";
+import { COMPARE_3D, FLOW_3D, positionOf, REFLECT_DECIDE_3D, REFLECT_ORDER_3D, WHAT_WILL_HAPPEN } from "@/components/python/sequence/sequence3d";
 import { SEQUENCE_3D_AUDIO, SEQUENCE_AUDIO } from "@/lib/moduleAudio";
 
 /** The frame at place `step` of the 3D flow (see `FLOW_3D`), or "Lesson complete!" for `step=complete`. */

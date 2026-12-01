@@ -3,9 +3,9 @@
 import { useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
 import { animate, motion, useMotionValue } from "framer-motion";
 import { CharacterPortrait } from "@/components/character3d/CharacterPortrait";
-import { useLevelVoice } from "@/components/level-one/LevelVoice";
-import { useTyped } from "@/components/level-one/useTyped";
-import type { Span } from "@/components/level-two/levelTwo";
+import { useLevelVoice } from "@/components/level-one/utils/LevelVoice";
+import { useTyped } from "@/components/level-one/hooks/useTyped";
+import type { Span } from "@/components/level-two/utils/levelTwo";
 import { aboveButtons } from "@/components/level-two/LevelTwoShell";
 import type { PortraitFraming } from "@/components/character3d/portraitHost";
 

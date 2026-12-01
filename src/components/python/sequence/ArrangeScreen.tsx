@@ -7,9 +7,9 @@ import { FeedbackPanel, XpBurst } from "@/components/level-one/components/Feedba
 import { HexBubble } from "@/components/level-two/components/HexBubble";
 import { CentredRow, LevelTwoShell, ScreenTitle, stageTop, Teal } from "@/components/level-two/LevelTwoShell";
 import { SEQUENCE_AUDIO } from "@/lib/moduleAudio";
-import { RobotBackdrop, robotBelowDialogue, robotUnder } from "@/components/level-two/RobotBackdrop";
-import { SlotImage } from "@/components/level-two/SlotImage";
-import type { BubbleSize, Span } from "@/components/level-two/levelTwo";
+import { RobotBackdrop, robotBelowDialogue, robotUnder } from "@/components/level-two/components/RobotBackdrop";
+import { SlotImage } from "@/components/level-two/components/SlotImage";
+import type { BubbleSize, Span } from "@/components/level-two/utils/levelTwo";
 import type { AnswerResult } from "@/components/ui/RiveProgressBar";
 import { vibrateForAnswer } from "@/lib/haptics";
 import { fireRobot } from "@/lib/rive/robotHost";

@@ -4,9 +4,9 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { useAnswerHint } from "@/components/level-one/answerHint";
-import { Confetti } from "@/components/level-one/Confetti";
-import { FeedbackPanel, XpBurst } from "@/components/level-one/FeedbackPanel";
-import { AnswerCards } from "@/components/level-two/AnswerCards";
+import { Confetti } from "@/components/level-one/components/Confetti";
+import { FeedbackPanel, XpBurst } from "@/components/level-one/components/FeedbackPanel";
+import { AnswerCards } from "@/components/level-two/components/AnswerCards";
 import {
   LevelTwoShell,
   ScreenTitle,
@@ -14,8 +14,8 @@ import {
   stageTop,
   TitleText,
 } from "@/components/level-two/LevelTwoShell";
-import { SlotImage } from "@/components/level-two/SlotImage";
-import { TileCards } from "@/components/level-two/TileCards";
+import { SlotImage } from "@/components/level-two/components/SlotImage";
+import { TileCards } from "@/components/level-two/components/TileCards";
 import type { AnswerResult } from "@/components/ui/RiveProgressBar";
 import { vibrateForAnswer } from "@/lib/haptics";
 import { HEX_ONBOARDING_TRIGGER } from "@/lib/rive/runtime";

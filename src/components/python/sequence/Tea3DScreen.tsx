@@ -2,12 +2,12 @@
 
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Confetti } from "@/components/level-one/Confetti";
-import { FeedbackPanel, XpBurst } from "@/components/level-one/FeedbackPanel";
-import { HexBubble } from "@/components/level-two/HexBubble";
+import { Confetti } from "@/components/level-one/components/Confetti";
+import { FeedbackPanel, XpBurst } from "@/components/level-one/components/FeedbackPanel";
+import { HexBubble } from "@/components/level-two/components/HexBubble";
 import { aboveButtons, CentredRow, LevelTwoShell, ScreenTitle, SoftBackdrop, stageTop, Teal } from "@/components/level-two/LevelTwoShell";
-import { SlotImage } from "@/components/level-two/SlotImage";
-import type { BubbleSize, Span } from "@/components/level-two/levelTwo";
+import { SlotImage } from "@/components/level-two/components/SlotImage";
+import type { BubbleSize, Span } from "@/components/level-two/utils/levelTwo";
 import type { AnswerResult } from "@/components/ui/RiveProgressBar";
 import { vibrateForAnswer } from "@/lib/haptics";
 import { HEX_ONBOARDING_TRIGGER } from "@/lib/rive/runtime";

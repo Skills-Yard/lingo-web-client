@@ -1,9 +1,9 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { CharacterIntro } from "@/components/sequence/Intro3DScreen";
+import { CharacterIntro } from "@/components/python/sequence/Intro3DScreen";
 import { MODULE_STEPS } from "@/lib/moduleFlow";
-import { levelTwoHref } from "./levelTwo";
+import { levelTwoHref } from "./utils/levelTwo";
 
 /**
  * `/module/commands?step=0` — "Let's Learn Commands": the module's title screen, in front of the pale circle the chosen 3D character

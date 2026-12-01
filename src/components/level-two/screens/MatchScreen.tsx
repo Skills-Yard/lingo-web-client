@@ -11,10 +11,10 @@ import { LOOKS } from "@/components/level-one/screens/TeacherFlow";
 import type { AnswerResult } from "@/components/ui/RiveProgressBar";
 import { useTheme } from "@/context/ThemeContext";
 import { vibrateForAnswer, vibrateForTap } from "@/lib/haptics";
-import { LevelTwoShell, ScreenTitle, SoftBackdrop, stageTop, Teal } from "./LevelTwoShell";
-import { RightBounce } from "./RightBounce";
-import { SlotImage } from "./SlotImage";
-import { levelTwoHref } from "./levelTwo";
+import { LevelTwoShell, ScreenTitle, SoftBackdrop, stageTop, Teal } from "../LevelTwoShell";
+import { RightBounce } from "../RightBounce";
+import { SlotImage } from "../components/SlotImage";
+import { levelTwoHref } from "../utils/levelTwo";
 
 type Card = { id: string; text: string; icon: string; /** The id of the card it goes with. */ pair: string };
 

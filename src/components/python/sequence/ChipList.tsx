@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { animate, motion, useMotionValue } from "framer-motion";
 import { RAISED_DRAG } from "@/components/ui/raised";
 import { X } from "lucide-react";
-import { SlotImage } from "@/components/level-two/SlotImage";
+import { SlotImage } from "@/components/level-two/components/SlotImage";
 import { DESIGN_BADGE, DESIGN_SLOT } from "./ArrangeBoard";
 import { COMMAND_LABEL, COMMAND_PICTURE, type Command } from "./hexGrid";
 import { useSequenceFlow } from "./sequenceFlow";

@@ -3,21 +3,21 @@
 import { useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { useAnswerHint } from "@/components/level-one/answerHint";
-import { Confetti } from "@/components/level-one/Confetti";
-import { FeedbackPanel, XpBurst } from "@/components/level-one/FeedbackPanel";
-import { HintButton } from "@/components/level-one/HintButton";
-import { AnswerTray, OPTION_GAP, TRAY_CARD_GAP, TRAY_CHARACTER, TRAY_LIST, TRAY_LIST_WIDTH, trayRise } from "@/components/sequence/AnswerTray";
-import { CharacterOnStage, Column, SPEECH_STAGE, type SpeechStage } from "@/components/sequence/CharacterStage";
-import { PatternBackdrop } from "@/components/sequence/PatternBackdrop";
-import { playClickSound } from "@/components/onboarding/clickSound";
+import { Confetti } from "@/components/level-one/components/Confetti";
+import { FeedbackPanel, XpBurst } from "@/components/level-one/components/FeedbackPanel";
+import { HintButton } from "@/components/level-one/components/HintButton";
+import { AnswerTray, OPTION_GAP, TRAY_CARD_GAP, TRAY_CHARACTER, TRAY_LIST, TRAY_LIST_WIDTH, trayRise } from "@/components/python/sequence/AnswerTray";
+import { CharacterOnStage, Column, SPEECH_STAGE, type SpeechStage } from "@/components/python/sequence/CharacterStage";
+import { PatternBackdrop } from "@/components/python/sequence/PatternBackdrop";
+import { playClickSound } from "@/utils/clickSound";
 import type { AnswerResult } from "@/components/ui/RiveProgressBar";
 import { vibrateForAnswer } from "@/lib/haptics";
 import { MODULE_AUDIO } from "@/lib/moduleAudio";
 import { nextAfter, noteAnswer } from "@/lib/moduleReview";
 import { HEX_ONBOARDING_TRIGGER } from "@/lib/rive/runtime";
-import { AnswerCards } from "./AnswerCards";
+import { AnswerCards } from "./components/AnswerCards";
 import { aboveButtons, LevelTwoShell, ScreenTitle, stageTop, TitleText } from "./LevelTwoShell";
-import { levelTwoHref, type Choice, type Span, type TitleLines } from "./levelTwo";
+import { levelTwoHref, type Choice, type Span, type TitleLines } from "./utils/levelTwo";
 
 /**
  * The hint button (the regular one, `HintButton`, as it looks beside the main button elsewhere: the same 57 px) stands over the tray's

@@ -16,34 +16,32 @@ import {
   operatorsHref,
   variableHref,
 } from "@/lib/routes";
-import { resetLevelOneScore } from "@/components/level-one/levelOneScore";
-import { SEQUENCE_LEVEL } from "@/components/sequence/sequence";
-import { sequence3dHref } from "@/components/sequence/sequence3d";
-import { resetFirstTry } from "@/components/sequence/sequenceScore";
-import { VARIABLE_LEVEL } from "@/components/variable/variable";
-import { resetVariableScore } from "@/components/variable/variableScore";
+import { resetLevelOneScore } from "@/components/level-one/utils/levelOneScore";
+import { SEQUENCE_LEVEL } from "@/components/python/sequence/sequence";
+import { sequence3dHref } from "@/components/python/sequence/sequence3d";
+import { resetFirstTry } from "@/components/python/sequence/sequenceScore";
+import { VARIABLE_LEVEL } from "@/components/python/variable/variable";
+import { resetVariableScore } from "@/components/python/variable/variableScore";
 import {
   DATATYPES_LEVEL,
   resetDatatypesFlow,
-} from "@/components/datatypes/datatypes";
-import { resetDatatypesScore } from "@/components/datatypes/datatypesScore";
+} from "@/components/python/datatypes/datatypes";
+import { resetDatatypesScore } from "@/components/python/datatypes/datatypesScore";
 import {
   OPERATORS_LEVEL,
   resetOperatorsFlow,
-} from "@/components/operators/operators";
-import { resetOperatorsScore } from "@/components/operators/operatorsScore";
+} from "@/components/python/operators/operators";
+import { resetOperatorsScore } from "@/components/python/operators/operatorsScore";
 import {
   CONDITIONS_LEVEL,
   resetConditionsFlow,
-} from "@/components/conditions/conditions";
-import { resetConditionsScore } from "@/components/conditions/conditionsScore";
-import { CareerDetailScreen } from "./CareerDetailScreen";
-import { careerById } from "./careersData";
-import { CareersScreen } from "./CareersScreen";
-import { DashboardScreen } from "./DashboardScreen";
-import { EnergyScreen } from "./EnergyScreen";
-import { HomeScreen } from "./HomeScreen";
-import { LeagueScreen } from "./LeagueScreen";
+} from "@/components/python/conditions/conditions";
+import { resetConditionsScore } from "@/components/python/conditions/conditionsScore";
+import { CareerDetailScreen, careerById, CareersScreen } from "@/features/careers";
+import { DashboardScreen } from "@/features/dashboard";
+import { EnergyScreen } from "@/features/energy";
+import { HomeScreen } from "@/features/level";
+import { LeagueScreen } from "@/features/league";
 import { MainHomeScreen } from "./MainHomeScreen";
 import { ProfileScreen } from "@/features/profile";
 

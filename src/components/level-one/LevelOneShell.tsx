@@ -266,12 +266,12 @@ export function LevelOneShell({ step, total = MODULE_STEPS, action, onContinue, 
           <LessonFooter
             hint={hint}
             answer={answer}
-            ctaLabel={ctaLabel}
-            ctaDisabled={ctaDisabled || (ctaWaitsForVoice && !isVoiceoverSettled(voice.status))}
-            ctaLocked={ctaLocked}
-            ctaLight={ctaLight}
-            ctaCube={ctaCube}
-            ctaHidden={ctaHidden}
+            label={ctaLabel}
+            disabled={ctaDisabled || (ctaWaitsForVoice && !isVoiceoverSettled(voice.status))}
+            locked={ctaLocked}
+            light={ctaLight}
+            cube={ctaCube}
+            hidden={ctaHidden}
             onContinue={handleContinue}
           />
         )}

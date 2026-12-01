@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { motion } from "framer-motion";
-import { TapHint, type TapTarget } from "@/components/variable/TapHint";
+import { TapHint, type TapTarget } from "@/components/python/variable/TapHint";
 
 /**
  * The one hint every question of every module gives, the way Variable's screen 27 gives it: the hint button makes the

@@ -2,13 +2,13 @@
 
 import { useEffect, useState } from "react";
 import { Moon, Sun } from "lucide-react";
-import { batteryCount, useBattery } from "@/components/home/batteryStore";
+import { batteryCount, useBattery } from "@/services/batteryStore";
 import type { AnswerResult } from "@/components/ui/RiveProgressBar";
 import { PersistentBattery } from "@/components/ui/PersistentBattery";
 import { PersistentProgressBar } from "@/components/ui/PersistentProgressBar";
 import { useTheme } from "@/context/ThemeContext";
-import { BatteryMenu, PanelButton } from "./BatteryMenu";
-import { WIPE } from "./themeWipe";
+import { BatteryMenu, PanelButton } from "../ui/BatteryMenu";
+import { WIPE } from "../../features/onboarding/utils/themeWipe";
 
 export { WIPE };
 

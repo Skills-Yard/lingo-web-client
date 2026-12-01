@@ -2,7 +2,7 @@
 
 import { useCallback, useState, type ReactNode } from "react";
 import { Focus, ListVideo, Pause, Play, RotateCw, Square } from "lucide-react";
-import { ThemeToggle } from "@/components/ui/theme-toggle";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { ANIMATIONS } from "./character";
 import { CharacterScene } from "./CharacterScene";
 import { SCENES, TOUR, TOUR_VOICE, pictureAt } from "./show";

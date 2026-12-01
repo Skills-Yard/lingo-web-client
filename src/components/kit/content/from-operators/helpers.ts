@@ -1,4 +1,4 @@
-import { CARD_TINTS } from "@/components/variable/quiz";
+import { CARD_TINTS } from "@/components/kit/content/from-variable/quiz";
 import { ICON, OPERATOR_ICON, P } from "./pictures";
 import type { Option, QuizStage } from "./screen";
 

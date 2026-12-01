@@ -1,15 +1,16 @@
 "use client";
 
-import { MultiPickStage } from "@/components/datatypes/interactions";
-import { at, cardQuiz, neutral, operatorCards, quiz, yesNoCards } from "./helpers";
-import { ExpressionStage, SymbolStage, sumOfProducts } from "./interactions";
+import { MultiPickStage } from "@/components/kit/content/from-datatypes/interactions";
+import { at, cardQuiz, neutral, operatorCards, quiz, yesNoCards } from "../../kit/content/from-operators/helpers";
+import { ExpressionStage, SymbolStage, sumOfProducts } from "../../kit/content/from-operators/interactions";
 import { OPERATOR_CASES, OPERATOR_COMPARE, OPERATOR_COMPARE_LAB } from "@/lib/rive/runtime";
 import { STEP } from "./operators";
-import { P } from "./pictures";
-import type { ScreenDef } from "./screen";
+import { P } from "../../kit/content/from-operators/pictures";
+import type { ScreenDef } from "../../kit/content/from-operators/screen";
 import { OperatorScene } from "./OperatorScene";
 import { SceneTurn } from "./StudioStage";
-import { GateCard, LineScale, Versus } from "./visuals";
+import { GateCard, LineScale, Versus } from "../../kit/content/from-operators/visuals";
+import { GateHeader } from "@/components/kit/content/from-operators/headers";
 
 /** The three marks 99, 100 and 101 (or 145, 150, 155) with the gate stood at the middle one. */
 const gateLine = (marks: readonly number[], limit: string, picked: number | null) => (

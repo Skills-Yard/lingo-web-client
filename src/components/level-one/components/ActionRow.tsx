@@ -3,7 +3,7 @@
 import { Button3D } from "@/components/ui/Button3D";
 import { RIVE_BUTTON_H, RIVE_BUTTON_W } from "@/components/ui/RiveButtonFace";
 import type { AnswerResult } from "@/components/ui/RiveProgressBar";
-import { playClickSound } from "@/components/onboarding/clickSound";
+import { playClickSound } from "@/utils/clickSound";
 import { BUTTON } from "@/lib/rive/runtime";
 import { HintButton, type HintSize } from "./HintButton";
 

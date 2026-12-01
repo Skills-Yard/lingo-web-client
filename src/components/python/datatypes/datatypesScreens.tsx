@@ -2,17 +2,19 @@
 
 import type { ReactNode } from "react";
 import { Lightbulb, LogIn, UserCheck, Wallet } from "lucide-react";
-import { INK, tintAt } from "./look";
-import { ChooseTypeStage, TYPES } from "./interactions";
-import { SortStage, type SortBucket } from "./SortStage";
-import { SceneRevealStage, ScenePickStage, SceneSortStage, SceneTourStage, SceneToggleStage, type SceneSortBucket, type SceneSortItem, type SceneTourGroup } from "./sceneStages";
-import { P } from "./pictures";
-import { CARD_TINTS } from "@/components/variable/quiz";
+import { INK, tintAt } from "../../kit/content/from-datatypes/look";
+import { ChooseTypeStage, TYPES } from "../../kit/content/from-datatypes/interactions";
+import { SortStage, type SortBucket } from "../../kit/content/from-datatypes/SortStage";
+import { SceneRevealStage, ScenePickStage, SceneSortStage, SceneTourStage, SceneToggleStage, type SceneSortBucket, type SceneSortItem, type SceneTourGroup } from "../../kit/content/from-datatypes/sceneStages";
+import { P } from "../../kit/content/from-datatypes/pictures";
+import { CARD_TINTS } from "@/components/kit/content/from-variable/quiz";
 import type { SceneIntro, SceneTexts, SceneValues } from "@/lib/rive/datatypesHost";
 import { BUILD_TEXT, MASTERY, MASTERY_TEXT, SCENE_MODE, STRINGS_EXAMPLE_TEXT, STRINGS_TWELVE_TEXT, type DatatypesSceneName } from "@/lib/rive/runtime";
-import type { Option, QuizStage, SceneSpec, ScreenDef } from "./screen";
+import type { Option, QuizStage, SceneSpec, ScreenDef } from "../../kit/content/from-datatypes/screen";
 import { STEP } from "./datatypes";
-import { InfoRows, type InfoRow } from "./visuals";
+import { InfoRows, type InfoRow } from "../../kit/content/from-datatypes/visuals";
+import { KeyText } from "@/components/kit/text/Prompt";
+import { SortGroups } from "@/components/kit/inputs/SortGroups";
 
 /**
  * Answers are the Variable module's: words only, a card or a row of the same size on every screen (see `OptionCards.tsx`).

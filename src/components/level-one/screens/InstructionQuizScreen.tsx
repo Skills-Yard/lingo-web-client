@@ -14,11 +14,11 @@ import { Confetti } from "../components/Confetti";
 import { vibrateForAnswer, vibrateForTap } from "@/lib/haptics";
 import { noteAnswer, nextAfter } from "@/lib/moduleReview";
 import { HEX_ONBOARDING_TRIGGER } from "@/lib/rive/runtime";
-import { BUTTON_DROP } from "./ActionRow";
-import { PointedLook, useAnswerHint } from "./answerHint";
-import { FeedbackPanel, XpBurst } from "./FeedbackPanel";
-import { HexGlide } from "./HexStage";
-import { LevelOneShell, levelOneHref, TITLE_HEIGHT, TITLE_MARGIN_TOP } from "./LevelOneShell";
+import { BUTTON_DROP } from "../components/ActionRow";
+import { PointedLook, useAnswerHint } from "../answerHint";
+import { FeedbackPanel, XpBurst } from "../components/FeedbackPanel";
+import { HexGlide } from "../components/HexStage";
+import { LevelOneShell, levelOneHref, TITLE_HEIGHT, TITLE_MARGIN_TOP } from "../LevelOneShell";
 import { optionState } from "./TeacherFlow";
 
 /** Its place in the module; Level 1's screens carry on from the next one. */

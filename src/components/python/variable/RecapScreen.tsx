@@ -3,13 +3,13 @@
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Quote } from "lucide-react";
-import { GemPopup } from "@/components/level-one/GemPopup";
-import { GAP_ABOVE_BUTTONS } from "@/components/level-two/AnswerCards";
+import { GemPopup } from "@/components/level-one/components/GemPopup";
+import { GAP_ABOVE_BUTTONS } from "@/components/level-two/components/AnswerCards";
 import { aboveButtons, LevelTwoShell, ScreenTitle } from "@/components/level-two/LevelTwoShell";
 import { variableHref } from "@/lib/routes";
 import { fireSceneTrigger } from "@/lib/rive/variableHost";
 import { CompleteBackdrop, GAP_BELOW_SCENE, SCENE_BOTTOM_LIFTED } from "./scenes";
-import { parseTitle } from "./quiz";
+import { parseTitle } from "../../kit/content/from-variable/quiz";
 import { STEP, variablePrevious, VARIABLE_STEPS } from "./variable";
 
 const TITLE = parseTitle("You *Unlocked Variables!*");

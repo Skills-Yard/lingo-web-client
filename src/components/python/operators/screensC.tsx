@@ -1,14 +1,16 @@
 "use client";
 
-import { at, cardQuiz, cardsOf, neutral, operatorCards, options, quiz, trueFalseCards } from "./helpers";
-import { ExpressionStage, OrderStage, SymbolStage, sumOfProducts } from "./interactions";
+import { at, cardQuiz, cardsOf, neutral, operatorCards, options, quiz, trueFalseCards } from "../../kit/content/from-operators/helpers";
+import { ExpressionStage, OrderStage, SymbolStage, sumOfProducts } from "../../kit/content/from-operators/interactions";
 import { OPERATOR_APPLY, OPERATOR_ARITH, OPERATOR_BUS_TRIP } from "@/lib/rive/runtime";
 import { OperatorScene } from "./OperatorScene";
 import { STEP } from "./operators";
-import { ICON, P, type OPERATOR_ICON } from "./pictures";
-import type { QuizStage, ScreenDef } from "./screen";
+import { ICON, P, type OPERATOR_ICON } from "../../kit/content/from-operators/pictures";
+import type { QuizStage, ScreenDef } from "../../kit/content/from-operators/screen";
 import { ShopCounter } from "./ShopCounter";
-import { BillCard, CompareDemo, ExprBig, GateCard, ValueCards } from "./visuals";
+import { BillCard, CompareDemo, ExprBig, GateCard, ValueCards } from "../../kit/content/from-operators/visuals";
+import { Stack } from "@/components/kit/layout/Stack";
+import { CompareHeader } from "@/components/kit/content/from-operators/headers";
 
 /** Reads a question about an expression: Step 1 says it, Step 2 decides if it is True. */
 const readThenEvaluate = (

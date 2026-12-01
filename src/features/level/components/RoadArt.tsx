@@ -4,8 +4,10 @@ import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { Alignment, Fit, Layout, Rive } from "@rive-app/canvas";
 import { configureRiveRuntime, LEVEL_ROAD } from "@/lib/rive/runtime";
 import { riveSource } from "@/lib/rive/riveCache";
-import type { ArtboardFrame } from "../legacy/types";
-import type { Point } from "./levelConfig";
+import type { Point } from "../levelConfig";
+
+/** Where the drawing sits inside the artboard, as fractions of its width and height. */
+type ArtboardFrame = { x0: number; y0: number; x1: number; y1: number };
 
 /**
  * A road's canvas is made when it comes within `MOUNT_MARGIN` px of the scroller's visible area, which is a screen or two

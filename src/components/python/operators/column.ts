@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { soloDrawnWidth } from "@/components/level-one/ActionRow";
+import { soloDrawnWidth } from "@/components/level-one/components/ActionRow";
 
 /**
  * The width of the Operators module's content (a CSS length, in the stage's px): the same as the top bar's and the Continue button's

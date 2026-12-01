@@ -2,13 +2,13 @@
 
 import { useRouter } from "next/navigation";
 import { CharacterPortrait } from "@/components/character3d/CharacterPortrait";
-import { Column } from "@/components/sequence/CharacterStage";
-import { IntroBackdrop } from "@/components/sequence/Intro3DScreen";
+import { Column } from "@/components/python/sequence/CharacterStage";
+import { IntroBackdrop } from "@/components/python/sequence/Intro3DScreen";
 import { MODULE_AUDIO } from "@/lib/moduleAudio";
-import { AudioPlayer } from "./AudioPlayer";
+import { AudioPlayer } from "./components/AudioPlayer";
 import { CommandTag } from "./CommandTag";
 import { aboveButtons, LevelTwoShell, ScreenTitle, Teal } from "./LevelTwoShell";
-import { levelTwoHref } from "./levelTwo";
+import { levelTwoHref } from "./utils/levelTwo";
 
 /*
  * "Meet the Command." with the 3D character (from the design's picture, numbers in stage px): the title, the pale circle with the

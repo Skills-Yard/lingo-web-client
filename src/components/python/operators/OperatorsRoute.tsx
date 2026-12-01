@@ -1,6 +1,6 @@
 "use client";
 
-import { LessonCompleteScreen } from "@/components/level-one/LessonCompleteScreen";
+import { LessonCompleteScreen } from "@/components/level-one/screens/LessonCompleteScreen";
 import { OperatorsIntroScreen } from "./OperatorsIntroScreen";
 import { OperatorsScreen } from "./OperatorsScreen";
 import { RecapScreen } from "./RecapScreen";

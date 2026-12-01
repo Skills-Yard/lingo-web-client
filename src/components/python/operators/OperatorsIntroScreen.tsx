@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { CharacterIntro } from "@/components/sequence/Intro3DScreen";
+import { CharacterIntro } from "@/components/python/sequence/Intro3DScreen";
 import { OPERATORS_STEPS, operatorsNext, operatorsPrevious, STEP } from "./operators";
 
 /**

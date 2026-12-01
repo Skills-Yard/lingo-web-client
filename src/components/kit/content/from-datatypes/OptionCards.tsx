@@ -2,14 +2,14 @@
 
 import { motion } from "framer-motion";
 import { PointedLook } from "@/components/level-one/answerHint";
-import { LOOKS, optionState } from "@/components/level-one/TeacherFlow";
-import { BounceIn } from "@/components/level-two/BounceIn";
+import { LOOKS, optionState } from "@/components/level-one/screens/TeacherFlow";
+import { BounceIn } from "@/components/level-two/components/BounceIn";
 import { aboveButtons } from "@/components/level-two/LevelTwoShell";
-import { COLUMN_LEFT } from "@/components/level-two/levelTwo";
+import { COLUMN_LEFT } from "@/components/level-two/utils/levelTwo";
 import { RightBounce } from "@/components/level-two/RightBounce";
-import { playClickSound } from "@/components/onboarding/clickSound";
+import { playClickSound } from "@/utils/clickSound";
 import { RAISED } from "@/components/ui/raised";
-import { IDLE_LINE, IDLE_LOOK, OPTION } from "@/components/variable/quiz";
+import { IDLE_LINE, IDLE_LOOK, OPTION } from "@/components/kit/content/from-variable/quiz";
 import { vibrateForTap } from "@/lib/haptics";
 import { COLUMN_W } from "@/lib/questionColumn";
 import type { Option, QuizStage } from "./screen";

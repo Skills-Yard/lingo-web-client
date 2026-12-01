@@ -1,7 +1,7 @@
 "use client";
 
-import { LessonCompleteScreen } from "@/components/level-one/LessonCompleteScreen";
-import { DataTypesIntroScreen } from "./DataTypesIntroScreen";
+import { LessonCompleteScreen } from "@/components/level-one/screens/LessonCompleteScreen";
+import { DataTypesIntroScreen } from "../../kit/content/from-datatypes/DataTypesIntroScreen";
 import { DataTypesScreen } from "./DataTypesScreen";
 import { RecapScreen } from "./RecapScreen";
 import { DATATYPES_LEVEL, STEP } from "./datatypes";

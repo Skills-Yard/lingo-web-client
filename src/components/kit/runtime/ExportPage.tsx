@@ -10,7 +10,7 @@ import { RecapScreen as DatatypesRecap } from "@/components/python/datatypes/Rec
 import { STEP as OPERATORS_STEP, OPERATORS_LEVEL, OPERATORS_STEPS, DETOURS as OPERATORS_DETOURS, SKIPS as OPERATORS_SKIPS } from "@/components/python/operators/operators";
 import { SCREENS as OPERATORS_SCREENS } from "@/components/python/operators/operatorsScreens";
 import { RecapScreen as OperatorsRecap } from "@/components/python/operators/RecapScreen";
-import { DRINK_HINT_STEPS, sceneOf, STEP as VARIABLE_STEP, DETOURS as VARIABLE_DETOURS, SKIPS as VARIABLE_SKIPS, VARIABLE_LEVEL, VARIABLE_STEPS } from "@/components/python/variable/variable";
+import { DRINK_HINT_STEPS, sceneOf, STEP as VARIABLE_STEP, VARIABLE_LEVEL, VARIABLE_STEPS } from "@/components/python/variable/variable";
 import { PlanAppScreen } from "@/components/python/variable/PlanAppScreen";
 import { RecapScreen as VariableRecap } from "@/components/python/variable/RecapScreen";
 import { ThirstyScreen } from "@/components/python/variable/ThirstyScreen";
@@ -73,8 +73,9 @@ const SOURCES: ModuleSource[] = [
     level: VARIABLE_LEVEL,
     steps: VARIABLE_STEPS,
     screens: VARIABLE_SCREENS,
-    skips: VARIABLE_SKIPS,
-    detours: VARIABLE_DETOURS,
+    // Variable plays 1 to the end in order: no screens skipped, no detours back.
+    skips: {},
+    detours: {},
     components: { [VARIABLE_STEP.trek]: TrekScreen, [VARIABLE_STEP.thirsty]: ThirstyScreen, [VARIABLE_STEP.plan]: PlanAppScreen, [VARIABLE_STEP.recap]: VariableRecap },
     // Each screen stands on a Rive scene (the trail, the bottle, the shop...), answers in rows or object cards, and shows the result sheet with the words at the left.
     sceneFor: variableScene,

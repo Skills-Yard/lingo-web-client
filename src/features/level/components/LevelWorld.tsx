@@ -16,8 +16,8 @@ import {
   ROAD_SETTINGS,
   RoadSettings,
   WORLD_STAGE_HEIGHT,
-} from "./levelConfig";
-import { LevelStartPopup } from "../LevelStartPopup";
+} from "../levelConfig";
+import { LevelStartPopup } from "../../home/components/LevelStartPopup";
 import { RoadArt, RoadArtFilter } from "./RoadArt";
 
 interface LevelWorldProps {

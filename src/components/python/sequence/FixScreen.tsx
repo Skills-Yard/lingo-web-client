@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { aboveButtons, Teal } from "@/components/level-two/LevelTwoShell";
-import { SlotImage } from "@/components/level-two/SlotImage";
+import { SlotImage } from "@/components/level-two/components/SlotImage";
 import type { AnswerResult } from "@/components/ui/RiveProgressBar";
 import { useBatteryClaim } from "@/components/level-one/hooks/useBatteryClaim";
 import { vibrateForAnswer } from "@/lib/haptics";

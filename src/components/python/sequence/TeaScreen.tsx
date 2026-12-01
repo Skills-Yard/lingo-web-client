@@ -16,8 +16,8 @@ import {
   stageTop,
   Teal,
 } from "@/components/level-two/LevelTwoShell";
-import type { BubbleSize, Span } from "@/components/level-two/levelTwo";
-import { robotBelowDialogue } from "@/components/level-two/RobotBackdrop";
+import type { BubbleSize, Span } from "@/components/level-two/utils/levelTwo";
+import { robotBelowDialogue } from "@/components/level-two/components/RobotBackdrop";
 import type { AnswerResult } from "@/components/ui/RiveProgressBar";
 import { vibrateForAnswer } from "@/lib/haptics";
 import { HEX_ONBOARDING_TRIGGER } from "@/lib/rive/runtime";

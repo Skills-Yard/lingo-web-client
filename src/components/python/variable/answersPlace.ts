@@ -1,6 +1,6 @@
 import { underAbove } from "@/components/level-two/LevelTwoShell";
 import { GAP_BELOW_SCENE, liftTransition, SCENE_BOTTOM, SCENE_BOTTOM_LIFTED } from "./scenes";
-import { OPTION } from "./quiz";
+import { OPTION } from "../../kit/content/from-variable/quiz";
 
 /**
  * Where a question's answers stand: right under the scene's bottom edge (`GAP_BELOW_SCENE` clear of it), the same on every

@@ -3,8 +3,8 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAnswerHint } from "@/components/level-one/answerHint";
-import { Confetti } from "@/components/level-one/Confetti";
-import { FeedbackPanel, XpBurst } from "@/components/level-one/FeedbackPanel";
+import { Confetti } from "@/components/level-one/components/Confetti";
+import { FeedbackPanel, XpBurst } from "@/components/level-one/components/FeedbackPanel";
 import type { AnswerResult } from "@/components/ui/RiveProgressBar";
 import { vibrateForAnswer } from "@/lib/haptics";
 import { noteAnswer, nextAfter } from "@/lib/moduleReview";

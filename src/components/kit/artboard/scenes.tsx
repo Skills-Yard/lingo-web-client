@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, type ComponentType } from "react";
-import { BottleBackdrop, ItemsBackdrop, NamesBackdrop, ShopBackdrop, TrekBackdrop, WalletBackdrop } from "@/components/python/variable/scenes";
+import { BottleBackdrop, ClassroomBackdrop, CompleteBackdrop, ItemsBackdrop, MiniAppBackdrop, NamesBackdrop, ShopBackdrop, TrekBackdrop, VarCardBackdrop, WalletBackdrop } from "@/components/python/variable/scenes";
 import { fireSceneTrigger, setSceneValues, type SceneName as HostSceneName } from "@/lib/rive/variableHost";
 import type { TriggerRequest } from "../types";
 
@@ -23,6 +23,10 @@ const FRAMES: Record<SceneName, ComponentType> = {
   items: ItemsBackdrop,
   shop: ShopBackdrop,
   wallet: WalletBackdrop,
+  varCard: VarCardBackdrop,
+  classroom: ClassroomBackdrop,
+  miniApp: MiniAppBackdrop,
+  complete: CompleteBackdrop,
 };
 
 export const SCENE_NAMES = Object.keys(FRAMES) as SceneName[];

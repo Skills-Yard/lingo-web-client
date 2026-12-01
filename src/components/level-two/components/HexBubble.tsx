@@ -2,11 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion, type Transition } from "framer-motion";
-import { OnboardingHex } from "@/components/level-one/FeedbackPanel";
-import { useLevelVoice } from "@/components/level-one/LevelVoice";
-import { TYPE_DELAY_MS, useTyped } from "@/components/level-one/useTyped";
-import { useHexStandIn, useStandInKeepsBubble } from "./HexStandIn";
-import type { BubbleSize, Span } from "./levelTwo";
+import { OnboardingHex } from "@/components/level-one/components/FeedbackPanel";
+import { useLevelVoice } from "@/components/level-one/utils/LevelVoice";
+import { TYPE_DELAY_MS, useTyped } from "@/components/level-one/hooks/useTyped";
+import { useHexStandIn, useStandInKeepsBubble } from "../HexStandIn";
+import type { BubbleSize, Span } from "../utils/levelTwo";
 
 /** Hex's slot, the one Module 2's old screens gave him. */
 export const HEX_SLOT = 110;

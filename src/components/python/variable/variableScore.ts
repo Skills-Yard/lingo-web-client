@@ -14,6 +14,12 @@ export const variableAccuracy = score.firstTryAccuracy;
 /** Notes that screen `step` took a wrong attempt or a hint. */
 export const noteStruggle = score.noteStruggle;
 
+/** Whether screen `step` took a wrong attempt or a hint. (Used by the kit's data runner.) */
+export const struggled = score.struggled;
+
+/** Whether screen `step` was answered right the first time with no slip. (Used by the kit's data runner.) */
+export const cleanRight = (step: number) => score.firstTryOf(questionId(step)) === true && !score.struggled(step);
+
 /** Claims reward `id` once per run of the module. */
 export const claimReward = score.claimReward;
 

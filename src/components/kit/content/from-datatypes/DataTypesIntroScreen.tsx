@@ -1,8 +1,8 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { CharacterIntro } from "@/components/sequence/Intro3DScreen";
-import { datatypesNext, datatypesPrevious, DATATYPES_STEPS, STEP } from "./datatypes";
+import { CharacterIntro } from "@/components/python/sequence/Intro3DScreen";
+import { datatypesNext, datatypesPrevious, DATATYPES_STEPS, STEP } from "../../../python/datatypes/datatypes";
 
 /**
  * The module's first screen, "Let's Learn Data types" (`?step=0`, before the PDF's screens 1-30, so their numbers, the progress bar's total

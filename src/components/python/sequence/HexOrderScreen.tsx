@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import type { AnswerResult } from "@/components/ui/RiveProgressBar";
 import { useBatteryClaim } from "@/components/level-one/hooks/useBatteryClaim";
 import { Teal } from "@/components/level-two/LevelTwoShell";
-import { SlotImage } from "@/components/level-two/SlotImage";
+import { SlotImage } from "@/components/level-two/components/SlotImage";
 import { vibrateForAnswer } from "@/lib/haptics";
 import { ArrangeBoard, ArrangeDock, arrangeGeometry, nextHintId, useArrange, type ArrangeCardDef } from "./ArrangeBoard";
 import { HexBoard } from "./HexBoard";

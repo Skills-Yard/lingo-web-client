@@ -2,11 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import { animate, motion, useMotionValue } from "framer-motion";
-import { LOOKS } from "@/components/level-one/TeacherFlow";
+import { LOOKS } from "@/components/level-one/screens/TeacherFlow";
 import { RightBounce } from "@/components/level-two/RightBounce";
-import { playClickSound } from "@/components/onboarding/clickSound";
+import { playClickSound } from "@/utils/clickSound";
 import { EDGE, RAISED_DRAG } from "@/components/ui/raised";
-import { OPTION } from "@/components/variable/quiz";
+import { OPTION } from "@/components/kit/content/from-variable/quiz";
 import { vibrateForTap } from "@/lib/haptics";
 import { SHAKE, WRONG_MS } from "./interactions";
 import { INK } from "./look";

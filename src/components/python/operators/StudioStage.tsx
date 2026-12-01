@@ -4,8 +4,8 @@ import { useEffect } from "react";
 import { fireScene, type OperatorSceneName, type SceneTexts } from "@/lib/rive/operatorsHost";
 import { OPERATOR_STUDIO } from "@/lib/rive/runtime";
 import { OperatorScene } from "./OperatorScene";
-import type { InteractionApi } from "./screen";
-import { useTurn } from "./SituationsStage";
+import type { InteractionApi } from "../../kit/content/from-operators/screen";
+import { useTurn } from "../../kit/content/from-operators/SituationsStage";
 
 /** What the studio's card says (see `OPERATOR_STUDIO`): its heading, a line under it and the pill under that. */
 export type StudioCard = { title: string; meaning: string; example: string };

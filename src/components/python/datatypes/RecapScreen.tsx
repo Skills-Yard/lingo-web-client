@@ -3,15 +3,15 @@
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Quote } from "lucide-react";
-import { GemPopup } from "@/components/level-one/GemPopup";
+import { GemPopup } from "@/components/level-one/components/GemPopup";
 import { aboveButtons, LevelTwoShell, ScreenTitle } from "@/components/level-two/LevelTwoShell";
 import { fireSceneTrigger } from "@/lib/rive/datatypesHost";
 import { COMPLETE_TEXT } from "@/lib/rive/runtime";
 import { datatypesHref } from "@/lib/routes";
 import { STEP, DATATYPES_STEPS, datatypesPrevious } from "./datatypes";
 import { TITLE_END } from "./DataTypesScreen";
-import { SceneBackdrop, sceneHeight } from "./scenes";
-import { parseTitle } from "./screen";
+import { SceneBackdrop, sceneHeight } from "../../kit/content/from-datatypes/scenes";
+import { parseTitle } from "../../kit/content/from-datatypes/screen";
 
 /** The headline (the PDF's, cut to one line), set at a size that keeps it on one. */
 const TITLE = { ...parseTitle("You unlocked *Data Types!*"), twoLines: false, size: 26 };

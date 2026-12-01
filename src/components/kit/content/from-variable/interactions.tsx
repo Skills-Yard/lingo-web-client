@@ -1,20 +1,23 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Check, Sparkles } from "lucide-react";
-import { TipCard } from "@/components/sequence/HexScreen";
-import { ArrangeBoard, arrangeGeometry, DESIGN_BADGE, useArrange, type ArrangeCardDef } from "@/components/sequence/ArrangeBoard";
-import { HexBubble } from "@/components/level-two/HexBubble";
-import { playClickSound } from "@/components/onboarding/clickSound";
+import { TipCard } from "@/components/python/sequence/HexScreen";
+import { ArrangeBoard, arrangeGeometry, DESIGN_BADGE, useArrange, type ArrangeCardDef } from "@/components/python/sequence/ArrangeBoard";
+import { HexBubble } from "@/components/level-two/components/HexBubble";
+import { playClickSound } from "@/utils/clickSound";
 import { vibrateForTap } from "@/lib/haptics";
 import { fireSceneTrigger, openBottleCap, rampBottleLevel, setBottleLevel, setSceneValues } from "@/lib/rive/variableHost";
 import { OPTION, type InteractionApi } from "./quiz";
-import { artboardRect, BELOW_TITLE, GAP_BELOW_SCENE, HEX_LIFT, NAME_VALUE_CARDS, SCENE_BOTTOM, SCENE_BOTTOM_PHONE, SceneOverlay, type ArtboardRect } from "./scenes";
-import { ArcMeter } from "./ArcMeter";
-import { useBubbleSize } from "./bubbleWidth";
-import { TapHint, type TapTarget } from "./TapHint";
+import { artboardRect, BELOW_TITLE, GAP_BELOW_SCENE, HEX_LIFT, NAME_VALUE_CARDS, SCENE_BOTTOM, SCENE_BOTTOM_PHONE, SceneOverlay, type ArtboardRect } from "../../../python/variable/scenes";
+import { ArcMeter } from "../../../python/variable/ArcMeter";
+import { useBubbleSize } from "../../../python/variable/bubbleWidth";
+import { TapHint, type TapTarget } from "../../../python/variable/TapHint";
 import { CARD } from "./visuals";
+import { RAISED_SMALL } from "@/components/ui/raised";
+import { fireScene, setScene } from "@/components/kit/artboard/scenes";
+import type { SortApi } from "@/components/kit/content/from-datatypes/screen";
 
 /** A line of narration: Hex says a short one (in a bubble wide enough to hold it in two lines), a long one goes on a card. */
 export function Narration({ text, entry }: { text: string; entry: string }) {
@@ -329,7 +332,7 @@ function hintTargets(selected: string | null, placed: Record<string, PartKind>):
  */
 export function ClassifyStage({ slip: slipped, done, finished, hint }: InteractionApi) {
   const [selected, setSelected] = useState<string | null>(null);
-  const [placed, setPlaced] = useState<Record<string, string>>({});
+  const [placed, setPlaced] = useState<Record<string, PartKind>>({});
   const [slip, setSlip] = useState(false);
   const sorted = Object.keys(placed).length === CLASSIFY_PARTS.length;
   // Each press of the hint button shows the hand again, on the part that is still to be sorted (until the learner taps something).
@@ -427,7 +430,7 @@ export function ClassifyStage({ slip: slipped, done, finished, hint }: Interacti
         <div className="pointer-events-auto flex w-[340px]" style={{ gap: OPTION.gap }}>
           {(["name", "value"] as const).map((kind) => (
             <button
-              key={choice.label}
+              key={kind}
               type="button"
               data-hint={kind}
               disabled={!selected}
@@ -436,13 +439,13 @@ export function ClassifyStage({ slip: slipped, done, finished, hint }: Interacti
               style={{ height: OPTION.height, borderRadius: OPTION.radius, fontSize: OPTION.font }}
               className="flex-1 cursor-pointer bg-[#EDFAFE] leading-5 font-semibold text-[#1F4899] shadow-[0_4px_0_#BFE6F2] transition-[translate,box-shadow] duration-100 enabled:active:translate-y-1 enabled:active:shadow-none disabled:opacity-50"
             >
-              {choice.button}
+              It is a {kind}
             </button>
           ))}
         </div>
         {/* One line is reserved; the longer "not quite" line runs a second one down into the gap above the button. */}
         <p className="min-h-5 w-[340px] text-center text-[13px] leading-5 font-medium text-[#D42421]">
-          {slip ? wrong : <span className="text-[#6B7480] dark:text-white/60">{selected ? asking : idle}</span>}
+          {slip ? "The name tells what it is; the value is the amount." : <span className="text-[#6B7480] dark:text-white/60">{selected ? "Is it a name or a value?" : "Tap a part to sort it."}</span>}
         </p>
       </div>
     </div>
@@ -539,16 +542,13 @@ export function MatchPricesStage({ slip: slipped, done, finished, hint }: Intera
   };
   // The shop counter behind (see `ShopBackdrop`) starts with the names shown and nothing lit.
   useEffect(() => {
-    if (sceneStart) setScene(sceneName, JSON.parse(sceneStart) as Record<string, boolean | number | string>);
-  }, [sceneName, sceneStart]);
+    setSceneValues("shop", { showEraser: false, showNames: true, showTotal: false, highlight: 0 });
+  }, []);
   useEffect(() => {
     if (!full) return;
-    const unlight = () => {
-      if (sceneLit) setScene(sceneName, { [sceneLit]: 0 });
-    };
     if (right) {
-      unlight();
-      fireScene(sceneName, sceneOnRight);
+      setSceneValues("shop", { highlight: 0 });
+      fireSceneTrigger("shop", "correct");
       const timer = window.setTimeout(() => done(), 500);
       return () => window.clearTimeout(timer);
     }
@@ -561,7 +561,7 @@ export function MatchPricesStage({ slip: slipped, done, finished, hint }: Intera
       setMatched([]);
     }, 900);
     return () => window.clearTimeout(timer);
-  }, [full, right, done, slipped, reset, sceneName, sceneLit, sceneOnRight]);
+  }, [full, right, done, slipped, reset]);
   return (
     <div className="flex w-full flex-col items-center gap-3">
       <Narration text="Drag each name to the price it belongs to." entry="variable-prices" />
@@ -571,9 +571,9 @@ export function MatchPricesStage({ slip: slipped, done, finished, hint }: Intera
       <div className="absolute inset-x-0 flex flex-col items-center gap-3" style={{ top: belowScene(MATCH_GEO.board.height + 12 + MATCH_NOTE_H) }}>
         <div className="pointer-events-auto relative" style={{ width: MATCH_GEO.board.width, height: MATCH_GEO.board.height }} onPointerDownCapture={() => setDemo(null)}>
           <ArrangeBoard
-            cards={defs}
+            cards={MATCH_CARDS}
             slots={slots}
-            geo={geo}
+            geo={MATCH_GEO}
             disabled={finished || (full && !right)}
             selectedId={picked}
             highlightEmpty
@@ -590,6 +590,252 @@ export function MatchPricesStage({ slip: slipped, done, finished, hint }: Intera
         </div>
         <p className="w-[340px] text-center text-[13px] leading-5 font-medium text-[#D42421]" style={{ height: MATCH_NOTE_H }}>
           {slip ? "Check the product and its price tag." : <span className="text-[#6B7480] dark:text-white/60">{finished ? "Each price has its own name." : picked ? "Now tap the price it belongs to." : "Drag or tap a name, then a price."}</span>}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+// ---- Kit versions (data-driven): used by the kit SortGroups (look `labels`) and MatchPairs. ----
+
+/** A part of a card to be labelled: `label` is the one it has, `card` which card it is on (1, 2, ...), `mono` sets it in the code font. */
+export type LabelItem = { id: string; text: string; label: string; card: number; mono?: boolean };
+/** A label to press: what a part can be (`label`, as in `LabelItem`) and the words on its button. */
+export type LabelChoice = { label: string; button: string };
+
+/** The height of the cards' block besides the cards themselves: a 10px gap, the 44px buttons, 10px, a 20px note line. */
+const LABEL_BLOCK_REST_H = 84;
+const LABEL_CARD_H = 78;
+const LABEL_CARD_GAP = 8;
+
+/** Screen 14: tap each part of the cards and say which label it has ("It is a name" / "It is a value"). */
+export function LabelStage({
+  api,
+  items,
+  choices,
+  narration,
+  entry,
+  asking,
+  idle,
+  wrong,
+}: {
+  api: SortApi;
+  items: readonly LabelItem[];
+  choices: readonly LabelChoice[];
+  /** What Hex says above the cards. */
+  narration: string;
+  /** Keys Hex's bubble, so a screen's bubble enters once. */
+  entry: string;
+  /** The note once a part is picked, before a label is pressed. */
+  asking: string;
+  /** The note while nothing is picked. */
+  idle: string;
+  /** The note after a wrong label (the part is not placed, and the miss counts). */
+  wrong: string;
+}) {
+  const { slip: slipped, done } = api;
+  const [selected, setSelected] = useState<string | null>(null);
+  const [placed, setPlaced] = useState<Record<string, string>>({});
+  const [slip, setSlip] = useState(false);
+  const cards = [...new Set(items.map((item) => item.card))];
+  const blockHeight = cards.length * LABEL_CARD_H + (cards.length - 1) * LABEL_CARD_GAP + LABEL_BLOCK_REST_H;
+  const choose = (label: string) => {
+    const part = items.find((candidate) => candidate.id === selected);
+    if (!part) return;
+    playClickSound();
+    vibrateForTap();
+    if (part.label !== label) {
+      slipped();
+      setSlip(true);
+      return;
+    }
+    setSlip(false);
+    const next = { ...placed, [part.id]: label };
+    setPlaced(next);
+    setSelected(null);
+    if (Object.keys(next).length === items.length) done();
+  };
+  return (
+    <div className="flex w-full flex-col items-center gap-3">
+      <Narration text={narration} entry={entry} />
+      {/* The cards, the buttons and the note stand under the scene, on the white below it, so no character is covered. */}
+      <div
+        className="absolute inset-x-0 flex flex-col items-center gap-2.5"
+        style={{ top: belowScene(blockHeight) }}
+      >
+        <div className="flex w-[340px] flex-col gap-2">
+          {cards.map((card) => (
+            <div key={card} className={`flex items-center justify-around gap-2 px-3 py-1.5 ${CARD}`}>
+              {items.filter((part) => part.card === card).map((part) => {
+                const known = placed[part.id];
+                return (
+                  <button
+                    key={part.id}
+                    type="button"
+                    disabled={!!known}
+                    onClick={() => {
+                      playClickSound();
+                      setSelected(part.id);
+                      setSlip(false);
+                    }}
+                    className={`pointer-events-auto flex min-w-[120px] cursor-pointer flex-col items-center gap-0.5 rounded-[12px] border-2 px-3 py-1.5 ${RAISED_SMALL} ${
+                      known ? "border-[#01A17F] bg-[#E3F6F3] [--edge:#007D60] dark:bg-[#0F2B28]" : selected === part.id ? "border-[#FFB300] bg-[#FFF3DE] [--edge:#C98A00] dark:bg-[#2A2218]" : "border-[#D5DADF] bg-white [--edge:#C9CED6] dark:border-white/20 dark:bg-[#15181E]"
+                    }`}
+                  >
+                    <span className={`text-[15px] leading-6 font-semibold text-[#444444] dark:text-white ${part.mono ? "font-mono" : ""}`}>{part.text}</span>
+                    <span className="flex h-4 items-center gap-1 text-[11px] leading-4 font-bold tracking-[0.4px] text-[#01A17F] uppercase">
+                      {known && (
+                        <>
+                          <Check aria-hidden className="size-3" /> {known}
+                        </>
+                      )}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          ))}
+        </div>
+        <div className="pointer-events-auto flex w-[340px] gap-3">
+          {choices.map((choice) => (
+            <button
+              key={choice.label}
+              type="button"
+              disabled={!selected}
+              onClick={() => choose(choice.label)}
+              className="h-11 flex-1 cursor-pointer rounded-lg bg-[#EDFAFE] text-[15px] leading-5 font-semibold text-[#1F4899] shadow-[0_4px_0_#BFE6F2] transition-[translate,box-shadow] duration-100 enabled:active:translate-y-1 enabled:active:shadow-none disabled:opacity-50"
+            >
+              {choice.button}
+            </button>
+          ))}
+        </div>
+        {/* One line is reserved; the longer "not quite" line runs a second one down into the gap above the button. */}
+        <p className="min-h-5 w-[340px] text-center text-[13px] leading-5 font-medium text-[#D42421]">
+          {slip ? wrong : <span className="text-[#6B7480] dark:text-white/60">{selected ? asking : idle}</span>}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+/** A place a card is put on: a thing with its name and, if it has one, a tag (its price). */
+export type MatchPlace = { id: string; name: string; emoji?: string; tag?: string };
+/** A card to drag: it belongs on the place with the same `id`. */
+export type MatchCard = { id: string; text: string };
+
+/** How the scene behind the screen follows the matching. */
+export type MatchScene = {
+  /** Which scene (see the kit's `artboard/scenes.tsx`). */
+  name: string;
+  /** Values set on it when the activity opens. */
+  values?: Record<string, boolean | number | string>;
+  /** A number of the scene that says which place was just rightly filled (1, 2, ...; 0 for none). */
+  lit?: string;
+  /** A trigger fired when everything is matched. */
+  onRight?: string;
+};
+
+/** The cards all share one colour, so a card's colour does not hint at its place. */
+const MATCH_TINT = "bg-[#E3F6F3] dark:bg-[#0F2B28]";
+
+/**
+ * Drag each card onto the place it belongs to (a name onto its price). When every place has a card it is
+ * checked: all right and the stage is done; otherwise it counts as a slip, `wrong` shows and the cards go back.
+ * With `scene`, the scene behind the screen follows along (see `MatchScene`). (The look of `MatchPairs`.)
+ */
+export function MatchStage({
+  api,
+  places,
+  cards,
+  narration,
+  entry,
+  idle,
+  wrong,
+  finishedNote,
+  scene,
+}: {
+  api: SortApi;
+  places: readonly MatchPlace[];
+  /** The cards, in the order they are shown. */
+  cards: readonly MatchCard[];
+  /** What Hex says above the board. */
+  narration: string;
+  /** Plays Hex's entrance again when it changes. */
+  entry: string;
+  /** Under the board while it is being done. */
+  idle: string;
+  /** Under the board after a wrong match. */
+  wrong: string;
+  /** Under the board once it is done. */
+  finishedNote: string;
+  scene?: MatchScene;
+}) {
+  const { slip: slipped, done, finished } = api;
+  const count = places.length;
+  const geo = useMemo(() => arrangeGeometry({ mode: "columns", card: { width: 140, height: 72 }, count, gap: 14, lane: 40, sentence: true }), [count]);
+  const defs: readonly ArrangeCardDef[] = cards.map((card) => ({ id: card.id, kind: card.id, text: card.text, tint: MATCH_TINT }));
+  const { slots, placeIn, reset } = useArrange(cards.map((card) => card.id), geo.count);
+  const [slip, setSlip] = useState(false);
+  const full = slots.every((slot) => slot !== null);
+  const right = full && slots.every((id, index) => id === places[index].id);
+  const sceneName = scene?.name;
+  const sceneLit = scene?.lit;
+  const sceneOnRight = scene?.onRight;
+  // The scene's starting values as text, so the same values given as a new object do not write again.
+  const sceneStart = scene?.values ? JSON.stringify(scene.values) : "";
+  useEffect(() => {
+    if (sceneStart) setScene(sceneName, JSON.parse(sceneStart) as Record<string, boolean | number | string>);
+  }, [sceneName, sceneStart]);
+  useEffect(() => {
+    if (!full) return;
+    const unlight = () => {
+      if (sceneLit) setScene(sceneName, { [sceneLit]: 0 });
+    };
+    if (right) {
+      unlight();
+      fireScene(sceneName, sceneOnRight);
+      const timer = window.setTimeout(() => done(), 500);
+      return () => window.clearTimeout(timer);
+    }
+    const timer = window.setTimeout(() => {
+      slipped();
+      setSlip(true);
+      unlight();
+      reset();
+    }, 900);
+    return () => window.clearTimeout(timer);
+  }, [full, right, done, slipped, reset, sceneName, sceneLit, sceneOnRight]);
+  return (
+    <div className="flex w-full flex-col items-center gap-3">
+      <Narration text={narration} entry={entry} />
+      {/* The board and its note stand under the picture, on the white below it, so no character is covered. */}
+      <div className="absolute inset-x-0 flex flex-col items-center gap-3" style={{ top: belowScene(geo.board.height + 12 + 40) }}>
+        <div className="pointer-events-auto relative" style={{ width: geo.board.width, height: geo.board.height }}>
+          <ArrangeBoard
+            cards={defs}
+            slots={slots}
+            geo={geo}
+            disabled={finished || (full && !right)}
+            onPlace={(id, slot) => {
+              setSlip(false);
+              placeIn(id, slot);
+              // The place a card is put on is lit in the scene when it is the right one (the first place is 1).
+              if (sceneLit) setScene(sceneName, { [sceneLit]: slot !== null && id === places[slot].id ? slot + 1 : 0 });
+            }}
+            slotContent={(index) => (
+              <span className="flex items-center gap-2 text-[14px] leading-5 font-semibold text-[#6B7480] dark:text-white/70">
+                {places[index].emoji && (
+                  <span aria-hidden className="text-[26px] leading-none">
+                    {places[index].emoji}
+                  </span>
+                )}
+                {places[index].name} {places[index].tag && <span className="rounded-full bg-[#FFB300] px-2 py-0.5 text-[12px] font-bold text-white">{places[index].tag}</span>}
+              </span>
+            )}
+          />
+        </div>
+        <p className="h-10 w-[340px] text-center text-[13px] leading-5 font-medium text-[#D42421]">
+          {slip ? wrong : <span className="text-[#6B7480] dark:text-white/60">{finished ? finishedNote : idle}</span>}
         </p>
       </div>
     </div>

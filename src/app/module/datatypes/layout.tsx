@@ -1,5 +1,5 @@
-import { CharacterFace } from "@/components/sequence/sequenceFlow";
-import { VariableCharacterGate } from "@/components/variable/VariableCharacterGate";
+import { CharacterFace } from "@/components/python/sequence/sequenceFlow";
+import { VariableCharacterGate } from "@/components/python/variable/VariableCharacterGate";
 
 /**
  * The Data Types module's screens, with the chosen 3D character: its face (in a small box, with Hex's speech bubble beside it) stands where Hex

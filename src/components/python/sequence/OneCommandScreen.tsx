@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { MOVES, MoveTile } from "@/components/level-one/MoveHexScreen";
-import { useBatteryClaim } from "@/components/level-one/useBatteryClaim";
+import { MOVES, MoveTile } from "@/components/level-one/screens/MoveHexScreen";
+import { useBatteryClaim } from "@/components/level-one/hooks/useBatteryClaim";
 import { Teal } from "@/components/level-two/LevelTwoShell";
 import { HexBoard } from "./HexBoard";
 import { HexScreen } from "./HexScreen";

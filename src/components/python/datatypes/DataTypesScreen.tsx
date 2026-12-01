@@ -4,22 +4,22 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNo
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { useAnswerHint } from "@/components/level-one/answerHint";
-import { FeedbackPanel } from "@/components/level-one/FeedbackPanel";
-import { AnswerCards } from "@/components/level-two/AnswerCards";
-import { HexBubble } from "@/components/level-two/HexBubble";
+import { FeedbackPanel } from "@/components/level-one/components/FeedbackPanel";
+import { AnswerCards } from "@/components/level-two/components/AnswerCards";
+import { HexBubble } from "@/components/level-two/components/HexBubble";
 import { aboveButtons, LevelTwoShell, ScreenTitle, SoftBackdrop, underAbove } from "@/components/level-two/LevelTwoShell";
-import { COLUMN_LEFT, type BubbleSize } from "@/components/level-two/levelTwo";
+import { COLUMN_LEFT, type BubbleSize } from "@/components/level-two/utils/levelTwo";
 import type { AnswerResult } from "@/components/ui/RiveProgressBar";
-import { IDLE_LOOK, OPTION } from "@/components/variable/quiz";
+import { IDLE_LOOK, OPTION } from "@/components/kit/content/from-variable/quiz";
 import { COLUMN_W } from "@/lib/questionColumn";
 import { vibrateForAnswer } from "@/lib/haptics";
 import { fireSceneTrigger, type SceneValues } from "@/lib/rive/datatypesHost";
 import { HEX_ONBOARDING_TRIGGER } from "@/lib/rive/runtime";
 import { DATATYPES_STEPS, datatypesNext, datatypesPrevious } from "./datatypes";
 import { noteAnswer, noteStruggle } from "./datatypesScore";
-import { acrossCards, answersHeight, optionFont, OptionGrid, PictureGrid } from "./OptionCards";
-import { HEX_LIFT, LARGE_SCENE, liftCss, SceneBackdrop, sceneHeight, sceneLift, sceneTop } from "./scenes";
-import { parseTitle, type InteractionStage, type ScreenDef, type VisualContext } from "./screen";
+import { acrossCards, answersHeight, optionFont, OptionGrid, PictureGrid } from "../../kit/content/from-datatypes/OptionCards";
+import { HEX_LIFT, LARGE_SCENE, liftCss, SceneBackdrop, sceneHeight, sceneLift, sceneTop } from "../../kit/content/from-datatypes/scenes";
+import { parseTitle, type InteractionStage, type ScreenDef, type VisualContext } from "../../kit/content/from-datatypes/screen";
 
 /*
  * The answers (rows or cards) are the Variable module's: `OPTION` gives their size, gap, padding, corners, text and rise

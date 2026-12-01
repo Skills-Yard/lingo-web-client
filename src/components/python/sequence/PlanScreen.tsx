@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { MOVES, MoveTile, type MoveId } from "@/components/level-one/MoveHexScreen";
+import { MOVES, MoveTile, type MoveId } from "@/components/level-one/screens/MoveHexScreen";
 import { Teal } from "@/components/level-two/LevelTwoShell";
 import { useBatteryClaim } from "@/components/level-one/hooks/useBatteryClaim";
 import { playClickSound } from "@/utils/clickSound";

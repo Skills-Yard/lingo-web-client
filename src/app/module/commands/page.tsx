@@ -1,19 +1,19 @@
 import { notFound } from "next/navigation";
-import { ExamplesScreen } from "@/components/level-one/ExamplesScreen";
-import { LessonCompleteScreen } from "@/components/level-one/LessonCompleteScreen";
-import { MoveHexScreen } from "@/components/level-one/MoveHexScreen";
-import { ReviewIntroScreen } from "@/components/level-one/ReviewIntroScreen";
-import { TeacherFlow } from "@/components/level-one/TeacherFlow";
-import { VideoScreen } from "@/components/level-one/VideoScreen";
+import { ExamplesScreen } from "@/components/level-one/screens/ExamplesScreen";
+import { LessonCompleteScreen } from "@/components/level-one/screens/LessonCompleteScreen";
+import { MoveHexScreen } from "@/components/level-one/screens/MoveHexScreen";
+import { ReviewIntroScreen } from "@/components/level-one/screens/ReviewIntroScreen";
+import { TeacherFlow } from "@/components/level-one/screens/TeacherFlow";
+import { VideoScreen } from "@/components/level-one/screens/VideoScreen";
 import { InstructionsAreScreen, WhatJustHappenedScreen } from "@/components/level-two/CharacterQuizScreen";
 import { CommandIntroScreen } from "@/components/level-two/CommandIntroScreen";
-import { FlipCardScreen } from "@/components/level-two/FlipCardScreen";
-import { GiveCommandScreen } from "@/components/level-two/GiveCommandScreen";
-import { MatchScreen } from "@/components/level-two/MatchScreen";
+import { FlipCardScreen } from "@/components/level-two/screens/FlipCardScreen";
+import { GiveCommandScreen } from "@/components/level-two/screens/GiveCommandScreen";
+import { MatchScreen } from "@/components/level-two/screens/MatchScreen";
 import { MeetCommand3DScreen } from "@/components/level-two/MeetCommand3DScreen";
-import { MeetRobotScreen } from "@/components/level-two/MeetRobotScreen";
-import { QuizScreen } from "@/components/level-two/QuizScreen";
-import { TargetScreen } from "@/components/level-two/TargetScreen";
+import { MeetRobotScreen } from "@/components/level-two/screens/MeetRobotScreen";
+import { QuizScreen } from "@/components/level-two/screens/QuizScreen";
+import { TargetScreen } from "@/components/level-two/screens/TargetScreen";
 import {
   ROBOT_PICKED_UP,
   WHAT_NEXT,

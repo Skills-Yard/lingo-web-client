@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { CharacterIntro } from "@/components/sequence/Intro3DScreen";
+import { CharacterIntro } from "@/components/python/sequence/Intro3DScreen";
 import { STEP, variableNext, variablePrevious, VARIABLE_STEPS } from "./variable";
 
 /** The code tag's place and tilt (stage px, in the 390px column), from the design's picture: at the upper right, over the character's hair. */
