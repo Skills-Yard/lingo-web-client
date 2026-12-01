@@ -26,13 +26,22 @@ export type FnNode = { $fn: { arity: number; body: Json } };
 export type ByNode = { $by: string[]; cases: Record<string, Json> };
 
 /** What a question's answer needs: its words and, optionally, a picture (a path), an emoji, a card colour or a picture of its own (`node`, for object cards). */
-export type DataOption = OptionData & { node?: Json };
+export type DataOption = OptionData & {
+  node?: Json;
+  /** A short text in a coloured badge (`look`: its fill and text classes), drawn in place of the picture. */
+  tag?: { text: string; look: string };
+};
 export type { OptionData };
 
 type StageTitle = {
   /** A title of its own for this stage, in place of the screen's. */
   title?: string;
   titleSize?: number;
+  /**
+   * (`LessonScreen`) The Rive scene behind this stage, under Hex's line: `{ scene, values, texts?, intro?, lookScale?, markWrong? }`
+   * (see `SceneSpec`). Its values can follow the learner (`$ctx` / `$by` on `attempt`, `picked`, `checked`, `correct`, `hexSpoken`).
+   */
+  scene?: Json;
 };
 
 /** One question: what Hex says, a picture, and the answers. */
@@ -46,6 +55,8 @@ export type QuizStageData = StageTitle & {
   visual?: Json;
   /** How the answers are drawn (see `Answers`): `rows`, `tiles` (pictures), `objects` (small cards to tap) or `trueFalse` (two big cards; the options are `true` and `false`). */
   answers: AnswersLook;
+  /** (`LessonScreen`) How the answers are laid out: `rows` (a column), `pictures` (two by two, a picture over each word), or left out: cards side by side when the words are short enough, else rows. */
+  layout?: "rows" | "grid" | "pictures";
   /** `trueFalse`: the words on the two cards, [for true, for false] (Yes / No). */
   yesNo?: [string, string];
   /** `rows`: shorter rows, for answers that are only words. */
@@ -81,8 +92,10 @@ export type InteractionStageData = StageTitle & {
   alignTop?: boolean;
   /** Only to look at: Continue waits for Hex to finish his line. */
   ready?: boolean;
-  /** What stands under Hex's line; `$ctx` values: `api` (and its parts: `api.done`, `api.hexSpoken`...). */
-  content: Json;
+  /** What stands under Hex's line (or under the scene); `$ctx` values: `api` (and its parts: `api.done`, `api.hexSpoken`, `api.setScene`...). Left out where the scene is all there is to look at. */
+  content?: Json;
+  /** (`LessonScreen`) The stage stays when its result panel comes, instead of fading out, and rises clear of the panel. */
+  keepOptions?: boolean;
   finishPanel?: { title: string; text: string };
   ctaLabel?: string;
   nextLabel?: string;
@@ -151,6 +164,10 @@ export type ModuleLook = {
   tileLift?: number;
   /** Interactions stand at the top of their room, instead of in the middle. */
   topAligned?: boolean;
+  /** Which screen plays the module's staged screens: `lesson` (`LessonScreen`, the one every module moves to), or left out: the older `ScreenRunner`. */
+  screen?: "lesson";
+  /** The chosen 3D character's face stands where Hex stood beside his bubbles (the module is played inside the character gate). */
+  character?: boolean;
 };
 
 export type ModuleData = {

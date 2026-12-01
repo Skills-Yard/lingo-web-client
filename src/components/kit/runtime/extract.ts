@@ -274,13 +274,14 @@ class Reader {
 /** A card colour given as classes, as the kit's name for it (or the classes, if it is not one of the kit's). */
 const TINT_BY_CLASS = new Map<string, string>(Object.entries(TINT).map(([name, classes]) => [classes, name]));
 
-type AnyOption = { id: string; text: string; icon?: string; tint?: string; sub?: string; emoji?: string; node?: unknown };
+type AnyOption = { id: string; text: string; icon?: string; tint?: string; sub?: string; emoji?: string; tag?: { text: string; look: string }; node?: unknown };
 
 const toOption = (reader: Reader, option: AnyOption, where: string): DataOption => {
   const out: DataOption = { id: option.id, text: option.text };
   if (option.icon) out.image = option.icon;
   if (option.sub) out.sub = option.sub;
   if (option.emoji) out.emoji = option.emoji;
+  if (option.tag) out.tag = { text: option.tag.text, look: option.tag.look };
   if (option.node !== undefined) out.node = reader.at(`${where} option ${option.id}`, () => reader.node(option.node));
   if (option.tint) out.tint = (TINT_BY_CLASS.get(option.tint) ?? option.tint) as OptionData["tint"];
   return out;
@@ -297,13 +298,13 @@ const VISUAL_SAMPLES: readonly unknown[] = [0, 2].flatMap((attempt) =>
 const noop = () => {};
 
 /** Everything an interaction can be given: its callbacks, and whether it has finished and whether Hex has spoken. */
-const API_KEYS = ["slip", "done", "dismissHex", "takeContinue", "holdButton", "next", "finished", "hexSpoken", "lineTyped"] as const;
+const API_KEYS = ["slip", "done", "dismissHex", "takeContinue", "holdButton", "next", "setScene", "finished", "hexSpoken", "lineTyped"] as const;
 
 /** The samples of what an interaction is given (only the parts a module hands over, if it says which). */
 const apiSamples = (keys: readonly string[]): readonly Record<string, unknown>[] =>
   [false, true].flatMap((hexSpoken) =>
     [false, true].map((finished) => {
-      const all: Record<string, unknown> = { slip: noop, done: noop, dismissHex: noop, takeContinue: noop, holdButton: noop, next: noop, finished, hexSpoken, lineTyped: hexSpoken };
+      const all: Record<string, unknown> = { slip: noop, done: noop, dismissHex: noop, takeContinue: noop, holdButton: noop, next: noop, setScene: noop, finished, hexSpoken, lineTyped: hexSpoken };
       return Object.fromEntries(Object.entries(all).filter(([key]) => keys.includes(key)));
     }),
   );
@@ -339,11 +340,14 @@ function readStage(reader: Reader, stage: AnyStage, where: string, apiKeys: read
     // The code's `layout` is written as `answers`, in the same place (its value is worked out below, once the options are read).
     if (key === "layout") {
       out.answers = "rows";
+      // Kept as well, for `LessonScreen`, which lays the answers out by it.
+      out.layout = value as Json;
       continue;
     }
-    if (key === "visual" && typeof value === "function") {
+    // A question's picture, or a stage's scene that follows what the learner has done: drawn from the same values.
+    if ((key === "visual" || key === "scene") && typeof value === "function") {
       const make = value as (ctx: unknown) => unknown;
-      out.visual = reader.read(`${where} visual`, {
+      out[key] = reader.read(`${where} ${key}`, {
         withStandIns: () => make(ctxProxy("")),
         original: make,
         withFlags: (values) => make({ attempt: { $ctx: "attempt" }, picked: { $ctx: "picked" }, ...values }),

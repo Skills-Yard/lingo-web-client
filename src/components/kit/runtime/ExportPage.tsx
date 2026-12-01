@@ -7,6 +7,7 @@ import { SCREENS as CONDITIONS_SCREENS } from "@/components/python/conditions/co
 import { STEP as DATATYPES_STEP, DATATYPES_LEVEL, DATATYPES_STEPS, DETOURS as DATATYPES_DETOURS, SKIPS as DATATYPES_SKIPS } from "@/components/python/datatypes/datatypes";
 import { SCREENS as DATATYPES_SCREENS } from "@/components/python/datatypes/datatypesScreens";
 import { RecapScreen as DatatypesRecap } from "@/components/python/datatypes/RecapScreen";
+import { DataTypesIntroScreen } from "@/components/kit/content/from-datatypes/DataTypesIntroScreen";
 import { STEP as OPERATORS_STEP, OPERATORS_LEVEL, OPERATORS_STEPS, DETOURS as OPERATORS_DETOURS, SKIPS as OPERATORS_SKIPS } from "@/components/python/operators/operators";
 import { SCREENS as OPERATORS_SCREENS } from "@/components/python/operators/operatorsScreens";
 import { RecapScreen as OperatorsRecap } from "@/components/python/operators/RecapScreen";
@@ -42,9 +43,9 @@ const SOURCES: ModuleSource[] = [
     screens: DATATYPES_SCREENS,
     skips: DATATYPES_SKIPS,
     detours: DATATYPES_DETOURS,
-    components: { [DATATYPES_STEP.recap]: DatatypesRecap },
-    // Hex's bubble is wide for any line of more than 30 letters (the module's own runner: `bubbleSize` in `DataTypesScreen`).
-    look: { bubble: [{ upTo: 30, width: 190 }, { width: 248 }] },
+    components: { [DATATYPES_STEP.intro]: DataTypesIntroScreen, [DATATYPES_STEP.recap]: DatatypesRecap },
+    // Played by `LessonScreen`, with the chosen character's face beside Hex's bubbles. Hex's bubble is wide for any line of more than 30 letters.
+    look: { screen: "lesson", character: true, bubble: [{ upTo: 30, width: 190 }, { width: 248 }] },
   },
   {
     id: "operators",

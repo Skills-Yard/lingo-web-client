@@ -1,0 +1,604 @@
+<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta charset="utf-8">
+<title>Lingo Web Client — Module 3: Variable — Screen 14 “Name or Value?” — Complete Reference</title>
+<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]-->
+<style>
+  body { font-family: Calibri, Arial, sans-serif; font-size: 11pt; color: #222222; line-height: 1.35; }
+  h1 { font-size: 24pt; color: #0B7A75; border-bottom: 3px solid #04ACAB; padding-bottom: 4pt; }
+  h2 { font-size: 17pt; color: #0B7A75; margin-top: 22pt; border-bottom: 1px solid #BBBBBB; page-break-before: always; }
+  h2.nobreak { page-break-before: auto; }
+  h3 { font-size: 13pt; color: #1F4899; margin-top: 14pt; }
+  h4 { font-size: 11pt; color: #444444; margin-top: 10pt; }
+  table { border-collapse: collapse; width: 100%; margin: 6pt 0 10pt 0; }
+  th { background: #E3F6F3; border: 1px solid #999999; padding: 4pt; text-align: left; font-size: 10pt; }
+  td { border: 1px solid #BBBBBB; padding: 4pt; vertical-align: top; font-size: 10pt; }
+  table.kv td:first-child { background: #F3F7F7; font-weight: bold; width: 24%; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: 9.5pt; background: #F1F2F4; }
+  pre { font-family: Consolas, "Courier New", monospace; font-size: 9pt; background: #F1F2F4; padding: 6pt; border: 1px solid #DDDDDD; }
+  .note { background: #FFF4E3; border-left: 4px solid #FF8D42; padding: 5pt 8pt; margin: 8pt 0; }
+  .tip { background: #E8F6F5; border-left: 4px solid #04ACAB; padding: 5pt 8pt; margin: 8pt 0; }
+  .meta { color: #666666; font-size: 10pt; }
+</style>
+</head>
+<body>
+
+<h1>Lingo Web Client — Module 3: Variable — Screen 14 “Name or Value?”</h1>
+<p class="meta">Complete reference for one screen &nbsp;|&nbsp; Route: <code>/module/variable?step=14</code> &nbsp;|&nbsp; Branch: variable-module &nbsp;|&nbsp; Written on 2026-11-13 from the source code, and every position, size and state below was also measured in a real browser (headless Chrome, 390 × 844 phone, 2× pixel ratio) on the same day. It describes the screen <b>as it is now</b>, including the pointing hand and the hint button added on 2026-11-13.</p>
+<div class="tip">Module 3 = the Variable module (<code>/module/variable</code>, <code>src/components/variable</code>, 34 screens + Lesson complete). This document covers <b>only screen 14</b>. For the other screens, and for the building blocks shared by all screens (Hex, bubble, result sheet, streak), see <code>module-3-variable-module.doc</code>; this document repeats everything screen 14 needs so it can be read on its own.</div>
+
+<h3>Contents</h3>
+<ol>
+  <li><a href="#glance">At a glance</a></li>
+  <li><a href="#story">The screen as the learner lives it (step by step)</a></li>
+  <li><a href="#layout">Layout map: where everything stands</a></li>
+  <li><a href="#frame">The frame and the top section</a></li>
+  <li><a href="#title">Header question</a></li>
+  <li><a href="#hex">Hex and the speech bubble</a></li>
+  <li><a href="#artboard">The artboard (VAR_VarCard): every field and what drives it</a></li>
+  <li><a href="#stage1">Stage 1 — sort the four parts (everything)</a></li>
+  <li><a href="#hand">The pointing hand</a></li>
+  <li><a href="#hintbtn">The hint button</a></li>
+  <li><a href="#cta">The main button in every state</a></li>
+  <li><a href="#stage2">Stage 2 — the question (everything)</a></li>
+  <li><a href="#result">Result panel, confetti and XP</a></li>
+  <li><a href="#score">Scoring, streak, battery, flow and the detour</a></li>
+  <li><a href="#timings">Timing cheat-sheet</a></li>
+  <li><a href="#sound">Sounds and vibration</a></li>
+  <li><a href="#access">Input, accessibility and screen sizes</a></li>
+  <li><a href="#files">Source files, assets and constants</a></li>
+  <li><a href="#gaps">Known gaps and things to know</a></li>
+  <li><a href="#qa">Test checklist</a></li>
+</ol>
+
+<h2 class="nobreak" id="glance">1. At a glance</h2>
+<table class="kv">
+<tr><td>Title shown</td><td>Name <b>or Value?</b> (teal words: “or Value?”)</td></tr>
+<tr><td>Route</td><td><code>/module/variable?step=14</code> (page <code>src/app/module/variable/page.tsx</code> → <code>VariableScreen</code> → <code>VariableQuizScreen</code> with the screen's definition <code>SCREENS[STEP.classify]</code>, <code>STEP.classify</code> = 14)</td></tr>
+<tr><td>Position in the module</td><td>Screen 14 of 34. Progress bar fill 14 / 34 = <b>41.2 %</b>. Comes after screen 13 “Name and Value” (which showed the idea), goes to screen 15 “A New Day at School!”.</td></tr>
+<tr><td>Kind</td><td><b>Two stages</b> on one screen (one progress step): stage 1 is an interaction (sort the parts: <code>ClassifyStage</code>), stage 2 is a multiple-choice question (three answer cards).</td></tr>
+<tr><td>What the learner learns</td><td>The <b>name</b> of a variable tells what it is (<code>water_level</code>, <code>bottle_capacity</code>); the <b>value</b> is the amount it holds (<code>550 ml</code>, <code>1,000 ml</code>).</td></tr>
+<tr><td>Graded?</td><td>Yes. Two questions count in the Lesson-complete accuracy: stage 1 (id <b>140</b>) and stage 2 (id <b>141</b>); only the first try of each counts. A wrong sort in stage 1, a wrong answer in stage 2 or a hint all count as “struggled” (see section 14).</td></tr>
+<tr><td>Scene (animated picture) behind the screen</td><td>Rive artboard <b><code>VAR_VarCard</code></b>, state machine <code>VarCard_SM</code> (390 × 306), scene key <code>varCard</code>. The <b>same</b> artboard is behind both stages. See section 7.</td></tr>
+<tr><td>Hex and bubble</td><td>Yes, both stages (stage 1: “Is each one a name or a value?”; stage 2: “Which of these is a variable name?”).</td></tr>
+<tr><td>Voiceover</td><td>None (no Variable screen has one).</td></tr>
+<tr><td>Hint button</td><td><b>Stage 1 only</b>: the lightbulb button (badge 1). Each press plays the pointing-hand demonstration on the next part still to be sorted. Stage 2 has no hint. See sections 9 and 10.</td></tr>
+<tr><td>Result panel</td><td>Stage 1: none. Stage 2: yes (right: “Correct!”, wrong: “Not quite”).</td></tr>
+<tr><td>Next screen</td><td>Step 15, but a learner who struggled here (wrong sort, wrong answer or a hint) is sent <b>once</b> back to step 13 first, then on to 15 (section 14).</td></tr>
+<tr><td>Close / Back</td><td>Close ✕ goes to <code>/level</code>. There is no visible Back arrow (the previous screen, 13, is only reachable from the hidden developer panel).</td></tr>
+<tr><td>Interaction taps used</td><td>Four transparent tap targets laid over the four pills of the artboard, two “It is a …” buttons, the hint button, the main button; in stage 2 three answer cards and the main button.</td></tr>
+</table>
+
+<h2 id="story">2. The screen as the learner lives it (step by step)</h2>
+<h3>Stage 1 — sort the parts</h3>
+<ol>
+<li><b>Screen opens.</b> The title drops in; Hex flies in and his bubble types “Is each one a name or a value?”. Behind them the artboard shows two white variable cards side by side: the left card has a bottle picture (an arrow at the water level), a dark pill <code>water_level</code>, an “=” and a teal pill <code>550 ml</code>; the right card has a full bottle (a bracket for its size), a dark pill <code>bottle_capacity</code>, an “=” and a teal pill <code>1,000 ml</code>. Under the picture are two pale blue buttons “It is a name” and “It is a value” (greyed out) and the grey line “Tap a part to sort it.”. At the bottom: the lightbulb hint button, and the grey “Continue” button beside it.</li>
+<li><b>After 1 second</b> a white pointing hand slides in from the lower left, taps <code>water_level</code> (a teal ring spreads from its fingertip), glides to “It is a name”, taps it, and fades away (about 3.6 s after the screen opened). It only demonstrates; nothing is sorted by it.</li>
+<li><b>The learner taps a part</b> (any of the four, in any order). The artboard lights that pill with an amber glow, the two buttons become active, and the line changes to “Is it a name or a value?”.</li>
+<li><b>The learner taps “It is a name” or “It is a value”.</b>
+  <ul>
+  <li><b>Right:</b> the artboard plays its green glow, sparkles and tick on the pill; after 0.7 s a small green round tick badge pops in at the pill's top right and stays. The pill can no longer be tapped, the buttons grey out again, the line goes back to “Tap a part to sort it.”.</li>
+  <li><b>Wrong:</b> the artboard plays its red glow and cross on the pill, the screen counts a slip (progress bar “wrong” reaction, streak reset, short buzz), and the line turns red: “The name tells what it is; the value is the amount.”. The pill stays selected, so the learner just taps the other button.</li>
+  </ul></li>
+<li><b>Hint (optional).</b> At any time before the last part is sorted the learner can press the lightbulb. The hand comes back and shows the right way to sort the next part that is still to be sorted: it taps that part's pill, then the correct button. A part already sorted is skipped (with <code>water_level</code> done, the hand goes to <code>550 ml</code> and “It is a value”). If the learner has already tapped a part and not answered, the hand goes only to that part's correct button. It plays again on every press and disappears at once when the learner taps anything.</li>
+<li><b>All four sorted.</b> 0.9 s after the last right answer (time for the artboard's green glow to play) the artboard shows its own small “name” / “value” tags on all four pills and the stage is done: the progress bar plays its “correct” reaction (and the streak counts one right answer), a 250 ms buzz, the hint button folds away like jelly, and the main button turns green and reads <b>“Next”</b>. There is no result panel, no confetti and no “+10 XP” for this stage.</li>
+<li><b>Next</b> opens stage 2 on the same screen (the progress bar does not move).</li>
+</ol>
+<h3>Stage 2 — the question</h3>
+<ol start="8">
+<li><b>Stage 2 opens.</b> A fresh Hex and bubble arrive (“Which of these is a variable name?”); the artboard's tags go away (<code>showParts</code> off) and nothing is lit. Three answer cards rise in under the picture after 0.3 s: <b>550 ml</b>, <b>water_level</b>, <b>1,000 ml</b>. The hint button is gone; the main button reads “Continue” (grey).</li>
+<li><b>The learner taps a card.</b> It gets a thick green border and bounces; the artboard lights the matching part (550 ml → the left value pill, water_level → the left name pill, 1,000 ml → the right value pill). “Continue” turns green.</li>
+<li><b>“Continue” checks the answer.</b> Hex and his bubble leave, the picture lifts 89 px into their room, the cards rise 140 px, and the result panel slides up with Hex in it.
+  <ul>
+  <li><b>Right (water_level):</b> “Correct!” · “water_level is the name; 550 ml is its value.”, thumbs-up from Hex, confetti, “+10 XP”, the cards fade away, the button reads “Next”.</li>
+  <li><b>Wrong:</b> “Not quite” · “The name tells what it is; the value is the amount.”; the picked card turns red, the other two cards stay, the right answer is <b>not</b> shown; the button reads “Try again”, which brings back a fresh Hex and the cards for another try.</li>
+  </ul></li>
+<li><b>“Next”</b> leaves the screen: to step 15, or (once, if the learner struggled on this screen) back to step 13 first.</li>
+</ol>
+
+<h2 id="layout">3. Layout map: where everything stands</h2>
+<p>All numbers are <b>stage pixels</b> on a 390 × 844 phone (the stage is drawn 390 wide and scaled to the real screen, so these numbers hold on every phone; at 390 wide, one stage pixel is one CSS pixel). x, y is the top-left corner; w × h the size. The values marked “measured” were read from the running page; the others are the constants of the code.</p>
+<h3>3.1 The vertical map (stage 1 at rest)</h3>
+<table>
+<tr><th>Stage y</th><th>What stands there (stage 1 at rest)</th><th>Details</th></tr>
+<tr><td>0 – 52</td><td>Header strip</td><td>Close ✕ at the left, the progress bar, the battery and its number at the right (z 60, above everything).</td></tr>
+<tr><td>79 – 116.5 (block ends 125)</td><td>Title “Name or Value?”</td><td>28 px, one line, centred; text box 37.5 tall.</td></tr>
+<tr><td>113 – 214</td><td>Hex row</td><td>Hex's slot is 110 × 110 at x 45 (from y 113). His bubble is 190 × 86 at x 155–345, y 125–211, with a 3 px edge that ends at y 214, where the scene starts.</td></tr>
+<tr><td>214 – 520</td><td>The scene (artboard <code>VAR_VarCard</code>), 390 × 306</td><td>Not boxed or shrunk; it fades into the page over its top 28 px and bottom 26 px.</td></tr>
+<tr><td>&nbsp;&nbsp;359 – 385</td><td>&nbsp;&nbsp;Name pills (<code>water_level</code>, <code>bottle_capacity</code>)</td><td>Inside the scene. Their tap targets are 352 – 390 (a little larger).</td></tr>
+<tr><td>&nbsp;&nbsp;402 – 433</td><td>&nbsp;&nbsp;Value pills (<code>550 ml</code>, <code>1,000 ml</code>)</td><td>Inside the scene. Their tap targets are 394 – 438 (a little larger).</td></tr>
+<tr><td>532 – 588</td><td>Buttons “It is a name” and “It is a value”</td><td>Each 163 × 56, 14 px apart (x 25–188 and 202–365); 12 px under the scene.</td></tr>
+<tr><td>598 – 618</td><td>Note line</td><td>340 × 20, centred, 13 px: “Tap a part to sort it.”</td></tr>
+<tr><td>618 – 755</td><td>Empty white</td><td>Nothing stands here in stage 1.</td></tr>
+<tr><td>755 – 824</td><td>Button row</td><td>The hint button at the left (x 25.3, y 760.3, 57.3 × 53.3) and the main button beside it (x 92.6, y 755, 272.2 × 69).</td></tr>
+<tr><td>824 – 844</td><td>Bottom margin</td><td>The main button's drawn edge stands 20 px above the bottom of the screen.</td></tr>
+</table>
+<h3>3.2 Every element, stage 1 (measured)</h3>
+<table>
+<tr><th>Element</th><th>x</th><th>y</th><th>w × h</th><th>Notes</th></tr>
+<tr><td>Close ✕</td><td>16</td><td>24.7</td><td>30 × 30</td><td>Goes to <code>/level</code></td></tr>
+<tr><td>Battery number button</td><td>304</td><td>29.7</td><td>70 × 25</td><td>Taps open <code>/energy</code></td></tr>
+<tr><td>Title (text box)</td><td>81.9</td><td>79</td><td>226.2 × 37.5</td><td>Poppins 600, 28 px, line height 37.52, #444444</td></tr>
+<tr><td>Hex's canvas</td><td>−375</td><td>83</td><td>950 × 170</td><td>Larger than his 110 × 110 slot so his entrance is not clipped</td></tr>
+<tr><td>Bubble text (<code>p</code>)</td><td>167</td><td>148.2</td><td>166 × 39.7</td><td>Two lines at 16 px</td></tr>
+<tr><td>Scene (artboard canvas)</td><td>0</td><td>214</td><td>390 × 306</td><td>Not boxed or shrunk; fades into the page at its top 28 px and bottom 26 px</td></tr>
+<tr><td>Tap target: <code>water_level</code> (<code>data-hint="n1"</code>)</td><td>36</td><td>352</td><td>140 × 38</td><td>Transparent button over the pill (artboard rect 36, 138)</td></tr>
+<tr><td>Tap target: <code>550 ml</code> (<code>v1</code>)</td><td>46</td><td>394</td><td>120 × 44</td><td>Artboard rect 46, 180</td></tr>
+<tr><td>Tap target: <code>bottle_capacity</code> (<code>n2</code>)</td><td>214</td><td>353</td><td>140 × 38</td><td>Artboard rect 214, 139</td></tr>
+<tr><td>Tap target: <code>1,000 ml</code> (<code>v2</code>)</td><td>224</td><td>395</td><td>120 × 44</td><td>Artboard rect 224, 181</td></tr>
+<tr><td>Button “It is a name” (<code>data-hint="name"</code>)</td><td>25</td><td>532</td><td>163 × 56</td><td>Opacity 0.5 until a part is picked</td></tr>
+<tr><td>Button “It is a value” (<code>data-hint="value"</code>)</td><td>202</td><td>532</td><td>163 × 56</td><td>Same</td></tr>
+<tr><td>Note line</td><td>25</td><td>598</td><td>340 × 20</td><td>13 px, centred</td></tr>
+<tr><td>Hint button “Hint, 1 left”</td><td>25.3</td><td>760.3</td><td>57.3 × 53.3</td><td>The box; its 4 px raised shadow edge underneath makes it look 57.3 × 57.3 (y 760.3–817.6)</td></tr>
+<tr><td>Main button (with the hint beside it)</td><td>92.6</td><td>755</td><td>272.2 × 69</td><td>72 % of the full width, 90 % of the full height; its drawn face runs from x ≈ 93 to 365</td></tr>
+<tr><td>Main button's Rive canvas (with hint)</td><td>77.5</td><td>736.1</td><td>302.4 × 106.8</td><td>Larger than the visible button (empty margin around the art)</td></tr>
+<tr><td>Pointing hand (while it plays)</td><td colspan="4">Follows its targets; drawn 50 × 52.05 (its box is 63.6 × 65 when turned 18°). See section 9.</td></tr>
+</table>
+<h3>3.3 Every element, stage 2 (measured)</h3>
+<table>
+<tr><th>Element</th><th>At rest</th><th>After a check</th></tr>
+<tr><td>Scene</td><td>x 0, y 214, 390 × 306 (ends y 520)</td><td>Lifted 89 px: y 125–431</td></tr>
+<tr><td>Hex and bubble</td><td>Present (bubble text “Which of these is a variable name?”, 190 wide)</td><td>Gone (opacity 0 and collapsed)</td></tr>
+<tr><td>Card A “550 ml”</td><td>x 25, y 671.4, 95.1 × 56 (x 25–120.1)</td><td>y 531.4 (risen 140), same x and size</td></tr>
+<tr><td>Card B “water_level”</td><td>x 134.1, y 671.4, 121.8 × 56 (x 134.1–255.9)</td><td>y 531.4</td></tr>
+<tr><td>Card C “1,000 ml”</td><td>x 269.9, y 671.4, 95.1 × 56 (x 269.9–365)</td><td>y 531.4</td></tr>
+<tr><td>Main button</td><td>x 4.3, y 746.7, 381.5 × 77.3 (box; the drawn face runs x ≈ 20–370); Rive canvas x −16.9, y 725.5, 423.9 × 119.7</td><td>Same</td></tr>
+<tr><td>Result panel</td><td>Not shown</td><td>Starts y 600 (panel text starts y 660; text box 156–170 wide)</td></tr>
+</table>
+<div class="note"><b>The three cards are not equal width.</b> The columns are “equal share, but never narrower than the words inside”, and <code>water_level</code> in 16 px semibold is wider than a third of the 340 px column, so its card is 121.8 px while the other two are 95.1 px (gaps 14 px). Older documents show three equal 104 px cards; that is out of date.</div>
+
+<h2 id="frame">4. The frame and the top section</h2>
+<table class="kv">
+<tr><td>Header strip</td><td>52 px box at the very top, above the content (z 60). One 30 px row, 16 px in from both sides: Close ✕ (30 × 30), 17 px gap, progress bar (takes the rest), 17 px gap, battery (40 px) and its number.</td></tr>
+<tr><td>Close ✕</td><td>Goes to <code>/level</code> (the path). Not a Back button.</td></tr>
+<tr><td>Progress bar</td><td>Rive <code>LESSON_ProgressBar</code>. Fills to <b>14 / 34 = 41.2 %</b>, tweening from the previous screen's fill over 700 ms (starts 150 ms after the screen opens, ease-out cubic). The fill does <b>not</b> change between stage 1 and stage 2. It plays its “correct” reaction when stage 1 is finished (and on a right answer in stage 2) and its “wrong” reaction on each wrong sort and each wrong check. Streak effects (section 14) play on it too.</td></tr>
+<tr><td>Battery + count</td><td>Right of the header row. Arriving at screen 14 spends 1 unit the first time (going back or reloading never pays twice). Tap = opens <code>/energy</code>. Hold 0.6 s = hidden developer panel (Back, Full screen, Infinite battery). At 0 units an “Out of energy” sheet blocks the module.</td></tr>
+<tr><td>Background</td><td>The scene fills the area behind everything (z −10). Outside the scene the page is plain white (dark mode: the dark page background).</td></tr>
+</table>
+
+<h2 id="title">5. Header question</h2>
+<table class="kv">
+<tr><td>Words</td><td>Name <b>or Value?</b> (the source string is <code>Name *or Value?*</code>; the part between the asterisks is teal)</td></tr>
+<tr><td>Characters</td><td>14 → one line at <b>28 px</b> (titles up to 20 characters are 28 px; 24 px above that; more than 25 characters wraps to two lines)</td></tr>
+<tr><td>Font / colour</td><td>Poppins semibold (600), line height 134 % (37.52 px), #444444 (white in dark mode); teal words use the app's text gradient (#00B8A9 → #1387B3).</td></tr>
+<tr><td>Position</td><td>Stage y 79 (Figma top 116 less the shell's top shift), centred in the 340 px column; measured box x 81.9, w 226.2, h 37.5. The title block ends at y 125 (<code>BELOW_TITLE</code>).</td></tr>
+<tr><td>Animation</td><td>Drops in: opacity 0 → 1 and y −24 → 0, spring (stiffness 140, damping 16), after a 0.15 s delay. No exit animation (the screen just changes). It stays the same through both stages.</td></tr>
+</table>
+
+<h2 id="hex">6. Hex and the speech bubble</h2>
+<table>
+<tr><th>Stage</th><th>Who says it</th><th>Text</th><th>Characters</th><th>Bubble width</th><th>Fully typed after</th></tr>
+<tr><td>1</td><td><code>Narration</code> (in <code>interactions.tsx</code>, entry key <code>variable-classify</code>)</td><td>“Is each one a name or a value?”</td><td>30</td><td>190 px (the narrowest size; two lines fit it)</td><td>350 ms + 29 × 55 ms ≈ <b>1.9 s</b></td></tr>
+<tr><td>2</td><td>The question's <code>line</code> in a <code>HexBubble</code> (entry key <code>variable-14-1-&lt;attempt&gt;</code>)</td><td>“Which of these is a variable name?”</td><td>34</td><td>190 px (two lines fit it)</td><td>350 ms + 33 × 55 ms ≈ <b>2.2 s</b></td></tr>
+</table>
+<table class="kv">
+<tr><td>Geometry</td><td>Hex's row starts at y 113 (the title's end, 125, less the 12 px <code>HEX_LIFT</code>). Hex's slot is 110 × 110 at x 45 (bubble 190 wide). The bubble is vertically centred on him: 190 × 86 at x 155–345, y 125–211, with a 3 px flat edge under it that ends at y 214 (where the scene starts). The tail points left at Hex.</td></tr>
+<tr><td>Bubble look</td><td>White (dark #1A1C22), 10 px radius, soft blue edge, 15 px rotated-square tail. Text 16 px medium, #444444, centred; minimum height 86 px. <b>A Variable bubble always holds its text in two lines</b>: it is 190 px wide (the narrowest size) unless the words need more room to stand in two lines, and then the bubble measures its own text and widens (up to 272 px; <code>useBubbleSize</code> in <code>bubbleWidth.ts</code>); the font, padding and words never change. Both lines on this screen fit at 190 px: stage 1 wraps as “Is each one a name / or a value?”, stage 2 as “Which of these is a / variable name?”.</td></tr>
+<tr><td>Hex enters (H-ENTER)</td><td>When his slot mounts: <code>entryStyle</code> 7 then the <code>enter</code> trigger (about 0.9 s). Bubble appears (B-IN): opacity 0, scale 0.85, shifted 8 px toward Hex, spring (260 / 20) after 350 ms; then types (B-TYPE): first letter at 350 ms, then one letter every 55 ms (the whole line is laid out invisibly first so nothing shifts).</td></tr>
+<tr><td>Hex idles (H-IDLE)</td><td>150 ms after entering the <code>idle5a</code> flourish fires, then every 4 s while he is not leaving.</td></tr>
+<tr><td>Stage 1: does Hex leave?</td><td><b>No.</b> Stage 1 has no check, so Hex and the bubble stay for the whole stage (no exit trigger is set; the scene does not lift).</td></tr>
+<tr><td>Stage 2: Hex leaves (H-EXIT / B-OUT)</td><td>On Check the bubble leaves first (x 0 → +18 px → two window widths left over 0.15 s) and the Hex row collapses (opacity 1 → 0, height → 0 over 0.35 s); 80 ms later Hex fires <code>exitLeft</code> and slides off in 0.2 s.</td></tr>
+<tr><td>Try again (H-RETRY)</td><td>A new attempt number mounts a fresh Hex and a fresh bubble: they play enter and type-in again (measured: the bubble starts again at “Which of the…”).</td></tr>
+<tr><td>Hex in the result sheet</td><td>Stage 2 only; see section 13.</td></tr>
+</table>
+
+<h2 id="artboard">7. The artboard (VAR_VarCard): every field and what drives it</h2>
+<table class="kv">
+<tr><td>File / artboard / state machine</td><td><code>public/animations/sequence.riv</code> · artboard <code>VAR_VarCard</code> · state machine <code>VarCard_SM</code> · view model <code>VarCardScene</code> · 390 × 306 (registered as scene <code>varCard</code> in <code>VARIABLE_SCENES</code>, <code>src/lib/rive/runtime.ts</code>)</td></tr>
+<tr><td>Also used by</td><td>Screen 9 “Same Bottle, New Amount” (different names and values). On screen 14 it is the scene of <b>both</b> stages.</td></tr>
+<tr><td>What it looks like</td><td>Two white variable cards side by side on a grassy hillside with mountains and sky. Each card has a picture panel on top (mode 0: the left bottle with an orange arrow at its water level, the right bottle full with an orange bracket for its size — both are fixed art and do not follow the values), then a dark navy <b>name pill</b> (a small ring at its left), an “=” sign, and a teal <b>value pill</b>. The drawn pills (artboard px, read from the render; the scene's top is stage y 214): <code>water_level</code> x 40–172, y 145–171 · <code>550 ml</code> x 50–162, y 188–219 · <code>bottle_capacity</code> x 218–350, y 146–172 · <code>1,000 ml</code> x 228–340, y 189–219.</td></tr>
+<tr><td>Does the artboard react to taps itself?</td><td>No. <code>select</code> stays 0 when its canvas gets mouse events. That is why stage 1 lays four transparent tap targets over the pills and sets <code>select</code> itself (section 8).</td></tr>
+<tr><td>How it is hosted</td><td>One canvas per scene for the whole module (<code>variableHost.ts</code>), moved into each screen's slot by <code>attachScene</code>; a scene no screen shows keeps drawing for 1.5 s and then stops; it fades in over 300 ms the first time. Data is written with <code>setSceneValues</code> (safe before the file has loaded: the latest values are written as soon as it has). Triggers (<code>fireSceneTrigger</code>) go out <b>one at a time, 150 ms apart</b>, and nothing fires until the machine has settled, 600 ms after the file loads. Because a scene lives for the module, a screen must set every field it relies on when it mounts: screen 14 does (stage 1 in <code>ClassifyStage</code>, stage 2 in <code>VarCardDrive</code>).</td></tr>
+<tr><td>Where it is drawn</td><td>Scene box 390 × 306 at stage y 214–520 (<code>SCENE_TOP</code> = 214 = where Hex's bubble ends, edge included); width = the stage width (up to 560 screen px on a wide window); not boxed, not shrunk; masked to fade into the page over its top 28 px and bottom 26 px. After a stage-2 check it lifts 89 px (y 125–431): 0.55 s after a 0.12 s delay, ease [0.22, 1, 0.36, 1]; back down in 0.4 s on Try again. In stage 1 it never lifts.</td></tr>
+</table>
+<h3>7.1 The data fields</h3>
+<table>
+<tr><th>Field</th><th>Type</th><th>File default</th><th>What it does</th><th>What screen 14 sets</th></tr>
+<tr><td><code>name1</code></td><td>string</td><td>water_level</td><td>Left card's name pill</td><td><code>water_level</code></td></tr>
+<tr><td><code>val1</code></td><td>string</td><td>550 ml</td><td>Left card's value pill</td><td><code>550 ml</code></td></tr>
+<tr><td><code>name2</code></td><td>string</td><td>bottle_capacity</td><td>Right card's name pill</td><td><code>bottle_capacity</code></td></tr>
+<tr><td><code>val2</code></td><td>string</td><td>1,000 ml</td><td>Right card's value pill</td><td><code>1,000 ml</code></td></tr>
+<tr><td><code>mode</code></td><td>number 0–1</td><td>0</td><td>0 = bottle pictures; 1 = notebook and pen (unused so far)</td><td>0</td></tr>
+<tr><td><code>select</code></td><td>number 0–4</td><td>0</td><td>Lights one pill with a glow: 1 = <code>name1</code>, 2 = <code>val1</code>, 3 = <code>name2</code>, 4 = <code>val2</code>, 0 = none</td><td>Stage 1: the tapped part's number (stays lit after it is sorted, until another part is tapped); 0 when stage 1 is done. Stage 2: the picked card's part (or 0)</td></tr>
+<tr><td><code>showParts</code></td><td>boolean</td><td>false</td><td>Small “name” tags (above the name pills) and “value” tags (below the value pills), on all four</td><td>Off while sorting and in stage 2 (they would give the answer away). <b>On</b> when stage 1 is done (900 ms after the last right sort); off again as stage 2 mounts</td></tr>
+<tr><td><code>linked</code></td><td>boolean</td><td>true</td><td>Keeps each name linked to its value on the card</td><td>true</td></tr>
+<tr><td><code>correct</code></td><td>trigger</td><td>—</td><td>Green glow, sparkles and a tick on the lit pill; then it settles to the plain glow</td><td>Stage 1: each right sort. Stage 2: a right check</td></tr>
+<tr><td><code>wrong</code></td><td>trigger</td><td>—</td><td>Red glow and a red cross on the lit pill; then it settles to the plain glow</td><td>Stage 1: each wrong sort. Stage 2: a wrong check</td></tr>
+</table>
+<h3>7.2 What the artboard does, moment by moment</h3>
+<table>
+<tr><th>When</th><th>What is set / fired</th><th>What the learner sees</th></tr>
+<tr><td>Screen opens (stage 1 mounts)</td><td><code>name1/val1/name2/val2</code> as above, <code>mode</code> 0, <code>linked</code> true, <code>showParts</code> false, <code>select</code> 0</td><td>Two cards, nothing lit, no tags</td></tr>
+<tr><td>A part is tapped</td><td><code>select</code> = 1 (water_level), 2 (550 ml), 3 (bottle_capacity) or 4 (1,000 ml)</td><td>That pill gets a soft amber glow (and looks a little bigger). The glow stays until another part is tapped, even after the part is sorted.</td></tr>
+<tr><td>Right button chosen</td><td><code>correct</code> fires (up to 150 ms later if another trigger was queued)</td><td>Green glow, small sparkles and a green tick at the pill's top right; then the plain amber glow. The screen's own green tick badge pops in on the same pill after 0.7 s (section 8.5).</td></tr>
+<tr><td>Wrong button chosen</td><td><code>wrong</code> fires</td><td>Red glow and a red cross at the pill's top right; then the plain amber glow. The pill stays selected.</td></tr>
+<tr><td>Fourth part sorted + 900 ms</td><td><code>select</code> 0 and <code>showParts</code> true</td><td>Glow goes; the “name” / “value” tags appear on all four pills</td></tr>
+<tr><td>Next pressed (stage 2 mounts)</td><td>Cards' names/values set again, <code>mode</code> 0, <code>linked</code> true, <code>showParts</code> false, <code>select</code> 0</td><td>Tags disappear; nothing lit</td></tr>
+<tr><td>A stage-2 card is picked</td><td><code>select</code>: “550 ml” → 2, “water_level” → 1, “1,000 ml” → 4 (<code>NAME_VALUE_LIGHTS</code>)</td><td>The matching pill glows. Tapping another card moves the glow. <i>Note: the glow shows what the answer is about, not whether it is right.</i></td></tr>
+<tr><td>Stage 2 checked</td><td><code>correct</code> (right) or <code>wrong</code> (wrong) fires on the lit pill; the scene lifts 89 px</td><td>The pill the learner picked shows the green or red mark, then the plain glow; the picture rises under the title</td></tr>
+<tr><td>Try again</td><td><code>select</code> back to 0 (the picked card is cleared); the scene lowers (0.4 s)</td><td>Back to the start of stage 2</td></tr>
+</table>
+
+<h2 id="stage1">8. Stage 1 — sort the four parts (everything)</h2>
+<p>Component <code>ClassifyStage</code> (<code>src/components/variable/interactions.tsx</code>), rendered by <code>VariableQuizScreen</code> through <code>InteractionHost</code>. The stage's definition in <code>SCREENS[14]</code> is <code>{ kind: "interaction", hint: true, render: … }</code> (no <code>finishPanel</code>, no custom button labels). It gets <code>slip</code> (“the learner got something wrong”), <code>done</code> (“the learner has done it”), <code>finished</code> and <code>hint</code> (how many times the hint button has been pressed).</p>
+<h3>8.1 The state it keeps</h3>
+<table>
+<tr><th>State</th><th>Meaning</th></tr>
+<tr><td><code>selected</code></td><td>The id of the part tapped and not yet answered (<code>n1</code>, <code>v1</code>, <code>n2</code>, <code>v2</code>), or null.</td></tr>
+<tr><td><code>placed</code></td><td>The parts sorted right so far: id → “name” or “value”. The stage is complete when all four are in it.</td></tr>
+<tr><td><code>slip</code></td><td>True after a wrong answer (shows the red note) until the next tap on a part or the next right answer.</td></tr>
+<tr><td><code>demo</code>, <code>handledHint</code></td><td>The hint's demonstration: the list of targets the hand will visit, and the last hint count already handled (section 10).</td></tr>
+</table>
+<h3>8.2 The four parts</h3>
+<table>
+<tr><th>Id</th><th>Label</th><th>Right answer</th><th><code>select</code></th><th>Tap target (artboard px → stage px)</th><th>Tick centre (artboard → stage)</th><th>Hand lands at (stage)</th></tr>
+<tr><td><code>n1</code></td><td>water_level</td><td>name</td><td>1</td><td>x 36, y 138, 140 × 38 → x 36, y 352</td><td>(172, 145) → (172, 359)</td><td>(56, 371)</td></tr>
+<tr><td><code>v1</code></td><td>550 ml</td><td>value</td><td>2</td><td>x 46, y 180, 120 × 44 → x 46, y 394</td><td>(162, 190) → (162, 404)</td><td>(66, 416)</td></tr>
+<tr><td><code>n2</code></td><td>bottle_capacity</td><td>name</td><td>3</td><td>x 214, y 139, 140 × 38 → x 214, y 353</td><td>(350, 147) → (350, 361)</td><td>(234, 372)</td></tr>
+<tr><td><code>v2</code></td><td>1,000 ml</td><td>value</td><td>4</td><td>x 224, y 181, 120 × 44 → x 224, y 395</td><td>(340, 191) → (340, 405)</td><td>(244, 417)</td></tr>
+</table>
+<p>Each tap target is a little larger than its pill. They are laid by <code>SceneOverlay</code>, a box exactly over the scene (at rest, not lifted) that takes no taps itself; <code>artboardRect</code> converts artboard px to percentages of its size, so the targets follow the scene on every window size.</p>
+<h3>8.3 What a tap on a part does</h3>
+<ul>
+<li>Each target is a real <code>&lt;button&gt;</code> with <code>aria-label="Sort &lt;label&gt;"</code> (for example “Sort water_level”) and <code>data-hint="&lt;id&gt;"</code>; transparent, 14 px radius, pointer cursor.</li>
+<li>It is <b>disabled</b> once its part is sorted, and once the stage is finished.</li>
+<li>Tap: click sound (no vibration); the hint's hand is dismissed; <code>selected</code> = this part; the red note is cleared; <code>select</code> on the artboard becomes this part's number. Tapping a different part while one is selected simply moves the selection. Tapping the already-selected part again plays the click and clears the red note; nothing else changes.</li>
+<li>Parts can be sorted in <b>any order</b>.</li>
+</ul>
+<h3>8.4 The two buttons “It is a name” and “It is a value”</h3>
+<table class="kv">
+<tr><td>Look</td><td>Pale blue face #EDFAFE, text #1F4899 (both light and dark mode), 16 px semibold, 20 px line height, radius 16, height 56, raised 4 px edge (<code>0 4px 0 #BFE6F2</code>). These are the module's one option size (<code>OPTION</code>: height 56, gap 14, radius 16, font 16).</td></tr>
+<tr><td>Size and place</td><td>Two buttons in a 340 px row, 14 px apart: each <b>163 × 56</b>; “It is a name” x 25–188, “It is a value” x 202–365; both at y 532–588 (12 px under the scene, <code>GAP_BELOW_SCENE</code>). Placed with <code>belowScene(86)</code> = <code>min(scene bottom − 125 + 12, area height − 86)</code>, so on a short window the block is held 86 px above the bottom of the interaction area and never runs behind the main button; on a wide window the scene is drawn larger and the block moves down with it.</td></tr>
+<tr><td>Enabled?</td><td>Disabled (opacity 0.5, no taps) until a part is selected; enabled while a part is selected (also after a wrong answer, so the learner can answer again); disabled again after a right answer and when finished.</td></tr>
+<tr><td>Pressing</td><td>While enabled, pressed: the button moves down 4 px and its shadow edge goes (100 ms transition). No other animation.</td></tr>
+<tr><td><code>data-hint</code></td><td><code>name</code> and <code>value</code> (the hand's targets).</td></tr>
+</table>
+<p><b>What a tap on a button does</b> (<code>choose(kind)</code>): nothing if no part is selected (cannot happen: the buttons are disabled). Otherwise: click sound and a 110 ms vibration; the hint's hand is dismissed; then</p>
+<table>
+<tr><th>If the answer is…</th><th>Then</th></tr>
+<tr><td><b>Wrong</b> (the part's kind differs)</td><td><code>slip()</code> is called (the screen counts a miss: section 14); the red note shows; <code>wrong</code> fires on the artboard; the part <b>stays selected</b>; nothing else changes. The right button is <b>not</b> highlighted. There is no limit on wrong tries.</td></tr>
+<tr><td><b>Right</b></td><td>The note is cleared; the part is added to <code>placed</code> (it can no longer be tapped and gets its tick); <code>selected</code> = null (buttons grey out); <code>correct</code> fires. The artboard's lit pill stays lit.</td></tr>
+</table>
+<h3>8.5 The tick badge on a sorted part</h3>
+<table class="kv">
+<tr><td>Look</td><td>An 18 × 18 round badge, green #01A17F, with a white check (12 px, stroke 3) and a small shadow (<code>0 1px 3px</code> at 30 %). Its centre is the part's tick point (section 8.2: the pill's top right corner). It takes no taps and is hidden from screen readers.</td></tr>
+<tr><td>Animation</td><td>Opacity 0 → 1 and scale 0.4 → 1, spring (stiffness 400, damping 18), after a <b>0.7 s</b> delay (so the artboard's own green glow and tick play first). It stays until the screen is left.</td></tr>
+</table>
+<h3>8.6 The note line under the buttons</h3>
+<table>
+<tr><th>When</th><th>Text</th><th>Colour</th></tr>
+<tr><td>No part selected (also after a right answer, and after the stage is done)</td><td>Tap a part to sort it.</td><td>Grey #6B7480 (dark mode: white at 60 %)</td></tr>
+<tr><td>A part is selected</td><td>Is it a name or a value?</td><td>Same grey</td></tr>
+<tr><td>After a wrong answer (until the next tap on a part, or the next right answer)</td><td>The name tells what it is; the value is the amount.</td><td>Red #D42421</td></tr>
+</table>
+<p>13 px medium, centred, 340 px wide, at y 598 (10 px under the buttons), one line (20 px) is always reserved so nothing below it moves; the red sentence fits on one line at 390 px.</p>
+<h3>8.7 Finishing the stage</h3>
+<ol>
+<li>The fourth right answer is the moment all four ids are in <code>placed</code>.</li>
+<li>A timer of <b>900 ms</b> (<code>SORT_SETTLE_MS</code>) lets the artboard's green glow play. (If the learner leaves the screen meanwhile, the timer is cancelled.)</li>
+<li>Then, together: <code>select</code> 0 and <code>showParts</code> true on the artboard, and <code>done()</code>.</li>
+<li><code>done()</code> (in <code>VariableQuizScreen</code>): records the answer as right (<code>noteAnswer(14, 0, true)</code>, which only keeps the first outcome), a 250 ms buzz, the progress bar's “correct” reaction and the streak count, and sets <code>finished</code>.</li>
+<li><code>finished</code> turns the four tap targets off, stops the pointing hand, folds the hint button away, and turns the main button green with “Next”.</li>
+<li>There is no <code>finishPanel</code>, so there is no result panel, no Hex sheet, no confetti and no “+10 XP” here. The buttons stay grey and the note still reads “Tap a part to sort it.”.</li>
+</ol>
+<h3>8.8 Leaving stage 1</h3>
+<p>Pressing “Next” runs <code>advance()</code>: stage index 1; selection, check, answer, hint flag, hint presses, attempt and finished all reset; <code>ClassifyStage</code> unmounts (so <code>selected</code>, <code>placed</code> and <code>slip</code> are lost: if the learner leaves the screen and comes back, the sort starts again from nothing). The artboard is left as it was (glow off, tags on) until stage 2's driver mounts and resets it.</p>
+
+<h2 id="hand">9. The pointing hand</h2>
+<p>Component <code>TapHint</code> (<code>src/components/variable/TapHint.tsx</code>). It only draws: it takes no taps (<code>pointer-events: none</code>), is hidden from screen readers, and sets no scene values. It is laid over the whole interaction area (z 30). Used once on this screen as the opening demonstration and again, on request, by the hint button.</p>
+<h3>9.1 The picture</h3>
+<table class="kv">
+<tr><td>File</td><td><code>public/images/variable-module/pointing-hand.png</code>, 512 × 533 px, transparent background: a hand in a black outline, <b>filled white</b>, finger pointing right. (The original was hollow; the inside was filled white; the original is not kept in the repo.)</td></tr>
+<tr><td>Fingertip</td><td>At (474, 203) of 512 × 533 (<code>TIP</code>).</td></tr>
+<tr><td>Drawn size</td><td><b>50 px wide</b> (<code>HAND_W</code>) × 52.05 px tall. Changing <code>HAND_W</code> alone resizes it; the fingertip placement is computed from it.</td></tr>
+<tr><td>Turn</td><td>Turned <b>18° to the left</b> (counter-clockwise, <code>TILT_DEG = −18</code>) about its fingertip, so the finger points up and to the right, the body hangs to the lower left and the words stay clear. The fingertip's position is not affected by the turn.</td></tr>
+<tr><td>Shadow</td><td><code>drop-shadow(0 2px 3px rgba(0,0,0,0.3))</code>.</td></tr>
+<tr><td>Bounding box</td><td>Measured while turned: 63.6 × 65 px.</td></tr>
+</table>
+<h3>9.2 Where it taps</h3>
+<p>A target is “the element marked <code>data-hint="id"</code>, and how many px from its left edge the fingertip lands, at its middle height”. The hand finds the element in the page at the moment it moves (so it is right on any window size; it corrects for the stage's scale) and stands to the left of the target so it does not cover the words. If an element cannot be found, nothing is shown.</p>
+<table>
+<tr><th>Target id</th><th>Element</th><th>Fingertip from the element's left edge</th><th>Lands at (stage px)</th></tr>
+<tr><td><code>n1</code></td><td>tap target over <code>water_level</code></td><td>20 px</td><td>(56, 371) — measured</td></tr>
+<tr><td><code>v1</code></td><td>over <code>550 ml</code></td><td>20 px</td><td>(66, 416) — measured</td></tr>
+<tr><td><code>n2</code></td><td>over <code>bottle_capacity</code></td><td>20 px</td><td>(234, 372) — measured</td></tr>
+<tr><td><code>v2</code></td><td>over <code>1,000 ml</code></td><td>20 px</td><td>(244, 417)</td></tr>
+<tr><td><code>name</code></td><td>button “It is a name”</td><td>24 px</td><td>(49, 560) — measured</td></tr>
+<tr><td><code>value</code></td><td>button “It is a value”</td><td>24 px</td><td>(226, 560) — measured</td></tr>
+</table>
+<h3>9.3 The animation (one pass)</h3>
+<table>
+<tr><th>Step</th><th>What happens</th><th>Time</th></tr>
+<tr><td>Wait</td><td>Nothing is shown</td><td><b>1.0 s</b> for the opening demonstration (<code>START_AFTER_MS</code>); <b>0.2 s</b> after a hint press (<code>HINT_PRESS_DELAY_MS</code>)</td></tr>
+<tr><td>Come in</td><td>The hand starts 28 px left of and 64 px below its first fingertip place, fades in (0.18 s, ease-out) while moving there (0.42 s, ease-out)</td><td>0.42 s</td></tr>
+<tr><td>Click</td><td>The hand presses toward its fingertip (scale 1 → 0.82 about the fingertip, 0.08 s ease-out). At the bottom of the press a <b>ring</b> spreads from the fingertip: a 36 px circle, 3 px border #04ACAB, fill #04ACAB at 20 %, scale 0.25 → 1.7 and opacity 0.7 → 0 over 0.4 s. The hand lets go (0.14 s), then holds still 0.28 s</td><td>0.5 s</td></tr>
+<tr><td>Move on (if there is a second target)</td><td>Glides to the next fingertip place (0.6 s, ease-in-out)</td><td>0.6 s</td></tr>
+<tr><td>Click again</td><td>As above</td><td>0.5 s</td></tr>
+<tr><td>Leave</td><td>Waits 0.3 s, then fades out (0.25 s, ease-out)</td><td>0.55 s</td></tr>
+</table>
+<table>
+<tr><th>Demonstration</th><th>Targets</th><th>Hand visible from → gone</th></tr>
+<tr><td>Opening (screen opens)</td><td><code>n1</code> then <code>name</code></td><td>1.00 s → about <b>3.6 s</b> after the screen opened (clicks at about 1.5 s and 2.6 s). Measured: two clicks 1.1 s apart.</td></tr>
+<tr><td>Hint, a part not yet selected</td><td>its pill, then its button</td><td>0.2 s → about 2.8 s after the press</td></tr>
+<tr><td>Hint, a part already selected</td><td>its button only</td><td>0.2 s → about 1.7 s after the press (measured: visible about 1.25 s)</td></tr>
+</table>
+<h3>9.4 When it plays, restarts and stops</h3>
+<ul>
+<li><b>Opening demonstration:</b> plays once, if nothing is selected and nothing is sorted when the screen opens (<code>SORT_HINT</code>: <code>n1</code> then <code>name</code>).</li>
+<li><b>Hint demonstration:</b> plays on <b>every</b> hint press, from the start. Pressing again while it plays restarts it (the old pass is cancelled: timers cleared, animations stopped, the hand fades in 0.15 s, the new pass begins). A press during the opening demonstration replaces it.</li>
+<li><b>Stops at once</b> (fades in 0.15 s) when the learner taps a part or one of the two buttons, and when the stage is finished or the screen is left.</li>
+<li>The demonstration is purely visual: it never selects or sorts anything and does not light the pill.</li>
+</ul>
+
+<h2 id="hintbtn">10. The hint button</h2>
+<p>The button is the shared one used on the other modules' screens (<code>HintButton</code> inside <code>ActionRow</code>, <code>src/components/level-one</code>). Interaction stages can now ask for it with <code>hint: true</code>; each press is counted and given to the stage as <code>hint</code>.</p>
+<h3>10.1 Look and behaviour</h3>
+<table class="kv">
+<tr><td>Look</td><td>A white 3D square at the <b>left</b> end of the button row: 1.5 px border #DFE3E8 (dark #0B0D11), radius 16, raised 4 px edge (<code>0 4px 0 #BFC6CF</code>), an orange (#FF8D42) lightbulb at 48 % of its size, and a badge at its top right (22 px circle, orange, white 2 px border, white “1” 11 px bold; it sits −7 px above and −6 px right of the corner).</td></tr>
+<tr><td>Size and place (measured)</td><td>Box x 25.3, y 760.3, <b>57.3 × 53.3</b> (57.3 × 57.3 with its edge). Its height is the main button's visible height; the two stand on the same bottom edge. The main button beside it is drawn at <b>72 %</b> of its width and <b>90 %</b> of its height (box x 92.6, y 755, 272.2 × 69), and the pair is centred in the row.</td></tr>
+<tr><td>Accessible name</td><td><code>aria-label="Hint, 1 left"</code>; focusable by keyboard (focus ring orange).</td></tr>
+<tr><td>Comes in</td><td>Pops in with a springy overshoot (scale 0 → 1, spring 320 / 13) one frame after the screen opens, while the room beside it opens over 500 ms (ease-out).</td></tr>
+<tr><td>Press</td><td>Click sound; the button sinks (scale 0.95, down 4 px, shadow gone) and bounces back (spring 500 / 14); then the stage's hint runs.</td></tr>
+<tr><td>Count</td><td>The badge is fixed at “1”: it never counts down and there is no limit to the presses.</td></tr>
+<tr><td>Goes away</td><td>Folds away like jelly when stage 1 is finished: swells to 1.2, squashes to 0.88, folds into its bottom-left corner (0.25 s) while the room beside it closes and the main button grows over it (500 ms, ease-out). Stage 2 has no hint button.</td></tr>
+</table>
+<h3>10.2 What a press does</h3>
+<ol>
+<li>Click sound.</li>
+<li><code>useHint()</code> in <code>VariableQuizScreen</code>: marks the hint as used, adds 1 to the press count passed to the stage, and notes a <b>hint</b> for screen 14 in the score (<code>noteStruggle(14, "hint")</code>; section 14).</li>
+<li><code>ClassifyStage</code> sees the new count and builds the demonstration (<code>hintTargets</code>) for what is still to be sorted; <code>TapHint</code> plays it.</li>
+</ol>
+<p>Nothing else changes on a press: Hex's line, the note line, the buttons and the artboard stay as they are, and the pill is not lit by the demonstration.</p>
+<h3>10.3 Which answer the hand shows</h3>
+<p>The rule: <b>the part the learner has tapped and not answered, if there is one; otherwise the first part still to be sorted, in the fixed order <code>water_level</code>, <code>550 ml</code>, <code>bottle_capacity</code>, <code>1,000 ml</code>.</b> A part already sorted is always skipped.</p>
+<table>
+<tr><th>State when the hint is pressed</th><th>The hand taps</th></tr>
+<tr><td>Nothing selected, nothing sorted</td><td><code>water_level</code> → “It is a name”</td></tr>
+<tr><td><code>water_level</code> sorted</td><td><code>550 ml</code> → “It is a value”</td></tr>
+<tr><td><code>water_level</code> and <code>550 ml</code> sorted</td><td><code>bottle_capacity</code> → “It is a name”</td></tr>
+<tr><td>Three sorted</td><td><code>1,000 ml</code> → “It is a value”</td></tr>
+<tr><td>Only <code>1,000 ml</code> sorted (sorted out of order)</td><td><code>water_level</code> → “It is a name” (first unsorted in the fixed order)</td></tr>
+<tr><td><code>bottle_capacity</code> tapped, not answered</td><td>Only “It is a name” (its pill is already lit, so the hand skips the pill)</td></tr>
+<tr><td><code>550 ml</code> tapped and answered wrong (still selected)</td><td>Only “It is a value”</td></tr>
+<tr><td>All four sorted, inside the 0.9 s before the stage finishes</td><td>Nothing is shown (no part is left), but the press still counts as a hint</td></tr>
+</table>
+<p>Verified in headless Chrome on 2026-11-13: fingertip positions for each case above matched the targets to the pixel (for example (66, 416) then (226, 560) after <code>water_level</code> was sorted); pressing twice restarts the pass without a double click; tapping a part removes the hand.</p>
+
+<h2 id="cta">11. The main button in every state</h2>
+<p>The one Rive button of the app (<code>AllButton</code>, 360 × 73 artwork, <code>ModuleButton_SM</code>), centred, 20 px above the bottom edge. <code>buttonState</code> 0 grey (disabled), 3 green, 2 red. A shine sweeps on load and every 5 s; a press holds 150 ms and the action runs at 330 ms; after a streak effect it takes no clicks for the length of the effect.</p>
+<table>
+<tr><th>Moment</th><th>Label</th><th>Colour</th><th>Enabled?</th><th>Box (measured)</th></tr>
+<tr><td>Stage 1, not done</td><td>Continue</td><td>Grey</td><td>No</td><td>x 92.6, y 755, 272.2 × 69 (beside the hint button)</td></tr>
+<tr><td>Stage 1, done</td><td>Next</td><td>Green</td><td>Yes → opens stage 2</td><td>x 19.3, y 746.7, 351.5 × 77.3 (the hint has folded away)</td></tr>
+<tr><td>Stage 2, nothing picked</td><td>Continue</td><td>Grey</td><td>No</td><td>x 4.3, y 746.7, 381.5 × 77.3</td></tr>
+<tr><td>Stage 2, a card picked</td><td>Continue</td><td>Green</td><td>Yes → checks</td><td>same</td></tr>
+<tr><td>Stage 2, checked right</td><td>Next</td><td>Green</td><td>Yes → leaves the screen</td><td>same</td></tr>
+<tr><td>Stage 2, checked wrong</td><td>Try again</td><td>Red</td><td>Yes → another try</td><td>same</td></tr>
+</table>
+<p>The boxes differ only because the artwork is fitted differently with and without the hint; the <b>drawn face</b> is the same width in the last four rows: x ≈ 20 to 370 (20.4 px in from each edge, centred), so it does not visibly jump between “Next” of stage 1 and “Continue” of stage 2.</p>
+
+<h2 id="stage2">12. Stage 2 — the question (everything)</h2>
+<p>A plain question stage of <code>VariableQuizScreen</code>, defined with the <code>quiz()</code> helper in <code>SCREENS[14]</code>. The scene is driven by <code>VarCardDrive</code> (a component that draws nothing: it only sets the artboard's data from the stage's state).</p>
+<h3>12.1 The question</h3>
+<table class="kv">
+<tr><td>Hex says</td><td>“Which of these is a variable name?” (34 characters, bubble 190 wide)</td></tr>
+<tr><td>Answers (ids 0, 1, 2)</td><td>A. <code>550 ml</code> (wrong) · B. <code>water_level</code> (<b>right</b>, <code>correctId</code> = 1) · C. <code>1,000 ml</code> (wrong). Each is at most 2 words, so three of them stand as one row of mini cards (<code>acrossCards</code>, <code>MAX_OPTION_WORDS</code> = 2). The letters A–C are not drawn.</td></tr>
+<tr><td>Right panel</td><td>Title “Correct!” · “water_level is the name; 550 ml is its value.”</td></tr>
+<tr><td>Wrong panel</td><td>Title “Not quite” (the default; the stage sets no <code>wrongTitle</code>) · “The name tells what it is; the value is the amount.”</td></tr>
+<tr><td>Hint</td><td>Yes: the question stage has the hint button like every question (the pointing hand taps the right answer, which takes the pale orange tint and one shine), so the main button is the shorter one beside it.</td></tr>
+<tr><td>Picture</td><td>None of its own: the picture is the artboard behind the screen (section 7). No React picture card, so nothing shrinks or flies away.</td></tr>
+</table>
+<h3>12.2 The answer cards</h3>
+<table class="kv">
+<tr><td>Layout</td><td><code>ObjectGrid</code>: a 3-column grid, columns <code>minmax(min-content, 1fr)</code> (equal shares, but never narrower than the words), 340 px wide from x 25, 14 px gap, bottom edge 20 px above the button row (<code>OPTION.aboveButtons</code>).</td></tr>
+<tr><td>Measured rest positions</td><td>A x 25–120.1 · B x 134.1–255.9 · C x 269.9–365 · all y 671.4–727.4, 56 tall. After a check all rise 140 px to y 531.4–587.4.</td></tr>
+<tr><td>Card look at rest</td><td>White (dark #15181E), 1 px #DCE2E9 line (dark: white at 10 %), faint shade (<code>drop-shadow(0 1px 2px)</code> at 7 %), the raised 4 px khaki edge (#BDBA99) underneath, radius 16, text 16 px semibold #444444 (dark: white), 20 px line height, centred, 11 px side padding (1 px line + 11 = 12, <code>OPTION.padX</code>). Two-word or long text wraps; <code>water_level</code> (11 characters, under the 12-character limit) is never split.</td></tr>
+<tr><td>Picked</td><td>4 px green border #01A17F on a pale mint fill #F2FBF8, green edge; side padding 8 px so the card is as wide picked as at rest. It bounces: scale 1 → 0.95 → 1.05 → 1 over 0.4 s. Tap down: scale 0.96. Click sound and a 110 ms vibration. Tapping another card moves the pick.</td></tr>
+<tr><td>Checked, right</td><td>The same green look; the cards are locked (disabled) and then <b>fade out</b> (opacity 1 → 0, 0.4 s) as the answer is cleared from the screen.</td></tr>
+<tr><td>Checked, wrong</td><td>The picked card turns red (fill #FFF1F1, border #E5484D, red edge). The other two cards stay as they are. <b>The right answer is never shown.</b> Cards are locked until Try again.</td></tr>
+<tr><td>Coming in</td><td>Opacity 0 → 1 (0.3 s) and y +90 → 0 on a bouncy spring (110 / 13), both after a 0.3 s delay. After a check they rise 140 px on the panel's spring (360 / 32).</td></tr>
+<tr><td>What each pick does to the artboard</td><td>A “550 ml” → <code>select</code> 2 (the left value pill glows) · B “water_level” → 1 (the left name pill) · C “1,000 ml” → 4 (the right value pill). Nothing is lit before a pick.</td></tr>
+<tr><td>Room check</td><td>The risen cards (y 531.4–587.4) stand 100 px under the lifted scene (bottom y 431) and 12.6 px above the result panel (top y 600); the room between them is 145 px (<code>ROOM_AFTER_CHECK</code>), so one row of 56 px fits and all three cards stay after a wrong check (three <i>rows</i> would not).</td></tr>
+</table>
+<h3>12.3 What happens on Check, in order</h3>
+<ol>
+<li>The learner presses “Continue” (green once a card is picked). <code>check()</code> runs: the screen is “checked”, the answer is recorded (<code>noteAnswer(14, 1, right)</code>; a wrong one also notes a <b>miss</b> for the screen), a 250 ms buzz (right) or an 80-40-80 ms buzz (wrong), and the progress bar and streak react (section 14).</li>
+<li><code>VarCardDrive</code> fires <code>correct</code> or <code>wrong</code> on the artboard (on the pill the pick lit). Hex's bubble leaves (0.15 s), the Hex row collapses (0.35 s), Hex slides off 80 ms later (0.2 s).</li>
+<li>The scene lifts 89 px (0.55 s after a 0.12 s delay) into the room Hex left; the cards rise 140 px; the result panel slides up (spring 360 / 32) and Hex appears in it 250 ms later.</li>
+<li><b>Right:</b> the cards fade out; the button turns green “Next”; thumbs-up, confetti and “+10 XP” play. <b>Wrong:</b> the button turns red “Try again”; the panel shows the hint sentence.</li>
+<li><b>Try again</b> (wrong only): <code>attempt</code> goes up by one, the pick and the check are cleared, the panel closes, the scene lowers (0.4 s), a new Hex and bubble enter, and the cards come back with their entrance. The artboard's <code>select</code> returns to 0.</li>
+<li><b>Next</b> (right only): leaves the screen (section 14).</li>
+</ol>
+
+<h2 id="result">13. Result panel, confetti and XP</h2>
+<p>Stage 1 has none of this. In stage 2:</p>
+<table class="kv">
+<tr><td>The sheet (R-SHEET)</td><td>Slides up from the bottom behind the button row (spring 360 / 32); it starts at <b>y 600</b> on a phone and is about 244 px tall. Layout “grouped”: text on the left, Hex on the right (measured text box: right panel x 45.2, y 660, 170 × 58.8; wrong panel x 48.7, y 660, 156 × 60).</td></tr>
+<tr><td>Right look</td><td>Mint #E3F6F3, border #7FD8CC, title #01A17F. Title “Correct!” (22 px / 28 semibold) and text (14 px) “water_level is the name; 550 ml is its value.”</td></tr>
+<tr><td>Wrong look</td><td>Pink #FDECEC, border #D42421, title #D42421. “Not quite” and “The name tells what it is; the value is the amount.”</td></tr>
+<tr><td>Hex in the sheet (R-HEX)</td><td>Mounts hidden and enters 250 ms after the sheet opens. Right: the thumbs-up (<code>continueThumb</code>) fires 900 ms after he has entered and ends after about 2.8 s. Wrong: no cue, only the idle flourish.</td></tr>
+<tr><td>Right-answer extras (R-CELEBRATE)</td><td>Confetti (120 squares shot up from the bottom), “+10 XP” (56 px bold orange, rises with a bounce, holds, leaves upward, 1.6 s in all) and one 250 ms buzz. Wrong: an 80-40-80 ms buzz only.</td></tr>
+</table>
+
+<h2 id="score">14. Scoring, streak, battery, flow and the detour</h2>
+<h3>14.1 What is recorded</h3>
+<table>
+<tr><th>Event</th><th>What the score records</th></tr>
+<tr><td>A wrong sort (stage 1)</td><td>Question <b>140</b> is noted as <b>wrong on the first try</b> (only the first outcome of a question is kept: so if this is the first thing the learner does wrong, 140 stays “wrong” for good); screen 14 is noted as a <b>miss</b>; the progress bar plays its wrong reaction, the streak run goes back to 0, an 80-40-80 ms buzz. Every further wrong sort plays the same reaction again.</td></tr>
+<tr><td>All four sorted (stage 1 done)</td><td>Question 140 is noted as right on the first try <b>if no wrong sort came before</b> (otherwise it stays wrong). The progress bar plays its correct reaction and the streak counts one right answer.</td></tr>
+<tr><td>The hint button (stage 1)</td><td>Screen 14 is noted as a <b>hint</b> (unless it is already a miss: a miss is stronger and stays). It does not change question 140's first-try outcome.</td></tr>
+<tr><td>First check in stage 2</td><td>Question <b>141</b> is noted as right or wrong on the first try; a wrong check also notes a miss for the screen. A later Try again does not change 141.</td></tr>
+</table>
+<p>Question numbers are <code>step × 10 + stage</code> (140 and 141). The Lesson-complete accuracy is the share of all answered questions of the module that were right the first time (100 % if none was answered). The records live in session storage under <code>lingo.variable-first-try</code>, <code>lingo.variable-assisted</code> and <code>lingo.variable-rewards</code>; they are cleared when the module is opened from the path (<code>resetVariableScore</code>).</p>
+<h3>14.2 Where the main button goes after stage 2</h3>
+<ol>
+<li>Normally to <b>step 15</b>. No screen skip applies here or to 15 (skips exist only for screens 11, 21 and 24).</li>
+<li><b>The detour:</b> if screen 14 is marked as struggled (any wrong sort, a wrong check, or a hint) and the learner has not been sent back from 14 before in this run, the button instead goes to <b>step 13</b> “Name and Value” (the screen that taught the idea). The module remembers “resume at 15” and marks 14 as visited.</li>
+<li>On step 13 “Next” does not go to 14 again: it goes to <b>15</b> and clears the detour. Coming through 14 again later, the learner goes straight to 15 (the detour happens once).</li>
+<li>Back (only from the hidden developer panel) goes to step 13.</li>
+</ol>
+<h3>14.3 Streak, battery and rewards (graded screens)</h3>
+<p>Each right answer in a row counts, across screens. On screen 14 the finished sort counts as one right answer and a right check in stage 2 as another; a wrong sort or wrong check resets the run to 0.</p>
+<table>
+<tr><th>Right answers in a row</th><th>Progress bar</th><th>Battery</th><th>Main button</th></tr>
+<tr><td>1</td><td>Normal correct reaction only</td><td>—</td><td>—</td></tr>
+<tr><td>2</td><td>strikeDuo2 (0.9 s)</td><td>—</td><td>electric (0.67 s)</td></tr>
+<tr><td>3</td><td>—</td><td>+1 unit (gain, then fullFlash 150 ms later, charging 1.5 s)</td><td>electric</td></tr>
+<tr><td>4</td><td>strikeMix (1.6 s)</td><td>—</td><td>electric</td></tr>
+<tr><td>5</td><td>strikeLoop on for 1 s (4 s the second time, 7 s from then on)</td><td>—</td><td>electric</td></tr>
+<tr><td>6, 9, 12 …</td><td>—</td><td>+1 unit every 3rd right answer</td><td>electric</td></tr>
+</table>
+<p>A strike starts 150 ms after the correct / wrong reaction (two triggers in one frame would lose one). While a strike plays the main button takes no clicks (150 ms + the longer of the strike or 0.67 s). The battery also spends 1 unit when screen 14 is first reached (section 4).</p>
+
+<h2 id="timings">15. Timing cheat-sheet</h2>
+<h3>15.1 When the screen opens (stage 1)</h3>
+<table>
+<tr><th>Time</th><th>What</th></tr>
+<tr><td>0 s</td><td>Screen mounts. The <code>varCard</code> scene attaches (screen 13 behind it was the bottle scene, so this is a different artboard; its canvas is created the first time any screen asks for it and kept for the module, so on the module's first visit to screen 9 or 14 it fades in over 300 ms and takes no triggers for 600 ms, and later visits reuse it). Hint button pops in (one frame later, spring 320 / 13).</td></tr>
+<tr><td>0.15 s</td><td>Title starts dropping in (spring 140 / 16). Progress bar starts tweening to 41.2 % (700 ms).</td></tr>
+<tr><td>≈ 0 – 0.9 s</td><td>Hex enters (about 0.9 s).</td></tr>
+<tr><td>0.35 s</td><td>Bubble appears (spring 260 / 20) and starts typing: first letter, then one per 55 ms.</td></tr>
+<tr><td>0.5 s</td><td>The room beside the hint button has finished opening (500 ms).</td></tr>
+<tr><td>1.0 s</td><td>The pointing hand starts to fade in and move toward <code>water_level</code>.</td></tr>
+<tr><td>≈ 1.9 s</td><td>Bubble fully typed (350 ms + 29 × 55 ms).</td></tr>
+<tr><td>≈ 1.42 / 1.50 s</td><td>Hand at <code>water_level</code> / first click ring.</td></tr>
+<tr><td>≈ 2.52 / 2.60 s</td><td>Hand at “It is a name” / second click ring.</td></tr>
+<tr><td>≈ 3.57 s</td><td>Hand gone.</td></tr>
+</table>
+<h3>15.2 Reactions</h3>
+<table>
+<tr><th>Event</th><th>Timing</th></tr>
+<tr><td>Tap on a part → artboard glow</td><td>Immediate (data write)</td></tr>
+<tr><td>Right sort → <code>correct</code> trigger</td><td>Immediate, or up to 150 ms later if another trigger is queued</td></tr>
+<tr><td>Right sort → green tick badge</td><td>0.7 s delay, then a spring (400 / 18)</td></tr>
+<tr><td>Fourth right sort → stage done</td><td><b>0.9 s</b> later (<code>select</code> 0, tags on, hint folds, “Next” green)</td></tr>
+<tr><td>Hint press → hand</td><td>Comes in after 0.2 s; one target ≈ 1.7 s, two ≈ 2.8 s in all</td></tr>
+<tr><td>Hand cancelled by a tap</td><td>Fades in 0.15 s</td></tr>
+<tr><td>Hint folds away</td><td>0.25 s fold; room closes and the main button grows over 0.5 s</td></tr>
+<tr><td>Stage 2: cards come in</td><td>After 0.3 s: opacity 0.3 s, y spring (110 / 13)</td></tr>
+<tr><td>Stage 2 check: bubble / Hex row / Hex</td><td>0.15 s / 0.35 s / 80 ms after the bubble, slide 0.2 s</td></tr>
+<tr><td>Stage 2 check: scene lift / cards rise / panel</td><td>0.55 s after a 0.12 s delay / spring (360 / 32) / spring (360 / 32)</td></tr>
+<tr><td>Stage 2 check: Hex in panel / thumbs-up</td><td>250 ms after the panel opens / 900 ms after Hex has entered</td></tr>
+<tr><td>Right: cards fade</td><td>0.4 s</td></tr>
+<tr><td>Try again: scene lowers</td><td>0.4 s</td></tr>
+</table>
+
+<h2 id="sound">16. Sounds and vibration</h2>
+<table>
+<tr><th>Event on screen 14</th><th>Sound</th><th>Vibration</th></tr>
+<tr><td>Tap on a part (tap target)</td><td>Click</td><td>—</td></tr>
+<tr><td>Tap on “It is a name” / “It is a value”</td><td>Click</td><td>110 ms (a wrong answer then adds 80-40-80 ms, which replaces it)</td></tr>
+<tr><td>Right sort (not the last)</td><td>—</td><td>— (only the click and 110 ms from the tap)</td></tr>
+<tr><td>Stage 1 finished (fourth right sort + 0.9 s)</td><td>—</td><td>250 ms</td></tr>
+<tr><td>Hint button</td><td>Click</td><td>—</td></tr>
+<tr><td>Main button press</td><td>Click</td><td>—</td></tr>
+<tr><td>Tap on an answer card (stage 2)</td><td>Click</td><td>110 ms</td></tr>
+<tr><td>Answer checked (stage 2)</td><td>—</td><td>Right 250 ms; wrong 80-40-80 ms</td></tr>
+<tr><td>Voiceover</td><td colspan="2">None on this screen (nor on any Variable screen).</td></tr>
+</table>
+<p>The click is <code>/audios/click-sound.mpeg</code>, played as a clone of one preloaded element so quick taps overlap; it follows the sound toggle (muted = silent). Vibration only happens on devices with the Vibration API (not iOS Safari, not desktop).</p>
+
+<h2 id="access">17. Input, accessibility and screen sizes</h2>
+<table class="kv">
+<tr><td>What takes taps</td><td>Only what is marked interactive: the four part targets, the two kind buttons, the hint button, the main button, Close ✕, the battery, and (stage 2) the three cards. The interaction area itself, the scene, the hand, the ring and the tick badges are <code>pointer-events: none</code>.</td></tr>
+<tr><td>Native buttons</td><td>All of them are real <code>&lt;button&gt;</code> elements: part targets (<code>aria-label="Sort water_level"</code> and so on), the two kind buttons (their visible text), the hint button (<code>aria-label="Hint, 1 left"</code>), the cards (<code>aria-pressed</code> while picked). The scene, the hand, the ring and the ticks are hidden from screen readers (<code>aria-hidden</code>).</td></tr>
+<tr><td>Disabled states</td><td>Part targets: when sorted or finished. Kind buttons: until a part is selected, and after a right answer. Cards: after a check. Main button: until the stage is done / a card is picked.</td></tr>
+<tr><td>Time limit</td><td>None. There is no limit on wrong tries or on hint presses.</td></tr>
+<tr><td>Wide windows</td><td>The stage is 390 wide and scaled as one piece. The scene is drawn up to 560 screen px wide; its edge and what hangs from it (the kind buttons and note, the answers' room) move with it, but the block under the scene is held 86 px above the bottom of the interaction area so it never runs behind the main button. The tap targets are percentages of the scene, so they stay on their pills. The hand reads each target's position from the page and corrects for the stage's scale, so it lands on target on any window size. The main button row keeps its phone size (capped at 450 px).</td></tr>
+<tr><td>Dark mode</td><td>Title white; Hex's bubble #1A1C22; the note's grey becomes white at 60 %; answer cards #15181E with a faint white line and white text; the hint button is dark with a dark edge. The two kind buttons keep their pale blue face (#EDFAFE) in dark mode; the artboard is the same in both.</td></tr>
+</table>
+
+<h2 id="files">18. Source files, assets and constants</h2>
+<h3>18.1 Files</h3>
+<table>
+<tr><th>File</th><th>What it holds for this screen</th></tr>
+<tr><td><code>src/app/module/variable/page.tsx</code> → <code>src/components/variable/VariableScreen.tsx</code></td><td>The route and the choice of screen for <code>?step=14</code> (<code>SCREENS[14]</code>, shown by <code>VariableQuizScreen</code>)</td></tr>
+<tr><td><code>src/components/variable/variableScreens.tsx</code></td><td><code>SCREENS[STEP.classify]</code> (title, stage 1 with <code>hint: true</code>, stage 2 question), <code>VarCardDrive</code>, <code>NAME_VALUE_LIGHTS</code></td></tr>
+<tr><td><code>src/components/variable/interactions.tsx</code></td><td><code>Narration</code>, <code>ClassifyStage</code>, <code>CLASSIFY_PARTS</code>, <code>SORT_HINT</code>, <code>hintTargets</code>, <code>SORT_SETTLE_MS</code>, <code>HINT_PRESS_DELAY_MS</code>, <code>SORT_BLOCK_H</code>, <code>belowScene</code></td></tr>
+<tr><td><code>src/components/variable/TapHint.tsx</code></td><td>The pointing hand (<code>TapHint</code>, <code>TapTarget</code>, all its constants)</td></tr>
+<tr><td><code>src/components/variable/VariableQuizScreen.tsx</code></td><td>The screen shell: stages, check / try again / advance, <code>useHint</code> and <code>hintPresses</code>, the button labels, the result panel, <code>ObjectGrid</code> (stage 2's cards), the hint button's visibility</td></tr>
+<tr><td><code>src/components/variable/scenes.tsx</code></td><td><code>VarCardBackdrop</code>, <code>SceneFrame</code> (lift, fade mask), <code>SceneOverlay</code>, <code>artboardRect</code>, <code>NAME_VALUE_CARDS</code>, the scene geometry constants</td></tr>
+<tr><td><code>src/components/variable/quiz.ts</code></td><td><code>OPTION</code> (shared option size), <code>IDLE_LOOK</code>, <code>InteractionStage.hint</code>, <code>InteractionApi.hint</code></td></tr>
+<tr><td><code>src/components/variable/variable.ts</code>, <code>variableScore.ts</code></td><td><code>STEP</code>, <code>sceneOf</code> (14 → <code>varCard</code>), <code>DETOURS</code>, <code>variableNext</code> / <code>variablePrevious</code>; the score helpers</td></tr>
+<tr><td><code>src/lib/rive/variableHost.ts</code>, <code>src/lib/rive/runtime.ts</code></td><td>The scene host (<code>setSceneValues</code>, <code>fireSceneTrigger</code>); <code>VARIABLE_SCENES.varCard</code> = <code>VAR_VarCard</code> / <code>VarCard_SM</code></td></tr>
+<tr><td><code>src/components/level-one/ActionRow.tsx</code>, <code>HintButton.tsx</code>, <code>FeedbackPanel.tsx</code>, <code>Confetti.tsx</code></td><td>The button row, the hint button, the result sheet, the confetti and XP</td></tr>
+<tr><td><code>src/components/level-two/LevelTwoShell.tsx</code>, <code>HexBubble.tsx</code></td><td>The frame, the title, Hex and his bubble</td></tr>
+<tr><td><code>src/lib/haptics.ts</code>, <code>src/components/onboarding/clickSound.ts</code>, <code>src/lib/moduleScore.ts</code></td><td>Vibration patterns, the click sound, the first-try / assist records</td></tr>
+</table>
+<h3>18.2 Assets</h3>
+<table>
+<tr><th>Asset</th><th>Used for</th></tr>
+<tr><td><code>public/animations/sequence.riv</code> (artboard <code>VAR_VarCard</code>)</td><td>The scene</td></tr>
+<tr><td><code>public/images/variable-module/pointing-hand.png</code> (512 × 533)</td><td>The hand</td></tr>
+<tr><td><code>public/audios/click-sound.mpeg</code></td><td>The click</td></tr>
+<tr><td>Hex and the progress bar, battery and button Rive files</td><td>Shared with every screen</td></tr>
+</table>
+<h3>18.3 Constants</h3>
+<table>
+<tr><th>Name</th><th>Value</th><th>Where</th></tr>
+<tr><td><code>SORT_SETTLE_MS</code></td><td>900 ms</td><td>interactions.tsx</td></tr>
+<tr><td><code>HINT_PRESS_DELAY_MS</code></td><td>200 ms</td><td>interactions.tsx</td></tr>
+<tr><td><code>SORT_BLOCK_H</code></td><td>86 px (56 + 10 + 20)</td><td>interactions.tsx</td></tr>
+<tr><td><code>HAND_W</code> / <code>TILT_DEG</code> / <code>COME_FROM</code></td><td>50 px / −18° / (−28, +64) px</td><td>TapHint.tsx</td></tr>
+<tr><td><code>START_AFTER_MS</code> / <code>FADE_IN_S</code> / <code>MOVE_IN_S</code> / <code>MOVE_ON_S</code></td><td>1000 ms / 0.18 s / 0.42 s / 0.6 s</td><td>TapHint.tsx</td></tr>
+<tr><td><code>PRESS_S</code> / <code>RELEASE_S</code> / <code>CLICK_HOLD_MS</code> / <code>LEAVE_AFTER_MS</code> / <code>LEAVE_S</code></td><td>0.08 s / 0.14 s / 280 ms / 300 ms / 0.25 s</td><td>TapHint.tsx</td></tr>
+<tr><td><code>OPTION</code></td><td>height 56, pictureHeight 110, gap 14, padX 12, radius 16, font 16, aboveButtons 20, panelTop 600, rise 140</td><td>quiz.ts</td></tr>
+<tr><td><code>BELOW_TITLE</code> / <code>HEX_LIFT</code> / <code>SCENE_TOP</code> / <code>SCENE_LIFT</code> / <code>GAP_BELOW_SCENE</code></td><td>125 / 12 / 214 / 89 / 12</td><td>scenes.tsx</td></tr>
+<tr><td><code>ROOM_AFTER_CHECK</code></td><td>145 px</td><td>VariableQuizScreen.tsx</td></tr>
+<tr><td><code>HINTS_LEFT</code> (the badge)</td><td>1</td><td>ActionRow.tsx</td></tr>
+<tr><td><code>CTA_WIDTH_WITH_HINT</code> / <code>CTA_HEIGHT_WITH_HINT</code></td><td>0.72 / 0.9</td><td>ActionRow.tsx</td></tr>
+</table>
+
+<h2 id="gaps">19. Known gaps and things to know</h2>
+<ul>
+<li><b>Both stages have a hint.</b> Stage 1 (the sort) shows the hand tapping what is left to sort; stage 2 (the question) shows the hand tapping the right answer, like every question.</li>
+<li><b>The hint badge never counts down</b> (fixed “1”) and the number of presses is unlimited.</li>
+<li><b>A hint pressed in the 0.9 s after the fourth right sort</b> shows nothing (no part is left to show) but still counts as a hint for the score.</li>
+<li><b>Any hint sends the learner back once to screen 13</b> at the end of the screen, even if everything was then sorted and answered right. That is the module's rule for hints and misses alike.</li>
+<li><b>The hand is only a demonstration.</b> It does not light the pill, press the real buttons or sort anything.</li>
+<li><b>The opening hand plays once per visit</b> (if nothing is selected when the screen opens). There is no replay when the learner idles; the hint button is the only way to replay it.</li>
+<li><b>After the stage is done the note still reads “Tap a part to sort it.”</b> (the buttons are grey and the tap targets are off).</li>
+<li><b>The right button is never highlighted after a wrong sort</b>, and the right card is never shown after a wrong check (by design: the learner tries again).</li>
+<li><b>Stage 2's glow shows what the pick is about, not whether it is right</b> (550 ml lights a value pill, water_level a name pill) until the check.</li>
+<li><b><code>data-hint</code> ids are page-wide</b> (<code>n1</code>, <code>v1</code>, <code>n2</code>, <code>v2</code>, <code>name</code>, <code>value</code>): the hand finds its targets by them, so no other element on this screen may use them.</li>
+<li><b>The tap targets assume the scene is at rest</b> (not lifted). Stage 1 never lifts it, so they are right; a future stage that lifted the scene would have to move them.</li>
+<li>The artboard's pictures (the two bottles) are fixed art and do not follow the values on the pills.</li>
+<li>Vibration works only on devices that support it; on others only sound and visuals remain.</li>
+<li><b>Older documents are out of date for this screen:</b> <code>module-3-variable-module.doc</code> shows three equal 104 px answer cards and says no Variable screen has a hint; <code>module-3-variable-screens.doc</code> describes the old white outlined part buttons. This document is current for screen 14 (the “Stage 1 — Hint button” row of the older screens document was updated on 2026-11-13).</li>
+</ul>
+
+<h2 id="qa">20. Test checklist</h2>
+<p>Each line is something to try, and what should happen. Items 1–12 are stage 1, 13–22 stage 2, 23–26 the whole screen. The behaviours marked ✔ were also checked in headless Chrome on 2026-11-13 (390 × 844).</p>
+<table>
+<tr><th>#</th><th>Do this</th><th>Expect</th></tr>
+<tr><td>1 ✔</td><td>Open <code>/module/variable?step=14</code></td><td>Title “Name or Value?”, Hex and the bubble “Is each one a name or a value?”, the two cards, two greyed buttons, “Tap a part to sort it.”, the hint button and a grey “Continue”.</td></tr>
+<tr><td>2 ✔</td><td>Wait 1 s without touching</td><td>The white hand comes in, taps <code>water_level</code> (ring), glides to “It is a name”, taps it, fades (gone by about 3.6 s). Nothing becomes selected.</td></tr>
+<tr><td>3 ✔</td><td>Tap <code>water_level</code></td><td>Amber glow on the pill; the two buttons turn active; the line says “Is it a name or a value?”; the hand (if still on screen) fades.</td></tr>
+<tr><td>4 ✔</td><td>Tap “It is a value”</td><td>Red glow and cross on the pill; the red line “The name tells what it is; the value is the amount.”; the pill stays selected; the buttons stay active.</td></tr>
+<tr><td>5 ✔</td><td>Tap “It is a name”</td><td>Green glow, sparkles and tick; 0.7 s later a green tick badge at the pill's top right; the buttons grey out; the line is grey “Tap a part to sort it.”; the pill can no longer be tapped.</td></tr>
+<tr><td>6 ✔</td><td>Press the hint button now</td><td>After 0.2 s the hand taps <code>550 ml</code> then “It is a value” (the sorted part is skipped).</td></tr>
+<tr><td>7 ✔</td><td>Tap <code>bottle_capacity</code>, then press the hint</td><td>The hand goes only to “It is a name”.</td></tr>
+<tr><td>8 ✔</td><td>Press the hint twice, 1.5 s apart</td><td>The second press restarts the pass; only one pill click and one button click are seen at the end.</td></tr>
+<tr><td>9 ✔</td><td>While the hand plays, tap any part</td><td>The hand fades at once.</td></tr>
+<tr><td>10</td><td>Sort the parts in a different order (for example <code>1,000 ml</code> first)</td><td>Allowed; each right sort gets its tick; the artboard glow stays on the last part tapped.</td></tr>
+<tr><td>11 ✔</td><td>Sort the fourth part right</td><td>After 0.9 s the glow goes, “name” and “value” tags appear on all four pills, the hint button folds away like jelly, “Check” becomes a green full-width “Next”, a 250 ms buzz, the progress bar's correct reaction. No panel, no confetti.</td></tr>
+<tr><td>12</td><td>Press “Continue” while it is grey</td><td>Nothing happens.</td></tr>
+<tr><td>13 ✔</td><td>Press “Next”</td><td>Stage 2: new Hex and bubble “Which of these is a variable name?”; the tags are gone; three cards <code>550 ml</code>, <code>water_level</code>, <code>1,000 ml</code> rise in after 0.3 s; no hint button; grey “Continue”.</td></tr>
+<tr><td>14 ✔</td><td>Tap each card in turn</td><td>The picked card gets the green border and bounces; the artboard lights the left value pill, the left name pill, the right value pill respectively; “Continue” turns green.</td></tr>
+<tr><td>15 ✔</td><td>Pick <code>550 ml</code>, press “Continue”</td><td>Hex and bubble leave, the scene lifts to y 125, the cards rise to y 531, the pink panel “Not quite” slides up, the picked card is red, the other two stay, the button is red “Try again”.</td></tr>
+<tr><td>16 ✔</td><td>Press “Try again”</td><td>A fresh Hex and bubble (typing again), the cards back at y 671, nothing picked, the scene lowered.</td></tr>
+<tr><td>17 ✔</td><td>Pick <code>water_level</code>, press “Check”</td><td>Mint panel “Correct!” with the thumbs-up Hex, confetti, “+10 XP”, the cards fade out, the green “Next”.</td></tr>
+<tr><td>18</td><td>Press “Next” after a clean run (no wrong sort, no wrong check, no hint)</td><td>Goes to step 15.</td></tr>
+<tr><td>19</td><td>Press “Next” after any wrong sort, wrong check or hint (first time through)</td><td>Goes to step 13; “Next” there goes to step 15.</td></tr>
+<tr><td>20</td><td>Come back to screen 14 later and struggle again</td><td>“Next” goes straight to step 15 (no second detour).</td></tr>
+<tr><td>21</td><td>Press Close ✕</td><td>Goes to <code>/level</code>.</td></tr>
+<tr><td>22</td><td>Open the page with the sound toggle off</td><td>No click sounds; the vibration is unaffected.</td></tr>
+<tr><td>23</td><td>Resize the window wider than 390</td><td>The scene grows (up to 560 px); the tap targets stay on their pills; the buttons and note stay clear under the scene; the hand lands on its targets.</td></tr>
+<tr><td>24</td><td>Tab through with the keyboard</td><td>Part targets (“Sort …”), the two buttons, the hint button and the main button are all reachable and named.</td></tr>
+<tr><td>25</td><td>Switch to dark mode</td><td>White title, dark bubble, white 60 % note, dark answer cards; the kind buttons stay pale blue.</td></tr>
+<tr><td>26</td><td>Reload the page mid-way</td><td>Stage 1 starts again from nothing (the score of earlier screens is kept in session storage).</td></tr>
+</table>
+<p class="meta">How this document was checked: layout values were read from the running page by script (element rectangles at 390 × 844 for stage 1 at rest, with a part selected, with one part sorted, with all four sorted, and for stage 2 at rest, picked, after a wrong check, after Try again and after a right check); the hand's fingertip positions and clicks were sampled every frame in five scenarios (hint at the start, after one part sorted, with a part selected, pressed twice, cancelled by a tap) and a sixth for the hint button leaving at the end. Timings are the constants of the code (and were confirmed against the samples where noted).</p>
+
+</body>
+</html>

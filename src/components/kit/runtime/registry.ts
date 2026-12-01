@@ -10,6 +10,11 @@ import * as datatypesFloat from "@/components/kit/content/from-datatypes/FloatLe
 import * as datatypesGroup from "@/components/kit/content/from-datatypes/GroupStage";
 import * as datatypesTour from "@/components/kit/content/from-datatypes/GroupTourStage";
 import * as datatypesInteractions from "@/components/kit/content/from-datatypes/interactions";
+import * as datatypesIntro from "@/components/kit/content/from-datatypes/DataTypesIntroScreen";
+import * as datatypesMeasure from "@/components/kit/content/from-datatypes/MeasureLine";
+import * as datatypesSceneStages from "@/components/kit/content/from-datatypes/sceneStages";
+import * as datatypesSort from "@/components/kit/content/from-datatypes/SortStage";
+import * as datatypesWindow from "@/components/kit/content/from-datatypes/WindowCard";
 import * as datatypesRecap from "@/components/python/datatypes/RecapScreen";
 import * as datatypesVisuals from "@/components/kit/content/from-datatypes/visuals";
 import * as operatorsFlip from "@/components/kit/content/from-operators/FlipCarousel";
@@ -38,7 +43,7 @@ import { KIT } from "../registry";
  * The keys are only where each file came from, to tell two components of the same name apart.
  */
 const CONTENT: Record<string, readonly Record<string, unknown>[]> = {
-  datatypes: [datatypesInteractions, datatypesVisuals, datatypesFloat, datatypesGroup, datatypesTour],
+  datatypes: [datatypesInteractions, datatypesVisuals, datatypesFloat, datatypesGroup, datatypesTour, datatypesSceneStages, datatypesSort, datatypesMeasure, datatypesWindow],
   operators: [operatorsInteractions, operatorsVisuals, operatorsFlip, operatorsCards, operatorsSituations, operatorsHelpers, operatorsHeaders],
   conditions: [conditionsInteractions, conditionsVisuals, conditionsHelpers],
   variable: [variableInteractions, variableVisuals, variableScreenVisuals],
@@ -46,7 +51,7 @@ const CONTENT: Record<string, readonly Record<string, unknown>[]> = {
 
 /** What is still a module's own: the functions that decide where the learner goes (flow, score) and the whole screens that are not built from kit parts yet. */
 const MODULE_OWN: Record<string, readonly Record<string, unknown>[]> = {
-  datatypes: [datatypesRecap, datatypesScore, datatypesFlow],
+  datatypes: [datatypesIntro, datatypesRecap, datatypesScore, datatypesFlow],
   operators: [operatorsRecap, operatorsFlow],
   conditions: [conditionsNext, conditionsFlow],
   variable: [variableTrek, variableThirsty, variablePlan, variableRecap, variableScore, variableFlow],

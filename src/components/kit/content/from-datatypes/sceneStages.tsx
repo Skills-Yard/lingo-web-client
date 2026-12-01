@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Check, type LucideIcon } from "lucide-react";
+import { Check, Lightbulb, LogIn, UserCheck, Wallet, type LucideIcon } from "lucide-react";
 import { LOOKS } from "@/components/level-one/screens/TeacherFlow";
 import { BounceIn } from "@/components/level-two/components/BounceIn";
 import { OnboardingHex } from "@/components/level-one/components/FeedbackPanel";
@@ -125,8 +125,8 @@ export function SceneSortStage({
   plain?: boolean;
   /** The card to place is shorter and has the shine (the pale slanted sweep of the main button) crossing it. */
   slimCard?: boolean;
-  /** More for the scene, from where the cards are (card id to group id): a total once both prices are in. */
-  base?: (placed: Readonly<Record<string, string>>) => SceneValues;
+  /** More for the scene once every card in `when` is in a group (both prices in: the total shows). */
+  base?: { when: readonly string[]; values: SceneValues };
   /** More for the scene once it is done. */
   doneValues?: SceneValues;
   /** What the scene shows after a card went in the wrong group (the magnifier on a number). */
@@ -148,7 +148,8 @@ export function SceneSortStage({
         return bucket ? [[item.key, item.value ?? bucket.value] as const] : [];
       }),
     );
-    return { ...inGroups, ...base?.(placed), ...(finished ? doneValues : undefined), ...peek };
+    const baseValues = base && base.when.every((id) => placed[id]) ? base.values : undefined;
+    return { ...inGroups, ...baseValues, ...(finished ? doneValues : undefined), ...peek };
   }, [items, buckets, placed, base, doneValues, finished, peek]);
   useSceneValues(api, values);
 
@@ -469,13 +470,16 @@ export function SceneRevealStage({
   );
 }
 
+/** The drawn icons a toggle card can name. */
+const TOGGLE_ICONS: Record<string, LucideIcon> = { "user-check": UserCheck, wallet: Wallet, "log-in": LogIn, lightbulb: Lightbulb };
+
 export type SceneToggleItem = {
   id: string;
   title: string;
   on: string;
   off: string;
-  /** Its mark: a drawn icon, so every card's is the same size and style (the pictures were big illustrations on white). */
-  icon: LucideIcon;
+  /** Its mark, a drawn icon so every card's is the same size and style: one of `TOGGLE_ICONS` by name, or an svg by its path (`/animations/svg/...`). */
+  icon: string;
   /** The scene's switch for it (1 on, 0 off). */
   key: string;
 };
@@ -494,7 +498,7 @@ export function SceneToggleStage({ api, items }: { api: InteractionApi; items: r
     <div className={`pointer-events-auto grid ${STAGE_W} grid-cols-2 gap-2.5`}>
       {items.map((item, index) => {
         const state = !!on[item.id];
-        const Icon = item.icon;
+        const Icon = TOGGLE_ICONS[item.icon];
         return (
           <BounceIn key={item.id} index={index} shown={hexSpoken} className="flex min-w-0">
             {/* Done: the buttons bounce one after the other, in the order they stand. */}
@@ -516,7 +520,7 @@ export function SceneToggleStage({ api, items }: { api: InteractionApi; items: r
                   aria-hidden
                   className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] transition-colors duration-300 ${state ? "bg-[#01A17F]/15 text-[#01A17F]" : "bg-white/70 text-[#6B7480] dark:bg-white/10 dark:text-white/70"}`}
                 >
-                  <Icon className="size-5" strokeWidth={2.25} />
+                  {Icon ? <Icon className="size-5" strokeWidth={2.25} /> : <Pic src={item.icon} className="size-5" />}
                 </span>
                 <span className="flex min-w-0 flex-1 flex-col items-start gap-1">
                   <span className="text-[12px] leading-3.5 font-semibold text-[#444444] dark:text-white/80">{item.title}</span>

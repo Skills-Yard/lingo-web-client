@@ -1,7 +1,6 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { Lightbulb, LogIn, UserCheck, Wallet } from "lucide-react";
 import { INK, tintAt } from "../../kit/content/from-datatypes/look";
 import { ChooseTypeStage, TYPES } from "../../kit/content/from-datatypes/interactions";
 import { SortStage, type SortBucket } from "../../kit/content/from-datatypes/SortStage";
@@ -633,10 +632,10 @@ export const SCREENS: Readonly<Record<number, ScreenDef>> = {
           <SceneToggleStage
             api={api}
             items={[
-              { id: "a", title: "Student attendance", on: "Present", off: "Absent", icon: UserCheck, key: "s1" },
-              { id: "b", title: "Payment confirmation", on: "Paid", off: "Pending", icon: Wallet, key: "s2" },
-              { id: "c", title: "Login status", on: "Logged in", off: "Logged out", icon: LogIn, key: "s3" },
-              { id: "d", title: "Light switch", on: "On", off: "Off", icon: Lightbulb, key: "s4" },
+              { id: "a", title: "Student attendance", on: "Present", off: "Absent", icon: "user-check", key: "s1" },
+              { id: "b", title: "Payment confirmation", on: "Paid", off: "Pending", icon: "wallet", key: "s2" },
+              { id: "c", title: "Login status", on: "Logged in", off: "Logged out", icon: "log-in", key: "s3" },
+              { id: "d", title: "Light switch", on: "On", off: "Off", icon: "lightbulb", key: "s4" },
             ]}
           />
         ),
@@ -769,7 +768,7 @@ export const SCREENS: Readonly<Record<number, ScreenDef>> = {
             api={api}
             prompt="Tap what we do with it."
             // Both prices in the total box, and the scene adds them up.
-            base={(placed): SceneValues => (placed.nb && placed.pen ? { total: 1 } : {})}
+            base={{ when: ["nb", "pen"], values: { total: 1 } }}
             items={[
               { id: "nb", label: "Notebook price", sub: "₹50", key: "n1", bucket: "total", hint: "A price is a number, so we can add it." },
               { id: "pen", label: "Pen price", sub: "₹20", key: "n2", bucket: "total", hint: "A price is a number, so we can add it." },

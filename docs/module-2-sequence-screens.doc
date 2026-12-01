@@ -1,0 +1,1614 @@
+<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta charset="utf-8">
+<title>Lingo Web Client — Module 2: Sequence — Screen by Screen</title>
+<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]-->
+<style>
+  body { font-family: Calibri, Arial, sans-serif; font-size: 11pt; color: #222222; line-height: 1.35; }
+  h1 { font-size: 24pt; color: #0B7A75; border-bottom: 3px solid #04ACAB; padding-bottom: 4pt; }
+  h2 { font-size: 17pt; color: #0B7A75; margin-top: 22pt; border-bottom: 1px solid #BBBBBB; page-break-before: always; }
+  h2.nobreak { page-break-before: auto; }
+  h3 { font-size: 13pt; color: #1F4899; margin-top: 14pt; }
+  h4 { font-size: 11pt; color: #444444; margin-top: 10pt; }
+  table { border-collapse: collapse; width: 100%; margin: 6pt 0 10pt 0; }
+  th { background: #E3F6F3; border: 1px solid #999999; padding: 4pt; text-align: left; font-size: 10pt; }
+  td { border: 1px solid #BBBBBB; padding: 4pt; vertical-align: top; font-size: 10pt; }
+  table.kv td:first-child { background: #F3F7F7; font-weight: bold; width: 22%; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: 9.5pt; background: #F1F2F4; }
+  pre { font-family: Consolas, "Courier New", monospace; font-size: 9pt; background: #F1F2F4; padding: 6pt; border: 1px solid #DDDDDD; }
+  .note { background: #FFF4E3; border-left: 4px solid #FF8D42; padding: 5pt 8pt; margin: 8pt 0; }
+  .tip { background: #E8F6F5; border-left: 4px solid #04ACAB; padding: 5pt 8pt; margin: 8pt 0; }
+  .meta { color: #666666; font-size: 10pt; }
+  .chip { background: #E3F6F3; color: #0B7A75; font-weight: bold; padding: 1pt 4pt; }
+</style>
+</head>
+<body>
+
+<h1>Lingo Web Client — Module 2: Sequence — Screen by Screen</h1>
+<p class="meta">Route: <code>/module/sequence?step=N</code> (1–24, then <code>step=complete</code>) &nbsp;|&nbsp; Branch: variable-module &nbsp;|&nbsp; Written from the source code on 2026-11-06. One section per screen: header question → Hex and bubble → other Rive artboard → options → top and bottom sections.</p>
+<div class="tip">Module 1 is the Instructions Intro (<code>/module?level=1</code> and the old module pages). <b>Module 2 = Sequence</b> (<code>/module/sequence</code>, 24 screens + Lesson complete). <b>Module 3 = Variable</b> (<code>/module/variable</code>, 34 screens + Lesson complete) has its own document.</div>
+
+<h3>Contents</h3>
+<ol>
+  <li><a href="#how">How to read this document</a></li>
+  <li><a href="#overview">The module at a glance</a></li>
+  <li><a href="#shared">Shared building blocks (Hex, bubble, cards, result sheet, streak)</a></li>
+  <li><a href="#rive">Rive files and artboards used</a></li>
+  <li>The screens:</li>
+</ol>
+<ol><li><a href="#s1">Screen 1 — What to put on first?</a></li><li><a href="#s2">Screen 2 — Let's Put On Socks First!!</a></li><li><a href="#s3">Screen 3 — Let's Put On Shoes Now!!</a></li><li><a href="#s4">Screen 4 — Ready to Go Now</a></li><li><a href="#s5">Screen 5 — What did you do?</a></li><li><a href="#s6">Screen 6 — Compare both attempts</a></li><li><a href="#s7">Screen 7 — Think one step ahead.</a></li><li><a href="#s8">Screen 8 — What's the first command</a></li><li><a href="#s9">Screen 9 — Arrange the instructions! (robot)</a></li><li><a href="#s10">Screen 10 — Meet the Sequence.</a></li><li><a href="#s11">Screen 11 — Tap to reveal</a></li><li><a href="#s12">Screen 12 — Arrange the instructions! (getting ready)</a></li><li><a href="#s13">Screen 13 — Let's help HEX reach the energy!</a></li><li><a href="#s14">Screen 14 — How will HEX reach the battery?</a></li><li><a href="#s15">Screen 15 — Can you put the commands in the right order?</a></li><li><a href="#s16">Screen 16 — Think before you move!</a></li><li><a href="#s17">Screen 17 — A longer sequence! / Let's try a simpler one.</a></li><li><a href="#s18">Screen 18 — Something went wrong!</a></li><li><a href="#s19">Screen 19 — Plan HEX's journey.</a></li><li><a href="#s20">Screen 20 — A longer journey!</a></li><li><a href="#s21">Screen 21 — One last challenge.</a></li><li><a href="#s22">Screen 22 — Why does the proper order of commands matter?</a></li><li><a href="#s23">Screen 23 — How do you decide which command should come first?</a></li><li><a href="#s24">Screen 24 — You've mastered Sequence!</a></li><li><a href="#scomplete">Lesson complete!</a></li></ol>
+<ol start="6">
+  <li><a href="#flow">Flow, branching and scoring</a> · <a href="#timings">Timing cheat-sheet</a> · <a href="#assets">Pictures and sounds</a> · <a href="#notes">Limits and gaps</a></li>
+</ol>
+
+
+<h2 class="nobreak" id="how">How to read this document</h2>
+<p>Every screen below has the same seven parts, always in this order, so you can compare screens side by side:</p>
+<table>
+<tr><th>#</th><th>Part</th><th>What it answers</th></tr>
+<tr><td>1</td><td>Header question</td><td>The big title at the top: its words, size, which words are teal, and how it animates in.</td></tr>
+<tr><td>2</td><td>Hex and speech bubble</td><td>Where Hex and his bubble stand, the bubble's text, and for each: when its animation starts, what happens in between, and when it ends.</td></tr>
+<tr><td>3</td><td>Other Rive artboard</td><td>Any second animated picture on the screen (the bedroom, the robot arm, the battery on the board…), with its start, in-between and end. If there is none, the section says so.</td></tr>
+<tr><td>4</td><td>Options / interaction</td><td>The answer cards or the thing the learner does (drag, tap, slide): where each is, how it moves, and what each pick does.</td></tr>
+<tr><td>5</td><td>Top section</td><td>Header strip (close, progress bar, battery) and what is drawn behind the screen.</td></tr>
+<tr><td>6</td><td>Bottom section</td><td>The button row (main button, hint) and the result sheet that slides up from the bottom.</td></tr>
+<tr><td>7</td><td>Flow notes</td><td>Where the screen goes next, skips, detours, scoring and anything unusual.</td></tr>
+</table>
+<h3>Coordinates and sizes</h3>
+<ul><li>All positions are in <b>stage px</b>: the app lays every screen out as a <b>390 × 844 frame</b> and scales it as one piece (scale = the smaller of width/390 and height/844, at most 1.5), so every phone sees the same picture. x = 0 is the left edge, y = 0 is the top of the stage (just under the phone's safe area).</li><li>Things pinned to the <b>top</b> (title, Hex's row) keep the same y on every phone. Things pinned to the <b>bottom</b> (answer cards, the button row) keep the same distance from the bottom, so on a taller phone they sit lower and the space in the middle grows.</li><li>The design file (Figma) frame has its own status bar, so every Figma <code>top</code> is 37 px lower than the stage y. Where the code uses a Figma number it is written as "Figma top 150 → stage y 113".</li><li>Hex's slot is always a <b>110 × 110</b> square. Hex and his bubble are one row, centred on the stage: row width = 110 + bubble width. So Hex's left edge = (390 − row width) / 2. The bubble is centred vertically on Hex's slot.</li><li>On a 390 × 844 stage the main button's drawn bottom edge is 20 px above the bottom (y 824) and the button is about 349 px wide and 77 px tall alone. Answer cards end <b>28 px above the button row</b>: their bottom edge is at about <b>y 719</b> (about <b>y 727</b> when a hint button is showing). Cards then grow upward from there.</li><li>Light and dark themes both exist; the colours in this document are the light ones.</li></ul>
+<h3>Words used</h3>
+<table>
+<tr><th>Word</th><th>Meaning</th></tr>
+<tr><td>Hex</td><td>The character HEX: the <code>HEX</code> artboard of <code>hex.riv</code>, played by the <code>Onboarding</code> state machine. Every Hex on screen is the same rig.</td></tr>
+<tr><td>Trigger</td><td>A named button on a Rive rig. The app "fires" it and the rig plays that clip (for example <code>enter</code>, <code>exitLeft</code>, <code>continueThumb</code>).</td></tr>
+<tr><td>Spring (a / b)</td><td>A framer-motion spring with stiffness a and damping b. Higher stiffness = faster; lower damping = more bounce.</td></tr>
+<tr><td>Check</td><td>The moment the learner presses the main button on a question: the answer is judged, the result sheet comes up, the bar and the battery react.</td></tr>
+<tr><td>Graded</td><td>The screen's answer is recorded as right/wrong <b>the first time</b> and counts toward the lesson-complete accuracy and the streak.</td></tr>
+<tr><td>Streak</td><td>Right answers in a row. See "Streak, battery and rewards".</td></tr>
+<tr><td>Stage</td><td>Some screens have several stages on one step (one progress step, two or three questions).</td></tr>
+</table>
+
+
+<h2 id="overview">The module at a glance</h2>
+<table>
+<tr><th>Step</th><th>Title</th><th>Component</th><th>Kind</th><th>Graded?</th><th>Hex</th><th>Other Rive / animated picture</th><th>Voice</th></tr>
+<tr><td>1</td><td>What to put on first?</td><td>SequenceQuizScreen</td><td>Question (2 big cards)</td><td>Yes</td><td>Hex + bubble</td><td>Bedroom (bare → socks / shoes only)</td><td>2 clips</td></tr>
+<tr><td>2</td><td>Let's Put On Socks First!!</td><td>PutOnScreen</td><td>Watch</td><td>No</td><td>Hex + bubble (stay)</td><td>Bedroom (wearSocks)</td><td>—</td></tr>
+<tr><td>3</td><td>Let's Put On Shoes Now!!</td><td>PutOnScreen</td><td>Watch + button</td><td>No</td><td>Hex + bubble (stay)</td><td>Bedroom (wearShoes)</td><td>—</td></tr>
+<tr><td>4</td><td>Ready to Go Now</td><td>PutOnScreen</td><td>Watch + confetti</td><td>No</td><td>Hex + bubble (stay)</td><td>Bedroom (happy)</td><td>—</td></tr>
+<tr><td>5</td><td>What did you do?</td><td>SequenceQuizScreen</td><td>Question (list), no retry</td><td>Yes</td><td>Hex + bubble</td><td>— (picture)</td><td>—</td></tr>
+<tr><td>6</td><td>Compare both attempts</td><td>SequenceQuizScreen</td><td>Question (list + 2 pictures)</td><td>Yes</td><td>Hex + bubble</td><td>—</td><td>1 clip</td></tr>
+<tr><td>7</td><td>Think one step ahead.</td><td>SequenceQuizScreen</td><td>Question (list)</td><td>Yes</td><td>Hex + bubble</td><td>Bedroom (shoesOnly → trySocks)</td><td>2 clips</td></tr>
+<tr><td>8</td><td>What's the first command</td><td>SequenceQuizScreen</td><td>Question (2 big cards)</td><td>Yes</td><td>Hex + bubble</td><td>Robot arm</td><td>2 clips</td></tr>
+<tr><td>9</td><td>Arrange the instructions! (robot)</td><td>ArrangeScreen</td><td>Drag 2 cards into slots</td><td>Yes</td><td>Hex + bubble</td><td>Robot arm</td><td>2 clips</td></tr>
+<tr><td>10</td><td>Meet the Sequence.</td><td>MeetSequenceScreen</td><td>Teaching + audio player</td><td>No</td><td>Hex + bubble (stay)</td><td>—</td><td>1 clip + player</td></tr>
+<tr><td>11</td><td>Tap to reveal</td><td>RevealCardScreen</td><td>Teaching, flip card</td><td>No</td><td>—</td><td>— (CSS flip)</td><td>file missing</td></tr>
+<tr><td>12</td><td>Arrange the instructions! (getting ready)</td><td>DressArrangeScreen</td><td>Drag 2 cards into slots</td><td>Yes</td><td>Hex + bubble</td><td>Bedroom (wearSocks, wearShoes / shoesThenTrySocks)</td><td>—</td></tr>
+<tr><td>13</td><td>Let's help HEX reach the energy!</td><td>HexIntroScreen</td><td>Teaching (board)</td><td>No</td><td>Hex on board</td><td>Battery on board</td><td>—</td></tr>
+<tr><td>14</td><td>How will HEX reach the battery?</td><td>OneCommandScreen</td><td>Press MOVE FORWARD ×3</td><td>No (pays a battery reward)</td><td>Hex on board</td><td>Battery on board</td><td>—</td></tr>
+<tr><td>15</td><td>Can you put the commands in the right order?</td><td>HexOrderScreen</td><td>Arrange 3 cards, Hex runs</td><td>Yes</td><td>Hex on board</td><td>Battery on board</td><td>—</td></tr>
+<tr><td>16</td><td>Think before you move!</td><td>PredictScreen</td><td>Question (predict, list)</td><td>Yes</td><td>Hex on board</td><td>Ghost arrows</td><td>—</td></tr>
+<tr><td>17</td><td>A longer sequence! / Let's try a simpler one.</td><td>PredictFollowUpScreen</td><td>Question (predict, list)</td><td>Yes</td><td>Hex on board</td><td>Ghost arrows</td><td>—</td></tr>
+<tr><td>18</td><td>Something went wrong!</td><td>FixScreen</td><td>Swap cards, Run</td><td>Yes</td><td>Hex on board</td><td>Battery + ring</td><td>—</td></tr>
+<tr><td>19</td><td>Plan HEX's journey.</td><td>PlanScreen (base)</td><td>Build a sequence, Run</td><td>Yes</td><td>Hex on board</td><td>Battery + ring</td><td>—</td></tr>
+<tr><td>20</td><td>A longer journey!</td><td>PlanScreen (complex)</td><td>Build a sequence, Run</td><td>Yes (only if 19 was clean)</td><td>Hex on board</td><td>Battery + ring</td><td>—</td></tr>
+<tr><td>21</td><td>One last challenge.</td><td>TeaScreen</td><td>Arrange 3 cards</td><td>Yes</td><td>Hex + bubble</td><td>—</td><td>—</td></tr>
+<tr><td>22</td><td>Why does the proper order of commands matter?</td><td>SequenceQuizScreen</td><td>Question (list), no retry</td><td>Yes</td><td>Hex + bubble</td><td>—</td><td>—</td></tr>
+<tr><td>23</td><td>How do you decide which command should come first?</td><td>SequenceQuizScreen</td><td>Question (list), no retry</td><td>Yes</td><td>Hex + bubble</td><td>—</td><td>—</td></tr>
+<tr><td>24</td><td>You've mastered Sequence!</td><td>RecapScreen</td><td>Recap + gem popup</td><td>No</td><td>—</td><td>Bedroom as 'video'</td><td>—</td></tr>
+<tr><td>done</td><td>Lesson complete!</td><td>LessonCompleteScreen</td><td>Reward</td><td>—</td><td>(inside the artboard)</td><td>LESSON_Complete</td><td>—</td></tr>
+</table>
+
+
+<h2 id="shared">Shared building blocks (used by many screens)</h2>
+<p>Screens refer to these by their code (for example <b>H-ENTER</b>) so each screen only has to say when a block runs and where it stands. All times are the ones written in the code; the clips inside the <code>.riv</code> files are not opened by this document (see "Limits" at the end).</p>
+
+<h3>The frame and the top section (every screen)</h3>
+<table>
+<tr><th>Part</th><th>Details</th></tr>
+<tr><td>Header strip</td><td>52 px box at the very top of the stage. Inside it one 30 px row, 16 px in from both sides: <b>Close ✕</b> (30 × 30) · 17 px gap · <b>progress bar</b> (takes the rest, about 250 px on a 390 stage) · 17 px gap · <b>battery</b> (40 px wide) and its number. It is above the screen's content (z 60), so the bar's strike effects are not covered.</td></tr>
+<tr><td>Title</td><td><code>ScreenTitle</code> at <b>stage y 79</b> (Figma top 116). Poppins semibold, 28 px / 134 % line height (some screens use 26, 24 or 22 px, said in part 1), colour #444444 (white in dark), centred, 340 px column. Teal words use the app's text gradient (#00B8A9 → #1387B3, left to right). It enters with <b>opacity 0 → 1 and y −24 → 0, spring (140 / 16), delay 0.15 s</b>. A title with a new <code>key</code> (screen 1 after the check) animates in again.</td></tr>
+<tr><td>Behind the screen</td><td>Each screen has a scene behind its content (z −10): a soft blue-white wash, a bedroom, the robot room, a meadow, or a mountain trail. It is named in part 5 of each screen.</td></tr>
+<tr><td>Battery and developer panel</td><td>Tapping the battery opens the Energy screen (<code>/energy?from=&lt;this screen&gt;</code>, whose cross returns here). <b>Holding it for 0.6 s</b> opens a hidden, temporary developer panel (Back to the previous screen, Full screen, Infinite battery). Nothing about it looks pressable.</td></tr>
+</table>
+
+<h3>Hex — the five things he does</h3>
+<table>
+<tr><th>Code</th><th>What</th><th>Exactly what the code does</th></tr>
+<tr><td>H-ENTER</td><td>Hex comes in</td><td>When his slot mounts (new <code>entryKey</code>) the rig gets <code>entryStyle = 7</code>, then the <b><code>enter</code></b> trigger. The canvas reaches 420 px past his box sideways and 30 px up/down so the entrance is not clipped. The entrance takes roughly 0.9 s (the code uses 900 ms as 'settled').</td></tr>
+<tr><td>H-IDLE</td><td>Hex idles</td><td>150 ms after <code>enter</code> the <b><code>idle5a</code></b> flourish is fired, then again <b>every 4 s</b>, as long as Hex is not leaving, not talking and has no thumbs-up pending.</td></tr>
+<tr><td>H-TALK</td><td>Hex talks (screens with a voiceover only)</td><td>At the start of every voice clip he fires a random <b><code>talk</code> / <code>talk2</code> / <code>talk3</code></b> (never the same one twice in a row). When the voice stops he fires <b><code>stopTalk</code></b> first, before anything else. Idle is paused while he speaks. Screens with no voiceover never make Hex talk.</td></tr>
+<tr><td>H-EXIT</td><td>Hex leaves (question screens, on Check)</td><td>The bubble sets off first (B-OUT). <b>80 ms later</b> Hex fires <b><code>exitLeft</code></b> and his 110 px slot slides left by two window widths in <b>0.2 s (ease-in)</b>, so he is off-screen in a fifth of a second. A new Hex enters for a retry (see H-RETRY).</td></tr>
+<tr><td>H-RETRY</td><td>Try again</td><td>"Try again" gives the screen a new attempt number, so a <b>fresh Hex and a fresh bubble</b> are mounted and play H-ENTER and B-IN again (he left when the last answer was checked).</td></tr>
+</table>
+
+<h3>The speech bubble — in, typing, out</h3>
+<table>
+<tr><th>Code</th><th>What</th><th>Exactly what the code does</th></tr>
+<tr><td>B-LOOK</td><td>How it looks</td><td>White box (dark mode #1A1C22), 10 px radius, a soft blue edge under it (<code>0 3px 0 rgba(18,140,179,0.5)</code>), a 15 px rotated-square <b>tail on Hex's side</b> (left). Text 16 px / 1.24, medium, #444444, centred, 12 px side padding. Height: min 86 px (three lines), <b>77 px</b> for the short ones, or a custom minimum said on the screen. The bubble is vertically centred on Hex's slot.</td></tr>
+<tr><td>B-IN</td><td>Bubble appears</td><td>Starts invisible: <b>opacity 0, scale 0.85, shifted 8 px toward Hex</b>, scaling from the tail. <b>No voiceover:</b> spring (260 / 20) after a <b>350 ms</b> delay. <b>With voiceover:</b> it pops in when the clip before its own has played <b>90 %</b> (or at once if its line is the screen's only clip).</td></tr>
+<tr><td>B-TYPE</td><td>Text types in</td><td>Letters appear one at a time. <b>No voiceover:</b> first letter at 350 ms, then <b>one every 55 ms</b>. <b>With voiceover:</b> the number of letters follows the progress of the bubble's own clip (the screen's last clip), and it never un-types. The whole line is laid out invisibly first so centred text does not shift while it types.</td></tr>
+<tr><td>B-OUT</td><td>Bubble leaves (on Check)</td><td>Keyframes <b>x: 0 → +18 px → −2 × window width</b> over <b>0.15 s</b> (times 0, 0.35, 1; ease-out then back-in): a small bounce away from Hex, then it shoots off to the left. Hex follows 80 ms later (H-EXIT). While leaving, Hex is drawn over the bubble.</td></tr>
+<tr><td>B-HINT</td><td>Hint text</td><td>On screens whose hint has text, using the hint <b>replaces the bubble's sentence</b> with the hint sentence (a new bubble pops in and types it) and lights the right answer.</td></tr>
+</table>
+
+<h3>The result sheet (right or wrong) and Hex inside it</h3>
+<table>
+<tr><th>Code</th><th>What</th><th>Exactly what the code does</th></tr>
+<tr><td>R-SHEET</td><td>The sheet</td><td>Slides up from the bottom behind the button row (spring 360 / 32). <b>Right:</b> mint (#E3F6F3, border #7FD8CC), title colour #01A17F. <b>Wrong:</b> pink (#FDECEC, border #D42421), title #D42421. Title 22 px / 28 semibold, text 14 px. Two shapes: <b>centred</b> (390 × 236, 32 px top radius, text 149 px wide + Hex 109.65 × 79.95 as one group, 34 px apart; Sequence quiz and arrange screens) and <b>standard</b> (text on the left, Hex slot 136 × 79.95 on the right; all the board screens, tea, and every Variable screen). It carries on 100 px below the stage so it always meets the device edge.</td></tr>
+<tr><td>R-HEX</td><td>Hex in the sheet</td><td>He mounts hidden and enters <b>250 ms after the sheet opens</b> (H-ENTER, style 7). <b>Right answer:</b> <b><code>continueThumb</code></b> (thumbs-up) fires 900 ms after he has entered (about 1.15 s after the sheet opens) and ends after about 2.8 s, then idle resumes. <b>Wrong answer:</b> no cue, only the H-IDLE flourish every 4 s.</td></tr>
+<tr><td>R-CELEBRATE</td><td>Right-answer extras</td><td><b>Confetti:</b> 120 coloured squares shot up from the bottom edge, falling back under gravity. <b>"+10 XP"</b>: 56 px bold orange (#F5A623) text at 70 % opacity, rises from y +60 with a bounce (spring 300 / 9) to the middle of the screen, holds, then leaves upward (−110 px); the whole move lasts 1.6 s after a 0.15 s delay. Vibration: right = one 250 ms buzz, wrong = 80-40-80 ms.</td></tr>
+</table>
+
+<h3>Answer cards (the options)</h3>
+<table>
+<tr><th>Code</th><th>Layout</th><th>Details</th></tr>
+<tr><td>C-LIST</td><td>List of rows</td><td>Rows 340 px wide (x 25–365), <b>76 px tall</b> (Variable screens use compact <b>56 px</b> rows), 6 px apart, 18 px radius, white (#15181E dark) with a thin border. Left: picture box 46.7 × 47.3 (an empty icon box is kept so text lines up), then 14 px medium text; in the 76 px version a 34 px empty circle sits at the right end.</td></tr>
+<tr><td>C-PAIR</td><td>Two big cards</td><td>Two cards side by side, 340 px total, 14 px gap → <b>163 px wide each</b>, 184 px tall unless the screen says otherwise; 8 px radius, 4 px white border, soft shadow, tinted fill (lavender #F6F4FE / cream #FFF9F0). Picture box 95 × 83 (screens may enlarge), then 16 px semibold text under it.</td></tr>
+<tr><td>C-ACROSS</td><td>Short answers (Variable)</td><td>Three short answers with no pictures sit as <b>three cards across</b> (≈106.7 px wide, 64 px tall, 16 px radius, 14 px semibold text). Object answers are 100 px tall with a 46 px picture on top.</td></tr>
+<tr><td>C-IN</td><td>Cards come in</td><td>At screen open: <b>opacity 0 → 1 over 0.3 s (delay 0.3 s)</b> and <b>y +90 → 0 with a bouncy spring (110 / 13), delay 0.3 s</b> — they rise from below into place after the title and Hex have started.</td></tr>
+<tr><td>C-PICK</td><td>Picking one</td><td>Click sound + 110 ms buzz. The card bounces <b>scale 1 → 0.95 → 1.05 → 1 over 0.4 s</b> and takes the "selected" look: <b>green border (#01A17F) on a pale mint fill (#F2FBF8)</b> (the "correct" look is identical, so a right pick simply stays as it is). Tapping another card moves the selection. Press-down scale 0.97 (0.96 on big cards). The main button un-greys.</td></tr>
+<tr><td>C-CHECK</td><td>After Check</td><td>The right card shows the green look (#01A17F border, #F2FBF8 fill); a wrong pick turns red (#FFF1F1 fill, #E5484D border). <b>A wrong pick never reveals the right card</b> (the learner tries again) — the one exception is stated on the screen. Cards are locked. They then <b>rise 150 px</b> (180 px for big pair cards) on the sheet's spring (360 / 32) so the sheet never covers them; on some screens they fade out (0.4 s) instead so the picture behind can be seen.</td></tr>
+<tr><td>C-HINT</td><td>The hint (every question has one)</td><td>Pressing the hint makes the white pointing hand tap the right card, which takes a pale orange tint (#FFE7D1) and one shine while the hand is on it. Nothing floats, flips or moves, and nothing is picked for the learner. Counts as a "hint" for the screen's score. Same hint on every question of every module (see module-screens.doc 3.7).</td></tr>
+</table>
+
+<h3>The bottom section (every screen)</h3>
+<table>
+<tr><th>Part</th><th>Details</th></tr>
+<tr><td>Main button</td><td>One Rive button for the whole app (<code>AllButton</code>, 360 × 73 artboard, <code>ModuleButton_SM</code>), centred, drawn <b>20 px above the bottom edge</b>, about 349 px wide. States via <code>buttonState</code>: <b>0 grey</b> (disabled), <b>3 green</b> (ready / correct), <b>2 red</b> (wrong answer just checked), 4 white (not used here). A shine sweep plays on load and <b>every 5 s</b>. A press holds 150 ms (the face sinks and pops back) and the action runs at 330 ms. Label is text on the artboard.</td></tr>
+<tr><td>Hint button</td><td>On screens with a hint: a white 3D square (about 57 × 57 px) with an orange lightbulb and a badge showing <b>1</b>, at the left of the row. It pops in with a springy overshoot (320 / 13). The main button then shrinks to <b>72 % of its width and 90 % of its height</b>. When the answer is checked the hint <b>folds away like jelly</b> (swells to 1.2, squashes to 0.88, folds into its bottom-left corner in 0.25 s) and the main button grows back over 0.5 s.</td></tr>
+<tr><td>Result sheet</td><td>Comes up behind the row (R-SHEET). The button stays on top.</td></tr>
+<tr><td>After a strike</td><td>When an answer earns a streak effect the button takes no clicks for the length of the effect (it is not drawn grey): 150 ms + the longest of the strike or 0.67 s.</td></tr>
+</table>
+
+<h3>Streak, battery and rewards (graded screens)</h3>
+<table>
+<tr><th>Right answers in a row</th><th>Progress bar</th><th>Battery</th><th>Main button</th></tr>
+<tr><td>1</td><td>Normal <b>correct</b> reaction only</td><td>—</td><td>—</td></tr>
+<tr><td>2</td><td><code>strikeDuo2</code> (0.9 s) — the 'Check' twin on screens with a hint button</td><td>—</td><td><code>electric</code> (0.67 s)</td></tr>
+<tr><td>3</td><td>—</td><td><b>+1 unit</b>: <code>gain</code>, then <code>fullFlash</code> 150 ms later, <code>charging</code> for 1.5 s (the Battery Doctor overlay does <b>not</b> play for a streak)</td><td><code>electric</code></td></tr>
+<tr><td>4</td><td><code>strikeMix</code> (1.6 s)</td><td>—</td><td><code>electric</code></td></tr>
+<tr><td>5</td><td><code>strikeLoop</code> on for 1 s (4 s the second time, 7 s from then on)</td><td>—</td><td><code>electric</code></td></tr>
+<tr><td>6, 9, 12 …</td><td>—</td><td>+1 unit every 3rd right answer</td><td><code>electric</code></td></tr>
+</table>
+<ul><li>A <b>wrong</b> answer resets the run to 0. A strike starts 150 ms after the correct/wrong reaction (two triggers in one frame would lose one).</li><li><b>Battery Doctor overlay:</b> plays only when the learner asks for the charge: a recharge or free energy on the Energy screen, the recharge on the out-of-energy sheet, or the battery claimed after winning a board game (see below). It never plays for the streak bonus, the testing reset, or on its own: nothing else mounts the artboard. A full-screen dim (black 75 %) appears with the Rive artboard <code>BTRY-005_HEX_Battery_Doctor</code> (state machine <code>BatteryDoctor_SM</code>, view model <code>BatteryDoctor</code>). The state machine has no plain inputs: <code>play</code> is a <b>view-model trigger</b>. Per charge the app sets the view-model numbers <code>fromCount</code> (battery units before) and <code>amount</code> (units added), then fires <code>play</code> once. If several charges land together they wait their turn, one after another. The machine runs <code>D_Idle</code> → <code>D_Play</code> (about 6.7 s) → <code>D_Hold</code>, which loops for good and never returns to idle, so the overlay removes itself on reaching <code>D_Hold</code> (or after 15 s if that never comes).</li><li><b>The claim flow</b> (every board game where Hex reaches a battery: Module 1 &ldquo;Let&rsquo;s guide Hex&rdquo; and Module 2 screens 14, 15, 18, 19, 20): when Hex gets there, the &ldquo;Congratulations!&rdquo; gem popup opens; when it closes (tap, or its 3 s countdown), the battery is claimed (+1 unit, every time Hex reaches the battery) and the Doctor plays over the screen, so the learner sees the unit land. Only after the Doctor has finished does the header battery flash (<code>gain</code>, <code>fullFlash</code>, <code>charging</code>) and any &ldquo;go on&rdquo; that waited for it happen. If the battery was already full, the popup still shows but the Doctor does not play.</li><li><b>Accuracy</b> on the Lesson-complete screen = share of questions answered right <b>the first time</b> (100 % if none were answered). A screen is counted as "struggled" if the learner missed or used the hint on it.</li></ul>
+
+<h3>Sounds and haptics</h3>
+<table>
+<tr><th>Event</th><th>Sound</th><th>Vibration</th></tr>
+<tr><td>Tap on an option, a chip or a card</td><td>Click sound</td><td>110 ms</td></tr>
+<tr><td>Main button press</td><td>Click sound</td><td>—</td></tr>
+<tr><td>Answer checked</td><td>—</td><td>Right 250 ms · wrong 80 – 40 – 80 ms</td></tr>
+<tr><td>Lesson complete</td><td>—</td><td>One 1.2 s buzz</td></tr>
+<tr><td>Voiceover screens</td><td>Clips in <code>public/audios/sequenceModuleAudios/</code> (see "Pictures and sounds used"). Only the screens that list a voiceover play one; a screen opened directly plays no voice until the learner taps something (the browser blocks audio before a tap).</td><td>—</td></tr>
+</table>
+
+
+<h2 class="nobreak" id="rive">Rive files and artboards used by Module 2</h2>
+<table>
+<tr><th>File</th><th>Artboard</th><th>State machine / view model</th><th>Used for</th></tr>
+<tr><td><code>hex.riv</code></td><td><code>HEX</code></td><td><code>Onboarding</code> · view model <code>Onboarding</code> (<code>entryStyle</code>, <code>darkTheme</code>; triggers <code>enter</code>, <code>idle5a</code>, <code>continueThumb</code>, <code>exitLeft</code>, <code>talk</code>, <code>talk2</code>, <code>talk3</code>, <code>stopTalk</code>)</td><td>Hex: speech-bubble rows (1–10, 12, 21–23), Hex on the board (13–20), Hex in every result sheet</td></tr>
+<tr><td><code>hex.riv</code></td><td><code>LESSON_Complete</code></td><td><code>LessonComplete_SM</code> · view model <code>LessonComplete</code> (<code>xp</code>, <code>accuracy</code>, <code>time</code>, trigger <code>play</code>)</td><td>Lesson complete</td></tr>
+<tr><td><code>hex.riv</code> (played with <code>useHexRive</code>)</td><td><code>BTRY-005_HEX_Battery_Doctor</code></td><td><code>BatteryDoctor_SM</code> · view model <code>BatteryDoctor</code> (view-model trigger <code>play</code>, numbers <code>fromCount</code>, <code>amount</code>; states <code>D_Idle</code> → <code>D_Play</code> → <code>D_Hold</code>)</td><td>Full-screen overlay on a recharge or a claimed battery only</td></tr>
+<tr><td><code>sequence.riv</code></td><td><code>BedroomRoom</code> (390 × 306)</td><td><code>Bedroom_SM</code> · triggers <code>wearSocks</code>, <code>wearShoes</code>, <code>wearShoesNoSocks</code>, <code>shoesThenTrySocks</code>, <code>happy</code>, <code>reset</code>; boolean <code>darkTheme</code></td><td>The bedroom on screens 1–4, 7, 12, 24</td></tr>
+<tr><td><code>command.riv</code></td><td><code>CMD_RobotArm</code> (390 × 306, picture 390 × 600)</td><td><code>Main</code> · view model <code>RobotVM</code> (triggers <code>pickUp</code>, <code>putDown</code>, <code>placeInTarget</code>, <code>reset</code>, <code>wrongClaw</code>, <code>wrongCube</code>, <code>showHint</code>, <code>hideHint</code>; string <code>targetLabel</code>)</td><td>The robot arm on screens 8 and 9</td></tr>
+<tr><td><code>progressBar.riv</code></td><td><code>LESSON_ProgressBar</code> (350 wide)</td><td><code>ProgressBar_SM</code> · properties <code>progress</code>, <code>combo</code>, <code>fire</code>, <code>trail</code>, <code>screenH</code>; triggers <code>correct</code>, <code>wrong</code>, <code>strikeDuo2</code>, <code>strikeMix</code> (+ <code>…Check</code>), boolean <code>strikeLoop</code></td><td>Header progress bar, every screen</td></tr>
+<tr><td><code>progressBar.riv</code></td><td><code>AllButton</code> (360 × 73)</td><td><code>ModuleButton_SM</code> · view model <code>AllButtonVM</code> (<code>label</code>, <code>switchStyle</code>, <code>buttonState</code>; triggers <code>shine</code>, <code>click</code>, <code>electric</code>)</td><td>The main button, every screen</td></tr>
+<tr><td><code>battery.riv</code></td><td><code>BatteryArtboard-Main</code> (268 × 150)</td><td><code>Battery_SM</code> · view model <code>Battery</code> (<code>level</code>, <code>unlimited</code>, <code>darkTheme</code>, <code>charging</code>; triggers <code>spend</code>, <code>gain</code>, <code>fullFlash</code>)</td><td>Header battery (every screen) and the battery pickup on the board (13–20)</td></tr>
+<tr><td><code>gem</code> (Rive file, no extension)</td><td><code>Gem</code></td><td><code>Gem</code></td><td>The gem in the reward popup (screen 24)</td></tr>
+</table>
+<p>The bedroom, the robot, the progress bar, the main button and the battery are each created <b>once</b> and moved from screen to screen (every step is its own page, so a canvas made per screen would reload and restart). Hex is the opposite: every Hex slot mounts its own canvas, all made from one already-parsed copy of <code>hex.riv</code>.</p>
+
+<h2 id="s1">Screen 1 — What to put on first?</h2>
+<table class="kv">
+<tr><td>Route</td><td><code>/module/sequence?step=1</code></td></tr>
+<tr><td>Component</td><td><code>SequenceQuizScreen</code> with <code>PUT_ON_FIRST</code></td></tr>
+<tr><td>Kind</td><td>Question — two big cards (socks / shoes), bedroom scene</td></tr>
+<tr><td>Graded?</td><td>Yes (first try recorded for step 1; a miss counts as 'struggled')</td></tr>
+<tr><td>Voiceover</td><td>2 clips: <code>What_to_put_on_first.mp3</code> (the title), then <code>Lets_get_ready_before_going_out.mp3</code> (Hex's line). After Check the voiceover is replaced by <code>Lets_try_your_order.mp3</code> (the new title).</td></tr>
+<tr><td>Behind the screen</td><td>The bedroom (Rive <code>BedroomRoom</code>, see part 3) on a lavender wash: gradient #FFFFFF → #E4E7FD at 18 % → #E9EBFE at 72 % → #FFFFFF (light mode only).</td></tr>
+<tr><td>Next screen</td><td>Step 2 (right) — a wrong pick shows 'Try again' on the same screen</td></tr>
+</table>
+<h3>1. Header question</h3>
+<table class="kv">
+<tr><td>Words</td><td>What to put on <b>first?</b></td></tr>
+<tr><td>Teal (gradient) words</td><td>first?</td></tr>
+<tr><td>Size / lines</td><td>28 px, one line (<code>nowrap</code>, stays centred even if a line is a little wider than the column)</td></tr>
+<tr><td>Position</td><td>Stage y 79 (Figma top 116), centred, 340 px column</td></tr>
+<tr><td>Animation</td><td>Drops in: opacity 0 → 1, y −24 → 0, spring (140 / 16), 0.15 s delay. No exit animation (the screen simply changes).</td></tr>
+<tr><td>Changes during the screen</td><td>When the answer is checked the title is replaced by <b>"Let's try your order!"</b> (teal: "your order!"). Because it is a new title element it plays the drop-in animation again.</td></tr>
+<tr><td>Read aloud</td><td>Clip 1 as the screen opens; the new title is read after Check.</td></tr>
+</table>
+<h3>2. Hex and speech bubble</h3>
+<table class="kv">
+<tr><td>Bubble text</td><td>"Let's get ready before going out."</td></tr>
+</table>
+<table>
+<tr><th>Item</th><th>Position / size</th><th>Starts</th><th>In between</th><th>Ends</th></tr>
+<tr><td>Hex</td><td>Slot 110 × 110 at x 55–165, y 113–223</td><td>H-ENTER when the screen opens</td><td>H-IDLE (<code>idle5a</code>) 150 ms after <code>enter</code>, then every 4 s; <b>H-TALK</b> (random <code>talk</code>/<code>talk2</code>/<code>talk3</code>, then <code>stopTalk</code>) during each voice clip</td><td>H-EXIT when the answer is checked (<code>exitLeft</code> 80 ms after the bubble goes, slide-off 0.2 s); H-RETRY gives a new Hex on Try again</td></tr>
+<tr><td>Speech bubble</td><td>170 × 77 at x 165–335, y 129.5–206.5. Tail points left at Hex.</td><td>B-IN with voiceover: pops in when clip 1 (the title) has played 90 %</td><td>B-TYPE follows the progress of the last clip (letters shown = clip progress × 33)</td><td>B-OUT when the answer is checked (0.15 s); a new bubble on Try again</td></tr>
+<tr><td>Hex in the result sheet</td><td>Centred sheet (390 × 236, y 608–844): Hex group at the sheet's right, slot 109.65 × 79.95, Rive box 197.1 × 143.7</td><td>R-HEX: 250 ms after the sheet opens (only when an answer is checked)</td><td>Right: <code>continueThumb</code> 900 ms after he has entered (≈ 1.15 s after the sheet opens), then H-IDLE. Wrong: H-IDLE only</td><td>Leaves with the screen (never exits on its own)</td></tr>
+</table>
+<h3>3. Other Rive artboard</h3>
+<table>
+<tr><th>Artboard / picture</th><th>Position / size</th><th>Starts</th><th>In between</th><th>Ends</th></tr>
+<tr><td><b>Bedroom</b> — <code>sequence.riv</code> · <code>BedroomRoom</code> · <code>Bedroom_SM</code></td><td>Room box 390 × 420 (artboard 390 × 306 plus the floor it draws below), top at Figma 250 → <b>stage y 213</b>, behind everything. Top 28 px and bottom 70 px fade into the page. The boy's feet are at 74 % of the box (≈ y 524).</td><td>Canvas stays invisible until the file loads <b>and 600 ms settle</b> (a trigger fired at load is dropped), then fades in over 300 ms. Opens on <b>'bare'</b> (no socks, no shoes); if the shared room was left dressed it plays <code>reset</code> first.</td><td>The Rive idle loop of the room (clip inside the file). Triggers are played one at a time <b>900 ms apart</b>.</td><td>On Check: <b>right → <code>wearSocks</code></b> (socks go on, room = 'socks'); <b>wrong → <code>wearShoesNoSocks</code></b> (shoes on bare feet, room = 'shoesOnly'). The room is 'fixed' on this screen: it does <b>not</b> lift or shrink. The room stays dressed as it is for the next screen. On Try again it goes back to 'bare' (<code>reset</code>).</td></tr>
+</table>
+<div class="note">The room is one shared canvas that is moved from screen to screen (every step is its own page), so the boy 'carries on' from the last screen. If the next screen needs a state he cannot reach from where he is, the art's <code>reset</code> plays first.</div>
+<h3>4. Options — two big cards (C-PAIR)</h3>
+<table>
+<tr><th>Option</th><th>Picture</th><th>Position / size</th><th>What it does</th></tr>
+<tr><td><b>Put on socks</b> ✔ (lavender #F6F4FE)</td><td><code>/images/sequence/put-on-socks.webp</code></td><td>Left card: x 25–188, y 587–727 (140 tall; picture box 105 × 83; text 16 px under it). Bottom edge 727 because the hint is showing.</td><td>C-IN · C-PICK · C-CHECK. Right: turns green, card fades out (0.4 s) so the boy stays in view. C-HINT lights this card.</td></tr>
+<tr><td><b>Put on shoes</b> (cream #FFF9F0)</td><td><code>/images/sequence/put-on-shoes.webp</code></td><td>Right card: x 202–365, y 587–727.</td><td>Wrong pick turns red and fades out; the right card is not shown. The room shows him with shoes on bare feet.</td></tr>
+</table>
+<div class="note">Both cards <b>fade out on Check</b> (right or wrong) because the room is 'fixed' — the answers clear so the boy stays visible between the title and the result sheet.</div>
+<h3>5. Top section</h3>
+<table class="kv">
+<tr><td>Close button ✕</td><td>Left of the header row, 30 × 30 px, 16 px in from the left edge. Goes to <code>/level</code> (the path). There is no visible Back arrow: the previous screen is reachable only from the hidden developer panel (hold the battery).</td></tr>
+<tr><td>Progress bar</td><td>Rive <code>LESSON_ProgressBar</code>, middle of the header row. Fills to <b>1/24 = 4.2 %</b> — it tweens from the previous screen's fill over 700 ms (starts 150 ms after the screen opens, ease-out cubic) and shows the "fire" look for 1 s whenever the fill changes.</td></tr>
+<tr><td>Battery + count</td><td>Right of the header row: Rive battery (40 px wide) and the units left as a number (colour shifts green → yellow → red as it empties). Arriving here spends 1 of 20 units the first time (Back/forward never charge twice) and plays <code>spend</code>. <b>Tap</b> the battery = opens the Energy screen (<code>/energy</code>). <b>Hold 0.6 s</b> = hidden developer panel: Back (previous screen), Full screen, Infinite battery.</td></tr>
+</table>
+<h3>6. Bottom section</h3>
+<table>
+<tr><th>Part</th><th>What it shows / does</th></tr>
+<tr><td>Main button — before Check</td><td>Label <b>"Continue"</b>. Grey (disabled) until a card is picked, then green. Pressing it checks the answer.</td></tr>
+<tr><td>Main button — after Check</td><td>Right → turns green, label <b>"Next"</b> (goes to the next screen). Wrong → turns red, label <b>"Try again"</b>.</td></tr>
+<tr><td>Hint button</td><td>Yes — lightbulb with badge 1 at the left of the row. Using it only lights the right card (orange wipe + float); there is <b>no hint sentence</b> on this screen.</td></tr>
+<tr><td>Result sheet — right</td><td>Title <b>"Nice!"</b> · "Socks go on first. Now the next step!"</td></tr>
+<tr><td>Result sheet — wrong</td><td>Title <b>"Not quite"</b> · "Shoes go on after socks. Try putting on your socks first!"</td></tr>
+<tr><td>Panel / extras</td><td>Centred sheet. Right answer: confetti + "+10 XP".</td></tr>
+</table>
+<h3>7. Flow notes</h3>
+<ul><li>Opens from the path (the score is reset when the module is opened from the path).</li><li>A wrong answer is tried again on the same screen; the right card is never revealed.</li></ul>
+<h2 id="s2">Screen 2 — Let's Put On Socks First!!</h2>
+<table class="kv">
+<tr><td>Route</td><td><code>/module/sequence?step=2</code></td></tr>
+<tr><td>Component</td><td><code>PutOnScreen</code> stage <code>socks</code></td></tr>
+<tr><td>Kind</td><td>Watch — no question</td></tr>
+<tr><td>Graded?</td><td>No</td></tr>
+<tr><td>Voiceover</td><td>None</td></tr>
+<tr><td>Behind the screen</td><td>The bedroom (Rive <code>BedroomRoom</code>, see part 3) on a lavender wash: gradient #FFFFFF → #E4E7FD at 18 % → #E9EBFE at 72 % → #FFFFFF (light mode only).</td></tr>
+<tr><td>Next screen</td><td>Step 3</td></tr>
+</table>
+<h3>1. Header question</h3>
+<table class="kv">
+<tr><td>Words</td><td>Let's Put On <b>Socks First!!</b></td></tr>
+<tr><td>Teal (gradient) words</td><td>Socks First!!</td></tr>
+<tr><td>Size / lines</td><td>26 px, one line</td></tr>
+<tr><td>Position</td><td>Stage y 79 (Figma top 116), centred, 340 px column</td></tr>
+<tr><td>Animation</td><td>Drops in: opacity 0 → 1, y −24 → 0, spring (140 / 16), 0.15 s delay. No exit animation (the screen simply changes).</td></tr>
+</table>
+<h3>2. Hex and speech bubble</h3>
+<table class="kv">
+<tr><td>Bubble text</td><td>"Your socks are on. That is the right first step!"</td></tr>
+</table>
+<table>
+<tr><th>Item</th><th>Position / size</th><th>Starts</th><th>In between</th><th>Ends</th></tr>
+<tr><td>Hex</td><td>Slot 110 × 110 at x 45–155, y 113–223</td><td>H-ENTER when the screen opens</td><td>H-IDLE (<code>idle5a</code>) 150 ms after <code>enter</code>, then every 4 s</td><td>Stays until the screen (or stage) changes — no exit trigger, nothing sets <code>leaving</code></td></tr>
+<tr><td>Speech bubble</td><td>190 × 86 at x 155–345, y 125–211. Tail points left at Hex.</td><td>B-IN: spring (260 / 20) after a 350 ms delay</td><td>B-TYPE: first letter at 350 ms, then 1 letter / 55 ms — 48 letters, fully typed after about 3.0 s</td><td>Stays until the screen (or stage) changes</td></tr>
+</table>
+<h3>3. Other Rive artboard</h3>
+<table>
+<tr><th>Artboard / picture</th><th>Position / size</th><th>Starts</th><th>In between</th><th>Ends</th></tr>
+<tr><td><b>Bedroom</b> — <code>BedroomRoom</code> · <code>Bedroom_SM</code></td><td>Same box as screen 1 (stage y 213–633), not lifted.</td><td>Room asked for <b>'socks'</b>: if screen 1 was answered right he already has socks on (nothing plays); if the boy is bare → <code>wearSocks</code>; if he has shoes on bare feet → <code>reset</code> then <code>wearSocks</code> (900 ms apart).</td><td>Rive idle loop of the dressed room.</td><td>Stays with socks on (feeds screen 3).</td></tr>
+</table>
+<h3>4. Options</h3>
+<div class="tip">No options. This is a watch screen.</div>
+<h3>5. Top section</h3>
+<table class="kv">
+<tr><td>Close button ✕</td><td>Left of the header row, 30 × 30 px, 16 px in from the left edge. Goes to <code>/level</code> (the path). There is no visible Back arrow: the previous screen is reachable only from the hidden developer panel (hold the battery).</td></tr>
+<tr><td>Progress bar</td><td>Rive <code>LESSON_ProgressBar</code>, middle of the header row. Fills to <b>2/24 = 8.3 %</b> — it tweens from the previous screen's fill over 700 ms (starts 150 ms after the screen opens, ease-out cubic) and shows the "fire" look for 1 s whenever the fill changes.</td></tr>
+<tr><td>Battery + count</td><td>Right of the header row: Rive battery (40 px wide) and the units left as a number (colour shifts green → yellow → red as it empties). Arriving here spends 1 of 20 units the first time (Back/forward never charge twice) and plays <code>spend</code>. <b>Tap</b> the battery = opens the Energy screen (<code>/energy</code>). <b>Hold 0.6 s</b> = hidden developer panel: Back (previous screen), Full screen, Infinite battery.</td></tr>
+</table>
+<h3>6. Bottom section</h3>
+<table>
+<tr><th>Part</th><th>What it shows / does</th></tr>
+<tr><td>Main button</td><td>Label <b>"Continue"</b>, green and <b>enabled immediately</b> (phase starts 'done'). Pressing it goes to step 3.</td></tr>
+<tr><td>Hint button</td><td>None.</td></tr>
+<tr><td>Result sheet</td><td>None (no question).</td></tr>
+</table>
+<h3>7. Flow notes</h3>
+<ul><li>Not graded, no streak effect.</li><li>Hex and the bubble stay on screen; nothing sets them to leave.</li></ul>
+<h2 id="s3">Screen 3 — Let's Put On Shoes Now!!</h2>
+<table class="kv">
+<tr><td>Route</td><td><code>/module/sequence?step=3</code></td></tr>
+<tr><td>Component</td><td><code>PutOnScreen</code> stage <code>shoes</code></td></tr>
+<tr><td>Kind</td><td>Watch — a button starts the animation</td></tr>
+<tr><td>Graded?</td><td>No</td></tr>
+<tr><td>Voiceover</td><td>None</td></tr>
+<tr><td>Behind the screen</td><td>The bedroom (Rive <code>BedroomRoom</code>, see part 3) on a lavender wash: gradient #FFFFFF → #E4E7FD at 18 % → #E9EBFE at 72 % → #FFFFFF (light mode only).</td></tr>
+<tr><td>Next screen</td><td>Step 4</td></tr>
+</table>
+<h3>1. Header question</h3>
+<table class="kv">
+<tr><td>Words</td><td>Let's Put On <b>Shoes Now!!</b></td></tr>
+<tr><td>Teal (gradient) words</td><td>Shoes Now!!</td></tr>
+<tr><td>Size / lines</td><td>26 px, one line</td></tr>
+<tr><td>Position</td><td>Stage y 79 (Figma top 116), centred, 340 px column</td></tr>
+<tr><td>Animation</td><td>Drops in: opacity 0 → 1, y −24 → 0, spring (140 / 16), 0.15 s delay. No exit animation (the screen simply changes).</td></tr>
+</table>
+<h3>2. Hex and speech bubble</h3>
+<table class="kv">
+<tr><td>Bubble text</td><td>"Socks are on. Now it is time for the shoes!"</td></tr>
+</table>
+<table>
+<tr><th>Item</th><th>Position / size</th><th>Starts</th><th>In between</th><th>Ends</th></tr>
+<tr><td>Hex</td><td>Slot 110 × 110 at x 45–155, y 113–223</td><td>H-ENTER when the screen opens</td><td>H-IDLE (<code>idle5a</code>) 150 ms after <code>enter</code>, then every 4 s</td><td>Stays until the screen (or stage) changes — no exit trigger, nothing sets <code>leaving</code></td></tr>
+<tr><td>Speech bubble</td><td>190 × 86 at x 155–345, y 125–211. Tail points left at Hex.</td><td>B-IN: spring (260 / 20) after a 350 ms delay</td><td>B-TYPE: first letter at 350 ms, then 1 letter / 55 ms — 43 letters, fully typed after about 2.7 s</td><td>Stays until the screen (or stage) changes</td></tr>
+</table>
+<h3>3. Other Rive artboard</h3>
+<table>
+<tr><th>Artboard / picture</th><th>Position / size</th><th>Starts</th><th>In between</th><th>Ends</th></tr>
+<tr><td><b>Bedroom</b> — <code>BedroomRoom</code> · <code>Bedroom_SM</code></td><td>Same box as screen 1.</td><td>Opens on <b>'socks'</b> (socks on, shoes waiting on the rug).</td><td>Waits. When <b>"Put On Shoes"</b> is pressed the room is asked for <b>'dressed'</b> → trigger <b><code>wearShoes</code></b>.</td><td>Shoes are on after the clip; the screen unlocks Continue <b>3 s</b> after the press (<code>SHOES_MS = 3000</code>, a timer, not tied to the clip length).</td></tr>
+</table>
+<h3>4. Options</h3>
+<div class="tip">No options. The only control is the main button, which first says "Put On Shoes".</div>
+<h3>5. Top section</h3>
+<table class="kv">
+<tr><td>Close button ✕</td><td>Left of the header row, 30 × 30 px, 16 px in from the left edge. Goes to <code>/level</code> (the path). There is no visible Back arrow: the previous screen is reachable only from the hidden developer panel (hold the battery).</td></tr>
+<tr><td>Progress bar</td><td>Rive <code>LESSON_ProgressBar</code>, middle of the header row. Fills to <b>3/24 = 12.5 %</b> — it tweens from the previous screen's fill over 700 ms (starts 150 ms after the screen opens, ease-out cubic) and shows the "fire" look for 1 s whenever the fill changes.</td></tr>
+<tr><td>Battery + count</td><td>Right of the header row: Rive battery (40 px wide) and the units left as a number (colour shifts green → yellow → red as it empties). Arriving here spends 1 of 20 units the first time (Back/forward never charge twice) and plays <code>spend</code>. <b>Tap</b> the battery = opens the Energy screen (<code>/energy</code>). <b>Hold 0.6 s</b> = hidden developer panel: Back (previous screen), Full screen, Infinite battery.</td></tr>
+</table>
+<h3>6. Bottom section</h3>
+<table>
+<tr><th>Part</th><th>What it shows / does</th></tr>
+<tr><td>Main button — 1st state</td><td>Label <b>"Put On Shoes"</b>, green, enabled. Pressing it does not leave the screen: it starts <code>wearShoes</code>.</td></tr>
+<tr><td>Main button — while playing</td><td>Label <b>"Continue"</b>, <b>grey/disabled for 3 s</b> while the shoes go on.</td></tr>
+<tr><td>Main button — done</td><td><b>"Continue"</b>, green, goes to step 4.</td></tr>
+<tr><td>Hint / result sheet</td><td>None.</td></tr>
+</table>
+<h3>7. Flow notes</h3>
+<ul><li>Not graded.</li></ul>
+<h2 id="s4">Screen 4 — Ready to Go Now</h2>
+<table class="kv">
+<tr><td>Route</td><td><code>/module/sequence?step=4</code></td></tr>
+<tr><td>Component</td><td><code>PutOnScreen</code> stage <code>ready</code></td></tr>
+<tr><td>Kind</td><td>Watch — celebration</td></tr>
+<tr><td>Graded?</td><td>No</td></tr>
+<tr><td>Voiceover</td><td>None</td></tr>
+<tr><td>Behind the screen</td><td>The bedroom (Rive <code>BedroomRoom</code>, see part 3) on a lavender wash: gradient #FFFFFF → #E4E7FD at 18 % → #E9EBFE at 72 % → #FFFFFF (light mode only).</td></tr>
+<tr><td>Next screen</td><td>Step 5</td></tr>
+</table>
+<h3>1. Header question</h3>
+<table class="kv">
+<tr><td>Words</td><td>Ready to <b>Go</b> Now</td></tr>
+<tr><td>Teal (gradient) words</td><td>Go</td></tr>
+<tr><td>Size / lines</td><td>28 px, one line</td></tr>
+<tr><td>Position</td><td>Stage y 79 (Figma top 116), centred, 340 px column</td></tr>
+<tr><td>Animation</td><td>Drops in: opacity 0 → 1, y −24 → 0, spring (140 / 16), 0.15 s delay. No exit animation (the screen simply changes).</td></tr>
+</table>
+<h3>2. Hex and speech bubble</h3>
+<table class="kv">
+<tr><td>Bubble text</td><td>"Yeah! You are now ready to go outside."</td></tr>
+</table>
+<table>
+<tr><th>Item</th><th>Position / size</th><th>Starts</th><th>In between</th><th>Ends</th></tr>
+<tr><td>Hex</td><td>Slot 110 × 110 at x 45–155, y 113–223</td><td>H-ENTER when the screen opens</td><td>H-IDLE (<code>idle5a</code>) 150 ms after <code>enter</code>, then every 4 s</td><td>Stays until the screen (or stage) changes — no exit trigger, nothing sets <code>leaving</code></td></tr>
+<tr><td>Speech bubble</td><td>190 × 86 at x 155–345, y 125–211. Tail points left at Hex.</td><td>B-IN: spring (260 / 20) after a 350 ms delay</td><td>B-TYPE: first letter at 350 ms, then 1 letter / 55 ms — 38 letters, fully typed after about 2.4 s</td><td>Stays until the screen (or stage) changes</td></tr>
+</table>
+<h3>3. Other Rive artboard</h3>
+<table>
+<tr><th>Artboard / picture</th><th>Position / size</th><th>Starts</th><th>In between</th><th>Ends</th></tr>
+<tr><td><b>Bedroom</b> — <code>BedroomRoom</code> · <code>Bedroom_SM</code></td><td>Same box as screen 1.</td><td>Asked for <b>'dressed' + happy</b>: <code>wearShoes</code> if he only has socks; when he is dressed the <b><code>happy</code></b> trigger (his cheer) fires once on arrival.</td><td>Cheer, then the Rive idle.</td><td>Stays dressed (feeds the next screens).</td></tr>
+</table>
+<h3>4. Options</h3>
+<div class="tip">No options.</div>
+<h3>5. Top section</h3>
+<table class="kv">
+<tr><td>Close button ✕</td><td>Left of the header row, 30 × 30 px, 16 px in from the left edge. Goes to <code>/level</code> (the path). There is no visible Back arrow: the previous screen is reachable only from the hidden developer panel (hold the battery).</td></tr>
+<tr><td>Progress bar</td><td>Rive <code>LESSON_ProgressBar</code>, middle of the header row. Fills to <b>4/24 = 16.7 %</b> — it tweens from the previous screen's fill over 700 ms (starts 150 ms after the screen opens, ease-out cubic) and shows the "fire" look for 1 s whenever the fill changes.</td></tr>
+<tr><td>Battery + count</td><td>Right of the header row: Rive battery (40 px wide) and the units left as a number (colour shifts green → yellow → red as it empties). Arriving here spends 1 of 20 units the first time (Back/forward never charge twice) and plays <code>spend</code>. <b>Tap</b> the battery = opens the Energy screen (<code>/energy</code>). <b>Hold 0.6 s</b> = hidden developer panel: Back (previous screen), Full screen, Infinite battery.</td></tr>
+<tr><td>Extra</td><td>Confetti plays while this screen is open (no '+10 XP' burst).</td></tr>
+</table>
+<h3>6. Bottom section</h3>
+<table>
+<tr><th>Part</th><th>What it shows / does</th></tr>
+<tr><td>Main button</td><td>Label <b>"Continue"</b>, <b>grey for the first 3 s</b> (<code>READY_MS = 3000</code>) while the cheer and text play, then green. Goes to step 5.</td></tr>
+<tr><td>Hint / result sheet</td><td>None.</td></tr>
+</table>
+<h3>7. Flow notes</h3>
+<ul><li>Not graded.</li></ul>
+<h2 id="s5">Screen 5 — What did you do?</h2>
+<table class="kv">
+<tr><td>Route</td><td><code>/module/sequence?step=5</code></td></tr>
+<tr><td>Component</td><td><code>SequenceQuizScreen</code> with <code>WHAT_DID_YOU_DO</code></td></tr>
+<tr><td>Kind</td><td>Question — list of 3 rows, picture above, <b>every pick moves on</b></td></tr>
+<tr><td>Graded?</td><td>Yes — 'Performed Actions in Proper Order' is right; the others count as a miss</td></tr>
+<tr><td>Voiceover</td><td>None</td></tr>
+<tr><td>Behind the screen</td><td>Soft wash <code>SoftBackdrop</code> (light mode only): vertical gradient #EAF3FF → #F7FAFF at 38 % → #FFFFFF.</td></tr>
+<tr><td>Next screen</td><td>Step 6 (whatever was picked — no retry)</td></tr>
+</table>
+<h3>1. Header question</h3>
+<table class="kv">
+<tr><td>Words</td><td>What did <b>you do?</b></td></tr>
+<tr><td>Teal (gradient) words</td><td>you do?</td></tr>
+<tr><td>Size / lines</td><td>28 px, one line (<code>nowrap</code>, stays centred even if a line is a little wider than the column)</td></tr>
+<tr><td>Position</td><td>Stage y 79 (Figma top 116), centred, 340 px column</td></tr>
+<tr><td>Animation</td><td>Drops in: opacity 0 → 1, y −24 → 0, spring (140 / 16), 0.15 s delay. No exit animation (the screen simply changes).</td></tr>
+</table>
+<h3>2. Hex and speech bubble</h3>
+<table class="kv">
+<tr><td>Bubble text</td><td>"You put on your socks first and then shoes before heading outside."</td></tr>
+</table>
+<table>
+<tr><th>Item</th><th>Position / size</th><th>Starts</th><th>In between</th><th>Ends</th></tr>
+<tr><td>Hex</td><td>Slot 110 × 110 at x 25–135, y 113–223</td><td>H-ENTER when the screen opens</td><td>H-IDLE (<code>idle5a</code>) 150 ms after <code>enter</code>, then every 4 s</td><td>H-EXIT when the answer is checked (<code>exitLeft</code> 80 ms after the bubble goes, slide-off 0.2 s); H-RETRY gives a new Hex on Try again</td></tr>
+<tr><td>Speech bubble</td><td>230 × 86 at x 135–365, y 125–211. Tail points left at Hex.</td><td>B-IN: spring (260 / 20) after a 350 ms delay</td><td>B-TYPE: first letter at 350 ms, then 1 letter / 55 ms — 66 letters, fully typed after about 4.0 s</td><td>B-OUT when the answer is checked (0.15 s); a new bubble on Try again</td></tr>
+<tr><td>Hex in the result sheet</td><td>Centred sheet (390 × 236, y 608–844): Hex group at the sheet's right, slot 109.65 × 79.95, Rive box 197.1 × 143.7</td><td>R-HEX: 250 ms after the sheet opens (only when an answer is checked)</td><td>Right: <code>continueThumb</code> 900 ms after he has entered (≈ 1.15 s after the sheet opens), then H-IDLE. Wrong: H-IDLE only</td><td>Leaves with the screen (never exits on its own)</td></tr>
+</table>
+<h3>3. Other Rive artboard</h3>
+<p>No second artboard. The picture above the answers is a still image.</p>
+<h3>4. Options — one picture and a list (C-LIST)</h3>
+<table>
+<tr><th>Item</th><th>Picture</th><th>Position / size</th><th>Starts → ends</th></tr>
+<tr><td><b>Close-up picture</b> (card, 4 px white border, lavender, 16 px radius, 8 px padding)</td><td><code>/images/sequence/socks-then-shoes.webp</code></td><td>215 px wide, centred, top at Figma 272 → <b>stage y 235</b></td><td>Starts: opacity 0 → 1 over 0.3 s (delay 0.2 s) and scale 0.9 → 1 (spring 360 / 32). Ends (on Check): scales down to <b>0.9</b> from its top edge and moves <b>up 90 px</b>, so the raised answers do not reach it.</td></tr>
+</table><table>
+<tr><th>Option</th><th>Picture</th><th>Position / size</th><th>What it does</th></tr>
+<tr><td>Performed Actions randomly</td><td><code>icon-random.svg</code></td><td>y 479–555</td><td>Wrong (miss). Message 'Okay!'</td></tr>
+<tr><td><b>Performed Actions in Proper Order</b> ✔</td><td><code>icon-order.svg</code></td><td>y 561–637</td><td>Right.</td></tr>
+<tr><td>Don't Know</td><td><code>icon-unsure.svg</code></td><td>y 643–719</td><td>Wrong (miss). Message 'No worry!'</td></tr>
+</table>
+<div class="note">Rows are 340 px wide (x 25–365). C-IN, C-PICK. After Check the rows rise <b>150 px</b> (not 180) because a picture stays in view above them. The right row is <b>not</b> revealed after a wrong pick.</div>
+<h3>5. Top section</h3>
+<table class="kv">
+<tr><td>Close button ✕</td><td>Left of the header row, 30 × 30 px, 16 px in from the left edge. Goes to <code>/level</code> (the path). There is no visible Back arrow: the previous screen is reachable only from the hidden developer panel (hold the battery).</td></tr>
+<tr><td>Progress bar</td><td>Rive <code>LESSON_ProgressBar</code>, middle of the header row. Fills to <b>5/24 = 20.8 %</b> — it tweens from the previous screen's fill over 700 ms (starts 150 ms after the screen opens, ease-out cubic) and shows the "fire" look for 1 s whenever the fill changes.</td></tr>
+<tr><td>Battery + count</td><td>Right of the header row: Rive battery (40 px wide) and the units left as a number (colour shifts green → yellow → red as it empties). Arriving here spends 1 of 20 units the first time (Back/forward never charge twice) and plays <code>spend</code>. <b>Tap</b> the battery = opens the Energy screen (<code>/energy</code>). <b>Hold 0.6 s</b> = hidden developer panel: Back (previous screen), Full screen, Infinite battery.</td></tr>
+</table>
+<h3>6. Bottom section</h3>
+<table>
+<tr><th>Part</th><th>What it shows / does</th></tr>
+<tr><td>Main button — before Check</td><td>Label <b>"Check"</b>. Grey (disabled) until a row is picked, then green. Pressing it checks the answer.</td></tr>
+<tr><td>Main button — after Check</td><td>Right → turns green, label <b>"Continue"</b> (goes to the next screen). Wrong → turns red, label <b>"Continue"</b>.</td></tr>
+<tr><td>Hint button</td><td>Yes: the pointing hand taps the right answer (this question used to have none: <code>noHint</code> is gone).</td></tr>
+<tr><td>Result sheet — right</td><td>Title <b>"Correct!"</b> · "Yes, you have performed the actions in the correct order."</td></tr>
+<tr><td>Result sheet — wrong</td><td>Title <b>"Okay!"</b> · "You might perform actions randomly, but they worked in proper order."</td></tr>
+<tr><td>Message per wrong pick</td><td>'Performed Actions randomly' → <b>Okay!</b> "You might perform actions randomly, but they worked in proper order." · 'Don't Know' → <b>No worry!</b> "Remember that all actions were performed in proper order." (red sheet either way).</td></tr>
+</table>
+<h3>7. Flow notes</h3>
+<ul><li><code>noRetry</code>: after Check the button always says <b>"Continue"</b> and goes to step 6 — nobody has to repeat this screen.</li></ul>
+<h2 id="s6">Screen 6 — Compare both attempts</h2>
+<table class="kv">
+<tr><td>Route</td><td><code>/module/sequence?step=6</code></td></tr>
+<tr><td>Component</td><td><code>SequenceQuizScreen</code> with <code>COMPARE_ATTEMPTS</code></td></tr>
+<tr><td>Kind</td><td>Question — two comparison pictures + list of 3 rows</td></tr>
+<tr><td>Graded?</td><td>Yes</td></tr>
+<tr><td>Voiceover</td><td>1 clip: <code>Look_closely_now.mp3</code> (Hex's line; there is no title clip).</td></tr>
+<tr><td>Behind the screen</td><td>Soft wash <code>SoftBackdrop</code> (light mode only): vertical gradient #EAF3FF → #F7FAFF at 38 % → #FFFFFF.</td></tr>
+<tr><td>Next screen</td><td>Step 7 (right)</td></tr>
+</table>
+<h3>1. Header question</h3>
+<table class="kv">
+<tr><td>Words</td><td><b>Compare</b> both attempts</td></tr>
+<tr><td>Teal (gradient) words</td><td>Compare</td></tr>
+<tr><td>Size / lines</td><td>28 px, one line (<code>nowrap</code>, stays centred even if a line is a little wider than the column)</td></tr>
+<tr><td>Position</td><td>Stage y 79 (Figma top 116), centred, 340 px column</td></tr>
+<tr><td>Animation</td><td>Drops in: opacity 0 → 1, y −24 → 0, spring (140 / 16), 0.15 s delay. No exit animation (the screen simply changes).</td></tr>
+</table>
+<h3>2. Hex and speech bubble</h3>
+<table class="kv">
+<tr><td>Bubble text</td><td>"Look closely now!"</td></tr>
+</table>
+<table>
+<tr><th>Item</th><th>Position / size</th><th>Starts</th><th>In between</th><th>Ends</th></tr>
+<tr><td>Hex</td><td>Slot 110 × 110 at x 55–165, y 115–225</td><td>H-ENTER when the screen opens</td><td>H-IDLE (<code>idle5a</code>) 150 ms after <code>enter</code>, then every 4 s; <b>H-TALK</b> (random <code>talk</code>/<code>talk2</code>/<code>talk3</code>, then <code>stopTalk</code>) during each voice clip</td><td>H-EXIT when the answer is checked (<code>exitLeft</code> 80 ms after the bubble goes, slide-off 0.2 s); H-RETRY gives a new Hex on Try again</td></tr>
+<tr><td>Speech bubble</td><td>170 × 56 at x 165–335, y 142–198. Tail points left at Hex.</td><td>B-IN with voiceover: pops in at once (its line is the screen's only clip)</td><td>B-TYPE follows the progress of the last clip (letters shown = clip progress × 17)</td><td>B-OUT when the answer is checked (0.15 s); a new bubble on Try again</td></tr>
+<tr><td>Hex in the result sheet</td><td>Centred sheet (390 × 236, y 608–844): Hex group at the sheet's right, slot 109.65 × 79.95, Rive box 197.1 × 143.7</td><td>R-HEX: 250 ms after the sheet opens (only when an answer is checked)</td><td>Right: <code>continueThumb</code> 900 ms after he has entered (≈ 1.15 s after the sheet opens), then H-IDLE. Wrong: H-IDLE only</td><td>Leaves with the screen (never exits on its own)</td></tr>
+</table>
+<h3>3. Other Rive artboard</h3>
+<p>No second artboard. The two pictures are stills.</p>
+<h3>4. Comparison pictures and options</h3>
+<table>
+<tr><th>Item</th><th>Picture</th><th>Position / size</th><th>Starts → ends</th></tr>
+<tr><td>Left picture card 'Socks, then shoes' (lavender)</td><td><code>socks-then-shoes.webp</code></td><td>x 25–188, top at Figma 248 → <b>stage y 211</b>, 200 tall; label 15 px semibold at its bottom</td><td>Not tappable. Ends (on Check): both cards move <b>up 90 px</b> (spring 360 / 32).</td></tr>
+<tr><td>Right picture card 'Shoes, then socks' (cream)</td><td><code>shoes-then-socks.webp</code></td><td>x 202–365, y 211–411</td><td>Same.</td></tr>
+</table><table>
+<tr><th>Option</th><th>Picture</th><th>Position / size</th><th>What it does</th></tr>
+<tr><td>The actions themselves</td><td><code>icon-actions.svg</code></td><td>y 487–563</td><td>Wrong.</td></tr>
+<tr><td><b>The order of actions</b> ✔</td><td><code>icon-order.svg</code></td><td>y 569–645</td><td>Right.</td></tr>
+<tr><td>The goal</td><td><code>icon-goal.svg</code></td><td>y 651–727</td><td>Wrong.</td></tr>
+</table>
+<div class="note">Rows rise 150 px on Check (C-CHECK). The hint (C-HINT) only lights the right row — no hint sentence.</div>
+<h3>5. Top section</h3>
+<table class="kv">
+<tr><td>Close button ✕</td><td>Left of the header row, 30 × 30 px, 16 px in from the left edge. Goes to <code>/level</code> (the path). There is no visible Back arrow: the previous screen is reachable only from the hidden developer panel (hold the battery).</td></tr>
+<tr><td>Progress bar</td><td>Rive <code>LESSON_ProgressBar</code>, middle of the header row. Fills to <b>6/24 = 25.0 %</b> — it tweens from the previous screen's fill over 700 ms (starts 150 ms after the screen opens, ease-out cubic) and shows the "fire" look for 1 s whenever the fill changes.</td></tr>
+<tr><td>Battery + count</td><td>Right of the header row: Rive battery (40 px wide) and the units left as a number (colour shifts green → yellow → red as it empties). Arriving here spends 1 of 20 units the first time (Back/forward never charge twice) and plays <code>spend</code>. <b>Tap</b> the battery = opens the Energy screen (<code>/energy</code>). <b>Hold 0.6 s</b> = hidden developer panel: Back (previous screen), Full screen, Infinite battery.</td></tr>
+</table>
+<h3>6. Bottom section</h3>
+<table>
+<tr><th>Part</th><th>What it shows / does</th></tr>
+<tr><td>Main button — before Check</td><td>Label <b>"Continue"</b>. Grey (disabled) until an answer is picked, then green. Pressing it checks the answer.</td></tr>
+<tr><td>Main button — after Check</td><td>Right → turns green, label <b>"Next"</b> (goes to the next screen). Wrong → turns red, label <b>"Try again"</b>.</td></tr>
+<tr><td>Hint button</td><td>Yes (lightbulb, badge 1). Lights the right row only.</td></tr>
+<tr><td>Result sheet — right</td><td>Title <b>"Exactly!"</b> · "The actions were the same, but their order changed the result."</td></tr>
+<tr><td>Result sheet — wrong</td><td>Title <b>"Not quite"</b> · "Both attempts use the same actions and share a goal. Look at what came first."</td></tr>
+</table>
+<h3>7. Flow notes</h3>
+<ul><li>Answer is tried again until right.</li></ul>
+<h2 id="s7">Screen 7 — Think one step ahead.</h2>
+<table class="kv">
+<tr><td>Route</td><td><code>/module/sequence?step=7</code></td></tr>
+<tr><td>Component</td><td><code>SequenceQuizScreen</code> with <code>SOCKS_FIRST</code></td></tr>
+<tr><td>Kind</td><td>Question — list of 3 rows, bedroom scene that lifts</td></tr>
+<tr><td>Graded?</td><td>Yes</td></tr>
+<tr><td>Voiceover</td><td>2 clips: <code>What_if_socks_go_first.mp3</code> (title), <code>Lets_get_ready_again_Your_shoes_are_already_on.mp3</code> (Hex's line).</td></tr>
+<tr><td>Behind the screen</td><td>The bedroom (Rive <code>BedroomRoom</code>, see part 3) on a lavender wash: gradient #FFFFFF → #E4E7FD at 18 % → #E9EBFE at 72 % → #FFFFFF (light mode only).</td></tr>
+<tr><td>Next screen</td><td>Step 8 (right)</td></tr>
+</table>
+<h3>1. Header question</h3>
+<table class="kv">
+<tr><td>Words</td><td>Think one step <b>ahead.</b></td></tr>
+<tr><td>Teal (gradient) words</td><td>ahead.</td></tr>
+<tr><td>Size / lines</td><td>28 px, one line (<code>nowrap</code>, stays centred even if a line is a little wider than the column)</td></tr>
+<tr><td>Position</td><td>Stage y 79 (Figma top 116), centred, 340 px column</td></tr>
+<tr><td>Animation</td><td>Drops in: opacity 0 → 1, y −24 → 0, spring (140 / 16), 0.15 s delay. No exit animation (the screen simply changes).</td></tr>
+</table>
+<h3>2. Hex and speech bubble</h3>
+<table class="kv">
+<tr><td>Bubble text</td><td>"Imagine you are getting ready again. You have already put on your shoes."</td></tr>
+<tr><td>Hint text (B-HINT)</td><td>"Would it be easier to put on socks before or after putting on shoes?" — replaces the bubble's sentence.</td></tr>
+</table>
+<table>
+<tr><th>Item</th><th>Position / size</th><th>Starts</th><th>In between</th><th>Ends</th></tr>
+<tr><td>Hex</td><td>Slot 110 × 110 at x 25–135, y 113–223</td><td>H-ENTER when the screen opens</td><td>H-IDLE (<code>idle5a</code>) 150 ms after <code>enter</code>, then every 4 s; <b>H-TALK</b> (random <code>talk</code>/<code>talk2</code>/<code>talk3</code>, then <code>stopTalk</code>) during each voice clip</td><td>H-EXIT when the answer is checked (<code>exitLeft</code> 80 ms after the bubble goes, slide-off 0.2 s); H-RETRY gives a new Hex on Try again</td></tr>
+<tr><td>Speech bubble</td><td>230 × 86 at x 135–365, y 125–211. Tail points left at Hex.</td><td>B-IN with voiceover: pops in when clip 1 (the title) has played 90 %</td><td>B-TYPE follows the progress of the last clip (letters shown = clip progress × 72)</td><td>B-OUT when the answer is checked (0.15 s); a new bubble on Try again</td></tr>
+<tr><td>Hex in the result sheet</td><td>Centred sheet (390 × 236, y 608–844): Hex group at the sheet's right, slot 109.65 × 79.95, Rive box 197.1 × 143.7</td><td>R-HEX: 250 ms after the sheet opens (only when an answer is checked)</td><td>Right: <code>continueThumb</code> 900 ms after he has entered (≈ 1.15 s after the sheet opens), then H-IDLE. Wrong: H-IDLE only</td><td>Leaves with the screen (never exits on its own)</td></tr>
+</table>
+<h3>3. Other Rive artboard</h3>
+<table>
+<tr><th>Artboard / picture</th><th>Position / size</th><th>Starts</th><th>In between</th><th>Ends</th></tr>
+<tr><td><b>Bedroom</b> — <code>BedroomRoom</code> · <code>Bedroom_SM</code></td><td>Same box (y 213–633). <b>On Check it lifts 105 px and shrinks to 0.88</b> around the boy's feet (spring 360 / 32) so he stays whole between the title and the raised answers.</td><td>Opens on <b>'shoesOnly'</b> (shoes on bare feet): from 'dressed' this is <code>reset</code> then <code>wearShoesNoSocks</code>.</td><td>Rive idle loop.</td><td><b>Right → <code>shoesThenTrySocks</code></b>: he tries to pull socks over his shoes ('trySocks'). <b>Wrong → stays 'shoesOnly'</b>.</td></tr>
+<tr><td><b>Wrong-answer picture</b> (not Rive)</td><td><code>shoes-then-socks.webp</code> in a white card, 230 px wide, Figma top 168 → <b>stage y 131</b>, in front of the room</td><td>Appears only after a <b>wrong</b> pick: opacity 0 → 1 and scale 0.9 → 1 (spring 260 / 22).</td><td>Stays while the sheet is up.</td><td>Fades out (opacity → 0) when the learner presses Try again.</td></tr>
+</table>
+<h3>4. Options — list of 3 rows (C-LIST, hint showing)</h3>
+<table>
+<tr><th>Option</th><th>Picture</th><th>Position / size</th><th>What it does</th></tr>
+<tr><td><b>It will be difficult to put on the socks.</b> ✔</td><td><code>put-on-socks.webp</code></td><td>y 487–563</td><td>Right: the room plays the 'trySocks' clip.</td></tr>
+<tr><td>The shoes will automatically come off.</td><td><code>put-on-shoes.webp</code></td><td>y 569–645</td><td>Wrong.</td></tr>
+<tr><td>No Problem</td><td><code>icon-repeat.svg</code></td><td>y 651–727</td><td>Wrong.</td></tr>
+</table>
+<div class="note">Rows rise 150 px on Check. The right row is not shown after a wrong pick.</div>
+<h3>5. Top section</h3>
+<table class="kv">
+<tr><td>Close button ✕</td><td>Left of the header row, 30 × 30 px, 16 px in from the left edge. Goes to <code>/level</code> (the path). There is no visible Back arrow: the previous screen is reachable only from the hidden developer panel (hold the battery).</td></tr>
+<tr><td>Progress bar</td><td>Rive <code>LESSON_ProgressBar</code>, middle of the header row. Fills to <b>7/24 = 29.2 %</b> — it tweens from the previous screen's fill over 700 ms (starts 150 ms after the screen opens, ease-out cubic) and shows the "fire" look for 1 s whenever the fill changes.</td></tr>
+<tr><td>Battery + count</td><td>Right of the header row: Rive battery (40 px wide) and the units left as a number (colour shifts green → yellow → red as it empties). Arriving here spends 1 of 20 units the first time (Back/forward never charge twice) and plays <code>spend</code>. <b>Tap</b> the battery = opens the Energy screen (<code>/energy</code>). <b>Hold 0.6 s</b> = hidden developer panel: Back (previous screen), Full screen, Infinite battery.</td></tr>
+</table>
+<h3>6. Bottom section</h3>
+<table>
+<tr><th>Part</th><th>What it shows / does</th></tr>
+<tr><td>Main button — before Check</td><td>Label <b>"Continue"</b>. Grey (disabled) until an answer is picked, then green. Pressing it checks the answer.</td></tr>
+<tr><td>Main button — after Check</td><td>Right → turns green, label <b>"Next"</b> (goes to the next screen). Wrong → turns red, label <b>"Try again"</b>.</td></tr>
+<tr><td>Hint button</td><td>Yes — lightbulb badge 1. Using it <b>changes the bubble to the hint sentence</b> and lights the right row.</td></tr>
+<tr><td>Result sheet — right</td><td>Title <b>"Good thinking!"</b> · "Some actions need to happen before others."</td></tr>
+<tr><td>Result sheet — wrong</td><td>Title <b>"Not quite"</b> · "Doing the steps in the wrong order makes getting ready harder."</td></tr>
+</table>
+<h3>7. Flow notes</h3>
+<ul><li>If the bubble text is replaced by the hint, a new bubble is mounted (pops in and types again).</li></ul>
+<h2 id="s8">Screen 8 — What's the first command</h2>
+<table class="kv">
+<tr><td>Route</td><td><code>/module/sequence?step=8</code></td></tr>
+<tr><td>Component</td><td><code>SequenceQuizScreen</code> with <code>FIRST_COMMAND</code></td></tr>
+<tr><td>Kind</td><td>Question — two big cards, robot arm behind</td></tr>
+<tr><td>Graded?</td><td>Yes</td></tr>
+<tr><td>Voiceover</td><td>2 clips: <code>Whats_the_first_command.mp3</code> (title), <code>Move_the_cube_into_the_target_area.mp3</code> (Hex's line).</td></tr>
+<tr><td>Behind the screen</td><td>The robot room (Rive <code>CMD_RobotArm</code>, part 3), hanging from under Hex's bubble.</td></tr>
+<tr><td>Next screen</td><td>Step 9 (right)</td></tr>
+</table>
+<h3>1. Header question</h3>
+<table class="kv">
+<tr><td>Words</td><td>What's the first <b>command</b></td></tr>
+<tr><td>Teal (gradient) words</td><td>command</td></tr>
+<tr><td>Size / lines</td><td>26 px, one line (smaller so it does not reach the screen edges)</td></tr>
+<tr><td>Position</td><td>Stage y 79 (Figma top 116), centred, 340 px column</td></tr>
+<tr><td>Animation</td><td>Drops in: opacity 0 → 1, y −24 → 0, spring (140 / 16), 0.15 s delay. No exit animation (the screen simply changes).</td></tr>
+</table>
+<h3>2. Hex and speech bubble</h3>
+<table class="kv">
+<tr><td>Bubble text</td><td>"Move the cube into the target area!"</td></tr>
+</table>
+<table>
+<tr><th>Item</th><th>Position / size</th><th>Starts</th><th>In between</th><th>Ends</th></tr>
+<tr><td>Hex</td><td>Slot 110 × 110 at x 45–155, y 113–223</td><td>H-ENTER when the screen opens</td><td>H-IDLE (<code>idle5a</code>) 150 ms after <code>enter</code>, then every 4 s; <b>H-TALK</b> (random <code>talk</code>/<code>talk2</code>/<code>talk3</code>, then <code>stopTalk</code>) during each voice clip</td><td>H-EXIT when the answer is checked (<code>exitLeft</code> 80 ms after the bubble goes, slide-off 0.2 s); H-RETRY gives a new Hex on Try again</td></tr>
+<tr><td>Speech bubble</td><td>190 × 77 at x 155–345, y 129.5–206.5. Tail points left at Hex.</td><td>B-IN with voiceover: pops in when clip 1 (the title) has played 90 %</td><td>B-TYPE follows the progress of the last clip (letters shown = clip progress × 35)</td><td>B-OUT when the answer is checked (0.15 s); a new bubble on Try again</td></tr>
+<tr><td>Hex in the result sheet</td><td>Centred sheet (390 × 236, y 608–844): Hex group at the sheet's right, slot 109.65 × 79.95, Rive box 197.1 × 143.7</td><td>R-HEX: 250 ms after the sheet opens (only when an answer is checked)</td><td>Right: <code>continueThumb</code> 900 ms after he has entered (≈ 1.15 s after the sheet opens), then H-IDLE. Wrong: H-IDLE only</td><td>Leaves with the screen (never exits on its own)</td></tr>
+</table>
+<h3>3. Other Rive artboard</h3>
+<table>
+<tr><th>Artboard / picture</th><th>Position / size</th><th>Starts</th><th>In between</th><th>Ends</th></tr>
+<tr><td><b>Robot arm</b> — <code>command.riv</code> · <code>CMD_RobotArm</code> · <code>Main</code> · view model <code>RobotVM</code></td><td>Full screen width, 390 × 600 picture (artboard 390 × 306 + 210 px wall above + 84 px floor below). The arm's top starts <b>just under Hex's bubble: stage y ≈ 211</b> (bubble top 113 + (110 + 80) / 2 + 3). Picture is cut at stage y 60 and fades in over 40 px under the top bar. Cards may cover its bottom.</td><td>Opens in pose <b>'idle'</b> (cube on the table). If the shared robot was left holding or placed, <code>reset</code> (0.8 s) plays first. First trigger after load waits 600 ms.</td><td>Waits. The robot idle loop (inside the file).</td><td><b>Right (Pick Up) → <code>pickUp</code></b> (claw lowers, grabs, lifts: 1.83 s, pose 'holding'). <b>Wrong (Place in target) → <code>wrongClaw</code></b> (wrong claw move: 1.17 s, pose unchanged). The arm keeps whatever pose it ends in and carries it to screen 9.</td></tr>
+</table>
+<h3>4. Options — two big cards (C-PAIR)</h3>
+<table>
+<tr><th>Option</th><th>Picture</th><th>Position / size</th><th>What it does</th></tr>
+<tr><td><b>Pick Up</b> ✔ (lavender)</td><td><code>/images/level-two/step-13.1.svg</code> (picture box 120 × 100)</td><td>Left card x 25–188, bottom edge 727 (184 tall → y 543–727)</td><td>Right: fires <code>pickUp</code>; <b>cards fade out</b> (0.4 s) so the arm can be seen.</td></tr>
+<tr><td>Place in target (cream)</td><td><code>/images/level-two/step-13.3.svg</code></td><td>Right card x 202–365, y 543–727</td><td>Wrong: fires <code>wrongClaw</code>; cards stay, then rise 180 px with the sheet.</td></tr>
+</table>
+<h3>5. Top section</h3>
+<table class="kv">
+<tr><td>Close button ✕</td><td>Left of the header row, 30 × 30 px, 16 px in from the left edge. Goes to <code>/level</code> (the path). There is no visible Back arrow: the previous screen is reachable only from the hidden developer panel (hold the battery).</td></tr>
+<tr><td>Progress bar</td><td>Rive <code>LESSON_ProgressBar</code>, middle of the header row. Fills to <b>8/24 = 33.3 %</b> — it tweens from the previous screen's fill over 700 ms (starts 150 ms after the screen opens, ease-out cubic) and shows the "fire" look for 1 s whenever the fill changes.</td></tr>
+<tr><td>Battery + count</td><td>Right of the header row: Rive battery (40 px wide) and the units left as a number (colour shifts green → yellow → red as it empties). Arriving here spends 1 of 20 units the first time (Back/forward never charge twice) and plays <code>spend</code>. <b>Tap</b> the battery = opens the Energy screen (<code>/energy</code>). <b>Hold 0.6 s</b> = hidden developer panel: Back (previous screen), Full screen, Infinite battery.</td></tr>
+</table>
+<h3>6. Bottom section</h3>
+<table>
+<tr><th>Part</th><th>What it shows / does</th></tr>
+<tr><td>Main button — before Check</td><td>Label <b>"Next"</b>. Grey (disabled) until an answer is picked, then green. Pressing it checks the answer.</td></tr>
+<tr><td>Main button — after Check</td><td>Right → turns green, label <b>"Next"</b> (goes to the next screen). Wrong → turns red, label <b>"Try again"</b>.</td></tr>
+<tr><td>Hint button</td><td>Yes — lights the right card only.</td></tr>
+<tr><td>Result sheet — right</td><td>Title <b>"Nice!"</b> · "Now the robot is holding the cube. What's next?"</td></tr>
+<tr><td>Result sheet — wrong</td><td>Title <b>"Almost!"</b> · "The robot isn't holding the cube yet. What should it do first?"</td></tr>
+</table>
+<h3>7. Flow notes</h3>
+<ul><li>The label before Check is <b>"Next"</b> (set by the screen), then Next/Try again after.</li></ul>
+<h2 id="s9">Screen 9 — Arrange the instructions! (robot)</h2>
+<table class="kv">
+<tr><td>Route</td><td><code>/module/sequence?step=9</code></td></tr>
+<tr><td>Component</td><td><code>ArrangeScreen</code></td></tr>
+<tr><td>Kind</td><td>Interaction — drag two commands into numbered slots</td></tr>
+<tr><td>Graded?</td><td>Yes</td></tr>
+<tr><td>Voiceover</td><td>2 clips: <code>Arrange_the_instructions.mp3</code> (title), <code>Drag_to_help_robot_place_the_cube_in_target_area.mp3</code> (Hex's line). Stops when Check is pressed.</td></tr>
+<tr><td>Behind the screen</td><td>The robot room (Rive <code>CMD_RobotArm</code>), hanging from under the bubble.</td></tr>
+<tr><td>Next screen</td><td>Step 10 (right)</td></tr>
+</table>
+<h3>1. Header question</h3>
+<table class="kv">
+<tr><td>Words</td><td>Arrange the <b>instructions!</b></td></tr>
+<tr><td>Teal (gradient) words</td><td>instructions!</td></tr>
+<tr><td>Size / lines</td><td>28 px, one line (<code>nowrap</code>, stays centred even if a line is a little wider than the column)</td></tr>
+<tr><td>Position</td><td>Stage y 79 (Figma top 116), centred, 340 px column</td></tr>
+<tr><td>Animation</td><td>Drops in: opacity 0 → 1, y −24 → 0, spring (140 / 16), 0.15 s delay. No exit animation (the screen simply changes).</td></tr>
+</table>
+<h3>2. Hex and speech bubble</h3>
+<table class="kv">
+<tr><td>Bubble text</td><td>"Drag to help robot place the cube in target area"</td></tr>
+</table>
+<table>
+<tr><th>Item</th><th>Position / size</th><th>Starts</th><th>In between</th><th>Ends</th></tr>
+<tr><td>Hex</td><td>Slot 110 × 110 at x 40–150, y 113–223</td><td>H-ENTER when the screen opens</td><td>H-IDLE (<code>idle5a</code>) 150 ms after <code>enter</code>, then every 4 s; <b>H-TALK</b> (random <code>talk</code>/<code>talk2</code>/<code>talk3</code>, then <code>stopTalk</code>) during each voice clip</td><td>H-EXIT when the answer is checked (<code>exitLeft</code> 80 ms after the bubble goes, slide-off 0.2 s); H-RETRY gives a new Hex on Try again</td></tr>
+<tr><td>Speech bubble</td><td>200 × 86 at x 150–350, y 125–211. Tail points left at Hex.</td><td>B-IN with voiceover: pops in when clip 1 (the title) has played 90 %</td><td>B-TYPE follows the progress of the last clip (letters shown = clip progress × 48)</td><td>B-OUT when the answer is checked (0.15 s); a new bubble on Try again</td></tr>
+<tr><td>Hex in the result sheet</td><td>Centred sheet (390 × 236, y 608–844): Hex group at the sheet's right, slot 109.65 × 79.95, Rive box 197.1 × 143.7</td><td>R-HEX: 250 ms after the sheet opens (only when an answer is checked)</td><td>Right: <code>continueThumb</code> 900 ms after he has entered (≈ 1.15 s after the sheet opens), then H-IDLE. Wrong: H-IDLE only</td><td>Leaves with the screen (never exits on its own)</td></tr>
+</table>
+<h3>3. Other Rive artboard</h3>
+<table>
+<tr><th>Artboard / picture</th><th>Position / size</th><th>Starts</th><th>In between</th><th>Ends</th></tr>
+<tr><td><b>Robot arm</b> — <code>command.riv</code> · <code>CMD_RobotArm</code> · <code>Main</code></td><td>Same picture as screen 8, arm top at stage y ≈ 214 (bubble is 86 tall, not short).</td><td>Opens in pose 'idle': after screen 8's right answer the arm was holding the cube, so <code>reset</code> plays first (0.8 s) and the cube goes back to the table.</td><td>Idle loop while the learner arranges.</td><td><b>Right order → <code>pickUp</code> (1.83 s) then <code>placeInTarget</code> (3.3 s: 2.7 s carry + 0.6 s success clip)</b>, queued so they never overlap (each waits its length + 150 ms). <b>Wrong order → <code>wrongClaw</code> (1.17 s)</b>, and only after it the result sheet appears.</td></tr>
+</table>
+<h3>4. Interaction — numbered slots and two command cards</h3>
+<table>
+<tr><th>Option</th><th>Picture</th><th>Position / size</th><th>What it does</th></tr>
+<tr><td><b>Place in Target</b> card (blue #E5EFFD)</td><td><code>step-13.3.svg</code></td><td>Tray, left: x 77–187, y 473–589 (card 110 × 116)</td><td>Drag or tap. Correct slot: <b>2</b>.</td></tr>
+<tr><td><b>Pick Up</b> card (green #ECF7ED)</td><td><code>step-13.1.svg</code></td><td>Tray, right: x 203–313, y 473–589</td><td>Correct slot: <b>1</b>.</td></tr>
+<tr><td>Slot 1 and Slot 2 (solid wells #EEF1F4, inset shadow, grey number badge 32 px)</td><td>—</td><td>Under the tray: slot 1 x 77–187, slot 2 x 203–313, y 603–719 (board 236 × 246, bottom edge 719)</td><td>A card dropped within about 101 px of a slot's corner snaps in; a card in that slot swaps back.</td></tr>
+</table>
+<div class="note"><b>Drag:</b> pointer follows the finger (scale-corrected for the stage), card scales to <b>1.05</b>, drawn on top (z 20). On release it springs (420 / 34) into the nearest slot, or home if no slot is within reach. <b>Tap:</b> sends the card to the first open slot; tapping a placed card sends it back to the tray. Each placement plays the click sound and a 110 ms buzz.</div>
+<div class="note">On Check the board <b>fades to opacity 0</b> (so the robot can be seen); on a right order it also <b>rises 110 px</b> (spring 360 / 32).</div>
+<h3>5. Top section</h3>
+<table class="kv">
+<tr><td>Close button ✕</td><td>Left of the header row, 30 × 30 px, 16 px in from the left edge. Goes to <code>/level</code> (the path). There is no visible Back arrow: the previous screen is reachable only from the hidden developer panel (hold the battery).</td></tr>
+<tr><td>Progress bar</td><td>Rive <code>LESSON_ProgressBar</code>, middle of the header row. Fills to <b>9/24 = 37.5 %</b> — it tweens from the previous screen's fill over 700 ms (starts 150 ms after the screen opens, ease-out cubic) and shows the "fire" look for 1 s whenever the fill changes.</td></tr>
+<tr><td>Battery + count</td><td>Right of the header row: Rive battery (40 px wide) and the units left as a number (colour shifts green → yellow → red as it empties). Arriving here spends 1 of 20 units the first time (Back/forward never charge twice) and plays <code>spend</code>. <b>Tap</b> the battery = opens the Energy screen (<code>/energy</code>). <b>Hold 0.6 s</b> = hidden developer panel: Back (previous screen), Full screen, Infinite battery.</td></tr>
+</table>
+<h3>6. Bottom section</h3>
+<table>
+<tr><th>Part</th><th>What it shows / does</th></tr>
+<tr><td>Main button — before Check</td><td>Label <b>"Check"</b>. Grey (disabled) until both slots are filled (and, after Check, until the robot has finished its wrong move), then green. Pressing it checks the answer.</td></tr>
+<tr><td>Main button — after Check</td><td>Right → turns green, label <b>"Next"</b> (goes to the next screen). Wrong → turns red, label <b>"Try again"</b>.</td></tr>
+<tr><td>Hint button</td><td>None — this screen has no hint button.</td></tr>
+<tr><td>Result sheet — right</td><td>Title <b>"Perfect!"</b> · "First, the robot picked up the cube. Then it placed the cube on the target."</td></tr>
+<tr><td>Result sheet — wrong</td><td>Title <b>"Not quite"</b> · "The robot needs to be holding the cube before it can place it. Which command should come first?"</td></tr>
+<tr><td>Timing</td><td>Right: sheet opens immediately, robot moves behind it (≈ 5.3 s of arm moves in total). Wrong: robot moves 1.17 s, then the sheet. Try again resets the board and gives a new Hex.</td></tr>
+</table>
+<h3>7. Flow notes</h3>
+<ul><li>Graded: a miss on the first check counts as 'struggled'.</li></ul>
+<h2 id="s10">Screen 10 — Meet the Sequence.</h2>
+<table class="kv">
+<tr><td>Route</td><td><code>/module/sequence?step=10</code></td></tr>
+<tr><td>Component</td><td><code>MeetSequenceScreen</code></td></tr>
+<tr><td>Kind</td><td>Teaching — two cards, audio player, words that darken as the clip plays</td></tr>
+<tr><td>Graded?</td><td>No</td></tr>
+<tr><td>Voiceover</td><td>Hex's line: <code>Order_matters_as_some_instructions_come_first_then_another.mp3</code> (1 clip). The player's own clip: <code>A_sequence_is_a_set_of_instructions_arranged_in_a_particular_order.mp3</code>.</td></tr>
+<tr><td>Behind the screen</td><td>Soft wash <code>SoftBackdrop</code> (light mode only): vertical gradient #EAF3FF → #F7FAFF at 38 % → #FFFFFF.</td></tr>
+<tr><td>Next screen</td><td>Step 11</td></tr>
+</table>
+<h3>1. Header question</h3>
+<table class="kv">
+<tr><td>Words</td><td>Meet the <b>Sequence.</b></td></tr>
+<tr><td>Teal (gradient) words</td><td>Sequence.</td></tr>
+<tr><td>Size / lines</td><td>28 px, one line (<code>nowrap</code>, stays centred even if a line is a little wider than the column)</td></tr>
+<tr><td>Position</td><td>Stage y 79 (Figma top 116), centred, 340 px column</td></tr>
+<tr><td>Animation</td><td>Drops in: opacity 0 → 1, y −24 → 0, spring (140 / 16), 0.15 s delay. No exit animation (the screen simply changes).</td></tr>
+</table>
+<h3>2. Hex and speech bubble</h3>
+<table class="kv">
+<tr><td>Bubble text</td><td>"Order matters as some instructions come first then another."</td></tr>
+</table>
+<table>
+<tr><th>Item</th><th>Position / size</th><th>Starts</th><th>In between</th><th>Ends</th></tr>
+<tr><td>Hex</td><td>Slot 110 × 110 at x 25–135, y 123–233</td><td>H-ENTER when the screen opens</td><td>H-IDLE (<code>idle5a</code>) 150 ms after <code>enter</code>, then every 4 s; <b>H-TALK</b> (random <code>talk</code>/<code>talk2</code>/<code>talk3</code>, then <code>stopTalk</code>) during each voice clip</td><td>Stays until the screen (or stage) changes — no exit trigger, nothing sets <code>leaving</code></td></tr>
+<tr><td>Speech bubble</td><td>230 × 86 at x 135–365, y 135–221. Tail points left at Hex.</td><td>B-IN with voiceover: pops in at once (its line is the screen's only clip)</td><td>B-TYPE follows the progress of the last clip (letters shown = clip progress × 59)</td><td>Stays until the screen (or stage) changes</td></tr>
+</table>
+<h3>3. Other Rive artboard</h3>
+<p>No second Rive artboard. The two cards and the audio player are drawn in code.</p>
+<h3>4. Cards, player and the explanation</h3>
+<table>
+<tr><th>Item</th><th>Picture</th><th>Position / size</th><th>Behaviour</th></tr>
+<tr><td>Card <b>Pick Up</b> (lavender)</td><td><code>step-13.1.svg</code></td><td>x 25–188, top at 280 → stage y 243, 176 tall</td><td>Not tappable.</td></tr>
+<tr><td>Card <b>Place in target</b> (cream)</td><td><code>step-13.3.svg</code></td><td>x 202–365, y 243–419</td><td>Not tappable.</td></tr>
+<tr><td><b>Audio player</b> pill</td><td>Teal play button 46 px, 25-bar waveform, time</td><td>284 × 69, centred, top 482 → stage y 445</td><td>Tap = play/pause; the waveform fills as it plays; the time counts down.</td></tr>
+<tr><td><b>Explanation</b> (12 words): "A sequence is a set of instructions arranged in a particular order."</td><td>—</td><td>340 px wide, centred, 20 px / 28 semibold; bottom edge 32 px above the button row</td><td>All words start <b>pale grey (#C3C8CF)</b>. As the clip plays, each word turns <b>matte black (#2B2B2B)</b> over 300 ms when the clip reaches it (words read = round(progress × 12)). 'set of instructions' is teal (30 % → 100 % opacity). At the end all are dark; Play again starts over.</td></tr>
+</table>
+<h3>5. Top section</h3>
+<table class="kv">
+<tr><td>Close button ✕</td><td>Left of the header row, 30 × 30 px, 16 px in from the left edge. Goes to <code>/level</code> (the path). There is no visible Back arrow: the previous screen is reachable only from the hidden developer panel (hold the battery).</td></tr>
+<tr><td>Progress bar</td><td>Rive <code>LESSON_ProgressBar</code>, middle of the header row. Fills to <b>10/24 = 41.7 %</b> — it tweens from the previous screen's fill over 700 ms (starts 150 ms after the screen opens, ease-out cubic) and shows the "fire" look for 1 s whenever the fill changes.</td></tr>
+<tr><td>Battery + count</td><td>Right of the header row: Rive battery (40 px wide) and the units left as a number (colour shifts green → yellow → red as it empties). Arriving here spends 1 of 20 units the first time (Back/forward never charge twice) and plays <code>spend</code>. <b>Tap</b> the battery = opens the Energy screen (<code>/energy</code>). <b>Hold 0.6 s</b> = hidden developer panel: Back (previous screen), Full screen, Infinite battery.</td></tr>
+</table>
+<h3>6. Bottom section</h3>
+<table>
+<tr><th>Part</th><th>What it shows / does</th></tr>
+<tr><td>Main button</td><td><b>"Continue"</b>, green and enabled from the start (nothing has to be heard). Goes to step 11.</td></tr>
+<tr><td>Hint / result sheet</td><td>None.</td></tr>
+</table>
+<h3>7. Flow notes</h3>
+<ul><li>Not graded.</li></ul>
+<h2 id="s11">Screen 11 — Tap to reveal</h2>
+<table class="kv">
+<tr><td>Route</td><td><code>/module/sequence?step=11</code></td></tr>
+<tr><td>Component</td><td><code>RevealCardScreen</code></td></tr>
+<tr><td>Kind</td><td>Teaching — a flip card</td></tr>
+<tr><td>Graded?</td><td>No</td></tr>
+<tr><td>Voiceover</td><td>On reveal only: <code>/audios/moduleAudios/order_matters.mp3</code>. <b>That file does not exist in the project yet</b>, so the card is silent.</td></tr>
+<tr><td>Behind the screen</td><td>Soft wash <code>SoftBackdrop</code> (light mode only): vertical gradient #EAF3FF → #F7FAFF at 38 % → #FFFFFF.</td></tr>
+<tr><td>Next screen</td><td>Step 12 (after the card has been turned)</td></tr>
+</table>
+<h3>1. Header question</h3>
+<table class="kv">
+<tr><td>Words</td><td>Tap to <b>reveal</b></td></tr>
+<tr><td>Teal (gradient) words</td><td>reveal</td></tr>
+<tr><td>Size / lines</td><td>28 px, one line (<code>nowrap</code>, stays centred even if a line is a little wider than the column)</td></tr>
+<tr><td>Position</td><td>Stage y 79 (Figma top 116), centred, 340 px column</td></tr>
+<tr><td>Animation</td><td>Drops in: opacity 0 → 1, y −24 → 0, spring (140 / 16), 0.15 s delay. No exit animation (the screen simply changes).</td></tr>
+</table>
+<h3>2. Hex and speech bubble</h3>
+<div class="tip">There is no Hex or speech bubble on this screen.</div>
+<h3>3. Other Rive artboard</h3>
+<p>No Rive artboard. The card is a CSS 3-D flip (it is <b>not</b> the Rive 'Flip card' artboard of progressBar.riv).</p>
+<h3>4. The card</h3>
+<table>
+<tr><th>Item</th><th>Position / size</th><th>Starts</th><th>In between</th><th>Ends</th></tr>
+<tr><td>Flip card</td><td>300 × 372, centred, top at stage y 140 (the Replay pill sits 12 px under it)</td><td>Card slides in: opacity 0 → 1 (0.3 s) and y +40 → 0 (spring 140 / 16).</td><td>Front: teal gradient card, lightbulb in a 92 px circle, "Why does order matter?" (24 px), "Tap to reveal" with a hand icon. Tap: click sound, 110 ms buzz, <b>rotateY 0 → 180° (spring 110 / 16)</b>, perspective 1100. Press scale 0.98.</td><td>Back stays up: "REMEMBER", "The order matters because one instruction may need to happen before another." (20 px), then a lavender box with chips PICK UP → PLACE IN TARGET and "We need to give the PICK UP command first. Only then can we give the PLACE IN TARGET command, otherwise it will not work properly." It never flips back.</td></tr>
+<tr><td><b>Replay</b> pill</td><td>Under the card</td><td>Hidden until the card is turned, then fades in: opacity 0 → 1, y −8 → 0.</td><td>Tap = read the explanation again (silent today).</td><td>—</td></tr>
+</table>
+<h3>5. Top section</h3>
+<table class="kv">
+<tr><td>Close button ✕</td><td>Left of the header row, 30 × 30 px, 16 px in from the left edge. Goes to <code>/level</code> (the path). There is no visible Back arrow: the previous screen is reachable only from the hidden developer panel (hold the battery).</td></tr>
+<tr><td>Progress bar</td><td>Rive <code>LESSON_ProgressBar</code>, middle of the header row. Fills to <b>11/24 = 45.8 %</b> — it tweens from the previous screen's fill over 700 ms (starts 150 ms after the screen opens, ease-out cubic) and shows the "fire" look for 1 s whenever the fill changes.</td></tr>
+<tr><td>Battery + count</td><td>Right of the header row: Rive battery (40 px wide) and the units left as a number (colour shifts green → yellow → red as it empties). Arriving here spends 1 of 20 units the first time (Back/forward never charge twice) and plays <code>spend</code>. <b>Tap</b> the battery = opens the Energy screen (<code>/energy</code>). <b>Hold 0.6 s</b> = hidden developer panel: Back (previous screen), Full screen, Infinite battery.</td></tr>
+</table>
+<h3>6. Bottom section</h3>
+<table>
+<tr><th>Part</th><th>What it shows / does</th></tr>
+<tr><td>Main button</td><td><b>"Continue"</b>, <b>grey until the card has been turned</b>, then green. Goes to step 12.</td></tr>
+<tr><td>Hint / result sheet</td><td>None.</td></tr>
+</table>
+<h3>7. Flow notes</h3>
+<ul><li>Not graded.</li></ul>
+<h2 id="s12">Screen 12 — Arrange the instructions! (getting ready)</h2>
+<table class="kv">
+<tr><td>Route</td><td><code>/module/sequence?step=12</code></td></tr>
+<tr><td>Component</td><td><code>DressArrangeScreen</code></td></tr>
+<tr><td>Kind</td><td>Interaction — drag Put Socks / Put Shoes into order, bedroom plays the result</td></tr>
+<tr><td>Graded?</td><td>Yes</td></tr>
+<tr><td>Voiceover</td><td>None</td></tr>
+<tr><td>Behind the screen</td><td>The bedroom (Rive <code>BedroomRoom</code>, see part 3) on a lavender wash: gradient #FFFFFF → #E4E7FD at 18 % → #E9EBFE at 72 % → #FFFFFF (light mode only).</td></tr>
+<tr><td>Next screen</td><td>Step 13 (right)</td></tr>
+</table>
+<h3>1. Header question</h3>
+<table class="kv">
+<tr><td>Words</td><td>Arrange the <b>instructions!</b></td></tr>
+<tr><td>Teal (gradient) words</td><td>instructions!</td></tr>
+<tr><td>Size / lines</td><td>28 px, one line (<code>nowrap</code>, stays centred even if a line is a little wider than the column)</td></tr>
+<tr><td>Position</td><td>Stage y 79 (Figma top 116), centred, 340 px column</td></tr>
+<tr><td>Animation</td><td>Drops in: opacity 0 → 1, y −24 → 0, spring (140 / 16), 0.15 s delay. No exit animation (the screen simply changes).</td></tr>
+</table>
+<h3>2. Hex and speech bubble</h3>
+<table class="kv">
+<tr><td>Bubble text</td><td>"Help &lt;your name&gt; get ready" — the name entered in onboarding, or "your friend" if none.</td></tr>
+</table>
+<table>
+<tr><th>Item</th><th>Position / size</th><th>Starts</th><th>In between</th><th>Ends</th></tr>
+<tr><td>Hex</td><td>Slot 110 × 110 at x 45–155, y 113–223</td><td>H-ENTER when the screen opens</td><td>H-IDLE (<code>idle5a</code>) 150 ms after <code>enter</code>, then every 4 s</td><td>H-EXIT when the answer is checked (<code>exitLeft</code> 80 ms after the bubble goes, slide-off 0.2 s); H-RETRY gives a new Hex on Try again</td></tr>
+<tr><td>Speech bubble</td><td>190 × 86 at x 155–345, y 125–211. Tail points left at Hex.</td><td>B-IN: spring (260 / 20) after a 350 ms delay</td><td>B-TYPE: first letter at 350 ms, then 1 letter / 55 ms — 26 letters, fully typed after about 1.8 s</td><td>B-OUT when the answer is checked (0.15 s); a new bubble on Try again</td></tr>
+<tr><td>Hex in the result sheet</td><td>Centred sheet (390 × 236, y 608–844): Hex group at the sheet's right, slot 109.65 × 79.95, Rive box 197.1 × 143.7</td><td>R-HEX: 250 ms after the sheet opens (only when an answer is checked)</td><td>Right: <code>continueThumb</code> 900 ms after he has entered (≈ 1.15 s after the sheet opens), then H-IDLE. Wrong: H-IDLE only</td><td>Leaves with the screen (never exits on its own)</td></tr>
+</table>
+<h3>3. Other Rive artboard</h3>
+<table>
+<tr><th>Artboard / picture</th><th>Position / size</th><th>Starts</th><th>In between</th><th>Ends</th></tr>
+<tr><td><b>Bedroom</b> — <code>BedroomRoom</code> · <code>Bedroom_SM</code></td><td>Same box (y 213–633), not lifted.</td><td>Opens on <b>'bare'</b> (<code>reset</code> first if he was dressed).</td><td>Idle loop while the learner arranges (the room does not react to dragging).</td><td><b>Right order →</b> at +300 ms <code>wearSocks</code>, at +2.0 s (300 + 1700 ms) <code>wearShoes</code>; the sheet opens at once. <b>Wrong order →</b> <code>shoesThenTrySocks</code> (socks over shoes); the sheet opens after <b>2.5 s</b>. He stays in that state when leaving.</td></tr>
+</table>
+<h3>4. Interaction — slots on top, two cards under them</h3>
+<table>
+<tr><th>Option</th><th>Picture</th><th>Position / size</th><th>What it does</th></tr>
+<tr><td><b>Put Shoes</b> (cream) — listed first, left</td><td><code>put-on-shoes.webp</code></td><td>Tray row: x 77–187, y 603–719 (card 110 × 116)</td><td>Correct slot: <b>2</b>.</td></tr>
+<tr><td><b>Put Socks</b> (lavender) — right</td><td><code>put-on-socks.webp</code></td><td>x 203–313, y 603–719</td><td>Correct slot: <b>1</b>.</td></tr>
+<tr><td>Slot 1, Slot 2 (solid wells with number badges)</td><td>—</td><td>Above the cards: x 77–187 and 203–313, y 473–589 (board 236 × 246, bottom edge 719)</td><td>Drag/tap rules as screen 9.</td></tr>
+</table>
+<div class="note">Shoes are listed first so the right first card is not first in the tray. On Check the board fades (opacity 0); on a right order it also rises 110 px.</div>
+<h3>5. Top section</h3>
+<table class="kv">
+<tr><td>Close button ✕</td><td>Left of the header row, 30 × 30 px, 16 px in from the left edge. Goes to <code>/level</code> (the path). There is no visible Back arrow: the previous screen is reachable only from the hidden developer panel (hold the battery).</td></tr>
+<tr><td>Progress bar</td><td>Rive <code>LESSON_ProgressBar</code>, middle of the header row. Fills to <b>12/24 = 50.0 %</b> — it tweens from the previous screen's fill over 700 ms (starts 150 ms after the screen opens, ease-out cubic) and shows the "fire" look for 1 s whenever the fill changes.</td></tr>
+<tr><td>Battery + count</td><td>Right of the header row: Rive battery (40 px wide) and the units left as a number (colour shifts green → yellow → red as it empties). Arriving here spends 1 of 20 units the first time (Back/forward never charge twice) and plays <code>spend</code>. <b>Tap</b> the battery = opens the Energy screen (<code>/energy</code>). <b>Hold 0.6 s</b> = hidden developer panel: Back (previous screen), Full screen, Infinite battery.</td></tr>
+</table>
+<h3>6. Bottom section</h3>
+<table>
+<tr><th>Part</th><th>What it shows / does</th></tr>
+<tr><td>Main button — before Check</td><td>Label <b>"Check"</b>. Grey (disabled) until both slots are filled (and, after a wrong Check, until the 2.5 s scene has played), then green. Pressing it checks the answer.</td></tr>
+<tr><td>Main button — after Check</td><td>Right → turns green, label <b>"Next"</b> (goes to the next screen). Wrong → turns red, label <b>"Try again"</b>.</td></tr>
+<tr><td>Hint button</td><td>None.</td></tr>
+<tr><td>Result sheet — right</td><td>Title <b>"Perfect!"</b> · "Ready to go now."</td></tr>
+<tr><td>Result sheet — wrong</td><td>Title <b>"Oops!"</b> · "Not able to go outside with this. The character needs to wear socks first."</td></tr>
+</table>
+<h3>7. Flow notes</h3>
+<ul><li>Graded; a miss marks the screen as struggled.</li></ul>
+<h2 id="s13">Screen 13 — Let's help HEX reach the energy!</h2>
+<table class="kv">
+<tr><td>Route</td><td><code>/module/sequence?step=13</code></td></tr>
+<tr><td>Component</td><td><code>HexIntroScreen</code> (inside <code>HexScreen</code>)</td></tr>
+<tr><td>Kind</td><td>Teaching — a straight board, no question</td></tr>
+<tr><td>Graded?</td><td>No</td></tr>
+<tr><td>Voiceover</td><td>None</td></tr>
+<tr><td>Behind the screen</td><td>Meadow <code>MeadowBackdrop</code>: pale lime (#F1F8C8) with the picture <code>guide-hex-meadow.png</code> from stage y 60 down, faded at the top and bottom by a mask.</td></tr>
+<tr><td>Next screen</td><td>Step 14</td></tr>
+</table>
+<h3>1. Header question</h3>
+<table class="kv">
+<tr><td>Words</td><td>Let's help <b>HEX</b> reach the energy!</td></tr>
+<tr><td>Teal (gradient) words</td><td>HEX</td></tr>
+<tr><td>Size / lines</td><td>26 px, may wrap to two lines (box 340 px)</td></tr>
+<tr><td>Position</td><td>Stage y 79 (Figma top 116), centred, 340 px column</td></tr>
+<tr><td>Animation</td><td>Drops in: opacity 0 → 1, y −24 → 0, spring (140 / 16), 0.15 s delay. No exit animation (the screen simply changes).</td></tr>
+</table>
+<h3>2. Hex and speech bubble</h3>
+<div class="tip">There is no Hex or speech bubble on this screen.</div>
+<div class="note">There is no speech bubble on the board screens (13–20). Hex stands on the board himself (part 3 has his entry, idle, walking and end); a 'tip card' under the board does the talking.</div>
+<h3>3. Other Rive artboard</h3>
+<table>
+<tr><th>Artboard / picture</th><th>Position / size</th><th>Starts</th><th>In between</th><th>Ends</th></tr>
+<tr><td><b>Hex on the board</b> — <code>hex.riv</code> · <code>HEX</code> · <code>Onboarding</code> (key <code>hex-intro</code>)</td><td>Row board 356 × 112 at stage y 200 (x 17–373). Start tile = column 0 (peach tile), tile centre (69, 252). Hex box (19–119, 192–292).</td><td>H-ENTER when the screen opens.</td><td>H-IDLE every 4 s. Faces right.</td><td>Stays.</td></tr>
+<tr><td><b>Battery on the board</b> — <code>battery.riv</code> · <code>BatteryArtboard-Main</code></td><td>On column 3 (centre ≈ (321, 252)), lifted 16 px.</td><td>Visible from the start with its glow.</td><td>Battery's own idle (Rive).</td><td>Stays (not collected on this screen).</td></tr>
+</table>
+<div class="note">Hex stands on his tile in a 100 × 100 box centred on the tile, <b>lifted 10 px</b> so he stands on it. Rive Hex: <code>Onboarding</code>, H-ENTER at screen open (key per screen), then H-IDLE every 4 s. He walks by a <b>spring (320 / 30)</b> — walking is not a Rive trigger, the rig keeps idling while the box slides.</div>
+<div class="note">A teal <b>direction arrow</b> (22 × 26 SVG, white outline) stands 42 px (row board) or 40 px (grid) from Hex's tile centre in the direction he faces; a command that turns Hex rotates it with a spring (260 / 22) the short way round.</div>
+<div class="note"><b>Battery</b> (Rive <code>battery.riv</code> · <code>BatteryArtboard-Main</code> · <code>Battery_SM</code>, level set to 60): 66 × 36.9 px on a soft yellow radial glow, centred on its tile and lifted 16 px. When taken it shrinks to scale 0 and fades out in 0.25 s.</div>
+<div class="note"><b>The board</b> is drawn in code: a lime rounded plate (#8ED03F, lip #6FAE2B) with four 76 × 76 tiles 8 px apart (14 px in from the rim): the first is peach (#FBDBB1) = start, the others light green (#CCEC76), each with grass tufts and a small chevron (the first three).</div>
+<h3>4. Tip card</h3>
+<table>
+<tr><th>Item</th><th>Position / size</th><th>Starts</th><th>In between</th><th>Ends</th></tr>
+<tr><td>Tip card (lavender #F1EEFF, lightbulb icon, 14 px text)</td><td>340 px wide, centred, top at stage y 340</td><td>Fades in: opacity 0 → 1, y +6 → 0 over 0.25 s.</td><td>Text: "HEX needs energy. Help it reach the battery by giving it the right instructions."</td><td>Stays.</td></tr>
+</table>
+<h3>5. Top section</h3>
+<table class="kv">
+<tr><td>Close button ✕</td><td>Left of the header row, 30 × 30 px, 16 px in from the left edge. Goes to <code>/level</code> (the path). There is no visible Back arrow: the previous screen is reachable only from the hidden developer panel (hold the battery).</td></tr>
+<tr><td>Progress bar</td><td>Rive <code>LESSON_ProgressBar</code>, middle of the header row. Fills to <b>13/24 = 54.2 %</b> — it tweens from the previous screen's fill over 700 ms (starts 150 ms after the screen opens, ease-out cubic) and shows the "fire" look for 1 s whenever the fill changes.</td></tr>
+<tr><td>Battery + count</td><td>Right of the header row: Rive battery (40 px wide) and the units left as a number (colour shifts green → yellow → red as it empties). Arriving here spends 1 of 20 units the first time (Back/forward never charge twice) and plays <code>spend</code>. <b>Tap</b> the battery = opens the Energy screen (<code>/energy</code>). <b>Hold 0.6 s</b> = hidden developer panel: Back (previous screen), Full screen, Infinite battery.</td></tr>
+</table>
+<h3>6. Bottom section</h3>
+<table>
+<tr><th>Part</th><th>What it shows / does</th></tr>
+<tr><td>Main button</td><td>Label <b>"Let's Try"</b>, green, enabled from the start. Goes to step 14.</td></tr>
+<tr><td>Hint / result sheet</td><td>None.</td></tr>
+</table>
+<h3>7. Flow notes</h3>
+<ul><li>Not graded, no answer — the progress bar does not react.</li></ul>
+<h2 id="s14">Screen 14 — How will HEX reach the battery?</h2>
+<table class="kv">
+<tr><td>Route</td><td><code>/module/sequence?step=14</code></td></tr>
+<tr><td>Component</td><td><code>OneCommandScreen</code> (inside <code>HexScreen</code>)</td></tr>
+<tr><td>Kind</td><td>Interaction — press MOVE FORWARD three times</td></tr>
+<tr><td>Graded?</td><td>No (nothing is recorded), but it pays the battery reward once</td></tr>
+<tr><td>Voiceover</td><td>None</td></tr>
+<tr><td>Behind the screen</td><td>Meadow <code>MeadowBackdrop</code>: pale lime (#F1F8C8) with the picture <code>guide-hex-meadow.png</code> from stage y 60 down, faded at the top and bottom by a mask.</td></tr>
+<tr><td>Next screen</td><td>Step 15 (after the battery has been taken)</td></tr>
+</table>
+<h3>1. Header question</h3>
+<table class="kv">
+<tr><td>Words</td><td>How will <b>HEX</b> reach the battery?</td></tr>
+<tr><td>Teal (gradient) words</td><td>HEX</td></tr>
+<tr><td>Size / lines</td><td>26 px, may wrap to two lines</td></tr>
+<tr><td>Position</td><td>Stage y 79 (Figma top 116), centred, 340 px column</td></tr>
+<tr><td>Animation</td><td>Drops in: opacity 0 → 1, y −24 → 0, spring (140 / 16), 0.15 s delay. No exit animation (the screen simply changes).</td></tr>
+</table>
+<h3>2. Hex and speech bubble</h3>
+<table>
+<tr><th>Item</th><th>Position / size</th><th>Starts</th><th>In between</th><th>Ends</th></tr>
+<tr><td>Hex in the result sheet</td><td>Standard sheet (height follows its text, about 210–250 px): Hex at the right, slot 136 × 79.95, Rive box 219.3 × 159.9</td><td>R-HEX: 250 ms after the sheet opens (only when an answer is checked)</td><td>Right: <code>continueThumb</code> 900 ms after he has entered (≈ 1.15 s after the sheet opens), then H-IDLE. Wrong: H-IDLE only (standard sheet; right-answer cue)</td><td>Leaves with the screen (never exits on its own)</td></tr>
+</table>
+<div class="note">No bubble — Hex himself stands on the board (part 3 has his entry, idle, walking and end). Hex is on the board; the only Hex in a sheet appears when the battery has been taken (a right outcome).</div>
+<h3>3. Other Rive artboard</h3>
+<table>
+<tr><th>Artboard / picture</th><th>Position / size</th><th>Starts</th><th>In between</th><th>Ends</th></tr>
+<tr><td><b>Hex on the board</b> — <code>Onboarding</code> (key <code>hex-one-command</code>)</td><td>Row board at y 200 as screen 13. Start: column 0, facing right.</td><td>H-ENTER at screen open.</td><td>H-IDLE every 4 s. <b>Each MOVE FORWARD:</b> the Hex box slides one tile (84 px) right by spring (320 / 30); the move takes 720 ms before the next press is allowed.</td><td>After the third press he stands on column 3 (centre ≈ (321, 252)).</td></tr>
+<tr><td><b>Battery on the board</b> — <code>battery.riv</code></td><td>Column 3, as screen 13.</td><td>Visible from the start.</td><td>Battery idle.</td><td><b>Taken 720 ms after the third press</b>: shrinks to 0 and fades (0.25 s). Then the <b>&ldquo;Congratulations!&rdquo; gem popup</b> opens (<code>GemPopup</code>, 3 s). When it closes, first time only: <b>+1 unit</b> and the full-screen Battery Doctor plays; when that ends the header battery flashes (<code>gain</code> + <code>fullFlash</code>, <code>charging</code> 1.5 s).</td></tr>
+</table>
+<div class="note">Hex stands on his tile in a 100 × 100 box centred on the tile, <b>lifted 10 px</b> so he stands on it. Rive Hex: <code>Onboarding</code>, H-ENTER at screen open (key per screen), then H-IDLE every 4 s. He walks by a <b>spring (320 / 30)</b> — walking is not a Rive trigger, the rig keeps idling while the box slides.</div>
+<div class="note">A teal <b>direction arrow</b> (22 × 26 SVG, white outline) stands 42 px (row board) or 40 px (grid) from Hex's tile centre in the direction he faces; a command that turns Hex rotates it with a spring (260 / 22) the short way round.</div>
+<div class="note"><b>Battery</b> (Rive <code>battery.riv</code> · <code>BatteryArtboard-Main</code> · <code>Battery_SM</code>, level set to 60): 66 × 36.9 px on a soft yellow radial glow, centred on its tile and lifted 16 px. When taken it shrinks to scale 0 and fades out in 0.25 s.</div>
+<h3>4. Interaction — the MOVE FORWARD button and the tip card</h3>
+<table>
+<tr><th>Item</th><th>Position / size</th><th>Starts</th><th>In between</th><th>Ends</th></tr>
+<tr><td><b>MOVE FORWARD</b> button (light-blue #EDFAFE, 4 px edge #BFE6F2, blue arrow 29 × 46)</td><td>150.5 × 99, centred (x 119.75–270.25), top at stage y 440</td><td>Enabled.</td><td>Press: face sinks 4 px onto its edge (0.1 s). After each press it is disabled for 720 ms.</td><td>Disabled for good after the third press.</td></tr>
+<tr><td><b>Tip card</b> (the instruction text)</td><td>340 px wide, centred, y 340</td><td>Shows tip 1 "The battery is three tiles away. One move won't be enough!"</td><td>Fades in a new tip (0.25 s) after each press: 2 → "HEX moved one tile closer. What should happen next?" · 3 → "One more move and HEX reaches the battery!" · done → "HEX reached the battery!"</td><td>Last tip stays.</td></tr>
+</table>
+<h3>5. Top section</h3>
+<table class="kv">
+<tr><td>Close button ✕</td><td>Left of the header row, 30 × 30 px, 16 px in from the left edge. Goes to <code>/level</code> (the path). There is no visible Back arrow: the previous screen is reachable only from the hidden developer panel (hold the battery).</td></tr>
+<tr><td>Progress bar</td><td>Rive <code>LESSON_ProgressBar</code>, middle of the header row. Fills to <b>14/24 = 58.3 %</b> — it tweens from the previous screen's fill over 700 ms (starts 150 ms after the screen opens, ease-out cubic) and shows the "fire" look for 1 s whenever the fill changes.</td></tr>
+<tr><td>Battery + count</td><td>Right of the header row: Rive battery (40 px wide) and the units left as a number (colour shifts green → yellow → red as it empties). Arriving here spends 1 of 20 units the first time (Back/forward never charge twice) and plays <code>spend</code>. <b>Tap</b> the battery = opens the Energy screen (<code>/energy</code>). <b>Hold 0.6 s</b> = hidden developer panel: Back (previous screen), Full screen, Infinite battery.</td></tr>
+</table>
+<h3>6. Bottom section</h3>
+<table>
+<tr><th>Part</th><th>What it shows / does</th></tr>
+<tr><td>Main button</td><td>Label <b>"Continue"</b>, <b>grey until the battery has been taken</b>, then green. Goes to step 15.</td></tr>
+<tr><td>Hint button</td><td>None.</td></tr>
+<tr><td>Result sheet</td><td>Standard sheet, <b>right</b>: <b>"Great!"</b> · "HEX needed more than one command to reach its goal." Confetti + "+10 XP". There is no wrong version.</td></tr>
+</table>
+<h3>7. Flow notes</h3>
+<ul><li><b>Battery claim:</b> after the third press, the gem popup opens; closing it claims the battery (+1 unit) and plays the Battery Doctor. The Continue button is already green behind the popup.</li><li>The battery is paid <b>every time</b> Hex reaches it (+1 unit, capped at full), so replaying the screen charges it again.</li><li>No <code>answer</code> is sent, so the progress bar and streak do not react on this screen.</li></ul>
+<h2 id="s15">Screen 15 — Can you put the commands in the right order?</h2>
+<table class="kv">
+<tr><td>Route</td><td><code>/module/sequence?step=15</code></td></tr>
+<tr><td>Component</td><td><code>HexOrderScreen</code> (inside <code>HexScreen</code>)</td></tr>
+<tr><td>Kind</td><td>Interaction — arrange 3 commands, then Hex runs them on the 3 × 3 platform</td></tr>
+<tr><td>Graded?</td><td>Yes</td></tr>
+<tr><td>Voiceover</td><td>None</td></tr>
+<tr><td>Behind the screen</td><td>Meadow <code>MeadowBackdrop</code>: pale lime (#F1F8C8) with the picture <code>guide-hex-meadow.png</code> from stage y 60 down, faded at the top and bottom by a mask.</td></tr>
+<tr><td>Next screen</td><td>Step 16 (right)</td></tr>
+</table>
+<h3>1. Header question</h3>
+<table class="kv">
+<tr><td>Words</td><td>Can you put the commands in the right order?</td></tr>
+<tr><td>Teal (gradient) words</td><td>none</td></tr>
+<tr><td>Size / lines</td><td>22 px, wraps to two lines</td></tr>
+<tr><td>Position</td><td>Stage y 79 (Figma top 116), centred, 340 px column</td></tr>
+<tr><td>Animation</td><td>Drops in: opacity 0 → 1, y −24 → 0, spring (140 / 16), 0.15 s delay. No exit animation (the screen simply changes).</td></tr>
+</table>
+<h3>2. Hex and speech bubble</h3>
+<table>
+<tr><th>Item</th><th>Position / size</th><th>Starts</th><th>In between</th><th>Ends</th></tr>
+<tr><td>Hex in the result sheet</td><td>Standard sheet (height follows its text, about 210–250 px): Hex at the right, slot 136 × 79.95, Rive box 219.3 × 159.9</td><td>R-HEX: 250 ms after the sheet opens (only when an answer is checked)</td><td>Right: <code>continueThumb</code> 900 ms after he has entered (≈ 1.15 s after the sheet opens), then H-IDLE. Wrong: H-IDLE only</td><td>Leaves with the screen (never exits on its own)</td></tr>
+</table>
+<div class="note">No bubble — Hex himself stands on the board (part 3 has his entry, idle, walking and end). The tip card carries the hint sentence.</div>
+<h3>3. Other Rive artboard</h3>
+<table>
+<tr><th>Artboard / picture</th><th>Position / size</th><th>Starts</th><th>In between</th><th>Ends</th></tr>
+<tr><td><b>Hex on the 3 × 3 platform</b> — <code>Onboarding</code> (key <code>hex-order</code>)</td><td>Board picture (3layer-platform.webp) 290 wide (≈ 185 tall), x 50–340, at stage y 160. Hex starts <b>Bottom-left, facing up</b>, tile centre (102, 296).</td><td>H-ENTER at screen open.</td><td>H-IDLE every 4 s. On Check he runs: <b>350 ms lead</b>, then each MOVE FORWARD takes <b>720 ms</b>, each TURN RIGHT <b>620 ms</b> (spring 320 / 30 for position, 260 / 22 for the arrow).</td><td>Right order (forward, right, forward) ends on <b>Centre</b> = the battery. Wrong ends elsewhere.</td></tr>
+<tr><td><b>Battery on the platform</b> — <code>battery.riv</code></td><td>On the Centre tile, centre (195, 238), lifted 16 px, glow.</td><td>Visible from the start.</td><td>Idle.</td><td>Not collected on this screen.</td></tr>
+</table>
+<div class="note">A teal <b>direction arrow</b> (22 × 26 SVG, white outline) stands 42 px (row board) or 40 px (grid) from Hex's tile centre in the direction he faces; a command that turns Hex rotates it with a spring (260 / 22) the short way round.</div>
+<h3>4. Interaction — slots on top, command cards under them</h3>
+<table>
+<tr><th>Option</th><th>Picture</th><th>Position / size</th><th>What it does</th></tr>
+<tr><td><b>MOVE FORWARD</b> (light blue, ↑ icon, first)</td><td>Lucide arrow, 36 px</td><td>Tray, x 25–133, y 541–641 (card 108 × 100)</td><td>Two of these. Correct slots 1 and 3.</td></tr>
+<tr><td><b>TURN RIGHT</b> (cream, ↻ icon)</td><td>Lucide rotate, 36 px</td><td>Tray, x 141–249</td><td>Correct slot 2.</td></tr>
+<tr><td><b>MOVE FORWARD</b> (second)</td><td>—</td><td>Tray, x 257–365</td><td></td></tr>
+<tr><td>Slots 1–3 (numbered wells)</td><td>—</td><td>x 25–133 · 141–249 · 257–365, y 429–529 (board 340 × 212 at top 429)</td><td>Drag/tap rules as screen 9; a hinted card is lit orange and floats.</td></tr>
+</table>
+<div class="note">After a miss the next try starts with the first command played on its own (Hex moves one step, holds 1 s, goes back) so the learner can see where it sent him. A tip card at y 663 shows the hint sentence "Look at the direction HEX is facing after the first command." after the hint is used.</div>
+<h3>5. Top section</h3>
+<table class="kv">
+<tr><td>Close button ✕</td><td>Left of the header row, 30 × 30 px, 16 px in from the left edge. Goes to <code>/level</code> (the path). There is no visible Back arrow: the previous screen is reachable only from the hidden developer panel (hold the battery).</td></tr>
+<tr><td>Progress bar</td><td>Rive <code>LESSON_ProgressBar</code>, middle of the header row. Fills to <b>15/24 = 62.5 %</b> — it tweens from the previous screen's fill over 700 ms (starts 150 ms after the screen opens, ease-out cubic) and shows the "fire" look for 1 s whenever the fill changes.</td></tr>
+<tr><td>Battery + count</td><td>Right of the header row: Rive battery (40 px wide) and the units left as a number (colour shifts green → yellow → red as it empties). Arriving here spends 1 of 20 units the first time (Back/forward never charge twice) and plays <code>spend</code>. <b>Tap</b> the battery = opens the Energy screen (<code>/energy</code>). <b>Hold 0.6 s</b> = hidden developer panel: Back (previous screen), Full screen, Infinite battery.</td></tr>
+</table>
+<h3>6. Bottom section</h3>
+<table>
+<tr><th>Part</th><th>What it shows / does</th></tr>
+<tr><td>Main button — before Check</td><td>Label <b>"Check"</b>. Grey (disabled) until all three slots are filled (and Hex is not running), then green. Pressing it checks the answer.</td></tr>
+<tr><td>Main button — after Check</td><td>Right → turns green, label <b>"Next"</b> (goes to the next screen). Wrong → turns red, label <b>"Try again"</b> (the cards go back to the tray).</td></tr>
+<tr><td>Hint button</td><td>Yes — lights the card that belongs in the first slot that is not right yet (orange wipe + float) and shows the tip card.</td></tr>
+<tr><td>Result sheet — right</td><td>Title <b>"Exactly!"</b> · "The commands worked because you arranged them in the right order."</td></tr>
+<tr><td>Result sheet — wrong</td><td>Title <b>"Not quite"</b> · "Both commands were valid, but their order changed where HEX moved. What should happen before HEX moves toward the battery?"</td></tr>
+</table>
+<h3>7. Flow notes</h3>
+<ul><li><b>Battery claim:</b> on a <b>right</b> result (Hex ends on the battery), the gem popup opens over the result sheet; closing it claims +1 battery unit and plays the Battery Doctor. A wrong result does neither.</li><li>Result is judged after Hex has finished running, not at the press — the button is grey while he runs.</li></ul>
+<h2 id="s16">Screen 16 — Think before you move!</h2>
+<table class="kv">
+<tr><td>Route</td><td><code>/module/sequence?step=16</code></td></tr>
+<tr><td>Component</td><td><code>PredictScreen</code> variant <code>base</code> (inside <code>HexScreen</code>)</td></tr>
+<tr><td>Kind</td><td>Question — predict where Hex ends up, list of 3 rows</td></tr>
+<tr><td>Graded?</td><td>Yes</td></tr>
+<tr><td>Voiceover</td><td>None</td></tr>
+<tr><td>Behind the screen</td><td>Meadow <code>MeadowBackdrop</code>: pale lime (#F1F8C8) with the picture <code>guide-hex-meadow.png</code> from stage y 60 down, faded at the top and bottom by a mask.</td></tr>
+<tr><td>Next screen</td><td>Step 17 (right) — step 17's version depends on how this one went</td></tr>
+</table>
+<h3>1. Header question</h3>
+<table class="kv">
+<tr><td>Words</td><td>Think before you <b>move!</b></td></tr>
+<tr><td>Teal (gradient) words</td><td>move!</td></tr>
+<tr><td>Size / lines</td><td>28 px, one line (<code>nowrap</code>, stays centred even if a line is a little wider than the column)</td></tr>
+<tr><td>Position</td><td>Stage y 79 (Figma top 116), centred, 340 px column</td></tr>
+<tr><td>Animation</td><td>Drops in: opacity 0 → 1, y −24 → 0, spring (140 / 16), 0.15 s delay. No exit animation (the screen simply changes).</td></tr>
+</table>
+<h3>2. Hex and speech bubble</h3>
+<table>
+<tr><th>Item</th><th>Position / size</th><th>Starts</th><th>In between</th><th>Ends</th></tr>
+<tr><td>Hex in the result sheet</td><td>Standard sheet (height follows its text, about 210–250 px): Hex at the right, slot 136 × 79.95, Rive box 219.3 × 159.9</td><td>R-HEX: 250 ms after the sheet opens (only when an answer is checked)</td><td>Right: <code>continueThumb</code> 900 ms after he has entered (≈ 1.15 s after the sheet opens), then H-IDLE. Wrong: H-IDLE only</td><td>Leaves with the screen (never exits on its own)</td></tr>
+</table>
+<div class="note">No bubble — Hex himself stands on the board (part 3 has his entry, idle, walking and end). The tip card says "Where will HEX end up?" (the hint replaces it with a sentence).</div>
+<h3>3. Other Rive artboard</h3>
+<table>
+<tr><th>Artboard / picture</th><th>Position / size</th><th>Starts</th><th>In between</th><th>Ends</th></tr>
+<tr><td><b>Hex on the 3 × 3 platform</b> — <code>Onboarding</code> (key <code>hex-predict-base</code>)</td><td>Board drawn 260 wide (≈ 166 tall), x 65–325, at stage y 130. Start: <b>Bottom-left, facing up</b>, tile centre (111, 252).</td><td>H-ENTER at screen open.</td><td>H-IDLE every 4 s. On Check he runs the commands (350 ms lead, forward 720 ms, right 620 ms). Commands: TURN RIGHT, MOVE FORWARD.</td><td>Ends on the final tile of the commands (stays there).</td></tr>
+<tr><td><b>Ghost arrows</b> (only after a wrong pick)</td><td>On the start tile (bottom-left)</td><td>Appear when the wrong sheet opens.</td><td>Faint arrows: <b>orange</b> = the way Hex faced at the start, <b>teal</b> = the way he faced after his first turn.</td><td>Stay while the sheet is up.</td></tr>
+<tr><td><b>Battery</b></td><td>No battery on this board.</td><td>—</td><td>—</td><td>—</td></tr>
+</table>
+<div class="note">A teal <b>direction arrow</b> (22 × 26 SVG, white outline) stands 42 px (row board) or 40 px (grid) from Hex's tile centre in the direction he faces; a command that turns Hex rotates it with a spring (260 / 22) the short way round.</div>
+<h3>4. Command chips, tip and answers (C-LIST)</h3>
+<table>
+<tr><th>Item</th><th>Position / size</th><th>Starts</th><th>In between</th><th>Ends</th></tr>
+<tr><td><b>Command chips</b> "1 TURN RIGHT" "2 MOVE FORWARD"</td><td>Pills in a centred row at stage y 330</td><td>Visible.</td><td>—</td><td><b>Fade out</b> (opacity → 0, 0.3 s) when Check is pressed, so the raised answers can stand over them.</td></tr>
+<tr><td>Tip card</td><td>340 wide, y 368</td><td>"Where will HEX end up?"</td><td>Hint: "After turning right, which direction will MOVE FORWARD take HEX?"</td><td>Hidden after Check.</td></tr>
+</table><table>
+<tr><th>Option</th><th>Picture</th><th>Position / size</th><th>What it does</th></tr>
+<tr><td>Centre-left</td><td><code>icon-tile-centre-left.svg</code></td><td>y 487–563</td><td>Wrong.</td></tr>
+<tr><td><b>Bottom-middle</b> ✔</td><td><code>icon-tile-bottom-middle.svg</code></td><td>y 569–645</td><td>Right (turn right, then one step east of the start).</td></tr>
+<tr><td>Bottom-right</td><td><code>icon-tile-bottom-right.svg</code></td><td>y 651–727</td><td>Wrong.</td></tr>
+</table>
+<h3>5. Top section</h3>
+<table class="kv">
+<tr><td>Close button ✕</td><td>Left of the header row, 30 × 30 px, 16 px in from the left edge. Goes to <code>/level</code> (the path). There is no visible Back arrow: the previous screen is reachable only from the hidden developer panel (hold the battery).</td></tr>
+<tr><td>Progress bar</td><td>Rive <code>LESSON_ProgressBar</code>, middle of the header row. Fills to <b>16/24 = 66.7 %</b> — it tweens from the previous screen's fill over 700 ms (starts 150 ms after the screen opens, ease-out cubic) and shows the "fire" look for 1 s whenever the fill changes.</td></tr>
+<tr><td>Battery + count</td><td>Right of the header row: Rive battery (40 px wide) and the units left as a number (colour shifts green → yellow → red as it empties). Arriving here spends 1 of 20 units the first time (Back/forward never charge twice) and plays <code>spend</code>. <b>Tap</b> the battery = opens the Energy screen (<code>/energy</code>). <b>Hold 0.6 s</b> = hidden developer panel: Back (previous screen), Full screen, Infinite battery.</td></tr>
+</table>
+<h3>6. Bottom section</h3>
+<table>
+<tr><th>Part</th><th>What it shows / does</th></tr>
+<tr><td>Main button — before Check</td><td>Label <b>"Check"</b>. Grey (disabled) until an answer is picked, then green. Pressing it checks the answer.</td></tr>
+<tr><td>Main button — after Check</td><td>Right → turns green, label <b>"Next"</b> (goes to the next screen). Wrong → turns red, label <b>"Try again"</b>.</td></tr>
+<tr><td>Hint button</td><td>Yes — lights the right row and swaps the tip card's text for the hint sentence.</td></tr>
+<tr><td>Result sheet — right</td><td>Title <b>"Good prediction!"</b> · "You thought about how the first command changed HEX's direction."</td></tr>
+<tr><td>Result sheet — wrong</td><td>Title <b>"Not quite"</b> · "Look at how the turn changed the way HEX faces."</td></tr>
+</table>
+<h3>7. Flow notes</h3>
+<ul><li>Rows rise 150 px on Check. The right row is not shown after a miss.</li><li>A miss <b>or the hint</b> here makes step 17 the simpler version.</li></ul>
+<h2 id="s17">Screen 17 — A longer sequence! / Let's try a simpler one.</h2>
+<table class="kv">
+<tr><td>Route</td><td><code>/module/sequence?step=17</code></td></tr>
+<tr><td>Component</td><td><code>PredictFollowUpScreen</code> → <code>PredictScreen</code> (variant chosen in the browser)</td></tr>
+<tr><td>Kind</td><td>Question — predict again; two versions</td></tr>
+<tr><td>Graded?</td><td>Yes (counts as step 17)</td></tr>
+<tr><td>Voiceover</td><td>None</td></tr>
+<tr><td>Behind the screen</td><td>Meadow <code>MeadowBackdrop</code>: pale lime (#F1F8C8) with the picture <code>guide-hex-meadow.png</code> from stage y 60 down, faded at the top and bottom by a mask.</td></tr>
+<tr><td>Next screen</td><td>Step 18 (right)</td></tr>
+</table>
+<h3>1. Header question</h3>
+<table class="kv">
+<tr><td>Words</td><td><b>Longer version</b> (screen 16 right, no hint): "A longer <b>sequence!</b>" · <b>Simpler version</b> (screen 16 missed or hinted): "Let's try a <b>simpler one.</b>"</td></tr>
+<tr><td>Teal (gradient) words</td><td>sequence! / simpler one.</td></tr>
+<tr><td>Size / lines</td><td>28 px, one line (<code>nowrap</code>, stays centred even if a line is a little wider than the column)</td></tr>
+<tr><td>Position</td><td>Stage y 79 (Figma top 116), centred, 340 px column</td></tr>
+<tr><td>Animation</td><td>Drops in: opacity 0 → 1, y −24 → 0, spring (140 / 16), 0.15 s delay. No exit animation (the screen simply changes).</td></tr>
+</table>
+<h3>2. Hex and speech bubble</h3>
+<table>
+<tr><th>Item</th><th>Position / size</th><th>Starts</th><th>In between</th><th>Ends</th></tr>
+<tr><td>Hex in the result sheet</td><td>Standard sheet (height follows its text, about 210–250 px): Hex at the right, slot 136 × 79.95, Rive box 219.3 × 159.9</td><td>R-HEX: 250 ms after the sheet opens (only when an answer is checked)</td><td>Right: <code>continueThumb</code> 900 ms after he has entered (≈ 1.15 s after the sheet opens), then H-IDLE. Wrong: H-IDLE only</td><td>Leaves with the screen (never exits on its own)</td></tr>
+</table>
+<div class="note">No bubble — Hex himself stands on the board (part 3 has his entry, idle, walking and end). Tip card "Where will HEX end up?"; it stands at y 400 on the longer version (four chips wrap to two lines) and y 368 on the simpler one.</div>
+<h3>3. Other Rive artboard</h3>
+<table>
+<tr><th>Artboard / picture</th><th>Position / size</th><th>Starts</th><th>In between</th><th>Ends</th></tr>
+<tr><td><b>Hex on the 3 × 3 platform</b> — <code>Onboarding</code> (key <code>hex-predict-longer</code> / <code>hex-predict-simpler</code>)</td><td>As screen 16 (260 wide at y 130, start Bottom-left facing up, centre (111, 252)).</td><td>H-ENTER at screen open.</td><td>H-IDLE every 4 s. On Check: <b>longer</b> = MOVE FORWARD, TURN RIGHT, MOVE FORWARD, MOVE FORWARD (4 commands, ≈ 350 + 720 + 620 + 720 + 720 ms); <b>simpler</b> = MOVE FORWARD, MOVE FORWARD.</td><td>Longer ends on <b>Centre-right</b>; simpler ends on <b>Top-left</b>.</td></tr>
+<tr><td><b>Ghost arrows</b> (after a wrong pick)</td><td>On the start tile</td><td>With the wrong sheet.</td><td>Orange = starting direction; teal = direction after the first turn (the simpler version has no turn, so only orange).</td><td>Stay.</td></tr>
+</table>
+<div class="note">A teal <b>direction arrow</b> (22 × 26 SVG, white outline) stands 42 px (row board) or 40 px (grid) from Hex's tile centre in the direction he faces; a command that turns Hex rotates it with a spring (260 / 22) the short way round.</div>
+<h3>4. Command chips and answers (both versions)</h3>
+<table>
+<tr><th>Version</th><th>Chips (y 330)</th><th>Answers (C-LIST, hint showing)</th><th>Hint sentence</th></tr>
+<tr><td>Longer</td><td>1 MOVE FORWARD · 2 TURN RIGHT · 3 MOVE FORWARD · 4 MOVE FORWARD</td><td>Centre · Top-right · <b>Centre-right</b> ✔</td><td>"Follow the commands one at a time. Which way is HEX facing after each one?"</td></tr>
+<tr><td>Simpler</td><td>1 MOVE FORWARD · 2 MOVE FORWARD</td><td><b>Top-left</b> ✔ · Centre-left · Top-right</td><td>"Each MOVE FORWARD takes HEX one tile in the direction he faces. Count the tiles."</td></tr>
+</table><table>
+<tr><th>Row</th><th>Position</th></tr>
+<tr><td>Row 1</td><td>y 487–563</td></tr>
+<tr><td>Row 2</td><td>y 569–645</td></tr>
+<tr><td>Row 3</td><td>y 651–727</td></tr>
+</table>
+<h3>5. Top section</h3>
+<table class="kv">
+<tr><td>Close button ✕</td><td>Left of the header row, 30 × 30 px, 16 px in from the left edge. Goes to <code>/level</code> (the path). There is no visible Back arrow: the previous screen is reachable only from the hidden developer panel (hold the battery).</td></tr>
+<tr><td>Progress bar</td><td>Rive <code>LESSON_ProgressBar</code>, middle of the header row. Fills to <b>17/24 = 70.8 %</b> — it tweens from the previous screen's fill over 700 ms (starts 150 ms after the screen opens, ease-out cubic) and shows the "fire" look for 1 s whenever the fill changes.</td></tr>
+<tr><td>Battery + count</td><td>Right of the header row: Rive battery (40 px wide) and the units left as a number (colour shifts green → yellow → red as it empties). Arriving here spends 1 of 20 units the first time (Back/forward never charge twice) and plays <code>spend</code>. <b>Tap</b> the battery = opens the Energy screen (<code>/energy</code>). <b>Hold 0.6 s</b> = hidden developer panel: Back (previous screen), Full screen, Infinite battery.</td></tr>
+</table>
+<h3>6. Bottom section</h3>
+<table>
+<tr><th>Part</th><th>What it shows / does</th></tr>
+<tr><td>Main button — before Check</td><td>Label <b>"Check"</b>. Grey (disabled) until an answer is picked, then green. Pressing it checks the answer.</td></tr>
+<tr><td>Main button — after Check</td><td>Right → turns green, label <b>"Next"</b> (goes to the next screen). Wrong → turns red, label <b>"Try again"</b>.</td></tr>
+<tr><td>Hint button</td><td>Yes — as screen 16.</td></tr>
+<tr><td>Result sheet — right</td><td>Title <b>"Great prediction! (longer) / That's it! (simpler)"</b> · ""You followed every command in order, turns included." (longer) / "Each MOVE FORWARD took HEX one tile in the direction he faces." (simpler)"</td></tr>
+<tr><td>Result sheet — wrong</td><td>Title <b>"Not quite"</b> · "Longer: "Follow the commands one at a time and watch which way HEX faces." · Simpler: "Each MOVE FORWARD takes HEX one tile up. Count the tiles.""</td></tr>
+</table>
+<h3>7. Flow notes</h3>
+<ul><li>The server cannot know which version applies (it is read from the session score), so it renders 'longer' and the browser re-makes the screen if it should be 'simpler'.</li></ul>
+<h2 id="s18">Screen 18 — Something went wrong!</h2>
+<table class="kv">
+<tr><td>Route</td><td><code>/module/sequence?step=18</code></td></tr>
+<tr><td>Component</td><td><code>FixScreen</code> (inside <code>HexScreen</code>)</td></tr>
+<tr><td>Kind</td><td>Interaction — swap 3 command cards to fix a broken sequence, then Run</td></tr>
+<tr><td>Graded?</td><td>Yes</td></tr>
+<tr><td>Voiceover</td><td>None</td></tr>
+<tr><td>Behind the screen</td><td>Meadow <code>MeadowBackdrop</code>: pale lime (#F1F8C8) with the picture <code>guide-hex-meadow.png</code> from stage y 60 down, faded at the top and bottom by a mask.</td></tr>
+<tr><td>Next screen</td><td>Step 19 (right)</td></tr>
+</table>
+<h3>1. Header question</h3>
+<table class="kv">
+<tr><td>Words</td><td>Something went <b>wrong!</b></td></tr>
+<tr><td>Teal (gradient) words</td><td>wrong!</td></tr>
+<tr><td>Size / lines</td><td>28 px, one line (<code>nowrap</code>, stays centred even if a line is a little wider than the column)</td></tr>
+<tr><td>Position</td><td>Stage y 79 (Figma top 116), centred, 340 px column</td></tr>
+<tr><td>Animation</td><td>Drops in: opacity 0 → 1, y −24 → 0, spring (140 / 16), 0.15 s delay. No exit animation (the screen simply changes).</td></tr>
+</table>
+<h3>2. Hex and speech bubble</h3>
+<table>
+<tr><th>Item</th><th>Position / size</th><th>Starts</th><th>In between</th><th>Ends</th></tr>
+<tr><td>Hex in the result sheet</td><td>Standard sheet (height follows its text, about 210–250 px): Hex at the right, slot 136 × 79.95, Rive box 219.3 × 159.9</td><td>R-HEX: 250 ms after the sheet opens (only when an answer is checked)</td><td>Right: <code>continueThumb</code> 900 ms after he has entered (≈ 1.15 s after the sheet opens), then H-IDLE. Wrong: H-IDLE only</td><td>Leaves with the screen (never exits on its own)</td></tr>
+</table>
+<div class="note">No bubble — Hex himself stands on the board (part 3 has his entry, idle, walking and end). The tip card describes the problem.</div>
+<h3>3. Other Rive artboard</h3>
+<table>
+<tr><th>Artboard / picture</th><th>Position / size</th><th>Starts</th><th>In between</th><th>Ends</th></tr>
+<tr><td><b>Hex on the 3 × 3 platform</b> — <code>Onboarding</code> (key <code>hex-fix</code>)</td><td>Board 280 wide (≈ 179 tall), x 55–335, at stage y 130. Start Bottom-left, facing up, centre (105, 261). Battery on <b>Centre</b>, centre (195, 206).</td><td>H-ENTER at screen open.</td><td><b>Auto-play 800 ms after opening:</b> the broken sequence (MOVE FORWARD, MOVE FORWARD, TURN RIGHT) runs once — Hex ends on <b>Top-left, facing right</b> — and returns to the start 900 ms later. H-IDLE every 4 s.</td><td>On Run he plays the learner's order. Right = reaches Centre (battery).</td></tr>
+<tr><td><b>Battery on the platform</b> — <code>battery.riv</code></td><td>Centre tile, lifted 16 px, glow (position above).</td><td>Visible.</td><td>Idle.</td><td>Not collected on this screen.</td></tr>
+<tr><td><b>Ring</b> (code, not Rive)</td><td>A 100 × 62 amber (#FFB300) rounded outline on the tile Hex's <b>first</b> command took him to</td><td>Appears after a <b>wrong</b> Run, while editing.</td><td>Pulses: scale 1 → 1.08 → 1 and opacity 0.6 → 1 → 0.6 every 1.1 s, forever.</td><td>Gone when Run is pressed again.</td></tr>
+</table>
+<div class="note">A teal <b>direction arrow</b> (22 × 26 SVG, white outline) stands 42 px (row board) or 40 px (grid) from Hex's tile centre in the direction he faces; a command that turns Hex rotates it with a spring (260 / 22) the short way round.</div>
+<h3>4. Interaction — three swappable cards, Replay, hint</h3>
+<table>
+<tr><th>Option</th><th>Picture</th><th>Position / size</th><th>What it does</th></tr>
+<tr><td>Card 1 <b>MOVE FORWARD</b> (light blue)</td><td>Lucide ↑ 20 px</td><td>Row at the bottom: x 29–133, y 663–727 (card 104 × 64; row 332 wide, 10 px gaps; bottom edge 727, hint showing)</td><td>Starts in slot 1.</td></tr>
+<tr><td>Card 2 <b>MOVE FORWARD</b></td><td>↑</td><td>x 143–247</td><td>Slot 2.</td></tr>
+<tr><td>Card 3 <b>TURN RIGHT</b> (cream)</td><td>↻</td><td>x 257–361</td><td>Slot 3. Cards can only be <b>swapped</b> (no tray): dropping one on another swaps them; dropping anywhere else snaps it back.</td></tr>
+<tr><td><b>Replay</b> pill</td><td>—</td><td>Centred, 16 px above the cards (bottom edge ≈ y 647)</td><td>Plays what is in the slots on the board again. Disabled while running.</td></tr>
+</table>
+<div class="note">After Run the cards and Replay move <b>up 200 px</b> and fade (opacity → 0) so the sheet does not cover them. Right order is forward, TURN RIGHT, forward — it is never shown.</div>
+<h3>5. Top section</h3>
+<table class="kv">
+<tr><td>Close button ✕</td><td>Left of the header row, 30 × 30 px, 16 px in from the left edge. Goes to <code>/level</code> (the path). There is no visible Back arrow: the previous screen is reachable only from the hidden developer panel (hold the battery).</td></tr>
+<tr><td>Progress bar</td><td>Rive <code>LESSON_ProgressBar</code>, middle of the header row. Fills to <b>18/24 = 75.0 %</b> — it tweens from the previous screen's fill over 700 ms (starts 150 ms after the screen opens, ease-out cubic) and shows the "fire" look for 1 s whenever the fill changes.</td></tr>
+<tr><td>Battery + count</td><td>Right of the header row: Rive battery (40 px wide) and the units left as a number (colour shifts green → yellow → red as it empties). Arriving here spends 1 of 20 units the first time (Back/forward never charge twice) and plays <code>spend</code>. <b>Tap</b> the battery = opens the Energy screen (<code>/energy</code>). <b>Hold 0.6 s</b> = hidden developer panel: Back (previous screen), Full screen, Infinite battery.</td></tr>
+</table>
+<h3>6. Bottom section</h3>
+<table>
+<tr><th>Part</th><th>What it shows / does</th></tr>
+<tr><td>Main button — before Check</td><td>Label <b>"Run"</b>. Grey (disabled) until Hex is not running, then green. Pressing it checks the answer.</td></tr>
+<tr><td>Main button — after Check</td><td>Right → turns green, label <b>"Next"</b> (goes to the next screen). Wrong → turns red, label <b>"Try again"</b>.</td></tr>
+<tr><td>Hint button</td><td>Yes — lights the card for the first slot that is not right yet and shows the hint "Think about which direction HEX needs to move before it starts moving forward." in the tip card.</td></tr>
+<tr><td>Result sheet — right</td><td>Title <b>"Exactly!"</b> · "You found the problem in the order of the commands."</td></tr>
+<tr><td>Result sheet — wrong</td><td>Title <b>"Not quite"</b> · "Did HEX move in the direction you expected? Look at his first move, then change the rest."</td></tr>
+</table>
+<h3>7. Flow notes</h3>
+<ul><li><b>Battery claim:</b> on a <b>right</b> result (Hex ends on the battery), the gem popup opens over the result sheet; closing it claims +1 battery unit and plays the Battery Doctor. A wrong result does neither.</li><li>Tip card at y 350: "HEX followed every command, but it didn't reach the battery. Can you fix the sequence?"</li></ul>
+<h2 id="s19">Screen 19 — Plan HEX's journey.</h2>
+<table class="kv">
+<tr><td>Route</td><td><code>/module/sequence?step=19</code></td></tr>
+<tr><td>Component</td><td><code>PlanScreen</code> route <code>base</code> (inside <code>HexScreen</code>)</td></tr>
+<tr><td>Kind</td><td>Interaction — build the whole sequence yourself, then Run</td></tr>
+<tr><td>Graded?</td><td>Yes (any order that ends on the battery is right)</td></tr>
+<tr><td>Voiceover</td><td>None</td></tr>
+<tr><td>Behind the screen</td><td>Meadow <code>MeadowBackdrop</code>: pale lime (#F1F8C8) with the picture <code>guide-hex-meadow.png</code> from stage y 60 down, faded at the top and bottom by a mask.</td></tr>
+<tr><td>Next screen</td><td>Step 20 only if this was done without a miss or hint; otherwise it skips to step 21</td></tr>
+</table>
+<h3>1. Header question</h3>
+<table class="kv">
+<tr><td>Words</td><td>Plan HEX's <b>journey.</b></td></tr>
+<tr><td>Teal (gradient) words</td><td>journey.</td></tr>
+<tr><td>Size / lines</td><td>28 px, one line (<code>nowrap</code>, stays centred even if a line is a little wider than the column)</td></tr>
+<tr><td>Position</td><td>Stage y 79 (Figma top 116), centred, 340 px column</td></tr>
+<tr><td>Animation</td><td>Drops in: opacity 0 → 1, y −24 → 0, spring (140 / 16), 0.15 s delay. No exit animation (the screen simply changes).</td></tr>
+</table>
+<h3>2. Hex and speech bubble</h3>
+<table>
+<tr><th>Item</th><th>Position / size</th><th>Starts</th><th>In between</th><th>Ends</th></tr>
+<tr><td>Hex in the result sheet</td><td>Standard sheet (height follows its text, about 210–250 px): Hex at the right, slot 136 × 79.95, Rive box 219.3 × 159.9</td><td>R-HEX: 250 ms after the sheet opens (only when an answer is checked)</td><td>Right: <code>continueThumb</code> 900 ms after he has entered (≈ 1.15 s after the sheet opens), then H-IDLE. Wrong: H-IDLE only</td><td>Leaves with the screen (never exits on its own)</td></tr>
+</table>
+<div class="note">No bubble — Hex himself stands on the board (part 3 has his entry, idle, walking and end). Tip card (y 342): "Build a sequence of commands that takes HEX to the battery."</div>
+<h3>3. Other Rive artboard</h3>
+<table>
+<tr><th>Artboard / picture</th><th>Position / size</th><th>Starts</th><th>In between</th><th>Ends</th></tr>
+<tr><td><b>Hex on the 3 × 3 platform</b> — <code>Onboarding</code> (key <code>hex-plan-base</code>)</td><td>Board 260 wide (≈ 166 tall), x 65–325, at stage y 130. Start Bottom-left, facing up, centre (111, 252).</td><td>H-ENTER at screen open.</td><td>H-IDLE every 4 s. On Run: the learner's whole list plays (350 ms lead, forward 720 ms, right 620 ms).</td><td>Right = ends on the battery on <b>Centre-right</b> (column 2, row 1).</td></tr>
+<tr><td><b>Battery on the platform</b> — <code>battery.riv</code></td><td>On the battery on <b>Centre-right</b> (column 2, row 1), centre (273, 200), lifted 16 px, glow.</td><td>Visible.</td><td>Idle.</td><td><b>Taken on a right Run</b> (shrinks to 0, fades 0.25 s).</td></tr>
+<tr><td><b>Ring</b> (after a wrong Run)</td><td>On the tile of Hex's first command</td><td>After a wrong Run.</td><td>Pulsing amber outline (1.1 s loop).</td><td>Gone on the next Run.</td></tr>
+</table>
+<div class="note">A teal <b>direction arrow</b> (22 × 26 SVG, white outline) stands 42 px (row board) or 40 px (grid) from Hex's tile centre in the direction he faces; a command that turns Hex rotates it with a spring (260 / 22) the short way round.</div>
+<h3>4. Interaction — chip list and command buttons</h3>
+<table>
+<tr><th>Item</th><th>Position / size</th><th>Behaviour</th></tr>
+<tr><td>Label "Tap a command to add it" / "Your sequence"</td><td>Centred, y 402, 13 px uppercase grey</td><td>Switches once the list has a chip.</td></tr>
+<tr><td><b>Chip list</b> (up to 8 chips, 4 per row)</td><td>x 23–367 (344 × 104) at y 424; chip 80 × 48, gap 8</td><td>Each chip: light-blue (forward) or cream (right), number badge, icon, 10 px label. <b>Enters</b> scale 0.6 → 1, opacity 0 → 1. <b>Drag</b> a chip to another place to reorder (reach 58 px); <b>tap</b> a chip to remove it.</td></tr>
+<tr><td><b>MOVE FORWARD</b> palette button (#EDFAFE, edge #BFE6F2)</td><td>164 × 56, left of centre, y 548</td><td>Tap adds a chip (click + buzz). Sinks 4 px when pressed. Disabled at 8 chips.</td></tr>
+<tr><td><b>TURN RIGHT</b> palette button (#FEF8EC, edge #F2DFB8)</td><td>164 × 56, right of centre, y 548</td><td>Same.</td></tr>
+</table>
+<h3>5. Top section</h3>
+<table class="kv">
+<tr><td>Close button ✕</td><td>Left of the header row, 30 × 30 px, 16 px in from the left edge. Goes to <code>/level</code> (the path). There is no visible Back arrow: the previous screen is reachable only from the hidden developer panel (hold the battery).</td></tr>
+<tr><td>Progress bar</td><td>Rive <code>LESSON_ProgressBar</code>, middle of the header row. Fills to <b>19/24 = 79.2 %</b> — it tweens from the previous screen's fill over 700 ms (starts 150 ms after the screen opens, ease-out cubic) and shows the "fire" look for 1 s whenever the fill changes.</td></tr>
+<tr><td>Battery + count</td><td>Right of the header row: Rive battery (40 px wide) and the units left as a number (colour shifts green → yellow → red as it empties). Arriving here spends 1 of 20 units the first time (Back/forward never charge twice) and plays <code>spend</code>. <b>Tap</b> the battery = opens the Energy screen (<code>/energy</code>). <b>Hold 0.6 s</b> = hidden developer panel: Back (previous screen), Full screen, Infinite battery.</td></tr>
+</table>
+<h3>6. Bottom section</h3>
+<table>
+<tr><th>Part</th><th>What it shows / does</th></tr>
+<tr><td>Main button — before Check</td><td>Label <b>"Run"</b>. Grey (disabled) until the list has at least one command and Hex is not running, then green. Pressing it checks the answer.</td></tr>
+<tr><td>Main button — after Check</td><td>Right → turns green, label <b>"Next"</b> (goes to the next screen). Wrong → turns red, label <b>"Try again"</b> (the list is kept so it can be fixed).</td></tr>
+<tr><td>Hint button</td><td>None on this screen.</td></tr>
+<tr><td>Result sheet — right</td><td>Title <b>"Great!"</b> · "You arranged the commands before executing them."</td></tr>
+<tr><td>Result sheet — wrong</td><td>Title <b>"Not quite"</b> · "Let's inspect your sequence. Which command first sent HEX in the wrong direction?"</td></tr>
+</table>
+<h3>7. Flow notes</h3>
+<ul><li><b>Battery claim:</b> on a <b>right</b> result (Hex ends on the battery), the gem popup opens over the result sheet; closing it claims +1 battery unit and plays the Battery Doctor. A wrong result does neither.</li><li><code>sequenceNext(19)</code>: if the learner missed or used a hint here, step 20 is skipped and the next screen is 21; Back from 21 returns to 19.</li></ul>
+<h2 id="s20">Screen 20 — A longer journey!</h2>
+<table class="kv">
+<tr><td>Route</td><td><code>/module/sequence?step=20</code></td></tr>
+<tr><td>Component</td><td><code>PlanScreen</code> route <code>complex</code> (inside <code>HexScreen</code>)</td></tr>
+<tr><td>Kind</td><td>Interaction — same as 19 with the battery further away</td></tr>
+<tr><td>Graded?</td><td>Yes (step 20)</td></tr>
+<tr><td>Voiceover</td><td>None</td></tr>
+<tr><td>Behind the screen</td><td>Meadow <code>MeadowBackdrop</code>: pale lime (#F1F8C8) with the picture <code>guide-hex-meadow.png</code> from stage y 60 down, faded at the top and bottom by a mask.</td></tr>
+<tr><td>Next screen</td><td>Step 21</td></tr>
+</table>
+<h3>1. Header question</h3>
+<table class="kv">
+<tr><td>Words</td><td>A longer <b>journey!</b></td></tr>
+<tr><td>Teal (gradient) words</td><td>journey!</td></tr>
+<tr><td>Size / lines</td><td>28 px, one line (<code>nowrap</code>, stays centred even if a line is a little wider than the column)</td></tr>
+<tr><td>Position</td><td>Stage y 79 (Figma top 116), centred, 340 px column</td></tr>
+<tr><td>Animation</td><td>Drops in: opacity 0 → 1, y −24 → 0, spring (140 / 16), 0.15 s delay. No exit animation (the screen simply changes).</td></tr>
+</table>
+<h3>2. Hex and speech bubble</h3>
+<table>
+<tr><th>Item</th><th>Position / size</th><th>Starts</th><th>In between</th><th>Ends</th></tr>
+<tr><td>Hex in the result sheet</td><td>Standard sheet (height follows its text, about 210–250 px): Hex at the right, slot 136 × 79.95, Rive box 219.3 × 159.9</td><td>R-HEX: 250 ms after the sheet opens (only when an answer is checked)</td><td>Right: <code>continueThumb</code> 900 ms after he has entered (≈ 1.15 s after the sheet opens), then H-IDLE. Wrong: H-IDLE only</td><td>Leaves with the screen (never exits on its own)</td></tr>
+</table>
+<div class="note">No bubble — Hex himself stands on the board (part 3 has his entry, idle, walking and end). Tip card (y 342): "Nice! Now plan a longer route that takes HEX to the battery."</div>
+<h3>3. Other Rive artboard</h3>
+<table>
+<tr><th>Artboard / picture</th><th>Position / size</th><th>Starts</th><th>In between</th><th>Ends</th></tr>
+<tr><td><b>Hex on the 3 × 3 platform</b> — <code>Onboarding</code> (key <code>hex-plan-complex</code>)</td><td>Board 260 wide (≈ 166 tall), x 65–325, at stage y 130. Start Bottom-left, facing up, centre (111, 252).</td><td>H-ENTER at screen open.</td><td>H-IDLE every 4 s. On Run: the learner's whole list plays (350 ms lead, forward 720 ms, right 620 ms).</td><td>Right = ends on the battery on <b>Top-right</b> (column 2, row 0).</td></tr>
+<tr><td><b>Battery on the platform</b> — <code>battery.riv</code></td><td>On the battery on <b>Top-right</b> (column 2, row 0), centre (269, 152), lifted 16 px, glow.</td><td>Visible.</td><td>Idle.</td><td><b>Taken on a right Run</b> (shrinks to 0, fades 0.25 s).</td></tr>
+<tr><td><b>Ring</b> (after a wrong Run)</td><td>On the tile of Hex's first command</td><td>After a wrong Run.</td><td>Pulsing amber outline (1.1 s loop).</td><td>Gone on the next Run.</td></tr>
+</table>
+<div class="note">A teal <b>direction arrow</b> (22 × 26 SVG, white outline) stands 42 px (row board) or 40 px (grid) from Hex's tile centre in the direction he faces; a command that turns Hex rotates it with a spring (260 / 22) the short way round.</div>
+<h3>4. Interaction — chip list and command buttons (same as 19)</h3>
+<table>
+<tr><th>Item</th><th>Position / size</th><th>Behaviour</th></tr>
+<tr><td>Label "Tap a command to add it" / "Your sequence"</td><td>Centred, y 402, 13 px uppercase grey</td><td>Switches once the list has a chip.</td></tr>
+<tr><td><b>Chip list</b> (up to 8 chips, 4 per row)</td><td>x 23–367 (344 × 104) at y 424; chip 80 × 48, gap 8</td><td>Each chip: light-blue (forward) or cream (right), number badge, icon, 10 px label. <b>Enters</b> scale 0.6 → 1, opacity 0 → 1. <b>Drag</b> a chip to another place to reorder (reach 58 px); <b>tap</b> a chip to remove it.</td></tr>
+<tr><td><b>MOVE FORWARD</b> palette button (#EDFAFE, edge #BFE6F2)</td><td>164 × 56, left of centre, y 548</td><td>Tap adds a chip (click + buzz). Sinks 4 px when pressed. Disabled at 8 chips.</td></tr>
+<tr><td><b>TURN RIGHT</b> palette button (#FEF8EC, edge #F2DFB8)</td><td>164 × 56, right of centre, y 548</td><td>Same.</td></tr>
+</table>
+<h3>5. Top section</h3>
+<table class="kv">
+<tr><td>Close button ✕</td><td>Left of the header row, 30 × 30 px, 16 px in from the left edge. Goes to <code>/level</code> (the path). There is no visible Back arrow: the previous screen is reachable only from the hidden developer panel (hold the battery).</td></tr>
+<tr><td>Progress bar</td><td>Rive <code>LESSON_ProgressBar</code>, middle of the header row. Fills to <b>20/24 = 83.3 %</b> — it tweens from the previous screen's fill over 700 ms (starts 150 ms after the screen opens, ease-out cubic) and shows the "fire" look for 1 s whenever the fill changes.</td></tr>
+<tr><td>Battery + count</td><td>Right of the header row: Rive battery (40 px wide) and the units left as a number (colour shifts green → yellow → red as it empties). Arriving here spends 1 of 20 units the first time (Back/forward never charge twice) and plays <code>spend</code>. <b>Tap</b> the battery = opens the Energy screen (<code>/energy</code>). <b>Hold 0.6 s</b> = hidden developer panel: Back (previous screen), Full screen, Infinite battery.</td></tr>
+</table>
+<h3>6. Bottom section</h3>
+<table>
+<tr><th>Part</th><th>What it shows / does</th></tr>
+<tr><td>Main button — before Check</td><td>Label <b>"Run"</b>. Grey (disabled) until the list has at least one command and Hex is not running, then green. Pressing it checks the answer.</td></tr>
+<tr><td>Main button — after Check</td><td>Right → turns green, label <b>"Next"</b> (goes to the next screen). Wrong → turns red, label <b>"Try again"</b>.</td></tr>
+<tr><td>Hint button</td><td>None.</td></tr>
+<tr><td>Result sheet — right</td><td>Title <b>"Great!"</b> · "You arranged the commands before executing them."</td></tr>
+<tr><td>Result sheet — wrong</td><td>Title <b>"Not quite"</b> · "Let's inspect your sequence. Which command first sent HEX in the wrong direction?"</td></tr>
+</table>
+<h3>7. Flow notes</h3>
+<ul><li><b>Battery claim:</b> on a <b>right</b> result (Hex ends on the battery), the gem popup opens over the result sheet; closing it claims +1 battery unit and plays the Battery Doctor. A wrong result does neither.</li><li><b>Only shown to a learner who did step 19 with no miss and no hint.</b> Anyone else goes 19 → 21.</li></ul>
+<h2 id="s21">Screen 21 — One last challenge.</h2>
+<table class="kv">
+<tr><td>Route</td><td><code>/module/sequence?step=21</code></td></tr>
+<tr><td>Component</td><td><code>TeaScreen</code></td></tr>
+<tr><td>Kind</td><td>Interaction — arrange 3 tea-making actions (any order with Heat before Pour)</td></tr>
+<tr><td>Graded?</td><td>Yes</td></tr>
+<tr><td>Voiceover</td><td>None</td></tr>
+<tr><td>Behind the screen</td><td>Soft wash <code>SoftBackdrop</code> (light mode only): vertical gradient #EAF3FF → #F7FAFF at 38 % → #FFFFFF.</td></tr>
+<tr><td>Next screen</td><td>Step 22 (right)</td></tr>
+</table>
+<h3>1. Header question</h3>
+<table class="kv">
+<tr><td>Words</td><td>One last <b>challenge.</b></td></tr>
+<tr><td>Teal (gradient) words</td><td>challenge.</td></tr>
+<tr><td>Size / lines</td><td>28 px, one line (<code>nowrap</code>, stays centred even if a line is a little wider than the column)</td></tr>
+<tr><td>Position</td><td>Stage y 79 (Figma top 116), centred, 340 px column</td></tr>
+<tr><td>Animation</td><td>Drops in: opacity 0 → 1, y −24 → 0, spring (140 / 16), 0.15 s delay. No exit animation (the screen simply changes).</td></tr>
+</table>
+<h3>2. Hex and speech bubble</h3>
+<table class="kv">
+<tr><td>Bubble text</td><td>"You're preparing a cup of tea. Arrange these actions into a sensible order."</td></tr>
+</table>
+<table>
+<tr><th>Item</th><th>Position / size</th><th>Starts</th><th>In between</th><th>Ends</th></tr>
+<tr><td>Hex</td><td>Slot 110 × 110 at x 15–125, y 113–223</td><td>H-ENTER when the screen opens</td><td>H-IDLE (<code>idle5a</code>) 150 ms after <code>enter</code>, then every 4 s</td><td>H-EXIT when the answer is checked (<code>exitLeft</code> 80 ms after the bubble goes, slide-off 0.2 s); H-RETRY gives a new Hex on Try again</td></tr>
+<tr><td>Speech bubble</td><td>250 × 86 at x 125–375, y 125–211. Tail points left at Hex.</td><td>B-IN: spring (260 / 20) after a 350 ms delay</td><td>B-TYPE: first letter at 350 ms, then 1 letter / 55 ms — 75 letters, fully typed after about 4.5 s</td><td>B-OUT when the answer is checked (0.15 s); a new bubble on Try again</td></tr>
+<tr><td>Hex in the result sheet</td><td>Standard sheet (height follows its text, about 210–250 px): Hex at the right, slot 136 × 79.95, Rive box 219.3 × 159.9</td><td>R-HEX: 250 ms after the sheet opens (only when an answer is checked)</td><td>Right: <code>continueThumb</code> 900 ms after he has entered (≈ 1.15 s after the sheet opens), then H-IDLE. Wrong: H-IDLE only</td><td>Leaves with the screen (never exits on its own)</td></tr>
+</table>
+<h3>3. Other Rive artboard</h3>
+<p>No second artboard. The cards use emoji.</p>
+<h3>4. Interaction — three cards in a column beside three slots</h3>
+<table>
+<tr><th>Option</th><th>Picture</th><th>Position / size</th><th>What it does</th></tr>
+<tr><td><b>Pour the hot water into a cup</b> (blue #E5EFFD)</td><td>☕ emoji 30 px</td><td>Tray (left column): x 33–183, card 150 × 112, listed first</td><td>Must come <b>after</b> Heat.</td></tr>
+<tr><td><b>Heat the water</b> (cream-orange #FFF3DE)</td><td>🔥</td><td>x 33–183, second</td><td>Must come <b>before</b> Pour.</td></tr>
+<tr><td><b>Add the tea bag</b> (green #ECF7ED)</td><td>🍃</td><td>x 33–183, third</td><td>Can go anywhere.</td></tr>
+<tr><td>Slots 1–3 (dashed outlines with number badges)</td><td>—</td><td>Right column x 207–357, board 324 × 356 at y 363–719</td><td>Drag or tap (rules as screen 9).</td></tr>
+</table>
+<div class="note">Here the slots are <b>dashed outlines</b> (not solid wells). After Check the board rises 160 px (the cards are not faded).</div>
+<h3>5. Top section</h3>
+<table class="kv">
+<tr><td>Close button ✕</td><td>Left of the header row, 30 × 30 px, 16 px in from the left edge. Goes to <code>/level</code> (the path). There is no visible Back arrow: the previous screen is reachable only from the hidden developer panel (hold the battery).</td></tr>
+<tr><td>Progress bar</td><td>Rive <code>LESSON_ProgressBar</code>, middle of the header row. Fills to <b>21/24 = 87.5 %</b> — it tweens from the previous screen's fill over 700 ms (starts 150 ms after the screen opens, ease-out cubic) and shows the "fire" look for 1 s whenever the fill changes.</td></tr>
+<tr><td>Battery + count</td><td>Right of the header row: Rive battery (40 px wide) and the units left as a number (colour shifts green → yellow → red as it empties). Arriving here spends 1 of 20 units the first time (Back/forward never charge twice) and plays <code>spend</code>. <b>Tap</b> the battery = opens the Energy screen (<code>/energy</code>). <b>Hold 0.6 s</b> = hidden developer panel: Back (previous screen), Full screen, Infinite battery.</td></tr>
+</table>
+<h3>6. Bottom section</h3>
+<table>
+<tr><th>Part</th><th>What it shows / does</th></tr>
+<tr><td>Main button — before Check</td><td>Label <b>"Check"</b>. Grey (disabled) until all three slots are filled, then green. Pressing it checks the answer.</td></tr>
+<tr><td>Main button — after Check</td><td>Right → turns green, label <b>"Next"</b> (goes to the next screen). Wrong → turns red, label <b>"Try again"</b>.</td></tr>
+<tr><td>Hint button</td><td>None.</td></tr>
+<tr><td>Result sheet — right</td><td>Title <b>"Nice!"</b> · "You used the same idea in a different situation."</td></tr>
+<tr><td>Result sheet — wrong</td><td>Title <b>"Not quite"</b> · "What needs to happen before you can pour hot water?"</td></tr>
+</table>
+<h3>7. Flow notes</h3>
+<ul><li>Standard (not centred) result sheet.</li></ul>
+<h2 id="s22">Screen 22 — Why does the proper order of commands matter?</h2>
+<table class="kv">
+<tr><td>Route</td><td><code>/module/sequence?step=22</code></td></tr>
+<tr><td>Component</td><td><code>SequenceQuizScreen</code> with <code>REFLECT_ORDER</code></td></tr>
+<tr><td>Kind</td><td>Question — list of 2 rows, every pick moves on</td></tr>
+<tr><td>Graded?</td><td>Yes</td></tr>
+<tr><td>Voiceover</td><td>None</td></tr>
+<tr><td>Behind the screen</td><td>Soft wash <code>SoftBackdrop</code> (light mode only): vertical gradient #EAF3FF → #F7FAFF at 38 % → #FFFFFF.</td></tr>
+<tr><td>Next screen</td><td>Step 23 (any pick — no retry)</td></tr>
+</table>
+<h3>1. Header question</h3>
+<table class="kv">
+<tr><td>Words</td><td>Why does the <b>proper order</b> of commands matter?</td></tr>
+<tr><td>Teal (gradient) words</td><td>proper order</td></tr>
+<tr><td>Size / lines</td><td>22 px, wraps to two lines (340 px column)</td></tr>
+<tr><td>Position</td><td>Stage y 79; two lines end at ≈ y 138</td></tr>
+<tr><td>Animation</td><td>Drops in: opacity 0 → 1, y −24 → 0, spring (140 / 16), 0.15 s delay. No exit animation (the screen simply changes).</td></tr>
+</table>
+<h3>2. Hex and speech bubble</h3>
+<table class="kv">
+<tr><td>Bubble text</td><td>"Think back to what you discovered."</td></tr>
+</table>
+<table>
+<tr><th>Item</th><th>Position / size</th><th>Starts</th><th>In between</th><th>Ends</th></tr>
+<tr><td>Hex</td><td>Slot 110 × 110 at x 45–155, y 143–253</td><td>H-ENTER when the screen opens</td><td>H-IDLE (<code>idle5a</code>) 150 ms after <code>enter</code>, then every 4 s</td><td>H-EXIT when the answer is checked (<code>exitLeft</code> 80 ms after the bubble goes, slide-off 0.2 s); H-RETRY gives a new Hex on Try again</td></tr>
+<tr><td>Speech bubble</td><td>190 × 86 at x 155–345, y 155–241. Tail points left at Hex.</td><td>B-IN: spring (260 / 20) after a 350 ms delay</td><td>B-TYPE: first letter at 350 ms, then 1 letter / 55 ms — 34 letters, fully typed after about 2.2 s</td><td>B-OUT when the answer is checked (0.15 s); a new bubble on Try again</td></tr>
+<tr><td>Hex in the result sheet</td><td>Centred sheet (390 × 236, y 608–844): Hex group at the sheet's right, slot 109.65 × 79.95, Rive box 197.1 × 143.7</td><td>R-HEX: 250 ms after the sheet opens (only when an answer is checked)</td><td>Right: <code>continueThumb</code> 900 ms after he has entered (≈ 1.15 s after the sheet opens), then H-IDLE. Wrong: H-IDLE only</td><td>Leaves with the screen (never exits on its own)</td></tr>
+</table>
+<h3>3. Other Rive artboard</h3>
+<p>No second artboard.</p>
+<h3>4. Options — list of 2 rows (C-LIST, no hint)</h3>
+<table>
+<tr><th>Option</th><th>Picture</th><th>Position / size</th><th>What it does</th></tr>
+<tr><td>Commands must always be written in alphabetical order.</td><td><code>icon-alphabet.svg</code></td><td>y 561–637</td><td>Wrong.</td></tr>
+<tr><td><b>The proper order helps to achieve the goal.</b> ✔</td><td><code>icon-goal.svg</code></td><td>y 643–719</td><td>Right.</td></tr>
+</table>
+<h3>5. Top section</h3>
+<table class="kv">
+<tr><td>Close button ✕</td><td>Left of the header row, 30 × 30 px, 16 px in from the left edge. Goes to <code>/level</code> (the path). There is no visible Back arrow: the previous screen is reachable only from the hidden developer panel (hold the battery).</td></tr>
+<tr><td>Progress bar</td><td>Rive <code>LESSON_ProgressBar</code>, middle of the header row. Fills to <b>22/24 = 91.7 %</b> — it tweens from the previous screen's fill over 700 ms (starts 150 ms after the screen opens, ease-out cubic) and shows the "fire" look for 1 s whenever the fill changes.</td></tr>
+<tr><td>Battery + count</td><td>Right of the header row: Rive battery (40 px wide) and the units left as a number (colour shifts green → yellow → red as it empties). Arriving here spends 1 of 20 units the first time (Back/forward never charge twice) and plays <code>spend</code>. <b>Tap</b> the battery = opens the Energy screen (<code>/energy</code>). <b>Hold 0.6 s</b> = hidden developer panel: Back (previous screen), Full screen, Infinite battery.</td></tr>
+</table>
+<h3>6. Bottom section</h3>
+<table>
+<tr><th>Part</th><th>What it shows / does</th></tr>
+<tr><td>Main button — before Check</td><td>Label <b>"Check"</b>. Grey (disabled) until a row is picked, then green. Pressing it checks the answer.</td></tr>
+<tr><td>Main button — after Check</td><td>Right → turns green, label <b>"Continue"</b> (goes to the next screen). Wrong → turns red, label <b>"Continue"</b>.</td></tr>
+<tr><td>Hint button</td><td>Yes: the pointing hand taps the right answer (this question used to have none: <code>noHint</code> is gone).</td></tr>
+<tr><td>Result sheet — right</td><td>Title <b>"Exactly!"</b> · "A sequence puts instructions in an order that helps achieve the intended result."</td></tr>
+<tr><td>Result sheet — wrong</td><td>Title <b>"Not quite"</b> · "Order isn't about the alphabet. A good order is what helped the robot and Hex reach their goals."</td></tr>
+</table>
+<h3>7. Flow notes</h3>
+<ul><li><code>noRetry</code>: after Check the button says <b>"Continue"</b> whatever was picked.</li></ul>
+<h2 id="s23">Screen 23 — How do you decide which command should come first?</h2>
+<table class="kv">
+<tr><td>Route</td><td><code>/module/sequence?step=23</code></td></tr>
+<tr><td>Component</td><td><code>SequenceQuizScreen</code> with <code>REFLECT_DECIDE</code></td></tr>
+<tr><td>Kind</td><td>Question — list of 3 rows, every pick moves on</td></tr>
+<tr><td>Graded?</td><td>Yes</td></tr>
+<tr><td>Voiceover</td><td>None</td></tr>
+<tr><td>Behind the screen</td><td>Soft wash <code>SoftBackdrop</code> (light mode only): vertical gradient #EAF3FF → #F7FAFF at 38 % → #FFFFFF.</td></tr>
+<tr><td>Next screen</td><td>Step 24 (any pick)</td></tr>
+</table>
+<h3>1. Header question</h3>
+<table class="kv">
+<tr><td>Words</td><td>How do you decide which <b>command</b> should come first?</td></tr>
+<tr><td>Teal (gradient) words</td><td>command</td></tr>
+<tr><td>Size / lines</td><td>22 px, wraps to two lines</td></tr>
+<tr><td>Position</td><td>Stage y 79; two lines end at ≈ y 138</td></tr>
+<tr><td>Animation</td><td>Drops in: opacity 0 → 1, y −24 → 0, spring (140 / 16), 0.15 s delay. No exit animation (the screen simply changes).</td></tr>
+</table>
+<h3>2. Hex and speech bubble</h3>
+<table class="kv">
+<tr><td>Bubble text</td><td>"One more. Think about how you chose the order."</td></tr>
+</table>
+<table>
+<tr><th>Item</th><th>Position / size</th><th>Starts</th><th>In between</th><th>Ends</th></tr>
+<tr><td>Hex</td><td>Slot 110 × 110 at x 45–155, y 143–253</td><td>H-ENTER when the screen opens</td><td>H-IDLE (<code>idle5a</code>) 150 ms after <code>enter</code>, then every 4 s</td><td>H-EXIT when the answer is checked (<code>exitLeft</code> 80 ms after the bubble goes, slide-off 0.2 s); H-RETRY gives a new Hex on Try again</td></tr>
+<tr><td>Speech bubble</td><td>190 × 86 at x 155–345, y 155–241. Tail points left at Hex.</td><td>B-IN: spring (260 / 20) after a 350 ms delay</td><td>B-TYPE: first letter at 350 ms, then 1 letter / 55 ms — 46 letters, fully typed after about 2.9 s</td><td>B-OUT when the answer is checked (0.15 s); a new bubble on Try again</td></tr>
+<tr><td>Hex in the result sheet</td><td>Centred sheet (390 × 236, y 608–844): Hex group at the sheet's right, slot 109.65 × 79.95, Rive box 197.1 × 143.7</td><td>R-HEX: 250 ms after the sheet opens (only when an answer is checked)</td><td>Right: <code>continueThumb</code> 900 ms after he has entered (≈ 1.15 s after the sheet opens), then H-IDLE. Wrong: H-IDLE only</td><td>Leaves with the screen (never exits on its own)</td></tr>
+</table>
+<h3>3. Other Rive artboard</h3>
+<p>No second artboard.</p>
+<h3>4. Options — list of 3 rows (C-LIST, no hint)</h3>
+<table>
+<tr><th>Option</th><th>Picture</th><th>Position / size</th><th>What it does</th></tr>
+<tr><td><b>Think about what must happen before the next action.</b> ✔</td><td><code>icon-think.svg</code></td><td>y 479–555</td><td>Right.</td></tr>
+<tr><td>Always choose the shortest command first.</td><td><code>icon-short.svg</code></td><td>y 561–637</td><td>Wrong.</td></tr>
+<tr><td>Choose commands randomly.</td><td><code>icon-random.svg</code></td><td>y 643–719</td><td>Wrong.</td></tr>
+</table>
+<h3>5. Top section</h3>
+<table class="kv">
+<tr><td>Close button ✕</td><td>Left of the header row, 30 × 30 px, 16 px in from the left edge. Goes to <code>/level</code> (the path). There is no visible Back arrow: the previous screen is reachable only from the hidden developer panel (hold the battery).</td></tr>
+<tr><td>Progress bar</td><td>Rive <code>LESSON_ProgressBar</code>, middle of the header row. Fills to <b>23/24 = 95.8 %</b> — it tweens from the previous screen's fill over 700 ms (starts 150 ms after the screen opens, ease-out cubic) and shows the "fire" look for 1 s whenever the fill changes.</td></tr>
+<tr><td>Battery + count</td><td>Right of the header row: Rive battery (40 px wide) and the units left as a number (colour shifts green → yellow → red as it empties). Arriving here spends 1 of 20 units the first time (Back/forward never charge twice) and plays <code>spend</code>. <b>Tap</b> the battery = opens the Energy screen (<code>/energy</code>). <b>Hold 0.6 s</b> = hidden developer panel: Back (previous screen), Full screen, Infinite battery.</td></tr>
+</table>
+<h3>6. Bottom section</h3>
+<table>
+<tr><th>Part</th><th>What it shows / does</th></tr>
+<tr><td>Main button — before Check</td><td>Label <b>"Check"</b>. Grey (disabled) until a row is picked, then green. Pressing it checks the answer.</td></tr>
+<tr><td>Main button — after Check</td><td>Right → turns green, label <b>"Continue"</b> (goes to the next screen). Wrong → turns red, label <b>"Continue"</b>.</td></tr>
+<tr><td>Hint button</td><td>None.</td></tr>
+<tr><td>Result sheet — right</td><td>Title <b>"That's the idea!"</b> · "Think about what needs to happen first, then choose the next action based on the situation."</td></tr>
+<tr><td>Result sheet — wrong</td><td>Title <b>"Not quite"</b> · "Look at what must happen before the next action: that decides which command comes first."</td></tr>
+</table>
+<h3>7. Flow notes</h3>
+<ul><li><code>noRetry</code>.</li></ul>
+<h2 id="s24">Screen 24 — You've mastered Sequence!</h2>
+<table class="kv">
+<tr><td>Route</td><td><code>/module/sequence?step=24</code></td></tr>
+<tr><td>Component</td><td><code>RecapScreen</code></td></tr>
+<tr><td>Kind</td><td>Recap — video place-holder, what you learned, gem popup</td></tr>
+<tr><td>Graded?</td><td>No</td></tr>
+<tr><td>Voiceover</td><td>None</td></tr>
+<tr><td>Behind the screen</td><td>Soft wash <code>SoftBackdrop</code> (light mode only): vertical gradient #EAF3FF → #F7FAFF at 38 % → #FFFFFF.</td></tr>
+<tr><td>Next screen</td><td>Gem popup, then Lesson complete (<code>?step=complete</code>)</td></tr>
+</table>
+<h3>1. Header question</h3>
+<table class="kv">
+<tr><td>Words</td><td>You've <b>mastered</b> Sequence!</td></tr>
+<tr><td>Teal (gradient) words</td><td>mastered</td></tr>
+<tr><td>Size / lines</td><td>26 px, one line</td></tr>
+<tr><td>Position</td><td>Stage y 79 (Figma top 116), centred, 340 px column</td></tr>
+<tr><td>Animation</td><td>Drops in: opacity 0 → 1, y −24 → 0, spring (140 / 16), 0.15 s delay. No exit animation (the screen simply changes).</td></tr>
+</table>
+<h3>2. Hex and speech bubble</h3>
+<div class="tip">There is no Hex or speech bubble on this screen.</div>
+<h3>3. Other Rive artboard</h3>
+<table>
+<tr><th>Artboard / picture</th><th>Position / size</th><th>Starts</th><th>In between</th><th>Ends</th></tr>
+<tr><td><b>Bedroom as the 'video'</b> — <code>BedroomRoom</code> · <code>Bedroom_SM</code></td><td>A 340 × 190 rounded (8 px) box, centred, top at stage y 140, room cropped with <code>Fit.Cover</code>; a cyan glow (24 % opacity, 60 px blur) sits behind it</td><td>Asked for <b>'dressed' + happy</b>: if he was dressed on screen 12 only the <code>happy</code> cheer plays; otherwise the dressing triggers run first.</td><td>Idle loop after the cheer.</td><td>Stays; the popup opens over it.</td></tr>
+</table>
+<h3>4. What is on the screen (no options)</h3>
+<table>
+<tr><th>Item</th><th>Position / size</th><th>Behaviour</th></tr>
+<tr><td><b>Play button</b> over the video</td><td>White circle 69 px, teal ▶, 2.5 px border, at the box's top 56 px, centred</td><td>Click sound only — the player does not play anything yet.</td></tr>
+<tr><td><b>Control bar</b> along the video's bottom</td><td>48 px tall, black 65 % with blur</td><td>Static: ▶ 00:00 ──● 01:00 ⛶.</td></tr>
+<tr><td><b>"Today, you learned that:" card</b></td><td>340 wide, lavender (#B286FD at 11 %), centred, top at stage y 350</td><td>Sparkles icon and four ticked lines: A task can require multiple commands. · The order of commands can change the result. · Some actions depend on earlier actions. · A well-planned sequence helps achieve a goal.</td></tr>
+</table>
+<h3>5. Top section</h3>
+<table class="kv">
+<tr><td>Close button ✕</td><td>Left of the header row, 30 × 30 px, 16 px in from the left edge. Goes to <code>/level</code> (the path). There is no visible Back arrow: the previous screen is reachable only from the hidden developer panel (hold the battery).</td></tr>
+<tr><td>Progress bar</td><td>Rive <code>LESSON_ProgressBar</code>, middle of the header row. Fills to <b>24/24 = 100.0 %</b> — it tweens from the previous screen's fill over 700 ms (starts 150 ms after the screen opens, ease-out cubic) and shows the "fire" look for 1 s whenever the fill changes.</td></tr>
+<tr><td>Battery + count</td><td>Right of the header row: Rive battery (40 px wide) and the units left as a number (colour shifts green → yellow → red as it empties). Arriving here spends 1 of 20 units the first time (Back/forward never charge twice) and plays <code>spend</code>. <b>Tap</b> the battery = opens the Energy screen (<code>/energy</code>). <b>Hold 0.6 s</b> = hidden developer panel: Back (previous screen), Full screen, Infinite battery.</td></tr>
+</table>
+<h3>6. Bottom section</h3>
+<table>
+<tr><th>Part</th><th>What it shows / does</th></tr>
+<tr><td>Main button</td><td><b>"Continue"</b>, green, enabled. Opens the <b>Gem popup</b>.</td></tr>
+<tr><td>Gem popup</td><td>Full-screen dim (black 45 %), card 356 × 494, radius 32: dim fades in 0.25 s; card springs in (scale 0.85 → 1, y +24 → 0; 260 / 22). Contents: "+10 XP" (orange 32 px), gem burst picture, "Congratulations!" (32 px), a pill with the Rive gem (<code>/animations/gem</code>, artboard <code>Gem</code>) and "1 Gem", and "You won 1 Gem as you followed the given command." A <b>teal bar along the bottom drains over 3 s</b>; the popup closes itself after 3 s or on tap / ✕, then goes to Lesson complete.</td></tr>
+<tr><td>Hint / result sheet</td><td>None.</td></tr>
+</table>
+<h3>7. Flow notes</h3>
+<ul><li>Progress bar is at 100 %.</li><li>Not graded.</li></ul>
+<h2 id="scomplete">Screen “Lesson complete” — Lesson complete!</h2>
+<table class="kv">
+<tr><td>Route</td><td><code>/module/sequence?step=complete</code></td></tr>
+<tr><td>Component</td><td><code>SequenceCompleteScreen</code> → <code>LessonCompleteScreen</code> (level 2)</td></tr>
+<tr><td>Kind</td><td>Reward — full-screen Rive result</td></tr>
+<tr><td>Graded?</td><td>—</td></tr>
+<tr><td>Voiceover</td><td>None</td></tr>
+<tr><td>Behind the screen</td><td>The artboard itself fills the screen (max 430 px wide, centred).</td></tr>
+<tr><td>Next screen</td><td><code>/level</code> (the path)</td></tr>
+</table>
+<h3>1. Header question</h3>
+<table class="kv">
+<tr><td>Words</td><td>Drawn inside the Rive artboard ("Lesson complete!")</td></tr>
+<tr><td>Teal (gradient) words</td><td>—</td></tr>
+<tr><td>Size / lines</td><td>Part of the artboard</td></tr>
+<tr><td>Position</td><td>Inside the artboard</td></tr>
+<tr><td>Animation</td><td>Plays when the <code>play</code> trigger fires.</td></tr>
+</table>
+<h3>2. Hex and speech bubble</h3>
+<div class="tip">There is no Hex or speech bubble on this screen.</div>
+<div class="note">Hex may appear inside the artboard — its animation is part of the <code>LESSON_Complete</code> file; the code does not control him separately.</div>
+<h3>3. Other Rive artboard</h3>
+<table>
+<tr><th>Artboard / picture</th><th>Position / size</th><th>Starts</th><th>In between</th><th>Ends</th></tr>
+<tr><td><b>LESSON_Complete</b> — <code>hex.riv</code> · <code>LESSON_Complete</code> · <code>LessonComplete_SM</code> · view model <code>LessonComplete</code></td><td>Whole screen, <code>Fit.FitWidth</code>, centred, held to 430 px wide</td><td>When the file is ready the code writes <code>xp = 40</code>, <code>accuracy</code> = the share of questions right the first time, <code>time = 222</code> (3:42); if the artboard declares a property as text it writes <code>+40</code>, <code>92%</code>, <code>3:42</code> style strings. Then it fires <b><code>play</code></b> and vibrates once for 1.2 s.</td><td>The result animation (inside the file).</td><td>Stays; the button takes the learner away.</td></tr>
+</table>
+<h3>4. Options</h3>
+<div class="tip">No options.</div>
+<h3>5. Top section</h3>
+<table class="kv">
+<tr><td>Header strip</td><td>None. This is a plain full-screen page: no close button, progress bar or battery.</td></tr>
+<tr><td>Title</td><td>Drawn inside the Rive artboard.</td></tr>
+</table>
+<h3>6. Bottom section</h3>
+<table>
+<tr><th>Part</th><th>What it shows / does</th></tr>
+<tr><td>Main button</td><td><b>"Continue"</b>, bottom of the screen, about 349 px wide. Records module 2 as finished (<code>completeModule(2)</code>), clears the review state and goes to <code>/level</code>.</td></tr>
+</table>
+<h3>7. Flow notes</h3>
+<ul><li>Accuracy comes from the Sequence's own score (<code>lingo.sequence-*</code> in session storage).</li></ul>
+
+
+<h2 id="flow">Flow, branching and scoring</h2>
+<table>
+<tr><th>Rule</th><th>What happens</th></tr>
+<tr><td>Normal order</td><td>Steps 1 → 24 → Lesson complete. <code>sequenceNext(step)</code> is step + 1 except as below.</td></tr>
+<tr><td>Skipping step 20</td><td>On step 19 <code>sequenceNext</code> goes to <b>21</b> if the learner missed or used a hint on 19 (<code>struggled(19)</code>), otherwise to 20. Back from 21 goes to 19 in that case.</td></tr>
+<tr><td>Step 17's version</td><td>Chosen from <code>struggled(16)</code>: miss or hint on 16 → <b>simpler</b> (2 commands), clean → <b>longer</b> (4 commands). Read in the browser.</td></tr>
+<tr><td>No-retry questions</td><td>Screens 5, 22 and 23 (<code>noRetry</code>): every pick moves on; the right row is never shown after a wrong pick.</td></tr>
+<tr><td>Retry questions</td><td>Every other question: a wrong answer shows 'Try again' on the same screen and the right answer is never revealed. Try again gives a new Hex.</td></tr>
+<tr><td>Score</td><td>Kept in session storage under <code>lingo.sequence-first-try</code>, <code>-assisted</code> and <code>-rewards</code>. Only the first answer to each question counts; <code>struggled(step)</code> is true after a miss or the hint. Cleared when the module is opened from the path (<code>resetFirstTry</code>).</td></tr>
+<tr><td>Reward</td><td>Screens 14, 15, 18, 19 and 20 each pay +1 battery unit every time Hex reaches the battery, when the gem popup that follows a win closes.</td></tr>
+<tr><td>Finishing</td><td>Lesson complete's button records module 2 as finished (<code>completeModule(2)</code>) and returns to <code>/level</code>.</td></tr>
+<tr><td>Before the first screen</td><td>The module's layout waits for <code>hex.riv</code> to be downloaded and parsed (a loading screen with progress), creates the shared button and robot canvases early, and shows each screen only after that.</td></tr>
+</table>
+
+<h2 class="nobreak" id="timings">Timing cheat-sheet</h2>
+<table>
+<tr><th>Thing</th><th>Value</th></tr>
+<tr><td>Title drop-in</td><td>spring 140 / 16, delay 0.15 s, y −24 → 0</td></tr>
+<tr><td>Bubble typing (no voice)</td><td>first letter 350 ms, then 55 ms per letter</td></tr>
+<tr><td>Bubble in / out</td><td>in: spring 260 / 20; out: 0.15 s (+18 px bounce, then off left); Hex follows after 80 ms, slides off in 0.2 s</td></tr>
+<tr><td>Hex idle flourish</td><td><code>idle5a</code> 150 ms after <code>enter</code>, then every 4 s</td></tr>
+<tr><td>Answer cards in</td><td>fade 0.3 s + spring 110 / 13, both after a 0.3 s delay, from y +90</td></tr>
+<tr><td>Answer pick</td><td>0.4 s bounce 1 → 0.95 → 1.05 → 1</td></tr>
+<tr><td>Cards rise on Check</td><td>150 px (180 px for big pair cards), spring 360 / 32</td></tr>
+<tr><td>Result sheet</td><td>spring 360 / 32; panel Hex enters +250 ms; thumbs-up +900 ms after that; thumbs-up lasts about 2.8 s</td></tr>
+<tr><td>Hint (questions)</td><td>hand waits 200 ms; tint from 620 ms for 800 ms; shine 0.5 s</td></tr>
+<tr><td>Hint wipe / float (arrange boards only)</td><td>wipe 0.8 s; float 8 px every 2.4 s</td></tr>
+<tr><td>Progress bar tween</td><td>700 ms after a 150 ms delay</td></tr>
+<tr><td>Strikes</td><td>start 150 ms after the correct/wrong reaction; duo 0.9 s, mix 1.6 s, loop 1 / 4 / 7 s; button electric 0.67 s</td></tr>
+<tr><td>Battery charge</td><td><code>gain</code>, <code>fullFlash</code> +150 ms, <code>charging</code> 1.5 s</td></tr>
+<tr><td>Bedroom</td><td>canvas fades in 300 ms after load + 600 ms settle; triggers at least 900 ms apart; lift on Check 105 px, scale 0.88</td></tr>
+<tr><td>Screen 3 / 4 timers</td><td>shoes: Continue unlocks 3 s after the press; ready: 3 s after opening</td></tr>
+<tr><td>Screen 12 timers</td><td>socks at +300 ms, shoes at +2.0 s; wrong scene result at +2.5 s</td></tr>
+<tr><td>Robot arm</td><td><code>pickUp</code> 1.83 s · <code>putDown</code> 1.63 s · <code>placeInTarget</code> 3.3 s · <code>reset</code> 0.8 s · <code>wrongClaw</code> / <code>wrongCube</code> 1.17 s · gap 150 ms · first trigger after load waits 600 ms</td></tr>
+<tr><td>Hex on the board</td><td>lead 350 ms · MOVE FORWARD 720 ms · TURN RIGHT 620 ms · spring 320 / 30 (arrow turn 260 / 22) · screen 18 autoplay at 800 ms, return after 900 ms · retry demo hold 1 s</td></tr>
+<tr><td>Gem popup</td><td>closes itself after 3 s (the bar drains), or on tap</td></tr>
+</table>
+
+<h2 class="nobreak" id="assets">Pictures and sounds used</h2>
+<table>
+<tr><th>Kind</th><th>Files</th></tr>
+<tr><td>Sequence pictures (<code>public/images/sequence/</code>)</td><td>put-on-socks.webp, put-on-shoes.webp, socks-then-shoes.webp, shoes-then-socks.webp, icon-actions.svg, icon-order.svg, icon-goal.svg, icon-random.svg, icon-unsure.svg, icon-repeat.svg, icon-alphabet.svg, icon-think.svg, icon-short.svg, icon-tile-*.svg (7 tiles)</td></tr>
+<tr><td>Shared pictures</td><td><code>/images/level-two/step-13.1.svg</code> (Pick Up), <code>step-13.3.svg</code> (Place in target), <code>/images/platformlayers/3layer-platform.webp</code> (the platform), <code>/images/level-one/guide-hex-meadow.png</code>, <code>/images/level-one/gem-burst.png</code></td></tr>
+<tr><td>Voice clips (<code>public/audios/sequenceModuleAudios/</code>)</td><td>What_to_put_on_first, Lets_get_ready_before_going_out, Lets_try_your_order, Look_closely_now, What_if_socks_go_first, Lets_get_ready_again_Your_shoes_are_already_on, Whats_the_first_command, Move_the_cube_into_the_target_area, Arrange_the_instructions, Drag_to_help_robot_place_the_cube_in_target_area, Order_matters_as_some_instructions_come_first_then_another, A_sequence_is_a_set_of_instructions_arranged_in_a_particular_order (all .mp3). <code>Lets_guide_Hex.mp3</code> exists but is only used by the unused <code>GuideHexScreen</code>.</td></tr>
+<tr><td>Rive files (<code>public/animations/</code>)</td><td>hex.riv, sequence.riv, command.riv, progressBar.riv, battery.riv, gem</td></tr>
+</table>
+
+<h2 class="nobreak" id="notes">Limits, gaps and things worth knowing</h2>
+<div class="note"><b>Important limit.</b> The <code>.riv</code> binaries were not opened. Artboard, state-machine, view-model and trigger names, and every duration written as a constant in the code, are exact. What a clip looks like inside a rig (for example how long Hex's <code>enter</code> or the bedroom's <code>wearSocks</code> lasts, or what the room does while idle) is not visible from code; where this document gives a duration it is a timer in the code, not a measured clip length. To confirm against the files use the <code>/hex</code> debug page for <code>hex.riv</code>.</div>
+<ul><li><b>Screen 11 is silent.</b> <code>RevealCardScreen</code> plays <code>/audios/moduleAudios/order_matters.mp3</code>, which is not in <code>public/audios/moduleAudios/</code>.</li><li><b>Screen 24's video is a place-holder.</b> The play button only makes the click sound; the 'video' is the bedroom with the boy dressed and cheering.</li><li><b><code>GuideHexScreen</code> is not used.</b> It exists in <code>components/sequence</code> (its clip <code>Lets_guide_Hex.mp3</code> too) but <code>page.tsx</code> never routes to it.</li><li><b>Screen 14 does not react on the progress bar.</b> It sends no <code>answer</code>, so there is no correct/wrong reaction or streak step; it pays the battery reward directly.</li><li><b>Fixed timers.</b> The 3 s on screens 3 and 4 are timers, not tied to the length of the room's clips; if the art changes length these must be changed by hand.</li><li><b>Naming.</b> Comments in <code>LevelTwoShell</code>, <code>HexBubble</code> and <code>levelTwo.ts</code> still say 'Module 2' for the older robot-arm page (<code>/module</code>). In this document Module 2 means the <b>Sequence</b> module (<code>/module/sequence</code>, level 2 on the path); Module 3 is the Variable module.</li><li>Screens 8 and 9 are the only ones that use the robot arm; the arm's last pose (holding the cube) is carried to the next screen, which resets it.</li></ul>
+<p class="meta">Companion documents: <code>module-3-variable-screens.doc</code> (Module 3). The older <code>module-screens.doc</code> and <code>module-rive-animations.doc</code> describe the single <code>/module</code> page.</p>
+
+
+</body>
+</html>

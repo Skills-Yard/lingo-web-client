@@ -1,0 +1,1071 @@
+<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta charset="utf-8">
+<title>Lingo Web Client — The src folder, file by file</title>
+<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]-->
+<style>
+  body { font-family: Calibri, Arial, sans-serif; font-size: 11pt; color: #222222; line-height: 1.35; }
+  h1 { font-size: 24pt; color: #0B7A75; border-bottom: 3px solid #04ACAB; padding-bottom: 4pt; }
+  h2 { font-size: 17pt; color: #0B7A75; margin-top: 22pt; border-bottom: 1px solid #BBBBBB; page-break-before: always; }
+  h2.nobreak { page-break-before: auto; }
+  h3 { font-size: 13pt; color: #1F4899; margin-top: 14pt; }
+  h4 { font-size: 11pt; color: #444444; margin-top: 10pt; }
+  table { border-collapse: collapse; width: 100%; margin: 6pt 0 10pt 0; }
+  th { background: #E3F6F3; border: 1px solid #999999; padding: 4pt; text-align: left; font-size: 10pt; }
+  td { border: 1px solid #BBBBBB; padding: 4pt; vertical-align: top; font-size: 10pt; }
+  table.kv td:first-child { background: #F3F7F7; font-weight: bold; width: 22%; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: 9.5pt; background: #F1F2F4; }
+  pre { font-family: Consolas, "Courier New", monospace; font-size: 9pt; background: #F1F2F4; padding: 6pt; border: 1px solid #DDDDDD; }
+  .note { background: #FFF4E3; border-left: 4px solid #FF8D42; padding: 5pt 8pt; margin: 8pt 0; }
+  .tip { background: #E8F6F5; border-left: 4px solid #04ACAB; padding: 5pt 8pt; margin: 8pt 0; }
+  .meta { color: #666666; font-size: 10pt; }
+</style>
+
+</head><body>
+<h1>The <code>src</code> folder, file by file</h1>
+<p>What every folder and file in <code>src/</code> is for, in plain words, so the code can be studied step by step. Branch <code>feat/data-driven-screens</code>, 2026-12-01: 493 files in 116 folders.</p>
+<div class="note"><b>How this was made.</b> Each file's line is the file's own description (the comment at its top, or on its main export), shortened; where a file has none, or it describes a detail, the line is written by hand. Folder notes are hand-written. "Used by" is how many other files in <code>src</code> import it (0 for pages is normal: Next.js opens them by their address).</div>
+<h2 class="nobreak">1. The big picture</h2>
+<table class="kv">
+<tr><td><code>src/app</code></td><td>Pages: one folder per web address.</td></tr>
+<tr><td><code>src/features</code></td><td>The app outside the lessons: onboarding, home, level path, careers, dashboard, events, feed, league, energy, profile.</td></tr>
+<tr><td><code>src/components/kit</code></td><td>The lesson KIT: the shared components every lesson screen is built from, and the runtime that plays lessons from data.</td></tr>
+<tr><td><code>src/components/python</code></td><td>The Python modules as code today (Sequence, Variable, Data Types, Operators, Conditions).</td></tr>
+<tr><td><code>src/components/level-one, level-two</code></td><td>Module 1 (Commands) and the shared lesson frame that every module still uses (shell, result panel, button row, Hex's bubble).</td></tr>
+<tr><td><code>src/components/instructions</code></td><td>The old Instructions Intro flow (<code>/module1/intro</code>).</td></tr>
+<tr><td><code>src/components/character3d</code></td><td>The 3D character (mentor).</td></tr>
+<tr><td><code>src/components/rive, ui</code></td><td>Rive loading and small shared UI pieces.</td></tr>
+<tr><td><code>src/data/modules</code></td><td>Lesson content as JSON, one file per module.</td></tr>
+<tr><td><code>src/lib</code></td><td>Shared logic: addresses, module flow and score, fonts, haptics, Rive hosts.</td></tr>
+<tr><td><code>src/services, utils, hooks, context</code></td><td>Battery store, click sound, old game helpers, theme.</td></tr>
+</table>
+<h2>2. Step by step: the order to read it in</h2>
+<h3>Step 1. How a page starts</h3><p>Next.js opens <code>src/app/layout.tsx</code> for every page, then the <code>page.tsx</code> of the address. <code>/</code> forwards to <code>/onboarding</code>.</p><ol>
+<li><code>src/app/layout.tsx</code> — The root layout: wraps every page (fonts, theme, page title, app icons, the iPhone install tip).</li>
+<li><code>src/app/page.tsx</code> — <code>/</code>: forwards to <code>/onboarding</code>.</li>
+<li><code>src/app/onboarding/page.tsx</code> — PreLoginScreen, then the career/Python onboarding questionnaire (see OnboardingFlow), then the learner's level page.</li>
+<li><code>src/features/onboarding/AppFlow.tsx</code> — The onboarding at <code>/onboarding</code>. <code>?step=</code> opens it on any screen and follows it as it moves, so a refresh stays put. Answers are kept for the session as they're given, so a screen opened directly still quotes the earlier ones.</li>
+</ol>
+<h3>Step 2. After onboarding: home and level path</h3><p>The home tabs share one bottom nav. The level path opens a module with an address from <code>src/lib/routes.ts</code>.</p><ol>
+<li><code>src/app/(home)/layout.tsx</code> — The home's tabs share one bottom nav (see HomeShell).</li>
+<li><code>src/features/home/HomeRoutes.tsx</code> — <code>/level</code> — the learner's path.</li>
+<li><code>src/features/level/LevelMapScreen.tsx</code> — The level path screen: the world, the platforms of the modules, opening a module.</li>
+</ol>
+<h3>Step 3. A lesson module (today, from code)</h3><p>The page picks the screen for <code>?step=</code>. The screens' content is in <code>datatypesScreens.tsx</code>; <code>DataTypesScreen.tsx</code> draws one.</p><ol>
+<li><code>src/app/module/layout.tsx</code> — Level screens share the Hex canvases of <code>hex.riv</code>, the progress bar of <code>progressBar.riv</code>, one Continue button and the robot of <code>command.riv</code>. All of those files are already loaded by the root layout's <code>RiveAssetsGate</code>.</li>
+<li><code>src/app/module/datatypes/page.tsx</code> — The Data Types module's screens: <code>/module/datatypes?step=0</code> (the title screen, the default) … <code>step=30</code>, plus <code>step=complete</code>.</li>
+<li><code>src/components/python/datatypes/DataTypesRoute.tsx</code> — The Data Types module's screen for <code>?step=</code>: the title screen, the screens that are a headline and stages, the recap, and "Lesson complete!".</li>
+<li><code>src/components/python/datatypes/datatypesScreens.tsx</code> — Screens that are a headline and one or more stages: the questions and the interactions.</li>
+<li><code>src/components/python/datatypes/DataTypesScreen.tsx</code> — A Data Types screen, in the Sequence and Command modules' design: the headline, Hex's short line, a picture, and the answers (rows with a picture, or tiles).</li>
+</ol>
+<h3>Step 4. The frame around every lesson screen</h3><p>Header (close, progress, battery), body, footer (main button + hint), result panel.</p><ol>
+<li><code>src/components/level-two/LevelTwoShell.tsx</code> — The frame every Module 2 screen shares: Level 1's shell (header, battery, bottom button row) with the robot behind it.</li>
+<li><code>src/components/level-one/LevelOneShell.tsx</code> — The frame every Level 1 screen shares: header, scrolling body, Continue.</li>
+<li><code>src/components/kit/header/LessonHeader.tsx</code> — The top row of a lesson screen, the only one there is: the cross, the progress bar between, and the battery with what is left of it. It fills the width it is given (16px in from each side); the screen frame (<code>ScreenFrame</code>) places it.</li>
+<li><code>src/components/kit/buttons/LessonFooter.tsx</code> — The bottom row of a lesson screen: the main button, with the hint button beside it when there is one. The row keeps its height with or without the hint, so nothing above it moves.</li>
+<li><code>src/components/level-one/components/FeedbackPanel.tsx</code> — The result sheet: slides up from the bottom behind Continue, with the check (or cross), what the answer is, and Hex entering once the first Hex has left.</li>
+</ol>
+<h3>Step 5. The kit (shared components)</h3><p>Every screen should be built only from these. <code>index.ts</code> lists the decided ones.</p><ol>
+<li><code>src/components/kit/index.ts</code> — Lists what this folder offers to the rest of the app (LessonHeader, LessonHeaderProps, LessonFooter, LessonFooterProps, LessonTitle, LessonTitleProps…), so others import from the folder, not from each file.</li>
+<li><code>src/components/kit/options/Answers.tsx</code> — The answers of a question, in the look the data asks for. One component for every question of every module, so picking, checking, the hint and the right/wrong colours behave the same everywhere.</li>
+<li><code>src/components/kit/hex/HexGuide.tsx</code> — Hex with his line in a speech bubble. The line types in letter by letter, or in step with the screen's voiceover when there is one (see <code>Voiceover</code>).</li>
+<li><code>src/components/kit/inputs/SortGroups.tsx</code> — Putting things into groups: the one component for every sorting activity, in the look the data asks for (see <code>SortGroupsProps</code>). Each look is done when everything is in its group, and tells the screen through <code>api</code> (<code>slip</code> for a miss, <code>done</code> when finished).</li>
+</ol>
+<h3>Step 6. Lessons FROM DATA (where the code is going)</h3><p>The JSON holds every screen. <code>schema.ts</code> says what may be in it, <code>ModuleRunner</code> picks the screen, <code>LessonScreen</code> draws it, <code>hydrate</code> turns data names into components.</p><ol>
+<li><code>src/data/modules/datatypes.json</code> — Data Types: every screen as data (re-exported 2026-12-01, played by <code>LessonScreen</code>).</li>
+<li><code>src/components/kit/runtime/schema.ts</code> — The screen data file format. A module is one JSON file (<code>src/data/modules/&lt;id&gt;.json</code>); the runtime (<code>ModuleRunner</code>, <code>ScreenRunner</code>) plays it with the kit. Nothing in it is code.</li>
+<li><code>src/components/kit/runtime/ModuleRunner.tsx</code> — A module played from its data file: the screen for <code>step</code> (<code>1</code>, <code>2</code>... or <code>complete</code>).</li>
+<li><code>src/components/kit/runtime/LessonScreen.tsx</code> — A lesson screen played from its data: the headline, Hex's short line, a scene or a picture, and the answers (rows, cards or picture cards) or an interaction (tap, sort, match).</li>
+<li><code>src/components/kit/runtime/hydrate.tsx</code> — Turns data into what React draws (see <code>schema.ts</code> for the four kinds of node). <code>context</code> holds what the screen's runner supplies — a question's <code>attempt</code> and <code>hexSpoken</code>, an interaction's <code>api</code>.</li>
+</ol>
+<h3>Step 7. How code screens become data</h3><p><code>/kit/export</code> reads the code screens, checks them, and writes the JSON.</p><ol>
+<li><code>src/components/kit/runtime/ExportPage.tsx</code> — <code>/kit/export</code> (development only): reads the modules' screens as they are written in code and writes them as data files (<code>src/data/modules/&lt;id&gt;.json</code>). Run it again after changing a screen in code.</li>
+<li><code>src/components/kit/runtime/extract.ts</code> — Reads the screens the modules define in code and writes them out as data (<code>schema.ts</code>). Used by the <code>/kit/export</code> page.</li>
+<li><code>src/components/kit/runtime/registry.ts</code> — Gives every component a data name (<code>kit:option-grid</code>, <code>datatypes.RecapScreen</code>) so JSON can name it; also finds the name of a component.</li>
+</ol>
+<h3>Step 8. Shared logic</h3><p>Where a learner goes next (skips, detours), the score, the battery, the Rive files loaded once.</p><ol>
+<li><code>src/lib/adaptiveFlow.ts</code> — A module's way through its screens that adapts to the learner: a strong learner skips the repeats, and one who struggled is sent back (once) to the screen that taught the idea, then on from where they were. Read in the browser only (it uses session storage).</li>
+<li><code>src/lib/moduleScore.ts</code> — What a learner needed on a screen: a wrong attempt, or the hint button.</li>
+<li><code>src/services/batteryStore.ts</code> — The battery (energy): its level, unlimited mode, charging; kept in sessionStorage.</li>
+<li><code>src/lib/rive/riveCache.ts</code> — Every <code>.riv</code> the app draws, downloaded and parsed ONCE, up front, before any screen mounts (see <code>RiveAssetsGate</code>, which sits in the root layout, so it holds for whichever route the app is opened on).</li>
+</ol>
+<h2>3. Every folder and file</h2>
+<p>Folders in alphabetical order. Each folder: what it is for, its subfolders, then its files.</p>
+<h3>3.1 <code>src/</code></h3>
+<p>All the app's code. Next.js reads <code>src/app</code> for the pages; everything else is code those pages use.</p>
+<p><b>Folders inside:</b> <code>app/</code>, <code>components/</code>, <code>context/</code>, <code>data/</code>, <code>features/</code>, <code>hooks/</code>, <code>lib/</code>, <code>services/</code>, <code>utils/</code></p>
+<h3>3.2 <code>src/app/</code></h3>
+<p>The pages (routes). Each folder is a piece of the web address; a <code>page.tsx</code> in it is the page at that address, a <code>layout.tsx</code> wraps every page under it. Keep these files thin: they only pick the screen to show.</p>
+<p><b>Folders inside:</b> <code>(home)/</code>, <code>careers/</code>, <code>character/</code>, <code>choose-character/</code>, <code>energy/</code>, <code>hex/</code>, <code>kit/</code>, <code>league/</code>, <code>module/</code>, <code>module1/</code>, <code>onboarding/</code>, <code>probe-studio/</code>, <code>profile/</code></p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>globals.css</code></td><td>The app's global styles: Tailwind setup, colours for light and dark theme, shared CSS classes.</td><td>444</td><td>1</td></tr>
+<tr><td><code>layout.tsx</code><br><span style="color:#0B7A75">address: <code>/</code></span></td><td>The root layout: wraps every page (fonts, theme, page title, app icons, the iPhone install tip).</td><td>53</td><td>0</td></tr>
+<tr><td><code>manifest.ts</code></td><td>The web-app manifest (name, icons, colours) so the site can be installed as an app. Next.js reads it by itself.</td><td>21</td><td>0</td></tr>
+<tr><td><code>page.tsx</code><br><span style="color:#0B7A75">address: <code>/</code></span></td><td><code>/</code>: forwards to <code>/onboarding</code>.</td><td>12</td><td>0</td></tr>
+</table>
+<h3>3.3 <code>src/app/(home)/</code></h3>
+<p>The home's tabs (<code>/home</code>, <code>/level</code>, <code>/careers</code>, <code>/dashboard</code>, <code>/events</code>, <code>/feed</code>). The brackets mean the folder name is NOT part of the address; it only lets the tabs share one layout (the bottom nav).</p>
+<p><b>Folders inside:</b> <code>careers/</code>, <code>dashboard/</code>, <code>events/</code>, <code>feed/</code>, <code>home/</code>, <code>level/</code></p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>layout.tsx</code><br><span style="color:#0B7A75">address: <code>/</code></span></td><td>The home's tabs share one bottom nav (see HomeShell).</td><td>7</td><td>0</td></tr>
+</table>
+<h3>3.4 <code>src/app/(home)/careers/</code></h3>
+<p><code>/careers</code> page.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>page.tsx</code><br><span style="color:#0B7A75">address: <code>/careers</code></span></td><td><code>/careers</code> — the careers tab of the home.</td><td>7</td><td>0</td></tr>
+</table>
+<h3>3.5 <code>src/app/(home)/dashboard/</code></h3>
+<p><code>/dashboard</code> page.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>page.tsx</code><br><span style="color:#0B7A75">address: <code>/dashboard</code></span></td><td><code>/dashboard</code> — the dashboard tab of the home.</td><td>7</td><td>0</td></tr>
+</table>
+<h3>3.6 <code>src/app/(home)/events/</code></h3>
+<p><code>/events</code> page.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>page.tsx</code><br><span style="color:#0B7A75">address: <code>/events</code></span></td><td><code>/events</code> — the events tab of the home.</td><td>7</td><td>0</td></tr>
+</table>
+<h3>3.7 <code>src/app/(home)/feed/</code></h3>
+<p><code>/feed</code> page.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>page.tsx</code><br><span style="color:#0B7A75">address: <code>/feed</code></span></td><td><code>/feed</code> — the feed tab of the home.</td><td>7</td><td>0</td></tr>
+</table>
+<h3>3.8 <code>src/app/(home)/home/</code></h3>
+<p><code>/home</code> page: the learner's home after onboarding.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>page.tsx</code><br><span style="color:#0B7A75">address: <code>/home</code></span></td><td><code>/home</code> — where the onboarding lands.</td><td>7</td><td>0</td></tr>
+</table>
+<h3>3.9 <code>src/app/(home)/level/</code></h3>
+<p><code>/level</code> page: the level path (the road with the modules).</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>page.tsx</code><br><span style="color:#0B7A75">address: <code>/level</code></span></td><td>The learner's path of levels — where onboarding ends up.</td><td>7</td><td>0</td></tr>
+</table>
+<h3>3.10 <code>src/app/careers/</code></h3>
+<p>Holds the <code>[id]</code> folder only.</p>
+<p><b>Folders inside:</b> <code>[id]/</code></p>
+<h3>3.11 <code>src/app/careers/[id]/</code></h3>
+<p><code>/careers/&lt;id&gt;</code>: one career. <code>[id]</code> means the folder name is a value from the address.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>page.tsx</code><br><span style="color:#0B7A75">address: <code>/careers/[id]</code></span></td><td><code>/careers/&lt;id&gt;</code> — one career; Start sends the learner down the level path.</td><td>13</td><td>0</td></tr>
+</table>
+<h3>3.12 <code>src/app/character/</code></h3>
+<p><code>/character</code>: a test page to look at the 3D character and play its animations.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>page.tsx</code><br><span style="color:#0B7A75">address: <code>/character</code></span></td><td><code>/character</code>: shows <code>CharacterViewer</code> (test page for the 3D character).</td><td>11</td><td>0</td></tr>
+</table>
+<h3>3.13 <code>src/app/choose-character/</code></h3>
+<p><code>/choose-character</code>: "Select your Mentor", where the learner picks the 3D character.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>page.tsx</code><br><span style="color:#0B7A75">address: <code>/choose-character</code></span></td><td><code>/choose-character</code>: shows <code>ChooseCharacterRoute</code> (pick your mentor).</td><td>11</td><td>0</td></tr>
+</table>
+<h3>3.14 <code>src/app/energy/</code></h3>
+<p><code>/energy</code>: the battery screen.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>page.tsx</code><br><span style="color:#0B7A75">address: <code>/energy</code></span></td><td><code>/energy</code> — the battery: its level and the ways to top it up.</td><td>7</td><td>0</td></tr>
+</table>
+<h3>3.15 <code>src/app/hex/</code></h3>
+<p><code>/hex</code>: a test page that plays Hex's Rive animations one by one.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>page.tsx</code><br><span style="color:#0B7A75">address: <code>/hex</code></span></td><td><code>/hex</code>: a test page that lists Hex's artboards and animations and plays them.</td><td>299</td><td>0</td></tr>
+</table>
+<h3>3.16 <code>src/app/kit/</code></h3>
+<p><code>/kit...</code>: the component kit's own pages (gallery, compare, export, play). For developers, not learners.</p>
+<p><b>Folders inside:</b> <code>compare/</code>, <code>export/</code>, <code>play/</code>, <code>screen/</code></p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>layout.tsx</code><br><span style="color:#0B7A75">address: <code>/kit</code></span></td><td>The kit's pages need what lesson screens need: the Continue button and the robot, loaded before they draw. The <code>.riv</code> files themselves are already loaded by the root layout's <code>RiveAssetsGate</code>.</td><td>14</td><td>0</td></tr>
+<tr><td><code>page.tsx</code><br><span style="color:#0B7A75">address: <code>/kit</code></span></td><td><code>/kit</code> — every component of the screen kit, working, with sample data.</td><td>7</td><td>0</td></tr>
+</table>
+<h3>3.17 <code>src/app/kit/compare/</code></h3>
+<p><code>/kit/compare</code>: a screen drawn from code next to the same screen drawn from its data, to check they match.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>page.tsx</code><br><span style="color:#0B7A75">address: <code>/kit/compare</code></span></td><td><code>/kit/compare?module=datatypes&amp;step=1</code> — a screen as the code draws it next to the same screen played from its data file.</td><td>8</td><td>0</td></tr>
+</table>
+<h3>3.18 <code>src/app/kit/export/</code></h3>
+<p><code>/kit/export</code>: reads the modules' screens from code and writes the JSON data files (development only).</p>
+<p><b>Folders inside:</b> <code>save/</code></p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>page.tsx</code><br><span style="color:#0B7A75">address: <code>/kit/export</code></span></td><td><code>/kit/export</code> — writes the modules' screens out as data files (development only).</td><td>9</td><td>0</td></tr>
+</table>
+<h3>3.19 <code>src/app/kit/export/save/</code></h3>
+<p>The server route the export page calls to save a JSON file to <code>src/data/modules/</code>.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>route.ts</code><br><span style="color:#0B7A75">address: <code>/kit/export/save</code></span></td><td>Writes one module's data file (development only; the exporter page calls it).</td><td>15</td><td>0</td></tr>
+</table>
+<h3>3.20 <code>src/app/kit/play/</code></h3>
+<p>Holds <code>[module]</code> only.</p>
+<p><b>Folders inside:</b> <code>[module]/</code></p>
+<h3>3.21 <code>src/app/kit/play/[module]/</code></h3>
+<p><code>/kit/play/&lt;module&gt;?step=N</code>: a module played from its JSON data file instead of from code.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>layout.tsx</code><br><span style="color:#0B7A75">address: <code>/kit/play/[module]</code></span></td><td>A module played from its data: when its data says <code>look.character</code>, it is played as its own route is (<code>/module/datatypes</code>): the gate loads the chosen 3D character first, and its face stands where Hex stood beside his bubbles.</td><td>21</td><td>0</td></tr>
+<tr><td><code>page.tsx</code><br><span style="color:#0B7A75">address: <code>/kit/play/[module]</code></span></td><td><code>/kit/play/&lt;module&gt;?step=N</code> — a module played from its data file (<code>src/data/modules/&lt;module&gt;.json</code>), step <code>1</code>… or <code>complete</code>.</td><td>12</td><td>0</td></tr>
+</table>
+<h3>3.22 <code>src/app/kit/screen/</code></h3>
+<p><code>/kit/screen</code>: one lesson screen built from kit components only (a demo).</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>page.tsx</code><br><span style="color:#0B7A75">address: <code>/kit/screen</code></span></td><td><code>/kit/screen</code> — a whole lesson screen put together from nothing but kit components.</td><td>7</td><td>0</td></tr>
+</table>
+<h3>3.23 <code>src/app/league/</code></h3>
+<p><code>/league</code> page.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>page.tsx</code><br><span style="color:#0B7A75">address: <code>/league</code></span></td><td><code>/league</code> — the weekly league standings.</td><td>7</td><td>0</td></tr>
+</table>
+<h3>3.24 <code>src/app/module/</code></h3>
+<p><code>/module/...</code>: the lesson modules as the learner plays them today (from code). One folder per module; <code>layout.tsx</code> here loads what every module screen needs (Hex, progress bar, button, robot).</p>
+<p><b>Folders inside:</b> <code>commands/</code>, <code>conditions/</code>, <code>datatypes/</code>, <code>operators/</code>, <code>sequence/</code>, <code>sequence-3d/</code>, <code>variable/</code></p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>layout.tsx</code><br><span style="color:#0B7A75">address: <code>/module</code></span></td><td>Level screens share the Hex canvases of <code>hex.riv</code>, the progress bar of <code>progressBar.riv</code>, one Continue button and the robot of <code>command.riv</code>. All of those files are already loaded by the root layout's <code>RiveAssetsGate</code>.</td><td>15</td><td>0</td></tr>
+</table>
+<h3>3.25 <code>src/app/module/commands/</code></h3>
+<p><code>/module/commands</code>: Module 1, Commands (screens 0-16, review, complete).</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>layout.tsx</code><br><span style="color:#0B7A75">address: <code>/module/commands</code></span></td><td>The Command module's screens, with the chosen 3D character: its face (in a small box, with Hex's speech bubble beside it) stands where Hex stood beside his bubbles (screens 2, 4, 5, 7, 8), and the character itself is on the title screen (<code>?step=0</code>) and screens 3, 9 and 11.</td><td>18</td><td>0</td></tr>
+<tr><td><code>page.tsx</code><br><span style="color:#0B7A75">address: <code>/module/commands</code></span></td><td>The Command module's screens: <code>/module/commands?step=0</code> (the title screen, the default) … <code>step=16</code>, plus <code>step=review</code> and <code>step=complete</code>.</td><td>100</td><td>0</td></tr>
+</table>
+<h3>3.26 <code>src/app/module/conditions/</code></h3>
+<p><code>/module/conditions</code>: the Conditions module.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>page.tsx</code><br><span style="color:#0B7A75">address: <code>/module/conditions</code></span></td><td>The Conditions module's screens: <code>/module/conditions?step=1</code> … <code>step=38</code> (default 1), plus <code>step=complete</code>.</td><td>15</td><td>0</td></tr>
+</table>
+<h3>3.27 <code>src/app/module/datatypes/</code></h3>
+<p><code>/module/datatypes</code>: the Data Types module.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>layout.tsx</code><br><span style="color:#0B7A75">address: <code>/module/datatypes</code></span></td><td>The Data Types module's screens, with the chosen 3D character: its face (in a small box, with Hex's speech bubble beside it) stands where Hex stood beside his bubbles, and the character itself is on the title screen (<code>?step=0</code>).</td><td>18</td><td>0</td></tr>
+<tr><td><code>page.tsx</code><br><span style="color:#0B7A75">address: <code>/module/datatypes</code></span></td><td>The Data Types module's screens: <code>/module/datatypes?step=0</code> (the title screen, the default) … <code>step=30</code>, plus <code>step=complete</code>.</td><td>15</td><td>0</td></tr>
+</table>
+<h3>3.28 <code>src/app/module/operators/</code></h3>
+<p><code>/module/operators</code>: the Operators module.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>layout.tsx</code><br><span style="color:#0B7A75">address: <code>/module/operators</code></span></td><td>The Operators module's screens, with the chosen 3D character: its face (in a small box, with Hex's speech bubble beside it) stands where Hex stood beside his bubbles, and the character itself is on the title screen (<code>?step=0</code>).</td><td>18</td><td>0</td></tr>
+<tr><td><code>page.tsx</code><br><span style="color:#0B7A75">address: <code>/module/operators</code></span></td><td>The Operators module's screens: <code>/module/operators?step=0</code> (the title screen, the default) … <code>step=40</code>, plus <code>step=complete</code>.</td><td>15</td><td>0</td></tr>
+</table>
+<h3>3.29 <code>src/app/module/sequence/</code></h3>
+<p><code>/module/sequence</code>: the Sequence module (the older 2D version).</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>page.tsx</code><br><span style="color:#0B7A75">address: <code>/module/sequence</code></span></td><td>The Sequence module's screens: <code>/module/sequence?step=1</code> … <code>step=24</code> (default 1), plus <code>step=complete</code>.</td><td>97</td><td>0</td></tr>
+</table>
+<h3>3.30 <code>src/app/module/sequence-3d/</code></h3>
+<p><code>/module/sequence-3d</code>: the Sequence module with the 3D character.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>layout.tsx</code><br><span style="color:#0B7A75">address: <code>/module/sequence-3d</code></span></td><td>The 3D copies of the Sequence screens: a loading bar loads all they use before the first of them shows.</td><td>12</td><td>0</td></tr>
+<tr><td><code>page.tsx</code><br><span style="color:#0B7A75">address: <code>/module/sequence-3d</code></span></td><td>The 3D Sequence flow: <code>/module/sequence-3d?step=1</code> … <code>step=27</code> (default 1), plus <code>step=complete</code>. Every screen of the original module is here (see <code>sequence3d.ts</code> for the order and what each is).</td><td>127</td><td>0</td></tr>
+</table>
+<h3>3.31 <code>src/app/module/variable/</code></h3>
+<p><code>/module/variable</code>: the Variable module.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>layout.tsx</code><br><span style="color:#0B7A75">address: <code>/module/variable</code></span></td><td>The Variable module's screens, with the chosen 3D character where Hex stood (a loading bar loads it before the first screen shows).</td><td>12</td><td>0</td></tr>
+<tr><td><code>page.tsx</code><br><span style="color:#0B7A75">address: <code>/module/variable</code></span></td><td>The Variable module's screens: <code>/module/variable?step=0</code> (the title screen, the default) … <code>step=34</code>, plus <code>step=complete</code>.</td><td>15</td><td>0</td></tr>
+</table>
+<h3>3.32 <code>src/app/module1/</code></h3>
+<p><code>/module1/...</code>: the old "Instructions Intro" flow. Only <code>intro</code> is a real page; the others forward to it.</p>
+<p><b>Folders inside:</b> <code>combined/</code>, <code>intro/</code>, <code>old-home/</code>, <code>review/</code></p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>page.tsx</code><br><span style="color:#0B7A75">address: <code>/module1</code></span></td><td><code>/module1</code>: forwards to <code>/module1/intro</code>.</td><td>6</td><td>0</td></tr>
+</table>
+<h3>3.33 <code>src/app/module1/combined/</code></h3>
+<p>Old address, forwards to <code>/module1/intro</code>.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>page.tsx</code><br><span style="color:#0B7A75">address: <code>/module1/combined</code></span></td><td>Old address: forwards to <code>/module1/intro</code>.</td><td>11</td><td>0</td></tr>
+</table>
+<h3>3.34 <code>src/app/module1/intro/</code></h3>
+<p><code>/module1/intro</code>: the instructions intro flow (cover, teacher, game board...).</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>page.tsx</code><br><span style="color:#0B7A75">address: <code>/module1/intro</code></span></td><td>The instructions flow: <code>?step=0</code> is the cover screen, the first one built.</td><td>16</td><td>0</td></tr>
+</table>
+<h3>3.35 <code>src/app/module1/old-home/</code></h3>
+<p>Old address, forwards to <code>/module1/intro</code>.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>page.tsx</code><br><span style="color:#0B7A75">address: <code>/module1/old-home</code></span></td><td>Old address: forwards to <code>/module1/intro</code>.</td><td>11</td><td>0</td></tr>
+</table>
+<h3>3.36 <code>src/app/module1/review/</code></h3>
+<p>Old address, forwards to <code>/module1/intro</code>.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>page.tsx</code><br><span style="color:#0B7A75">address: <code>/module1/review</code></span></td><td>Old address: forwards to <code>/module1/intro</code>.</td><td>11</td><td>0</td></tr>
+</table>
+<h3>3.37 <code>src/app/onboarding/</code></h3>
+<p><code>/onboarding</code>: the first-time flow (splash, Get Started, questions).</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>page.tsx</code><br><span style="color:#0B7A75">address: <code>/onboarding</code></span></td><td>PreLoginScreen, then the career/Python onboarding questionnaire (see OnboardingFlow), then the learner's level page.</td><td>17</td><td>0</td></tr>
+</table>
+<h3>3.38 <code>src/app/probe-studio/</code></h3>
+<p><code>/probe-studio</code>: a developer test page for the Operators studio artboard.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>page.tsx</code><br><span style="color:#0B7A75">address: <code>/probe-studio</code></span></td><td><code>/probe-studio</code>: developer test page; draws the Operators studio artboard with values from the address.</td><td>22</td><td>0</td></tr>
+</table>
+<h3>3.39 <code>src/app/profile/</code></h3>
+<p><code>/profile</code> page.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>page.tsx</code><br><span style="color:#0B7A75">address: <code>/profile</code></span></td><td><code>/profile</code>: shows the profile screen.</td><td>6</td><td>0</td></tr>
+</table>
+<h3>3.40 <code>src/components/</code></h3>
+<p>Components shared by many pages: the lesson kit, the modules' screens, the Rive pieces, the 3D character, small UI parts.</p>
+<p><b>Folders inside:</b> <code>character3d/</code>, <code>instructions/</code>, <code>kit/</code>, <code>level-one/</code>, <code>level-two/</code>, <code>onboarding/</code>, <code>pwa/</code>, <code>python/</code>, <code>rive/</code>, <code>ui/</code></p>
+<h3>3.41 <code>src/components/character3d/</code></h3>
+<p>The 3D character (three.js): loading the models, the shared canvas, the picker page and the test viewer. <code>CONTEXT.md</code> is a developer note about it.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>character.ts</code></td><td>The list of 3D characters and their animation clips (names, files, voice).</td><td>454</td><td>6</td></tr>
+<tr><td><code>characterCache.ts</code></td><td>Loads each 3D model once and keeps it while screens use it (loading progress, ready, failed).</td><td>128</td><td>2</td></tr>
+<tr><td><code>characterLook.ts</code></td><td>The mentors <code>/choose-character</code> (the battery's hold menu, "Change character") offers, in the order its arrows go.</td><td>85</td><td>6</td></tr>
+<tr><td><code>CharacterPortrait.tsx</code></td><td>The 3D character as a picture on a screen, not a viewer: it fills whatever box it is put in, can't be turned, grabbed or zoomed, and takes no taps (they go to what is under it).</td><td>36</td><td>4</td></tr>
+<tr><td><code>CharacterScene.tsx</code></td><td>The 3D scene around the character: camera, lights, framing.</td><td>231</td><td>3</td></tr>
+<tr><td><code>CharacterViewer.tsx</code></td><td>The <code>/character</code> test page: the character with buttons to play each animation.</td><td>209</td><td>1</td></tr>
+<tr><td><code>ChooseCharacterRoute.tsx</code></td><td><code>/choose-character</code> — straight back to where the battery's menu was opened from (<code>from</code>).</td><td>17</td><td>1</td></tr>
+<tr><td><code>ChooseCharacterScreen.tsx</code></td><td><code>/choose-character</code> screen: one mentor at a time, arrows, and "Choose".</td><td>150</td><td>1</td></tr>
+<tr><td><code>CONTEXT.md</code></td><td>A developer note on how the 3D character was built (not code).</td><td>—</td><td>0</td></tr>
+<tr><td><code>MentorStage.tsx</code></td><td>The 3D mentor on the choose page: the real model idling, one canvas for the page.</td><td>85</td><td>1</td></tr>
+<tr><td><code>portraitHost.tsx</code></td><td>Makes the canvas, once the shared character has loaded, and keeps it for as long as it is mounted (the route's layout, so for every screen of the route). Shows nothing itself: the canvas is in its box, which a screen's <code>CharacterPortrait</code> moves.</td><td>211</td><td>5</td></tr>
+<tr><td><code>sharedCharacter.ts</code></td><td>Starts loading the learner's character (only the first call does anything), and follows what they pick after.</td><td>126</td><td>3</td></tr>
+<tr><td><code>show.ts</code></td><td>The "show" of the test page: which animations play, in what order, with which background.</td><td>64</td><td>3</td></tr>
+<tr><td><code>StageDecor.tsx</code></td><td>Goes before the canvas: the canvas is transparent and draws over it.</td><td>58</td><td>1</td></tr>
+<tr><td><code>useCharacter.ts</code></td><td>The character the learner picked (see <code>characterLook.ts</code>; another pick shows that one instead).</td><td>21</td><td>1</td></tr>
+<tr><td><code>useShow.ts</code></td><td>Hook: what the test page is playing and the "Play all" round.</td><td>78</td><td>1</td></tr>
+<tr><td><code>useVoice.ts</code></td><td>Plays the voice that goes with the animation: from its start when the animation starts, stopped when another takes over, paused while the page is paused.</td><td>87</td><td>1</td></tr>
+</table>
+<h3>3.42 <code>src/components/instructions/</code></h3>
+<p>The old "Instructions Intro" flow (<code>/module1/intro</code>): Robu the mascot, a small grid game, and its screens. Older than the kit; not part of the module plan.</p>
+<p><b>Folders inside:</b> <code>components/</code>, <code>game/</code>, <code>robu/</code>, <code>screens/</code></p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>index.ts</code></td><td>Lists what this folder offers to the rest of the app (InstructionsFlow, InstructionsIntroFlow), so others import from the folder, not from each file.</td><td>6</td><td>1</td></tr>
+<tr><td><code>InstructionsFlow.tsx</code></td><td>The whole intro flow: holds the current slide, Robu, the header and footer, and moves between screens.</td><td>485</td><td>1</td></tr>
+</table>
+<h3>3.43 <code>src/components/instructions/components/</code></h3>
+<p>Its header, footer, reveal popup, box animation and teacher picture.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>BoxLottie.tsx</code></td><td>The reveal box's Lottie animation (<code>public/json/box__compressed.json</code>, exported from Lottielab) — shared by the on-screen "Tap to reveal" card and the popup it opens, so both show the same animated box instead of the static <code>box.png</code>.</td><td>40</td><td>3</td></tr>
+<tr><td><code>index.ts</code></td><td>Lists what this folder offers to the rest of the app (BoxLottie, IntroFooter, PrimaryState, IntroHeader, RevealModal, TeacherIllustration), so others import from the folder, not from each file.</td><td>6</td><td>1</td></tr>
+<tr><td><code>IntroFooter.tsx</code></td><td>The intro's bottom bar: the main button and the right/wrong feedback.</td><td>161</td><td>2</td></tr>
+<tr><td><code>IntroHeader.tsx</code></td><td>The intro's top bar: progress, bookmark, close.</td><td>64</td><td>2</td></tr>
+<tr><td><code>RevealModal.tsx</code></td><td>The popup that opens the gift box on the cover screen.</td><td>305</td><td>2</td></tr>
+<tr><td><code>TeacherIllustration.tsx</code></td><td>Teacher-at-the-whiteboard illustration shared by the "Teacher Says" intro and the quiz screen.</td><td>104</td><td>3</td></tr>
+</table>
+<h3>3.44 <code>src/components/instructions/game/</code></h3>
+<p>The grid game of the intro: the board, the command buttons, the program slots.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>CommandPalette.tsx</code></td><td>The command buttons of the intro game (go straight, turn, pick up).</td><td>103</td><td>1</td></tr>
+<tr><td><code>DemoPlatform.tsx</code></td><td>The practice platform of the intro game.</td><td>168</td><td>1</td></tr>
+<tr><td><code>GameBoard.tsx</code></td><td>The intro game's board.</td><td>130</td><td>1</td></tr>
+<tr><td><code>GameFooter.tsx</code></td><td>The intro game's bottom bar (run, reset).</td><td>67</td><td>1</td></tr>
+<tr><td><code>Level1Platform.tsx</code></td><td>The level-1 platform of the intro game.</td><td>237</td><td>1</td></tr>
+<tr><td><code>MovesBar.tsx</code></td><td>The Level 1 program bar (an inset grey strip): a "MOVES" label, one slot per command (dark tile with the move's icon once filled; the next one to fill glows), then Reset at the right end, beside how many steps are left. Play lives in the bottom row.</td><td>105</td><td>1</td></tr>
+<tr><td><code>ProgramSlots.tsx</code></td><td>The slots where the learner's program goes in the intro game.</td><td>101</td><td>1</td></tr>
+</table>
+<h3>3.45 <code>src/components/instructions/robu/</code></h3>
+<p>Robu, the intro's mascot: one Rive canvas that moves to wherever the screen asks, his eye blink, his speech bubble.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>index.ts</code></td><td>Lists what this folder offers to the rest of the app (RobuAnchor, ROBU_DEFAULT_SIZE, ROBU_TRAILING_GAP_PULL, RobuEyeBlink, useAmbientLoop, useMoodOverlay…), so others import from the folder, not from each file.</td><td>9</td><td>1</td></tr>
+<tr><td><code>RobuAnchor.tsx</code></td><td>Invisible placeholder marking where the single, persistent Robu (see RobuStage's doc comment) should currently stand.</td><td>49</td><td>7</td></tr>
+<tr><td><code>RobuEyeBlink.tsx</code></td><td>Robu mascot. The <code>.riv</code> is vector-only, so it is cheap to drop onto any screen. Give it a sized wrapper via <code>className</code> — the canvas fills it and <code>Fit.Contain</code> keeps the whole mascot visible as it scales.</td><td>345</td><td>4</td></tr>
+<tr><td><code>RobuMascot.tsx</code></td><td>The one and only Robu canvas for the whole flow (see RobuStage) — plays the intro, then settles into an ambient loop, all on one Rive instance that lives for as long as Robu is on screen.</td><td>162</td><td>2</td></tr>
+<tr><td><code>RobuReaction.tsx</code></td><td>A small standalone Robu, reacting with the artboard's happy/sad eyes+mouth trio (see <code>useMoodOverlay</code> — a no-op against <code>orbi.riv</code> until it ships a matching trio, so this currently just shows the ambient loop regardless of <code>mood</code>) — for a quiz result card's own mascot slot (TeacherQuizScreen /…</td><td>52</td><td>4</td></tr>
+<tr><td><code>RobuSays.tsx</code></td><td>Robu's anchor + speech bubble, reused across every screen so each one's heading reads as something Robu is actually saying (see the cover screens) instead of a bare title.</td><td>144</td><td>7</td></tr>
+<tr><td><code>RobuStage.tsx</code></td><td>The one and only Robu mascot instance for the entire flow.</td><td>131</td><td>2</td></tr>
+<tr><td><code>RobuTalkingContext.tsx</code></td><td>Lets any <code>&lt;SpeechBubble&gt;</code>, anywhere in the flow, report "I'm currently typing" so the single shared Robu mascot (see RobuStage) can play his talking-mouth overlay for exactly as long as any heading/bubble text is actively animating on screen.</td><td>30</td><td>5</td></tr>
+<tr><td><code>SpeechBubble.tsx</code></td><td>A small talk bubble that types <code>text</code> out character by character, cursor and all. Mount it fresh (e.g. <code>key={text}</code>) wherever the line can change while the bubble stays on screen, so the typing restarts from the top.</td><td>305</td><td>6</td></tr>
+</table>
+<h3>3.46 <code>src/components/instructions/screens/</code></h3>
+<p>The intro's screens, one file each.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>CoverScreen.tsx</code></td><td>Steps 01–02 share this single component instance (see InstructionsIntroFlow — both slide kinds render the same <code>&lt;CoverScreen&gt;</code> call site) so this screen's own layout never remounts between them: only its size/offset and the speech bubble change as <code>slide.kind</code> / <code>revealed</code> change.</td><td>434</td><td>2</td></tr>
+<tr><td><code>ExamplesGridScreen.tsx</code></td><td>Intro screen: example pairs (parent → eat, coach → run, signal → stop) with narration.</td><td>244</td><td>2</td></tr>
+<tr><td><code>GameBoardScreen.tsx</code></td><td>Intro screen: the grid game.</td><td>470</td><td>2</td></tr>
+<tr><td><code>index.ts</code></td><td>Lists what this folder offers to the rest of the app (CoverScreen, ExamplesGridScreen, GameBoardScreen, QuestionnaireScreen, RewardScreen, RobuScreen…), so others import from the folder, not from each file.</td><td>10</td><td>1</td></tr>
+<tr><td><code>QuestionnaireScreen.tsx</code></td><td>Intro screen: a question with answers.</td><td>213</td><td>2</td></tr>
+<tr><td><code>RewardScreen.tsx</code></td><td>Intro screen: the reward animation.</td><td>283</td><td>2</td></tr>
+<tr><td><code>RobuScreen.tsx</code></td><td>Intro screen: the closing screen with Robu.</td><td>39</td><td>2</td></tr>
+<tr><td><code>TeacherIntroScreen.tsx</code></td><td>Intro screen: "Teacher says".</td><td>103</td><td>2</td></tr>
+<tr><td><code>TeacherQuizScreen.tsx</code></td><td>Intro screen: what is the teacher doing? (quiz).</td><td>259</td><td>2</td></tr>
+<tr><td><code>VideoScreen.tsx</code></td><td>Intro screen: the video.</td><td>71</td><td>2</td></tr>
+</table>
+<h3>3.47 <code>src/components/kit/</code></h3>
+<p>THE KIT: the shared components every lesson screen is built from. Rule: screens and data may only name kit components. <code>index.ts</code> = the decided public components; <code>internal.ts</code> = everything (for the gallery); <code>registry.ts</code> = the names the data uses.</p>
+<p><b>Folders inside:</b> <code>artboard/</code>, <code>audio/</code>, <code>buttons/</code>, <code>content/</code>, <code>feedback/</code>, <code>gallery/</code>, <code>game/</code>, <code>header/</code>, <code>hex/</code>, <code>inputs/</code>, <code>layout/</code>, <code>media/</code>, <code>options/</code>, <code>reward/</code>, <code>runtime/</code>, <code>text/</code></p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>feel.ts</code></td><td>What a tap feels like: the click sound and a short buzz. Every pressable kit component does this.</td><td>9</td><td>11</td></tr>
+<tr><td><code>index.ts</code></td><td>Lists what this folder offers to the rest of the app (LessonHeader, LessonHeaderProps, LessonFooter, LessonFooterProps, LessonTitle, LessonTitleProps…), so others import from the folder, not from each file.</td><td>45</td><td>0</td></tr>
+<tr><td><code>internal.ts</code></td><td>The screen kit: one component for each thing that stands on a lesson screen, each taking plain data, so a screen can be described as data and put together from these at runtime (see <code>registry.ts</code>). <code>docs/kit.md</code> lists them all; <code>/kit</code> shows them working.</td><td>92</td><td>3</td></tr>
+<tr><td><code>markup.tsx</code></td><td>Text with its marks drawn. With <code>visible</code>, only that many letters show and the rest are laid out unseen, so centred lines never shift as the words are typed in.</td><td>52</td><td>10</td></tr>
+<tr><td><code>registry.ts</code></td><td>Every component of the kit by the name a screen's data uses for it. A screen described as data is a tree of <code>{ type, props, children }</code> nodes (see <code>KitNode</code>); <code>renderKit</code> turns it into elements.</td><td>96</td><td>3</td></tr>
+<tr><td><code>tokens.ts</code></td><td>The shared look of the kit in one place: card colours per state, text styles, spacing, animation timings.</td><td>75</td><td>13</td></tr>
+<tr><td><code>types.ts</code></td><td>Shared shapes of the screen kit. Everything a component takes is plain data (strings, numbers, booleans, arrays) plus callbacks, so a screen can be described as data and built from these components at runtime.</td><td>32</td><td>22</td></tr>
+</table>
+<h3>3.48 <code>src/components/kit/artboard/</code></h3>
+<p>Drawing Rive artboards from data: any artboard, the lesson artboards by name, and the scenes behind screens.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>Artboard.tsx</code></td><td>Any Rive artboard, drawn in a box that holds the artboard's shape. Everything about it is data: which file and artboard, its view-model properties, a trigger to fire. (For the artboards the app already uses, see <code>ARTBOARDS</code> and <code>PresetArtboard</code>.)</td><td>150</td><td>6</td></tr>
+<tr><td><code>LessonArtboard.tsx</code></td><td>The Rive artboard of a screen. The data names which artboard to show, what to set on it (<code>properties</code>) and what plays on it (<code>trigger</code>, or a tap).</td><td>65</td><td>4</td></tr>
+<tr><td><code>presets.ts</code></td><td>The artboards the app already has, by a name a screen can use as data. Each entry is what <code>Artboard</code> needs to draw it. The comment says what it is for and which properties and triggers it understands (set through <code>properties</code> / <code>trigger</code>).</td><td>107</td><td>5</td></tr>
+<tr><td><code>scenes.tsx</code></td><td>A scene drawn behind the screen (not in its flow): the artboard's own size at the stage's width, faded in at its top and bottom. <code>values</code> are set on it when it appears and whenever they change; <code>trigger</code> fires each time its <code>id</code> changes.</td><td>67</td><td>3</td></tr>
+</table>
+<h3>3.49 <code>src/components/kit/audio/</code></h3>
+<p>Sound: voice clips, the voiceover player, the mute button, click sounds.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>AudioClip.tsx</code></td><td>The voice-clip pill: a teal play button, a waveform that fills as the clip plays, and its length counting down. Tapping plays and pauses it. It follows the lesson's sound toggle.</td><td>24</td><td>3</td></tr>
+<tr><td><code>SoundButton.tsx</code></td><td>The sound toggle: mutes the voiceover, the audio player and the click sounds together.</td><td>24</td><td>3</td></tr>
+<tr><td><code>sounds.ts</code></td><td>The app's short sounds and buzzes, in one place for the kit: <code>playClickSound()</code> the click of a tap <code>useSound(on)</code> a hook giving <code>play("tap" | "step" | "pickup" | "win" | "lose" | "hint")</code> — small synthesised blips, no files <code>vibrate*()</code> buzzes for a tap, a right or wrong answer, a lesson…</td><td>10</td><td>1</td></tr>
+<tr><td><code>Voiceover.tsx</code></td><td>A screen's voice. It plays the clips and tells everything inside it (<code>Hex</code>, <code>HexGuide</code>) when it speaks, so Hex talks and his line types in step with the voice. It follows the lesson's sound toggle.</td><td>49</td><td>2</td></tr>
+</table>
+<h3>3.50 <code>src/components/kit/buttons/</code></h3>
+<p>Buttons: the big main button, the footer row (main button + hint), the hint button, small pill buttons.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>HintButton.tsx</code></td><td>The lightbulb that gives a hint: a square 3D button with a count badge, which sinks when pressed.</td><td>40</td><td>1</td></tr>
+<tr><td><code>LessonFooter.tsx</code></td><td>The bottom row of a lesson screen: the main button, with the hint button beside it when there is one. The row keeps its height with or without the hint, so nothing above it moves.</td><td>33</td><td>4</td></tr>
+<tr><td><code>PillButton.tsx</code></td><td>A small round-ended button for the actions inside a screen: Run, Replay, Reset, Check.</td><td>37</td><td>5</td></tr>
+<tr><td><code>PrimaryButton.tsx</code></td><td>The brand's big 3D call-to-action button: a green face on a darker edge that sinks when pressed.</td><td>37</td><td>1</td></tr>
+</table>
+<h3>3.51 <code>src/components/kit/content/</code></h3>
+<p>Pictures and interactions that were moved out of the modules so data can name them. Still one folder per module they came from (<code>from-&lt;module&gt;</code>); they are to be merged into general kit components over time.</p>
+<p><b>Folders inside:</b> <code>from-conditions/</code>, <code>from-datatypes/</code>, <code>from-operators/</code>, <code>from-variable/</code></p>
+<h3>3.52 <code>src/components/kit/content/from-conditions/</code></h3>
+<p>From the Conditions module: its interactions (switches, predictions), pictures and rule helpers.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>helpers.tsx</code></td><td>The rules a <code>ComboStage</code> checks its switches by: they are named so a screen's data can name them.</td><td>58</td><td>4</td></tr>
+<tr><td><code>interactions.tsx</code></td><td>Predict before the result shows: each row is a case with the answers to pick from (True or False by default). A right pick turns the row green and shows the answer; a wrong one shakes red with a hint (and counts as a slip). Done when every row is answered.</td><td>420</td><td>8</td></tr>
+<tr><td><code>screen.ts</code></td><td>The Conditions module's screens are built from the same parts as the Operators and Data Types modules': a screen is a title and stages (a question, or something to do), see <code>components/datatypes/screen.ts</code> and <code>components/operators/screen.ts</code>.</td><td>14</td><td>8</td></tr>
+<tr><td><code>visuals.tsx</code></td><td>A question going into a check and coming out as True or False (<code>result</code> undefined: not known yet).</td><td>125</td><td>3</td></tr>
+</table>
+<h3>3.53 <code>src/components/kit/content/from-datatypes/</code></h3>
+<p>From the Data Types module: option cards, scenes, sort stages, pictures, the window card, the intro screen.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>DataTypesIntroScreen.tsx</code></td><td>The module's first screen, "Let's Learn Data types" (<code>?step=0</code>, before the PDF's screens 1-30, so their numbers, the progress bar's total and the battery's count stay as they were): the chosen character stands in front of the pale circle, as on the Variable and Command title screens, and…</td><td>24</td><td>3</td></tr>
+<tr><td><code>FloatLesson.tsx</code></td><td>Screen 8: two students with their heights, a voice clip, and what it says in words. The words start pale; as the clip plays they darken (as on "Meet the Sequence."), and stay dark once heard. The parts bounce in, one by one, once Hex has finished his line.</td><td>72</td><td>1</td></tr>
+<tr><td><code>GroupStage.tsx</code></td><td>Grouping with no right answer ("Let's find similar ones!"): the cards (the PDF's eight, so the grid's last place stays empty) stand in a 3-wide grid above three columns, and the learner drags them (or taps a card, then a column) into whichever groups they think fit.</td><td>208</td><td>2</td></tr>
+<tr><td><code>GroupTourStage.tsx</code></td><td>"Information can differ!": three groups of values stand side by side, each under a coloured name.</td><td>120</td><td>2</td></tr>
+<tr><td><code>interactions.tsx</code></td><td>The four data types, as the places things are sorted into and the chips they are chosen from.</td><td>667</td><td>9</td></tr>
+<tr><td><code>look.ts</code></td><td>The look of the module's first six screens, kept in one place so every screen's cards, groups and outlines agree: screen 3's cards, screen 4's group names and outlines, screens 5 and 6's tiles.</td><td>60</td><td>7</td></tr>
+<tr><td><code>MeasureLine.tsx</code></td><td>The 4 cm line, numbered 1 to 4 at the whole marks; it draws itself in once <code>shown</code> turns on.</td><td>103</td><td>1</td></tr>
+<tr><td><code>OptionCards.tsx</code></td><td>Answer cards of the newest design: cards side by side, picture cards two by two, and how tall they are.</td><td>271</td><td>3</td></tr>
+<tr><td><code>pictures.ts</code></td><td>Every picture on an option or a card, as a stand-in from the Sequence and Command modules until the module has art of its own: to use a real picture, change that line (the file can sit in <code>public/images/datatypes/</code>).</td><td>86</td><td>6</td></tr>
+<tr><td><code>scenes.tsx</code></td><td>The Data Types Rive scene behind a screen: where it stands, how it rises, how it is cut on short screens.</td><td>140</td><td>4</td></tr>
+<tr><td><code>sceneStages.tsx</code></td><td>Sorting, one card at a time: the card to place stands up, and the learner taps the group it belongs to. A right group sends the card there in the scene; a wrong one shakes red with a hint (and counts as a slip). It is done when every card is in a group.</td><td>683</td><td>2</td></tr>
+<tr><td><code>screen.ts</code></td><td>The types of a Data Types screen in code (screen, stages, quiz, interaction, scene) and the title helper. Also used by Operators and Conditions.</td><td>159</td><td>13</td></tr>
+<tr><td><code>SortStage.tsx</code></td><td>Matching a field to its data type, built like the Variable module's drag screens: the places (empty dashed spots) stand on top, two across, each with its type's name on a little tab attached to its top edge (the spot itself stays empty), and the fields to drag stand under them, so a field is…</td><td>306</td><td>2</td></tr>
+<tr><td><code>visuals.tsx</code></td><td>A card, in the style of the Sequence module's picture cards.</td><td>515</td><td>7</td></tr>
+<tr><td><code>WindowCard.tsx</code></td><td>The module's information card, as screen 10's "Registered Students" is drawn: a soft teal frame, a teal title bar (an icon, the title and three dots) over a pale panel of rows.</td><td>47</td><td>3</td></tr>
+</table>
+<h3>3.54 <code>src/components/kit/content/from-operators/</code></h3>
+<p>From the Operators module: expression builder, flip carousel, operator cards, headers, pictures.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>FlipCarousel.tsx</code></td><td>A carousel of cards that flip over; a green tick on each one seen.</td><td>321</td><td>6</td></tr>
+<tr><td><code>headers.tsx</code></td><td>Headers of Operators stages: a comparison or a gate shown above the answers.</td><td>31</td><td>3</td></tr>
+<tr><td><code>helpers.ts</code></td><td>Small helpers for Operators screens (default wrong-answer text, option makers).</td><td>91</td><td>5</td></tr>
+<tr><td><code>interactions.tsx</code></td><td>Build an expression from blocks. Tap a block and it goes to the first empty place, from the left, whatever it is (a value or an operator): no place is kept for a kind.</td><td>798</td><td>11</td></tr>
+<tr><td><code>OperatorCardsStage.tsx</code></td><td>The turn of one operator (<code>focus</code>): its symbol on a key, its name, what it does and an example.</td><td>159</td><td>3</td></tr>
+<tr><td><code>pictures.ts</code></td><td>Every picture on an option or a card, as a stand-in from the Sequence and Command modules until the module has art of its own: to use a real picture, change that line (the file can sit in <code>public/images/operators/</code>).</td><td>123</td><td>8</td></tr>
+<tr><td><code>screen.ts</code></td><td>The Operators module's screens are built from the same parts as the Data Types module's: a screen is a title and stages (a question, or something to do), see <code>components/datatypes/screen.ts</code>.</td><td>26</td><td>13</td></tr>
+<tr><td><code>SituationsStage.tsx</code></td><td>The situations of a screen as a grid of cards, not tapped: this stage is the turn of one of them (<code>focus</code>). The cards before it carry a tick, and its own card is picked out while Hex speaks.</td><td>88</td><td>5</td></tr>
+<tr><td><code>visuals.tsx</code></td><td>Cards in a row, each a named block of information (as in the Variables chapter): a picture, the name, the value. A sign can stand between two cards ("+", "vs").</td><td>532</td><td>14</td></tr>
+</table>
+<h3>3.55 <code>src/components/kit/content/from-variable/</code></h3>
+<p>From the Variable module: its interactions (bottle, names, match), pictures and the shared option sizes (<code>quiz.ts</code>).</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>interactions.tsx</code></td><td>Variable's interactive stages (bottle, slider, names, tap-and-sort, match prices) and the kit versions <code>LabelStage</code> / <code>MatchStage</code>.</td><td>844</td><td>4</td></tr>
+<tr><td><code>quiz.ts</code></td><td>The Variable screen types and the shared option sizes (<code>OPTION</code>: height, gap, corners, font) that Data Types and Operators use too.</td><td>159</td><td>16</td></tr>
+<tr><td><code>screenVisuals.tsx</code></td><td>Variable's pictures for screens, as kit parts the data can name.</td><td>262</td><td>1</td></tr>
+<tr><td><code>visuals.tsx</code></td><td>A card, in the style of the picture cards of the other modules.</td><td>304</td><td>4</td></tr>
+</table>
+<h3>3.56 <code>src/components/kit/feedback/</code></h3>
+<p>What shows after an answer: the result sheet, the tick/cross mark, the confetti cheer.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>AnswerMark.tsx</code></td><td>The small round tick or cross that says an answer is right or wrong.</td><td>16</td><td>3</td></tr>
+<tr><td><code>Celebration.tsx</code></td><td>The right-answer cheer: confetti shot up from the bottom and a big "+10 XP". Plays each time <code>active</code> turns on.</td><td>15</td><td>4</td></tr>
+<tr><td><code>ResultSheet.tsx</code></td><td>The sheet that slides up from the bottom of the screen behind the main button once an answer is checked: the verdict, what to learn from it, and Hex. One component for right and wrong.</td><td>39</td><td>4</td></tr>
+</table>
+<h3>3.57 <code>src/components/kit/gallery/</code></h3>
+<p>The <code>/kit</code> gallery and <code>/kit/compare</code> page: demos of every kit component.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>ComparePage.tsx</code></td><td><code>/kit/compare</code> — the way to look at the data-driven screens: the screen as the code draws it (left) and the same screen played from its data file (right), at a phone's size. Move through the module with the arrows, switch the device, light and dark.</td><td>145</td><td>1</td></tr>
+<tr><td><code>demos.tsx</code></td><td>The one Answers component in each of its looks.</td><td>790</td><td>1</td></tr>
+<tr><td><code>KitDemoScreen.tsx</code></td><td>A whole lesson question screen made from kit components alone: the frame (header, main button, hint, voiceover), a title, Hex with his line, the answers, and the result sheet.</td><td>67</td><td>1</td></tr>
+<tr><td><code>KitGallery.tsx</code></td><td><code>/kit</code> — the decided components (<code>docs/kit-components.md</code>), each working with sample data.</td><td>332</td><td>1</td></tr>
+<tr><td><code>parts.tsx</code></td><td>A section of the gallery: a heading, what it holds, and the demos.</td><td>69</td><td>3</td></tr>
+</table>
+<h3>3.58 <code>src/components/kit/game/</code></h3>
+<p>The Hex board game as kit parts: the board, move pad, program builder, commands.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>commands.tsx</code></td><td>The commands Hex can be given.</td><td>36</td><td>3</td></tr>
+<tr><td><code>GameBoard.tsx</code></td><td>The board Hex walks on: a 3 × 3 platform (<code>kind="grid"</code>) or a straight row of four tiles (<code>kind="row"</code>). Hex stands on his tile with an arrow showing the way he faces, and the battery on its own; both move by spring when <code>hex</code> changes.</td><td>24</td><td>2</td></tr>
+<tr><td><code>HexGame.tsx</code></td><td>A playable Hex level, from data: the board, where Hex starts, where the battery is, and whether the learner writes a program (<code>program</code>) or walks him step by step (<code>move</code>).</td><td>134</td><td>3</td></tr>
+<tr><td><code>MovePad.tsx</code></td><td>Big 3D buttons that move Hex: each stands 4px up on a darker edge and sinks onto it when pressed.</td><td>77</td><td>2</td></tr>
+<tr><td><code>ProgramBuilder.tsx</code></td><td>Where a learner writes a program: buttons to add a command, the program as numbered chips over empty places (drag a chip to move it, tap it to take it out), and Run.</td><td>77</td><td>2</td></tr>
+</table>
+<h3>3.59 <code>src/components/kit/header/</code></h3>
+<p>The top row of a lesson: close button, progress bar, battery.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>BatteryMeter.tsx</code></td><td>The learner's battery (a Rive artboard) with what is left of it written beside it.</td><td>59</td><td>2</td></tr>
+<tr><td><code>CloseButton.tsx</code></td><td>The header's cross: a raised 30px button with a round-capped X.</td><td>19</td><td>2</td></tr>
+<tr><td><code>LessonHeader.tsx</code></td><td>The top row of a lesson screen, the only one there is: the cross, the progress bar between, and the battery with what is left of it. It fills the width it is given (16px in from each side); the screen frame (<code>ScreenFrame</code>) places it.</td><td>60</td><td>4</td></tr>
+<tr><td><code>ProgressBar.tsx</code></td><td>The lesson's progress bar (a Rive artboard).</td><td>39</td><td>2</td></tr>
+</table>
+<h3>3.60 <code>src/components/kit/hex/</code></h3>
+<p>Hex the guide: his Rive canvas, and Hex with his speech bubble.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>Hex.tsx</code></td><td>Hex, the guide: the character on his own Rive canvas, entering and idling by himself, and talking while a voiceover plays (see <code>Voiceover</code>).</td><td>29</td><td>1</td></tr>
+<tr><td><code>HexGuide.tsx</code></td><td>Hex with his line in a speech bubble. The line types in letter by letter, or in step with the screen's voiceover when there is one (see <code>Voiceover</code>).</td><td>34</td><td>4</td></tr>
+<tr><td><code>SpeechBubble.tsx</code></td><td>A white speech bubble with its soft blue edge and a tail. (For Hex with his bubble, use <code>HexGuide</code>.)</td><td>60</td><td>1</td></tr>
+</table>
+<h3>3.61 <code>src/components/kit/inputs/</code></h3>
+<p>Activities: sort into groups, match pairs, reveal cards, put in order, sliders, text box, and three not wired yet (BlockBuilder, SwitchTable, PredictRows).</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>BlockBuilder.tsx</code></td><td>Build an expression or a condition from blocks: tap a block to put it in the next place, tap one in the expression to take it back out.</td><td>20</td><td>0</td></tr>
+<tr><td><code>LessonSlider.tsx</code></td><td>A slider with its value written above it.</td><td>55</td><td>3</td></tr>
+<tr><td><code>LessonTextBox.tsx</code></td><td>A line of text to type, on a rounded card.</td><td>43</td><td>3</td></tr>
+<tr><td><code>MatchPairs.tsx</code></td><td>Match items in pairs: drag each card onto the place it belongs to. When every place has a card it is checked: all right and the screen is told (<code>api.done</code>); otherwise it counts as a miss (<code>api.slip</code>) and the cards go back.</td><td>22</td><td>1</td></tr>
+<tr><td><code>OrderSteps.tsx</code></td><td>"Put these in order": the one component for it, in the look the data asks for (see <code>OrderStepsProps</code>).</td><td>149</td><td>3</td></tr>
+<tr><td><code>PredictRows.tsx</code></td><td>Results worked out row by row: the one component for it, in the look the data asks for (see <code>PredictRowsProps</code>). It tells the screen through <code>api</code> (<code>slip</code> for a miss, <code>done</code> when finished).</td><td>29</td><td>0</td></tr>
+<tr><td><code>RevealCards.tsx</code></td><td>Showing what each of a set of cards means: the one component for every "tap each card" and "meet them one by one" activity, in the look the data asks for (see <code>RevealCardsProps</code>). It tells the screen through <code>api</code> when every card has been seen.</td><td>92</td><td>7</td></tr>
+<tr><td><code>SortGroups.tsx</code></td><td>Putting things into groups: the one component for every sorting activity, in the look the data asks for (see <code>SortGroupsProps</code>). Each look is done when everything is in its group, and tells the screen through <code>api</code> (<code>slip</code> for a miss, <code>done</code> when finished).</td><td>47</td><td>4</td></tr>
+<tr><td><code>SwitchTable.tsx</code></td><td>Flip switches and see what comes of it: the one component for it, in the look the data asks for (see <code>SwitchTableProps</code>). It tells the screen through <code>api</code> (<code>slip</code> for a miss, <code>done</code> when finished).</td><td>31</td><td>0</td></tr>
+</table>
+<h3>3.62 <code>src/components/kit/layout/</code></h3>
+<p>The screen frame (header + body + footer), the backdrop picture, and a simple stack.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>Backdrop.tsx</code></td><td>The picture behind a screen: <code>soft</code> a pale blue wash fading to white (light mode only; dark mode shows the plain background) <code>meadow</code> the grass Hex's board stands on <code>room</code> an empty room with a wall and a floor (light mode only)</td><td>37</td><td>3</td></tr>
+<tr><td><code>ScreenFrame.tsx</code></td><td>The frame every lesson screen stands in: the header (progress bar, battery, close), the main button row at the bottom (with the hint beside it when <code>hint</code> is given), a backdrop and, over everything, <code>overlay</code> — for result sheets and popups.</td><td>84</td><td>4</td></tr>
+<tr><td><code>Stack.tsx</code></td><td>Children one under the other.</td><td>51</td><td>4</td></tr>
+</table>
+<h3>3.63 <code>src/components/kit/media/</code></h3>
+<p>Pictures, videos and fact cards.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>LessonCards.tsx</code></td><td>Cards or tiles of facts and numbers: a picture or a big value, a title and a line. (Kept for now as the one place such cards are drawn; the pieces that draw their own cards will be merged into it.)</td><td>48</td><td>3</td></tr>
+<tr><td><code>Picture.tsx</code></td><td>A picture for a screen. If the file is not there (yet) it leaves just the empty box instead of a broken-image icon, so a screen can name pictures that have not been drawn.</td><td>54</td><td>3</td></tr>
+<tr><td><code>VideoPlayer.tsx</code></td><td>A video on a rounded card, with a big play button over its first frame. Once started it has the browser's own controls.</td><td>56</td><td>3</td></tr>
+</table>
+<h3>3.64 <code>src/components/kit/options/</code></h3>
+<p>Answers to a question. <code>Answers.tsx</code> is the ONE component; the data picks its look (rows, tiles, objects, true/false). The other files are its looks and states.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>Answers.tsx</code></td><td>The answers of a question, in the look the data asks for. One component for every question of every module, so picking, checking, the hint and the right/wrong colours behave the same everywhere.</td><td>195</td><td>6</td></tr>
+<tr><td><code>OptionGrid.tsx</code></td><td>The answers as cards side by side: two big ones, three small tiles, or four in a two-by-two.</td><td>64</td><td>2</td></tr>
+<tr><td><code>OptionList.tsx</code></td><td>The answers as a column of rows (a picture, the words, a radio) — the usual single-choice question. It fills the width it is given; a screen decides where it stands.</td><td>76</td><td>2</td></tr>
+<tr><td><code>OptionObjects.tsx</code></td><td>Small cards to tap, side by side (three across, or two): an object's picture over its name — "Water bottle", "Football" — or words only. A wrong pick can spill.</td><td>98</td><td>3</td></tr>
+<tr><td><code>OptionRow.tsx</code></td><td>One answer as a white card across the column: a picture, the words and, at the end, a radio (or a tick / cross once it is checked). Tap to pick it.</td><td>105</td><td>4</td></tr>
+<tr><td><code>OptionTile.tsx</code></td><td>One answer as a square-ish card: the picture over the words.</td><td>80</td><td>3</td></tr>
+<tr><td><code>PickAll.tsx</code></td><td>"Pick all that apply": rows with a checkbox, any number of which can be ticked.</td><td>43</td><td>3</td></tr>
+<tr><td><code>state.ts</code></td><td>How one answer of a single-choice set looks. After checking, the right answer is green and a wrong pick is red. With <code>reveal</code> off, the right answer is not shown when the pick was wrong (so the learner can try again without being told).</td><td>27</td><td>7</td></tr>
+<tr><td><code>TrueFalse.tsx</code></td><td>A true / false (or yes / no) question: two big cards, a tick and a cross.</td><td>54</td><td>2</td></tr>
+<tr><td><code>WordChips.tsx</code></td><td>Short answers as pills that wrap across the width: a word bank, tags, one-word choices.</td><td>54</td><td>3</td></tr>
+</table>
+<h3>3.65 <code>src/components/kit/reward/</code></h3>
+<p>The "Lesson complete!" results and the reward popup.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>LessonComplete.tsx</code></td><td>The "Lesson complete!" results, drawn by their artboard: once it is ready the XP, accuracy and time are written into it and it plays. Give it the whole screen's width (<code>className="h-full w-full"</code>).</td><td>45</td><td>1</td></tr>
+<tr><td><code>RewardPopup.tsx</code></td><td>"Congratulations! +10 XP, 1 Gem": the reward card that pops over a screen with a dimmed backdrop. It fills the positioned box it is in, so put it in the frame's <code>overlay</code>.</td><td>102</td><td>3</td></tr>
+</table>
+<h3>3.66 <code>src/components/kit/runtime/</code></h3>
+<p>Plays modules FROM DATA: reads the JSON (<code>schema.ts</code>), turns it into components (<code>hydrate.tsx</code>), and shows each screen (<code>LessonScreen.tsx</code>, older <code>ScreenRunner.tsx</code>). Also the exporter that writes the JSON from code.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>ExportPage.tsx</code></td><td><code>/kit/export</code> (development only): reads the modules' screens as they are written in code and writes them as data files (<code>src/data/modules/&lt;id&gt;.json</code>). Run it again after changing a screen in code.</td><td>221</td><td>1</td></tr>
+<tr><td><code>extract.ts</code></td><td>Reads the screens the modules define in code and writes them out as data (<code>schema.ts</code>). Used by the <code>/kit/export</code> page.</td><td>444</td><td>1</td></tr>
+<tr><td><code>hydrate.tsx</code></td><td>Turns data into what React draws (see <code>schema.ts</code> for the four kinds of node). <code>context</code> holds what the screen's runner supplies — a question's <code>attempt</code> and <code>hexSpoken</code>, an interaction's <code>api</code>.</td><td>55</td><td>3</td></tr>
+<tr><td><code>LessonScreen.tsx</code></td><td>A lesson screen played from its data: the headline, Hex's short line, a scene or a picture, and the answers (rows, cards or picture cards) or an interaction (tap, sort, match).</td><td>492</td><td>1</td></tr>
+<tr><td><code>ModuleRunner.tsx</code></td><td>A module played from its data file: the screen for <code>step</code> (<code>1</code>, <code>2</code>... or <code>complete</code>).</td><td>28</td><td>1</td></tr>
+<tr><td><code>modules.ts</code></td><td>The code side of each data module: where its score is kept and how its screens go from one to the next (skips, detours).</td><td>103</td><td>6</td></tr>
+<tr><td><code>registry.ts</code></td><td>Gives every component a data name (<code>kit:option-grid</code>, <code>datatypes.RecapScreen</code>) so JSON can name it; also finds the name of a component.</td><td>117</td><td>5</td></tr>
+<tr><td><code>schema.ts</code></td><td>The screen data file format. A module is one JSON file (<code>src/data/modules/&lt;id&gt;.json</code>); the runtime (<code>ModuleRunner</code>, <code>ScreenRunner</code>) plays it with the kit. Nothing in it is code.</td><td>192</td><td>7</td></tr>
+<tr><td><code>ScreenRunner.tsx</code></td><td>Plays one screen from its data: the title, Hex's line, the picture or interaction, the answers, the hint, the check-and-try-again turn, the result sheet and the cheer, then on to the next screen by the module's flow.</td><td>340</td><td>1</td></tr>
+</table>
+<h3>3.67 <code>src/components/kit/text/</code></h3>
+<p>Text pieces: the title, the question plate, tip cards, code lines.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>Code.tsx</code></td><td>Names with their values, one to a line, on a soft card: <code>Is_present True</code>.</td><td>16</td><td>2</td></tr>
+<tr><td><code>LessonTitle.tsx</code></td><td>A screen's headline: Poppins-weight, centred, with its key words in the brand's teal gradient.</td><td>40</td><td>4</td></tr>
+<tr><td><code>Prompt.tsx</code></td><td>The question set just above its answers, on a soft white plate so it reads over any picture behind it.</td><td>31</td><td>7</td></tr>
+<tr><td><code>TipCard.tsx</code></td><td>A short note on a coloured card with an icon — what Hex's board screens say in place of a speech bubble.</td><td>41</td><td>3</td></tr>
+</table>
+<h3>3.68 <code>src/components/level-one/</code></h3>
+<p>Module 1 (Commands), its second half, and the SHARED LOWER LAYER every module uses: <code>LevelOneShell</code> (the lesson frame), <code>FeedbackPanel</code> (result sheet), <code>ActionRow</code> (button row), <code>answerHint</code> (the hint hand).</p>
+<p><b>Folders inside:</b> <code>components/</code>, <code>hooks/</code>, <code>screens/</code>, <code>utils/</code></p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>answerHint.tsx</code></td><td>The one hint every question uses: the hint button sends a pointing hand to the right answer.</td><td>98</td><td>19</td></tr>
+<tr><td><code>index.ts</code></td><td>Lists what this folder offers to the rest of the app (re-exports its files), so others import from the folder, not from each file.</td><td>6</td><td>0</td></tr>
+<tr><td><code>LevelOneShell.tsx</code></td><td>The frame every Level 1 screen shares: header, scrolling body, Continue.</td><td>287</td><td>8</td></tr>
+</table>
+<h3>3.69 <code>src/components/level-one/components/</code></h3>
+<p>Parts of the lesson frame: button row, result panel, hint button, confetti, gem popup, out-of-energy sheet...</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>ActionRow.tsx</code></td><td>The bottom row of every Level 1 screen: the hint button (where there is one) and Continue as one component.</td><td>168</td><td>7</td></tr>
+<tr><td><code>Celebration.tsx</code></td><td>Holds the win confetti and "+10 XP" above the screens, in a layout that stays mounted from one step to the next. A screen that asks for it with <code>useCelebrate</code> can then be left (Next on its last stage) while the burst plays on.</td><td>33</td><td>2</td></tr>
+<tr><td><code>Confetti.tsx</code></td><td>The win confetti from the game board (same burst: 120 pieces shot up from the bottom edge, falling back under gravity), as a standalone overlay.</td><td>68</td><td>22</td></tr>
+<tr><td><code>FeedbackPanel.tsx</code></td><td>The result sheet: slides up from the bottom behind Continue, with the check (or cross), what the answer is, and Hex entering once the first Hex has left.</td><td>326</td><td>33</td></tr>
+<tr><td><code>GemPopup.tsx</code></td><td>"Congratulations! +10 XP, 1 Gem" — the reward popup for finishing the game, laid out on its Figma card (356 x 494, every part at its own spot). It closes itself after <code>AUTO_CLOSE_MS</code>; a bar along the bottom of the card counts that time down.</td><td>111</td><td>8</td></tr>
+<tr><td><code>HexStage.tsx</code></td><td>The one Hex for a screen that has a game board: it measures whichever <code>&lt;RobuAnchor&gt;</code> is mounted (the header's, then the player tile) and glides one Rive canvas to it — the same mechanism as RobuStage, with Hex as the character.</td><td>223</td><td>4</td></tr>
+<tr><td><code>HintButton.tsx</code></td><td>The hint button that sits left of Check.</td><td>93</td><td>3</td></tr>
+<tr><td><code>HintFloat.tsx</code></td><td>Wraps the card the hint points at.</td><td>73</td><td>6</td></tr>
+<tr><td><code>index.ts</code></td><td>Lists what this folder offers to the rest of the app (re-exports its files), so others import from the folder, not from each file.</td><td>13</td><td>1</td></tr>
+<tr><td><code>OutOfEnergySheet.tsx</code></td><td>Shown once the battery has run out: a sheet that comes up from the bottom over a dimmed screen, with the gems at its top right and the two ways to go on — unlimited (a free trial) or a recharge. It has no way to be dismissed: "No thanks" leaves the module.</td><td>202</td><td>2</td></tr>
+<tr><td><code>SoloContinue.tsx</code></td><td>The one Continue button standing at the foot of a full-screen artboard screen ("Lesson complete!", the reward chest).</td><td>30</td><td>3</td></tr>
+<tr><td><code>SpokenText.tsx</code></td><td>A heading that fills in as the screen's voiceover reads it, like the onboarding questions: the part already spoken at full strength (teal words in the Level 1 gradient), the rest faded.</td><td>51</td><td>4</td></tr>
+<tr><td><code>TeacherSpeech.tsx</code></td><td>Hex and the teacher's line. Hex stands below the picture while the voice introduces it; at "open your notebook" he comes up beside the teacher and the line types itself into a speech bubble. Positioned over the picture's box.</td><td>154</td><td>2</td></tr>
+</table>
+<h3>3.70 <code>src/components/level-one/hooks/</code></h3>
+<p>Small React hooks of Module 1: typing text, battery reward, answer streak.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>index.ts</code></td><td>Lists what this folder offers to the rest of the app (re-exports its files), so others import from the folder, not from each file.</td><td>4</td><td>1</td></tr>
+<tr><td><code>useBatteryClaim.tsx</code></td><td>The end of a game where Hex reaches the battery: <code>win()</code> opens the "Congratulations!" popup; when it closes, the battery is claimed (+1 unit, every time Hex reaches it) and the Battery Doctor plays over the screen, so the learner sees the unit land.</td><td>51</td><td>6</td></tr>
+<tr><td><code>useStreakStrikes.ts</code></td><td>Keeps the module's run (see <code>moduleStreak</code>) and plays what it earns on the progress bar and the battery. Only a checked answer moves it: opening a screen plays nothing, and what it played belongs to its screen.</td><td>85</td><td>2</td></tr>
+<tr><td><code>useTyped.ts</code></td><td>The characters of <code>text</code> shown so far, one more every <code>TYPE_STEP_MS</code> once <code>active</code>.</td><td>24</td><td>5</td></tr>
+</table>
+<h3>3.71 <code>src/components/level-one/screens/</code></h3>
+<p>Module 1 screens (teacher, quiz, examples, video, move Hex, review, lesson complete, reward).</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>ExamplesScreen.tsx</code></td><td><code>/module/commands?step=14</code> — "Examples of instruction": a looping carousel of example cards. The active card is centred with its neighbours peeking in from each side; swipe, tap a neighbour or use the arrow keys to move.</td><td>217</td><td>2</td></tr>
+<tr><td><code>index.ts</code></td><td>Lists what this folder offers to the rest of the app (re-exports its files), so others import from the folder, not from each file.</td><td>9</td><td>1</td></tr>
+<tr><td><code>InstructionQuizScreen.tsx</code></td><td><code>/module/commands?step=11</code> — "Instructions are…" (what instructions are known as): a single-answer quiz with Hex between the question and the options. Check locks the answer and marks it right (green) or wrong (red); Continue follows.</td><td>200</td><td>1</td></tr>
+<tr><td><code>LessonCompleteScreen.tsx</code></td><td><code>/module/commands?step=complete</code> — "Lesson complete!", then the reward: Continue on the results records module <code>level</code> as finished and opens the reward chest (<code>RewardScreen</code>); Continue there goes back to the path (or runs <code>onContinue</code>), where Hex moves on to the next block.</td><td>114</td><td>8</td></tr>
+<tr><td><code>MoveHexScreen.tsx</code></td><td><code>/module/commands?step=16</code> — "Let's guide Hex": Hex stands on the middle of a 3 x 3 platform with the battery one tile ahead, and each button acts at once.</td><td>311</td><td>5</td></tr>
+<tr><td><code>ReviewIntroScreen.tsx</code></td><td><code>/module/commands?step=review</code> — after the last screen, when some questions were answered wrong the first time: Hex says they are coming round again, until every one is right. Continue starts the review (see <code>moduleReview</code>).</td><td>60</td><td>2</td></tr>
+<tr><td><code>RewardScreen.tsx</code></td><td>"Open your reward!": the sunburst backdrop ("REWARD_BG") with the chest ("REWARD_Chest") on it, both from <code>hex.riv</code>. The chest plays itself (<code>Reward_SM</code>): it hears the taps on the box, no data is sent to it, and the third tap opens it.</td><td>119</td><td>2</td></tr>
+<tr><td><code>TeacherFlow.tsx</code></td><td>Level 1's screens 2 and 3 ("Let Suppose / Teacher Says", then "What teacher is doing?"). Both are one screen with a step, so the picture can animate between them instead of remounting.</td><td>280</td><td>14</td></tr>
+<tr><td><code>VideoScreen.tsx</code></td><td><code>/module/commands?step=15</code> — "What are instructions?": the question, and a short video (thumbnail, player bar) with a note on what it covers.</td><td>82</td><td>2</td></tr>
+</table>
+<h3>3.72 <code>src/components/level-one/utils/</code></h3>
+<p>Module 1 helpers: its score, its mute switch, its voiceover state.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>index.ts</code></td><td>Lists what this folder offers to the rest of the app (re-exports its files), so others import from the folder, not from each file.</td><td>4</td><td>1</td></tr>
+<tr><td><code>levelMuted.ts</code></td><td>The Level 1 sound toggle, shared by every screen in the level.</td><td>27</td><td>7</td></tr>
+<tr><td><code>levelOneScore.ts</code></td><td>Starts Module 1's score over, when the module is opened from the path.</td><td>7</td><td>2</td></tr>
+<tr><td><code>LevelVoice.ts</code></td><td>The voiceover the shell is playing, for whatever on the screen reacts to it — Hex talks while it plays.</td><td>25</td><td>10</td></tr>
+</table>
+<h3>3.73 <code>src/components/level-two/</code></h3>
+<p>Module 1 (Commands), its first half (the robot arm), and the shared shell <code>LevelTwoShell</code> (frame with a picture behind) and <code>HexBubble</code> (Hex + speech bubble) that the newer modules use.</p>
+<p><b>Folders inside:</b> <code>components/</code>, <code>screens/</code>, <code>utils/</code></p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>CharacterQuizScreen.tsx</code></td><td>A Command module question, the 3D way (the Sequence module's "tray" look, from the same Figma frame): the lavender pattern background, the chosen character close up in the middle asking the question aloud, and three rows on a grey tray over its legs.</td><td>234</td><td>1</td></tr>
+<tr><td><code>CommandIntroScreen.tsx</code></td><td><code>/module/commands?step=0</code> — "Let's Learn Commands": the module's title screen, in front of the pale circle the chosen 3D character stands in.</td><td>26</td><td>1</td></tr>
+<tr><td><code>CommandTag.tsx</code></td><td>The design's tilted terminal window (the Command module's counterpart of the Variable module's "age = 20" tag): a blue bar with the three window dots over a dark body with a green prompt (<code>&gt;</code>) and a white cursor line.</td><td>25</td><td>1</td></tr>
+<tr><td><code>HexStandIn.tsx</code></td><td>Lets a route put something else (the 3D character's face) where Hex stands beside his bubble.</td><td>25</td><td>4</td></tr>
+<tr><td><code>index.ts</code></td><td>Lists what this folder offers to the rest of the app (re-exports its files), so others import from the folder, not from each file.</td><td>5</td><td>0</td></tr>
+<tr><td><code>LevelTwoShell.tsx</code></td><td>The frame every Module 2 screen shares: Level 1's shell (header, battery, bottom button row) with the robot behind it.</td><td>134</td><td>59</td></tr>
+<tr><td><code>MeetCommand3DScreen.tsx</code></td><td>"Meet the Command." with the 3D character.</td><td>55</td><td>1</td></tr>
+<tr><td><code>RightBounce.tsx</code></td><td>Wraps an answer; it bounces once, <code>delay</code> seconds after <code>play</code> turns on, with its shine and stars, and is as it was when <code>play</code> turns off again (trying again). <code>radius</code> is the answer's corner (px), for the shine and the shadow.</td><td>173</td><td>10</td></tr>
+</table>
+<h3>3.74 <code>src/components/level-two/components/</code></h3>
+<p>Parts: answer cards, tile cards, Hex's bubble, audio player, robot backdrop, bounce-in animation.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>AnswerCards.tsx</code></td><td>The three answers (Figma "Frame 322"): 76px-tall white cards 6px apart, as wide as the column (<code>SIDE_MARGIN</code> in from each side), with a picture, the text and a radio. Pinned to the button row; once <code>checked</code> they rise to make room for the result panel.</td><td>240</td><td>14</td></tr>
+<tr><td><code>AudioPlayer.tsx</code></td><td>Figma's voice-clip pill: a teal play button, the waveform (filled up to where the clip is) and its length. Tapping plays / pauses the clip; the time counts down while it plays.</td><td>163</td><td>6</td></tr>
+<tr><td><code>BounceIn.tsx</code></td><td>One answer that bounces in (<code>index</code> is its place, so they come one by one) once <code>shown</code> turns on. Until then it is invisible and cannot be tapped.</td><td>33</td><td>10</td></tr>
+<tr><td><code>HexBubble.tsx</code></td><td>Hex beside his line: the line is typed in letter by letter, the way module 1's teacher line is.</td><td>183</td><td>27</td></tr>
+<tr><td><code>index.ts</code></td><td>Lists what this folder offers to the rest of the app (re-exports its files), so others import from the folder, not from each file.</td><td>9</td><td>1</td></tr>
+<tr><td><code>PersistentRobot.tsx</code></td><td>The module's one robot (see <code>robotHost</code>), moved into this slot.</td><td>80</td><td>3</td></tr>
+<tr><td><code>RobotBackdrop.tsx</code></td><td>The picture behind a module screen: the one robot arm of <code>command.riv</code>, at the screen's full width.</td><td>142</td><td>9</td></tr>
+<tr><td><code>SlotImage.tsx</code></td><td>A picture from <code>public/images/level-two/</code> (or at a full path, starting with <code>/</code>) that is drawn once the file is there: until then it leaves nothing but the (fixed-size) slot its parent gives it, instead of a broken-image icon.</td><td>26</td><td>20</td></tr>
+<tr><td><code>TileCards.tsx</code></td><td>The answers as cards side by side — two big ones or three small tiles — in the same column as the rest of the screen (<code>SIDE_MARGIN</code> in from each side), standing on the button row. Like the list, they rise once the result panel is up.</td><td>154</td><td>7</td></tr>
+</table>
+<h3>3.75 <code>src/components/level-two/screens/</code></h3>
+<p>Robot-arm screens (meet the robot, give a command, quiz, match, flip card, target).</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>FlipCardScreen.tsx</code></td><td><code>/module/commands?step=10</code> — "Flip the card to reveal.": a card that turns over when tapped, to what a command is. Next unlocks once it has been turned.</td><td>133</td><td>2</td></tr>
+<tr><td><code>GiveCommandScreen.tsx</code></td><td><code>/module/commands?step=2</code> — "Let's make it happen!": Hex asks what to tell the robot, the main button ("Pick Up", our usual one) gives the instruction and the cube is picked up.</td><td>134</td><td>2</td></tr>
+<tr><td><code>index.ts</code></td><td>Lists what this folder offers to the rest of the app (re-exports its files), so others import from the folder, not from each file.</td><td>8</td><td>1</td></tr>
+<tr><td><code>MatchScreen.tsx</code></td><td><code>/module/commands?step=6</code> — "Can you match them?": tap an instruction, then the action it does. The tapped card bounces and turns blue.</td><td>279</td><td>2</td></tr>
+<tr><td><code>MeetCommandScreen.tsx</code></td><td><code>/module/commands?step=9</code> — "Meet the Command.": the robot, a voice clip to play under it, and what instructions are known as.</td><td>36</td><td>1</td></tr>
+<tr><td><code>MeetRobotScreen.tsx</code></td><td><code>/module/commands?step=1</code> — "Meet your robot.": the title and a line about the robot, with the robot resting above that line.</td><td>34</td><td>2</td></tr>
+<tr><td><code>QuizScreen.tsx</code></td><td>A Module 2 question: the title, Hex asking it, and the answers (rows, two cards or three tiles). Like Level 1's quizzes, the main button checks the pick (right is green, a miss red, the result panel slides up) and then moves on.</td><td>130</td><td>2</td></tr>
+<tr><td><code>TargetScreen.tsx</code></td><td><code>/module/commands?step=7</code> — "Move cube to target": Hex says three lines, one per Continue, each from a different place, and the robot behind him follows them: it holds the cube, then the target box is lit up with its label, which stays lit for the last line.</td><td>96</td><td>2</td></tr>
+</table>
+<h3>3.76 <code>src/components/level-two/utils/</code></h3>
+<p>Shared sizes and helpers (<code>levelTwo.ts</code>): the frame, the column, the answers' types.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>index.ts</code></td><td>Lists what this folder offers to the rest of the app (re-exports its files), so others import from the folder, not from each file.</td><td>2</td><td>1</td></tr>
+<tr><td><code>levelTwo.ts</code></td><td>Shared sizes and types of the robot-arm screens and the newer modules: the frame, the column, <code>Choice</code> (an answer).</td><td>200</td><td>37</td></tr>
+</table>
+<h3>3.77 <code>src/components/onboarding/</code></h3>
+<p>An OLD copy of the onboarding header. Nothing imports it (the real one is in <code>src/features/onboarding/components</code>).</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>OnboardingHeader.tsx</code></td><td>OLD COPY, not used: the real one is <code>src/features/onboarding/components/OnboardingHeader.tsx</code>.</td><td>175</td><td>0</td></tr>
+</table>
+<h3>3.78 <code>src/components/pwa/</code></h3>
+<p>The "add to home screen" tip for iPhone.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>InstallHint.tsx</code></td><td>A one-time, dismissible tip on iPhone Safari: how to get the full screen view.</td><td>56</td><td>1</td></tr>
+</table>
+<h3>3.79 <code>src/components/python/</code></h3>
+<p>The Python lesson modules as they are written in CODE today, one folder each. The plan: each module's screens move into its JSON file and are played by the kit's <code>LessonScreen</code>; then these folders shrink to flow + score.</p>
+<p><b>Folders inside:</b> <code>conditions/</code>, <code>datatypes/</code>, <code>operators/</code>, <code>sequence/</code>, <code>variable/</code></p>
+<h3>3.80 <code>src/components/python/conditions/</code></h3>
+<p>Conditions module: flow (<code>conditions.ts</code>), score, the screen component, the screens' content (<code>screensA/B/C</code>), the last screen.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>conditions.ts</code></td><td>The Conditions module's screens, for its progress bar: the PDF's 38 screens, one step each.</td><td>134</td><td>10</td></tr>
+<tr><td><code>ConditionsRoute.tsx</code></td><td>The Conditions module's screen for <code>?step=</code>: the screens that are a headline and stages, "What comes next?", and "Lesson complete!".</td><td>18</td><td>1</td></tr>
+<tr><td><code>conditionsScore.ts</code></td><td>Keeps the Conditions score: first-try answers, misses, hints.</td><td>28</td><td>5</td></tr>
+<tr><td><code>ConditionsScreen.tsx</code></td><td>A Conditions screen, in the Sequence and Command modules' design: the headline, Hex's short line, a picture, and the answers (rows with a picture, or tiles).</td><td>349</td><td>1</td></tr>
+<tr><td><code>conditionsScreens.tsx</code></td><td>Every screen that is a headline and stages (the PDF's screens 1-37; screen 38 is <code>NextScreen</code>).</td><td>10</td><td>2</td></tr>
+<tr><td><code>NextScreen.tsx</code></td><td>"What comes next?": the three questions a program can ask (each with its True or False), what the learner can now do, and a new path, "Selection / Decision Making", that the next chapter opens (no if or else yet). Continue ends the lesson.</td><td>107</td><td>3</td></tr>
+<tr><td><code>screensA.tsx</code></td><td>Screens 1-12 (phases 1 and 2: why conditions exist, building conditions with numbers).</td><td>430</td><td>1</td></tr>
+<tr><td><code>screensB.tsx</code></td><td>Screens 13-26 (phases 3 to 5: mathematical conditions, and / or, ranges).</td><td>502</td><td>1</td></tr>
+<tr><td><code>screensC.tsx</code></td><td>Screens 27-37 (phases 6 to 9: not, complex conditions, debugging, the challenge, the toolkit).</td><td>438</td><td>1</td></tr>
+</table>
+<h3>3.81 <code>src/components/python/datatypes/</code></h3>
+<p>Data Types module: flow, score, the screen component, the screens' content (<code>datatypesScreens.tsx</code>), the recap. Its screens now also play from <code>src/data/modules/datatypes.json</code>.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>datatypes.ts</code></td><td>The Data Types module's screens, for its progress bar.</td><td>101</td><td>9</td></tr>
+<tr><td><code>DataTypesRoute.tsx</code></td><td>The Data Types module's screen for <code>?step=</code>: the title screen, the screens that are a headline and stages, the recap, and "Lesson complete!".</td><td>20</td><td>1</td></tr>
+<tr><td><code>datatypesScore.ts</code></td><td>Keeps the Data Types score: first-try answers, misses, hints.</td><td>27</td><td>6</td></tr>
+<tr><td><code>DataTypesScreen.tsx</code></td><td>A Data Types screen, in the Sequence and Command modules' design: the headline, Hex's short line, a picture, and the answers (rows with a picture, or tiles).</td><td>514</td><td>2</td></tr>
+<tr><td><code>datatypesScreens.tsx</code></td><td>Screens that are a headline and one or more stages: the questions and the interactions.</td><td>1056</td><td>2</td></tr>
+<tr><td><code>RecapScreen.tsx</code></td><td>"You Have Unlocked Data Types!": the four types around one idea, in the scene behind the screen (<code>DATATYPES_SCENES.complete</code>), centred between the title and the button (there is no Hex bubble here), with the closing thought under it.</td><td>102</td><td>3</td></tr>
+</table>
+<h3>3.82 <code>src/components/python/operators/</code></h3>
+<p>Operators module: flow, score, screen component, screens' content (<code>screensA/B/C</code>), its Rive scenes, the recap.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>column.ts</code></td><td>The width of the Operators module's content (a CSS length, in the stage's px): the same as the top bar's and the Continue button's drawn width, so the cards, boxes, answers and pictures line up with both.</td><td>23</td><td>4</td></tr>
+<tr><td><code>operators.ts</code></td><td>The Operators module's screens, for its progress bar: the PDF's 40 screens, one step each.</td><td>126</td><td>11</td></tr>
+<tr><td><code>OperatorScene.tsx</code></td><td>An Operators scene (see <code>OPERATOR_SCENES</code>) as the picture of a question, over its answers: it is not tapped.</td><td>64</td><td>6</td></tr>
+<tr><td><code>OperatorsIntroScreen.tsx</code></td><td>The module's first screen, "Let's Learn Operators" (<code>?step=0</code>, before the PDF's screens 1-40, so their numbers, the progress bar's total and the battery's count stay as they were): the chosen character stands in front of the pale circle, as on the Variable, Command and Data Types title screens,…</td><td>24</td><td>1</td></tr>
+<tr><td><code>OperatorsRoute.tsx</code></td><td>The Operators module's screen for <code>?step=</code>: the screens that are a headline and stages, the closing screen, and "Lesson complete!".</td><td>20</td><td>1</td></tr>
+<tr><td><code>operatorsScore.ts</code></td><td>Keeps the Operators score: first-try answers, misses, hints.</td><td>28</td><td>5</td></tr>
+<tr><td><code>OperatorsScreen.tsx</code></td><td>An Operators screen, in the Sequence and Command modules' design: the headline, Hex's short line, a picture, and the answers (words only: cards or rows, as in the Data Types module).</td><td>490</td><td>1</td></tr>
+<tr><td><code>operatorsScreens.tsx</code></td><td>Every screen that is a headline and stages (the PDF's screens 1-39; screen 40 is <code>RecapScreen</code>).</td><td>10</td><td>2</td></tr>
+<tr><td><code>RecapScreen.tsx</code></td><td>"From Calculation to Decision": the application's flow (shopping total, compare with the budget, True or False, two paths), what the program can do now, and the closing thought that leads to Conditions.</td><td>205</td><td>3</td></tr>
+<tr><td><code>screensA.tsx</code></td><td>Screens 1-14 (phases 1 to 3: everyday actions, meeting operators, arithmetic).</td><td>651</td><td>1</td></tr>
+<tr><td><code>screensB.tsx</code></td><td>Screens 15-28 (phases 4 to 6: combining operators, then comparison).</td><td>623</td><td>1</td></tr>
+<tr><td><code>screensC.tsx</code></td><td>Screens 29-39 (comparison and Boolean, practice, debugging, transfer, reflection).</td><td>516</td><td>1</td></tr>
+<tr><td><code>ShopCounter.tsx</code></td><td>The shop counter ("VAR_Shop", as screens 3 and 4 use it) for a question about a notebook and a pen: each with its price on the tag and its label under it written as the question words it (the file has 50 and 20, "Notebook" and "Pen"), no eraser, and the hanging board with <code>board</code> on it.</td><td>26</td><td>1</td></tr>
+<tr><td><code>StudioStage.tsx</code></td><td>The Operators studio (see <code>OPERATOR_STUDIO</code>) as the picture of a question, over its answers: it is not tapped. <code>card</code> is what the card beside the keys says.</td><td>75</td><td>2</td></tr>
+</table>
+<h3>3.83 <code>src/components/python/sequence/</code></h3>
+<p>Sequence module (2D and 3D): many single-screen components, the Hex board, the bedroom, the 3D flow.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>AnswerTray.tsx</code></td><td>The grey tray: a sheet with rounded top corners, lighter at its top edge. It goes once the answer is checked (the result panel takes its place).</td><td>62</td><td>5</td></tr>
+<tr><td><code>ArrangeBoard.tsx</code></td><td>The numbered slots and the cards: it fills its (sized) dock.</td><td>833</td><td>9</td></tr>
+<tr><td><code>ArrangeScreen.tsx</code></td><td>"Arrange the instructions!": drag each instruction into its numbered slot (a tap sends it to the first open slot, and back out again).</td><td>160</td><td>2</td></tr>
+<tr><td><code>CharacterAvatar.tsx</code></td><td><code>framing</code> "face" fills the box with the face (the Command module's); the default is the head and shoulders cropped from the full-length picture.</td><td>72</td><td>2</td></tr>
+<tr><td><code>CharacterStage.tsx</code></td><td>A box laid out in the 390px column, which is centred on the stage.</td><td>175</td><td>6</td></tr>
+<tr><td><code>ChipList.tsx</code></td><td>The learner's commands as numbered chips, four to a row, over <code>max</code> numbered outlines that show where the next one goes. Drag a chip to another place to move it there; tap it to take it out of the list.</td><td>285</td><td>2</td></tr>
+<tr><td><code>Compare3DScreen.tsx</code></td><td>The question, the 3D way: <code>quiz</code> is <code>COMPARE_3D</code>. The main button checks the pick and the result panel slides up; a right answer moves on, a wrong one is tried again on the spot. <code>position</code> is its place in the 3D flow (<code>sequence3d.ts</code>).</td><td>159</td><td>1</td></tr>
+<tr><td><code>DressArrangeScreen.tsx</code></td><td>"Arrange the instructions!" for getting ready: drag PUT SOCKS and PUT SHOES into their slots. The right order plays out on the scene (socks, then shoes); on the wrong one the board clears and he tries the socks over his shoes, then the result comes up.</td><td>160</td><td>2</td></tr>
+<tr><td><code>DressScene.tsx</code></td><td>The bedroom with the socks and shoes going on, one at a time, or (with <code>trySocks</code>) him trying the socks over his shoes.</td><td>20</td><td>2</td></tr>
+<tr><td><code>FixScreen.tsx</code></td><td>"Something went wrong!": Hex carries out a wrong order on his own, then the learner drags (or taps) the three commands from the tray into the slots, as on "Arrange the instructions!", can Replay what is there, and Run it.</td><td>164</td><td>2</td></tr>
+<tr><td><code>HexBoard.tsx</code></td><td>The board Hex walks on: the 3 x 3 platform picture, or a straight row of four tiles drawn in code. Hex stands on his tile (an arrow beside him shows the way he faces), the battery on its own; both move by spring when the state changes.</td><td>198</td><td>7</td></tr>
+<tr><td><code>hexGrid.ts</code></td><td>The two commands Hex is given: a step in the direction he faces, and a quarter turn clockwise.</td><td>63</td><td>14</td></tr>
+<tr><td><code>HexIntroScreen.tsx</code></td><td>"Let's help HEX reach the energy!": Hex at the left of a straight row, the battery three tiles on; "Let's Try" starts it.</td><td>33</td><td>2</td></tr>
+<tr><td><code>HexOrderScreen.tsx</code></td><td>"Can you put the commands in the right order?": MOVE FORWARD twice and TURN RIGHT once, dragged into three slots, then Hex carries them out from the bottom-left corner. Only forward, right, forward reaches the battery in the middle.</td><td>150</td><td>2</td></tr>
+<tr><td><code>HexScreen.tsx</code></td><td>The frame the Hex board screens share: the meadow, a title, the board, a tip card and the controls, on Level Two's shell, with the result panel (and Hex) sliding up from the bottom as on the quiz screens.</td><td>160</td><td>8</td></tr>
+<tr><td><code>Intro3DScreen.tsx</code></td><td>The first frame, "Let's Learn Sequences": nothing to say yet, so the character just stands (Idle B) and Continue moves on.</td><td>109</td><td>6</td></tr>
+<tr><td><code>Meet3DScreen.tsx</code></td><td>"Meet the Sequence" with the 3D character.</td><td>61</td><td>1</td></tr>
+<tr><td><code>MeetSequenceScreen.tsx</code></td><td>"Meet the Sequence.": what the module has been showing, given its name. The explanation starts pale and grey; as the clip plays it darkens word by word to matte black, and stays dark once it has been heard (Play again to replay).</td><td>89</td><td>1</td></tr>
+<tr><td><code>OneCommandScreen.tsx</code></td><td>"How will HEX reach the battery?": the only command is MOVE FORWARD, and one is not enough: each press walks Hex a tile (the card says how far he has to go) until the third reaches the battery.</td><td>112</td><td>2</td></tr>
+<tr><td><code>PatternBackdrop.tsx</code></td><td>The lavender background with dots and question marks behind the 3D question screens.</td><td>75</td><td>3</td></tr>
+<tr><td><code>PictureCards.tsx</code></td><td>Two pictures side by side that aren't answers, so they take no taps. <code>flat</code> draws them as the 3D flow's design has them: 166 x 187 with a small icon over the words and a soft shadow (<code>height</code> is then <code>FLAT_CARDS.height</code>).</td><td>46</td><td>4</td></tr>
+<tr><td><code>PlanScreen.tsx</code></td><td>"Plan HEX's journey.": the learner builds the whole sequence themselves — tap a command to add it, drag to reorder, tap one to take it out — and then presses Run, and Hex carries it out one command at a time. Any sequence that ends on the battery works.</td><td>172</td><td>2</td></tr>
+<tr><td><code>PredictFollowUpScreen.tsx</code></td><td>The prediction that follows "Think before you move!": a longer sequence for a learner who got that one right with no help, a simpler one for anyone who missed it or used the hint.</td><td>21</td><td>2</td></tr>
+<tr><td><code>PredictScreen.tsx</code></td><td>"Think before you move!": the commands are shown, and the learner picks where Hex will end up, before he moves. Checking plays the commands on the board. A wrong pick draws the way Hex faced at the start and after the turn.</td><td>192</td><td>3</td></tr>
+<tr><td><code>PutOnScreen.tsx</code></td><td>The three "Let's see what happens" screens: the character has his socks on from the first screen, then (on a tap of "Put On Shoes") puts on his shoes, and is ready to go.</td><td>109</td><td>2</td></tr>
+<tr><td><code>RecapScreen.tsx</code></td><td>"You've mastered Sequence!": the summary video's place, laid out like the first lesson's video screen (its player doesn't play anything yet), and what the learner took from the module. Continue opens the gem popup, then "Lesson complete!".</td><td>100</td><td>2</td></tr>
+<tr><td><code>RevealCardScreen.tsx</code></td><td>"Tap to reveal": the Rive flip card turns over to why the order matters, with the pick-up-then-place example. The explanation is read aloud as it turns to that side; Replay reads it again. Continue unlocks once it has been turned.</td><td>163</td><td>2</td></tr>
+<tr><td><code>RoomBoard.tsx</code></td><td>The bedroom behind a Sequence screen, shown as a picture in a soft frame: a rounded window with a thin light mat round it (white in light mode, frosted in dark), a hairline edge, and a faint teal-to-violet glow behind, at the screen's right.</td><td>61</td><td>1</td></tr>
+<tr><td><code>SceneBackdrop.tsx</code></td><td>The bedroom behind a Sequence screen, on a soft lavender wash (light mode only; the room has its own dark theme). <code>lifted</code> moves it up with the answer cards, so they don't cover the scene.</td><td>62</td><td>4</td></tr>
+<tr><td><code>sequence.ts</code></td><td>The Sequence module's screens, for its progress bar.</td><td>297</td><td>28</td></tr>
+<tr><td><code>sequence3d.ts</code></td><td>The 3D Sequence flow (<code>/module/sequence-3d?step=N</code>): every screen of the original module (<code>/module/sequence</code>), in the order they play here, <code>?step=</code> being the place in this list (from 1).</td><td>138</td><td>10</td></tr>
+<tr><td><code>sequence3dAssets.ts</code></td><td>How far everything is, 0 to 1, and whether all of it is in. Asking starts the loading. Something that couldn't load counts as done: the gate never holds the screens for good.</td><td>133</td><td>1</td></tr>
+<tr><td><code>Sequence3dAssetsGate.tsx</code></td><td>Shows a loading bar, and nothing else, until everything the 3D copies of the Sequence screens use is loaded and ready to draw (the character, the voices, the pictures, and the character's canvas, which draws its first frames here, behind the bar: see <code>sequence3dAssets.ts</code>), so none of them waits…</td><td>25</td><td>1</td></tr>
+<tr><td><code>SequenceCompleteScreen.tsx</code></td><td>"Lesson complete!" for the Sequence module, with its own score.</td><td>11</td><td>2</td></tr>
+<tr><td><code>sequenceFlow.tsx</code></td><td>The 3D route's screens: the 3D flow, and the character's face where Hex stands.</td><td>85</td><td>23</td></tr>
+<tr><td><code>SequenceQuiz3DScreen.tsx</code></td><td>A Sequence question, the 3D way: the title, the character at the left (it asks the question aloud), the boy's room on its board, and the answers. The main button checks the pick and the result panel slides up.</td><td>355</td><td>1</td></tr>
+<tr><td><code>SequenceQuizScreen.tsx</code></td><td>A Sequence question: the title, Hex asking it, and the answers. The main button checks the pick and the result panel slides up.</td><td>353</td><td>2</td></tr>
+<tr><td><code>SequenceRoom.tsx</code></td><td>The module's one bedroom (see <code>roomHost</code>), moved into this slot, which it fills: <code>dress</code> is what the boy should have on, and a change plays the way there. <code>fit</code> is "width" to keep the floor the art draws below the artboard, "cover" to crop to a box.</td><td>36</td><td>8</td></tr>
+<tr><td><code>sequenceScore.ts</code></td><td>Keeps the Sequence score: first-try answers.</td><td>24</td><td>16</td></tr>
+<tr><td><code>Story3DScreen.tsx</code></td><td>A frame with nothing to answer: the title, the boy in his room, and the character (its face, where Hex stands on the original screens). There is no speech bubble on the 3D route: the face stands alone, at the left of where a bubble would be. Continue moves on.</td><td>61</td><td>1</td></tr>
+<tr><td><code>Tea3DScreen.tsx</code></td><td>Three tea-making actions are dragged into order. Any order is right as long as the water is heated before it is poured (the tea bag can go in first or last). Check, then the result panel; a wrong order is tried again.</td><td>144</td><td>1</td></tr>
+<tr><td><code>TeaScreen.tsx</code></td><td>"One last challenge.": the same idea away from the robot. Three tea-making actions are dragged into order. Any order is right as long as the water is heated before it is poured (the tea bag can go in first or last).</td><td>186</td><td>1</td></tr>
+<tr><td><code>useHexRun.ts</code></td><td>Hex's place on a board and the way he carries out a list of commands: one at a time, each given its time to play, ending with where he is (<code>onDone</code>). <code>start</code> and <code>size</code> are fixed for the board (constants).</td><td>63</td><td>5</td></tr>
+</table>
+<h3>3.84 <code>src/components/python/variable/</code></h3>
+<p>Variable module: flow, score, the screen component, screens' content, scenes, the arc meter, the tap-hint hand.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>answersPlace.ts</code></td><td>The clear space (px) between a picture drawn over the scene (a card on the screen) and the answers under it.</td><td>33</td><td>2</td></tr>
+<tr><td><code>ArcMeter.tsx</code></td><td>A draggable arc meter. The knob follows the finger freely and glides to the nearest step on release.</td><td>290</td><td>1</td></tr>
+<tr><td><code>bubbleWidth.ts</code></td><td>The size of Hex's bubble for <code>text</code>: as narrow as the module's bubble has always been (190px) unless the words need more room to stand in two lines, and then as wide as that takes (up to <code>MAX_WIDTH</code>). The font, the padding and the words are not touched.</td><td>76</td><td>5</td></tr>
+<tr><td><code>PlanAppScreen.tsx</code></td><td>"Plan the App's Steps": the six steps of the addition application, to be numbered in the order the app does them (ask, keep, ask, keep, add, display), one number at a time.</td><td>238</td><td>3</td></tr>
+<tr><td><code>RecapScreen.tsx</code></td><td>"You Unlocked Variables!": the chapter's things connect to one central idea, in the scene behind the screen ("VAR_Complete", see <code>CompleteBackdrop</code>; there is no Hex bubble here, so it stands in the room under the title), with the takeaways and the closing thought under it.</td><td>97</td><td>3</td></tr>
+<tr><td><code>scenes.tsx</code></td><td>The Variable Rive scenes behind screens (trail, bottle, cards, shop...) and where they stand.</td><td>267</td><td>9</td></tr>
+<tr><td><code>TapHint.tsx</code></td><td>A hand that shows the learner what to tap, once, as the screen opens: it comes in, moves to the first target and clicks it (the hand presses toward its fingertip and a ring spreads from the tip), moves to the next and clicks that, and goes.</td><td>145</td><td>2</td></tr>
+<tr><td><code>ThirstyScreen.tsx</code></td><td>Variable screen 2: Hex is thirsty, pick what he needs.</td><td>183</td><td>3</td></tr>
+<tr><td><code>TrekScreen.tsx</code></td><td>"Let's go trekking today!": Hex tells what is about to happen over a picture of the trail.</td><td>33</td><td>3</td></tr>
+<tr><td><code>variable.ts</code></td><td>The Variable module's screens, for its progress bar.</td><td>122</td><td>12</td></tr>
+<tr><td><code>VariableCharacterGate.tsx</code></td><td>Shows a loading bar, and nothing else, until the chosen 3D character is loaded and its canvas has drawn its first frames (behind the bar), so no Variable screen waits for it once it is on screen: the character stands where Hex used to, beside the speech bubbles.</td><td>30</td><td>5</td></tr>
+<tr><td><code>VariableIntroScreen.tsx</code></td><td>The module's first screen, "Let's Learn Variables" (<code>?step=0</code>, before the PDF's screens 1-34, so their numbers and the battery's count stay as they were): the chosen character stands in front of the pale circle with the tilted "age = 20" tag, and Continue goes on.</td><td>44</td><td>1</td></tr>
+<tr><td><code>VariableQuizScreen.tsx</code></td><td>A Variable screen: its title, then its stages one after another (most have one). A question stage shows what Hex says (or a card, for a long line), a picture and the answers; Continue checks the pick and the result panel (with Hex) slides up.</td><td>574</td><td>1</td></tr>
+<tr><td><code>variableScore.ts</code></td><td>Keeps the Variable score: first-try answers, misses, hints.</td><td>29</td><td>7</td></tr>
+<tr><td><code>VariableScreen.tsx</code></td><td>The Variable module's screen for <code>?step=</code>: the screens that are a title and stages, the two with a layout of their own, and "Lesson complete!".</td><td>26</td><td>1</td></tr>
+<tr><td><code>variableScreens.tsx</code></td><td>Screens that are a title and one or more stages: the questions and the interactions.</td><td>994</td><td>2</td></tr>
+</table>
+<h3>3.85 <code>src/components/rive/</code></h3>
+<p>App-wide Rive helpers: wait until all <code>.riv</code> files are loaded, the loading bar, warm-ups.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>BatteryDoctorOverlay.tsx</code></td><td>Full-screen focus overlay for the charges the learner asked for (see <code>celebrate</code> in the battery store): a recharge, or the battery claimed on winning a board game. Nothing else mounts this artboard, so it never plays on its own.</td><td>96</td><td>1</td></tr>
+<tr><td><code>ModuleButtonWarmup.tsx</code></td><td>Starts loading the module button (see <code>moduleButtonHost</code>) as the module opens, while <code>hex.riv</code> is still downloading, so the first screen's button is already drawn when it appears. Renders nothing.</td><td>15</td><td>2</td></tr>
+<tr><td><code>RiveAssetsGate.tsx</code></td><td>Renders its children once every <code>.riv</code> the app draws has been downloaded and parsed (once, app-wide — see <code>riveCache.ts</code>), so every canvas below takes its file from that one copy instead of downloading and parsing its own, and no screen has to wait for an animation while it is being played.</td><td>20</td><td>1</td></tr>
+<tr><td><code>RiveLoading.tsx</code></td><td>Shown while the app's <code>.riv</code> files load at the start: a bar that fills with the real download (then parse) progress.</td><td>33</td><td>3</td></tr>
+<tr><td><code>RobotWarmup.tsx</code></td><td>Starts loading the module's robot (see <code>robotHost</code>) as the module opens, while <code>hex.riv</code> is still downloading, so it is already drawn when the first screen appears. Renders nothing.</td><td>15</td><td>2</td></tr>
+</table>
+<h3>3.86 <code>src/components/ui/</code></h3>
+<p>Small shared UI: the 3D button, the battery menu, the speech-bubble shape, the persistent progress bar / battery / button, theme toggle.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>BatteryMenu.tsx</code></td><td>A tap on the battery opens the Energy screen.</td><td>193</td><td>5</td></tr>
+<tr><td><code>Button3D.tsx</code></td><td>The app's one 3D "push" button: a raised face sitting a few pixels above its own darker depth layer, the whole thing tilted back slightly in 3D, with a pale shine sweeping across the face every 5s.</td><td>244</td><td>7</td></tr>
+<tr><td><code>DialogueBubble.tsx</code></td><td>The app's one speech-bubble shape, drawn to match <code>dialogue-box.png</code> but built from a real box rather than the image itself, so it sizes to its content instead of stretching a fixed-ratio bitmap: the rounded, outlined box is plain CSS and grows/shrinks (and wraps) with whatever's inside, the…</td><td>167</td><td>3</td></tr>
+<tr><td><code>GemRive.tsx</code></td><td>The gem: the "Gem" artboard and "State Machine 1" state machine of <code>gem.riv</code>, in a box the caller sizes with <code>className</code>.</td><td>18</td><td>8</td></tr>
+<tr><td><code>PersistentBattery.tsx</code></td><td>The session's one battery (see <code>batteryHost</code>), moved into this slot, showing the learner's <code>useBattery()</code> level.</td><td>63</td><td>6</td></tr>
+<tr><td><code>PersistentModuleButtonFace.tsx</code></td><td>The session's one module button (see <code>moduleButtonHost</code>), moved into this slot — fills its parent. Moving to another screen keeps the same artboard on screen; only its data changes.</td><td>112</td><td>1</td></tr>
+<tr><td><code>PersistentProgressBar.tsx</code></td><td>The session's one progress bar (see <code>progressBarHost</code>), moved into this slot. Moving to another screen keeps it on screen and tweens its fill.</td><td>92</td><td>3</td></tr>
+<tr><td><code>PlatformBattery.tsx</code></td><td>The battery collectible shown on game platforms, using the app's battery Rive artboard.</td><td>35</td><td>2</td></tr>
+<tr><td><code>raised.ts</code></td><td>The 3D look of Level 1's "Instructions are…" options, for any pressable: the face stands on a hard 4px edge (with the faint line under it that the quiz has), and pressing sinks the face onto the edge.</td><td>40</td><td>27</td></tr>
+<tr><td><code>RiveButtonFace.tsx</code></td><td>The Rive-drawn face of Button3D's brand tone — fills its parent.</td><td>164</td><td>4</td></tr>
+<tr><td><code>RiveProgressBar.tsx</code></td><td><code>progressBar.riv</code>'s "LESSON_ProgressBar" artboard playing <code>ProgressBar_SM</code>, its <code>progress</code> property set to <code>value</code>. Give it a width; the height follows the artboard.</td><td>109</td><td>37</td></tr>
+<tr><td><code>ThemeToggle.tsx</code></td><td>The light / dark switch button.</td><td>40</td><td>3</td></tr>
+</table>
+<h3>3.87 <code>src/context/</code></h3>
+<p>React context: the light / dark theme.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>ThemeContext.tsx</code></td><td>Shows <code>children</code> in <code>theme</code> whatever the learner has chosen, for a part of the app that has only one look so far.</td><td>307</td><td>18</td></tr>
+</table>
+<h3>3.88 <code>src/data/</code></h3>
+<p>Data (no code).</p>
+<p><b>Folders inside:</b> <code>modules/</code></p>
+<h3>3.89 <code>src/data/modules/</code></h3>
+<p>One JSON file per module: every screen's content. Written by <code>/kit/export</code>; played by <code>/kit/play/&lt;module&gt;</code>.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>conditions.json</code></td><td>Conditions: every screen as data (older than the code).</td><td>—</td><td>1</td></tr>
+<tr><td><code>datatypes.json</code></td><td>Data Types: every screen as data (re-exported 2026-12-01, played by <code>LessonScreen</code>).</td><td>—</td><td>1</td></tr>
+<tr><td><code>operators.json</code></td><td>Operators: every screen as data (older than the code).</td><td>—</td><td>1</td></tr>
+<tr><td><code>variable.json</code></td><td>Variable: every screen as data (older than the code).</td><td>—</td><td>1</td></tr>
+</table>
+<h3>3.90 <code>src/features/</code></h3>
+<p>The app outside the lessons, one folder per feature (each has an <code>index.ts</code> that lists what it offers).</p>
+<p><b>Folders inside:</b> <code>careers/</code>, <code>dashboard/</code>, <code>energy/</code>, <code>events/</code>, <code>feed/</code>, <code>home/</code>, <code>league/</code>, <code>level/</code>, <code>onboarding/</code>, <code>profile/</code></p>
+<h3>3.91 <code>src/features/careers/</code></h3>
+<p>Careers tab and one career's page, with their data.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>CareerDetailScreen.tsx</code></td><td>One career: its picture, the pay / length / skill count, the skills it teaches, and "Start this career", which sets off down the learner's path.</td><td>117</td><td>1</td></tr>
+<tr><td><code>careersData.ts</code></td><td>The careers list: names, pay, length, skills, icons, colours.</td><td>149</td><td>3</td></tr>
+<tr><td><code>CareersScreen.tsx</code></td><td>The careers tab: the learner's stats, a search box, category filters and the careers to pick from, above the same bottom nav the home has.</td><td>157</td><td>1</td></tr>
+<tr><td><code>index.ts</code></td><td>Lists what this folder offers to the rest of the app (re-exports its files), so others import from the folder, not from each file.</td><td>4</td><td>2</td></tr>
+</table>
+<h3>3.92 <code>src/features/dashboard/</code></h3>
+<p>Dashboard tab and event reminders.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>DashboardScreen.tsx</code></td><td>The dashboard tab: who the learner is, their streak, gems and battery, the league and weekly report, the Lingo Plus offer and the achievements, above the shared bottom nav. It has its own header, so the shared top bar is not shown here.</td><td>220</td><td>1</td></tr>
+<tr><td><code>index.ts</code></td><td>Lists what this folder offers to the rest of the app (re-exports its files), so others import from the folder, not from each file.</td><td>3</td><td>1</td></tr>
+<tr><td><code>reminders.ts</code></td><td>Event reminders the learner sets, kept in localStorage.</td><td>61</td><td>4</td></tr>
+</table>
+<h3>3.93 <code>src/features/energy/</code></h3>
+<p>The battery (energy) screen.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>EnergyScreen.tsx</code></td><td><code>/energy</code> — the battery's own screen: how full it is, and the ways to top it up. Opened by tapping the battery; full screen, so no nav or stats bar.</td><td>268</td><td>1</td></tr>
+<tr><td><code>index.ts</code></td><td>Lists what this folder offers to the rest of the app (re-exports its files), so others import from the folder, not from each file.</td><td>2</td><td>1</td></tr>
+</table>
+<h3>3.94 <code>src/features/events/</code></h3>
+<p>Events tab.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>EventsScreen.tsx</code></td><td>The events tab: what is live right now and the events coming up, filtered by kind, above the shared bottom nav. Saving an event sets a reminder, so the home's notifications list it too.</td><td>347</td><td>1</td></tr>
+<tr><td><code>index.ts</code></td><td>Lists what this folder offers to the rest of the app (re-exports its files), so others import from the folder, not from each file.</td><td>2</td><td>1</td></tr>
+</table>
+<h3>3.95 <code>src/features/feed/</code></h3>
+<p>Feed tab and its sample posts.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>feedData.ts</code></td><td>Sample posts, polls and stories of the feed.</td><td>146</td><td>2</td></tr>
+<tr><td><code>FeedScreen.tsx</code></td><td>The feed tab: the learner's stats, the stories row and a scrolling list of posts and polls, above the same bottom nav the other tabs share.</td><td>222</td><td>1</td></tr>
+<tr><td><code>index.ts</code></td><td>Lists what this folder offers to the rest of the app (re-exports its files), so others import from the folder, not from each file.</td><td>3</td><td>1</td></tr>
+</table>
+<h3>3.96 <code>src/features/home/</code></h3>
+<p>The home: its shell (top bar + bottom nav), the main home screen, and <code>HomeRoutes.tsx</code> which opens the right screen or module.</p>
+<p><b>Folders inside:</b> <code>components/</code></p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>homeFonts.ts</code></td><td>Headings, counters and button labels: the app font (see lib/fonts), semibold.</td><td>3</td><td>6</td></tr>
+<tr><td><code>HomeRoutes.tsx</code></td><td><code>/level</code> — the learner's path.</td><td>171</td><td>1</td></tr>
+<tr><td><code>index.ts</code></td><td>Lists what this folder offers to the rest of the app (re-exports its files), so others import from the folder, not from each file.</td><td>12</td><td>9</td></tr>
+<tr><td><code>MainHomeScreen.tsx</code></td><td>The learner's home, shown after onboarding: greeting and alerts, the track switcher, stats, the featured track (Hex stands in the hero), and the course to continue, Hex's mood, the daily quests, the module's path and what is happening soon, with the floating nav at the bottom.</td><td>449</td><td>2</td></tr>
+</table>
+<h3>3.97 <code>src/features/home/components/</code></h3>
+<p>Home parts: nav, top bar, stage, sections, Hex avatar, popups.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>HexAvatar.tsx</code></td><td>Hex, floating in place, filling the box it is given.</td><td>16</td><td>2</td></tr>
+<tr><td><code>HomeNav.tsx</code></td><td>The home's floating nav (358 x 60 in the design): a white pill of four tabs and, 16px beside it, a round Feed button. The active tab is a 48px dark disc holding just its icon; the others show icon + label.</td><td>244</td><td>2</td></tr>
+<tr><td><code>HomeSections.tsx</code></td><td>Hex's mood card: a line about today, and the day's lesson goal as a bar.</td><td>225</td><td>2</td></tr>
+<tr><td><code>HomeShell.tsx</code></td><td>The layout of the home's tabs (<code>/home</code>, <code>/careers</code>): the page, and the bottom nav over it. The nav lives here rather than in each page, so it stays mounted — and in place — while the pages change under it.</td><td>55</td><td>1</td></tr>
+<tr><td><code>HomeStage.tsx</code></td><td>One tab's content: a stage scaled to fit the room above the bottom nav. The nav itself lives in HomeShell, so it stays mounted as the tabs change.</td><td>124</td><td>8</td></tr>
+<tr><td><code>HomeTopBar.tsx</code></td><td>The stats, pinned TOP_MARGIN from the top. It belongs to HomeShell, so it stays exactly where it is as the tabs change under it (the home itself shows them inline, under the greeting).</td><td>123</td><td>3</td></tr>
+<tr><td><code>LevelStartPopup.tsx</code></td><td>Precision level start popup: speech bubble anchored directly to the clicked platform. Pointer arrow precisely touches (cx, cy).</td><td>117</td><td>2</td></tr>
+<tr><td><code>NotificationsPopup.tsx</code></td><td>A temporary notifications panel that drops from the bell: the reminders the learner set for events, then a few static updates. Closes on a tap outside it.</td><td>107</td><td>2</td></tr>
+</table>
+<h3>3.98 <code>src/features/league/</code></h3>
+<p>League tab.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>index.ts</code></td><td>Lists what this folder offers to the rest of the app (re-exports its files), so others import from the folder, not from each file.</td><td>2</td><td>1</td></tr>
+<tr><td><code>LeagueScreen.tsx</code></td><td><code>/league</code> — the weekly league: this week's standings, with the line under which the top five move up. Full screen, so no nav or stats bar.</td><td>104</td><td>1</td></tr>
+</table>
+<h3>3.99 <code>src/features/level/</code></h3>
+<p>The level path (the road map of modules).</p>
+<p><b>Folders inside:</b> <code>components/</code></p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>index.ts</code></td><td>Lists what this folder offers to the rest of the app (HomeScreen, LevelMapScreen), so others import from the folder, not from each file.</td><td>8</td><td>1</td></tr>
+<tr><td><code>levelConfig.ts</code></td><td>Layout of the level path, in the 390px-wide stage. The numbers come from the Figma frame "Path2" (docs/path-figma.txt), moved up by the frame's header (160px) so the stage starts under the tabs.</td><td>389</td><td>5</td></tr>
+<tr><td><code>LevelMapScreen.tsx</code></td><td>The level path screen: the world, the platforms of the modules, opening a module.</td><td>173</td><td>1</td></tr>
+</table>
+<h3>3.100 <code>src/features/level/components/</code></h3>
+<p>Path parts: the world drawing, road pieces, header, category bar, locked message.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>CategoryBar.tsx</code></td><td>The tabs bar above the path.</td><td>35</td><td>2</td></tr>
+<tr><td><code>LevelHeader.tsx</code></td><td>The path's header (back, title, modules done).</td><td>89</td><td>2</td></tr>
+<tr><td><code>LevelPathOptions.tsx</code></td><td>What the level path adds to the battery's hidden dev panel: the light / dark switch and the module controls (finish, undo, jump to any module).</td><td>82</td><td>2</td></tr>
+<tr><td><code>LevelWorld.tsx</code></td><td>Draws the path's world: buildings, decorations, platforms, the road.</td><td>264</td><td>2</td></tr>
+<tr><td><code>LockedToast.tsx</code></td><td>The small message "this level is locked".</td><td>28</td><td>2</td></tr>
+<tr><td><code>RoadArt.tsx</code></td><td>One piece of the road between two levels, drawn by the road artboard (<code>LEVEL_ROAD</code>).</td><td>239</td><td>1</td></tr>
+</table>
+<h3>3.101 <code>src/features/onboarding/</code></h3>
+<p>The onboarding flow (<code>/onboarding</code>).</p>
+<p><b>Folders inside:</b> <code>components/</code>, <code>constants/</code>, <code>hooks/</code>, <code>robu/</code>, <code>screens/</code>, <code>utils/</code></p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>AppFlow.tsx</code></td><td>The onboarding at <code>/onboarding</code>. <code>?step=</code> opens it on any screen and follows it as it moves, so a refresh stays put. Answers are kept for the session as they're given, so a screen opened directly still quotes the earlier ones.</td><td>51</td><td>1</td></tr>
+<tr><td><code>index.ts</code></td><td>Lists what this folder offers to the rest of the app (re-exports its files), so others import from the folder, not from each file.</td><td>10</td><td>1</td></tr>
+</table>
+<h3>3.102 <code>src/features/onboarding/components/</code></h3>
+<p>The flow itself, its header, bubble, question heading, the fox stage, the hidden dev panel.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>DevPanel.tsx</code></td><td>TEMPORARY dev panel (back, theme, sound, full screen), opened by tapping Hex three times. Remove before release.</td><td>117</td><td>1</td></tr>
+<tr><td><code>FoxStage.tsx</code></td><td>The flow's slot registry. The most recently mounted slot is the current one — during a screen crossfade that's the incoming screen's.</td><td>397</td><td>3</td></tr>
+<tr><td><code>OnboardingBubble.tsx</code></td><td>The onboarding flow's speech bubble — the onboarding flow's own lightweight version of instructions-intro's <code>SpeechBubble</code>, which this flow doesn't reuse directly since it's wired to that flow's specific mouth-sync machinery (RobuTalkingContext) that doesn't apply here (no persistent gliding…</td><td>171</td><td>2</td></tr>
+<tr><td><code>OnboardingFlow.tsx</code></td><td>The full onboarding flow: OnboardingSplash, then PreLoginScreen, then <code>ONBOARDING_STEPS</code> in order. <code>index</code> of <code>-2</code> means the splash, <code>-1</code> means PreLoginScreen, <code>0..ONBOARDING_STEPS.length-1</code> indexes into the steps array.</td><td>727</td><td>2</td></tr>
+<tr><td><code>OnboardingHeader.tsx</code></td><td>The onboarding's header: just the progress bar, full width. (The lessons' header — close button, bar and battery — is the kit's <code>LessonHeader</code>.)</td><td>64</td><td>4</td></tr>
+<tr><td><code>QuestionHeading.tsx</code></td><td>Zox (with his tablet) + question row at the top of both question screens. While the question is being read out, its text fills in karaoke-style: the part already spoken is at full strength, the rest faded, so the highlight moves along with the voice.</td><td>223</td><td>9</td></tr>
+</table>
+<h3>3.103 <code>src/features/onboarding/constants/</code></h3>
+<p>The onboarding questions and texts, and how the answers are passed on.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>onboarding.ts</code></td><td>All onboarding steps: questions, options, texts, voice clips.</td><td>743</td><td>14</td></tr>
+<tr><td><code>onboardingAnswers.ts</code></td><td>Hands the finished onboarding's answers to the pages after it (they are separate routes now). Session-scoped: it only has to survive the redirect and a refresh, and storage can be unavailable (private mode), so every access is guarded.</td><td>34</td><td>3</td></tr>
+</table>
+<h3>3.104 <code>src/features/onboarding/hooks/</code></h3>
+<p>The voiceover player of the onboarding.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>useVoiceover.ts</code></td><td>Plays a screen's voiceover clips back-to-back, once, from the moment <code>start</code> turns true — e.g. a question clip followed by its options clip — and reports how far through it is, so text and the fox's mouth can follow the voice exactly (see FoxMessageScreen).</td><td>246</td><td>11</td></tr>
+</table>
+<h3>3.105 <code>src/features/onboarding/robu/</code></h3>
+<p>Hex's Rive animations used in the onboarding (one file per artboard).</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>DayNightHex.tsx</code></td><td>The "DayNight" artboard's <code>DayNight_SM</code>: picking Morning / Afternoon / Evening / Night fires that time of day's trigger on the <code>DayNight</code> view model.</td><td>105</td><td>1</td></tr>
+<tr><td><code>HexBackground.tsx</code></td><td>The onboarding flow's animated grid background (<code>HEX_BACKGROUND</code>), on its own canvas. Transparent — whatever sits behind it is the page colour.</td><td>23</td><td>1</td></tr>
+<tr><td><code>HexBleed.tsx</code></td><td>Hex's Rive canvas, drawn <code>HEX_BLEED</code> past the box he stands in.</td><td>24</td><td>4</td></tr>
+<tr><td><code>HexExit.tsx</code></td><td>Set by OnboardingFlow when the user leaves a screen; every Hex on screen reacts.</td><td>31</td><td>8</td></tr>
+<tr><td><code>HexScene.tsx</code></td><td>A full-screen Hex artboard (see <code>HEX_SCENE</code>), playing its state machine once on its own canvas.</td><td>19</td><td>1</td></tr>
+<tr><td><code>NotifyHex.tsx</code></td><td>Hex with the notification-permission popup (the "HEX_Notify" artboard): fires <code>show</code> once the screen has faded in. There's no <code>hide</code> to fire on the way out — the screen crossfades away instead.</td><td>45</td><td>1</td></tr>
+<tr><td><code>OnboardingFox.tsx</code></td><td>The onboarding flow's fox: Hex, resting in "HEX-Floating" and switching to the hello wave, the excitement or the tap jump for a moment each.</td><td>230</td><td>1</td></tr>
+<tr><td><code>OnboardingQuestionHex.tsx</code></td><td>Hex on a question screen, playing the <code>Onboarding</code> state machine: <code>showQuestion</code> at once on every new <code>screenId</code>, then <code>talk</code> while the question's voiceover is being read (<code>speaking</code>), <code>showQuestion</code> once it has been (<code>questionSpoken</code> reaches 1 — at once when there's no voice), <code>selectOption</code> on…</td><td>195</td><td>2</td></tr>
+<tr><td><code>OnboardingSplash.tsx</code></td><td>The onboarding flow's very first screen: the full-screen Rive splash (<code>Splash_SM</code>, data-bound to <code>Splash_VM</code>). After <code>SPLASH_DURATION_MS</code> it fires the view model's <code>showSignUpScreen</code> trigger and hands over to the sign-up screen.</td><td>225</td><td>1</td></tr>
+<tr><td><code>ReactionsHex.tsx</code></td><td>Hex between the question and its options ("superpower level", "Have you worked with code"): the "6.1 and 5.1 2" artboard's <code>Reactions_SM</code>. On each pick it sets <code>option</code> to the picked option (1-4) and fires <code>select</code>.</td><td>161</td><td>1</td></tr>
+<tr><td><code>StreakWidgetHex.tsx</code></td><td>The "HEX_Widget" artboard: Hex's whole home-screen widget card, played by <code>WidgetFull_SM</code> (no inputs). The box takes the artboard's own aspect ratio, so <code>className</code> only has to set its width.</td><td>37</td><td>1</td></tr>
+<tr><td><code>useHexRive.ts</code></td><td>Hex on his own canvas, playing the one state machine in <code>state</code>. Changing <code>state</code> stops whatever is playing and starts the new machine, so only one pose ever runs. <code>null</code> leaves him stopped.</td><td>261</td><td>14</td></tr>
+<tr><td><code>ZoxTabFox.tsx</code></td><td>Hex with his tablet, in the question row. Own canvas; the flow's fox sits these screens out. He holds the tablet ("HEX-Holding_Tab"), types on each option pick (<code>typing</code>) and fidgets when left alone for a few seconds.</td><td>93</td><td>1</td></tr>
+</table>
+<h3>3.106 <code>src/features/onboarding/screens/</code></h3>
+<p>The onboarding screens (Get Started, name, questions, time dial, streak, notifications).</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>FoxMessageScreen.tsx</code></td><td>Robu's plain "message" screen, in one of three layouts matching the reference design per screen: bubble-above-fox with no heading (the greeting, "Perfect starting point"), bubble-then-fox-then-heading ("Are you ready?", "Building Career Path...", <code>headingPlacement="bottom"</code>), or…</td><td>425</td><td>1</td></tr>
+<tr><td><code>NameScreen.tsx</code></td><td>"What should I call you?": the question sits in Zox's speech bubble, with the text field as the bubble's second line (a dashed underline, as in the reference), and Zox below it. The field takes focus on arrival so the keyboard opens straight away.</td><td>126</td><td>1</td></tr>
+<tr><td><code>NotificationPermissionScreen.tsx</code></td><td>The notification-priming screen: Hex and the permission popup are one Rive artboard (NotifyHex), whose own buttons can't be pressed — "Allow Notifications" and "Don't Allow" are the flow's footer (see OnboardingFlow), right below it.</td><td>82</td><td>1</td></tr>
+<tr><td><code>PreLoginScreen.tsx</code></td><td>The onboarding flow's "Get Started" screen: "Lingo" wordmark, Robu, "Get Started" / "Log in". No ground shadow under Robu — the reference design's own shadow ellipse is deliberately left out.</td><td>24</td><td>1</td></tr>
+<tr><td><code>QuestionGridScreen.tsx</code></td><td>Onboarding question with picture tiles in a grid.</td><td>159</td><td>2</td></tr>
+<tr><td><code>QuestionListScreen.tsx</code></td><td>The options of a single-select question laid out as a vertical list of cards (career, motivation) — see QuestionGridOptions for the other shape (experience/Python level, a 2x2 illustrated grid).</td><td>159</td><td>1</td></tr>
+<tr><td><code>QuestionScreen.tsx</code></td><td>Onboarding question screen: picks the list or the grid look.</td><td>235</td><td>1</td></tr>
+<tr><td><code>StreakScreen.tsx</code></td><td>"Keep your coding streak going": the same fox + text row the question screens use (Hex on the <code>Onboarding</code> state machine, like the greeting), over Lingo's streak widget (the "HEX_Widget" Rive artboard).</td><td>82</td><td>1</td></tr>
+<tr><td><code>TimeSliderScreen.tsx</code></td><td>"How much time can you give…": a draggable dial of minutes per day under Zox, with a tooltip on the knob.</td><td>408</td><td>1</td></tr>
+</table>
+<h3>3.107 <code>src/features/onboarding/utils/</code></h3>
+<p>Small helpers: heading style, option card look, theme wipe colours, triple tap.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>headingStyle.ts</code></td><td>The one text style of the onboarding flow — semibold 17px / 130% in the app font (see lib/fonts), used by every screen's heading and by the speech bubbles, so the screens read as one flow. Alignment is the caller's: left on question screens, centred elsewhere.</td><td>17</td><td>6</td></tr>
+<tr><td><code>optionCard.ts</code></td><td>The reference design's slightly-3D answer card, shared by both question shapes (QuestionListScreen's rows, QuestionGridScreen's tiles): a white card with 8px corners and a soft shadow, sitting on a thick khaki (<code>#BDBA99</code>) bottom edge.</td><td>85</td><td>4</td></tr>
+<tr><td><code>themeWipe.ts</code></td><td>The theme switch's wipe colours — each theme's onboarding background (<code>--background</code> in globals.css, <code>.onboarding-light</code> and its dark override).</td><td>4</td><td>2</td></tr>
+<tr><td><code>tripleTap.ts</code></td><td>TEMPORARY (with the hidden dev panels, see DevPanel): a gesture that takes three taps in a row, each within <code>gapMs</code> of the one before, so a normal tap never opens them. Returns the function to call on every tap, and one that forgets the taps so far.</td><td>33</td><td>1</td></tr>
+</table>
+<h3>3.108 <code>src/features/profile/</code></h3>
+<p>Profile page (temporary design).</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>index.ts</code></td><td>Lists what this folder offers to the rest of the app (re-exports its files), so others import from the folder, not from each file.</td><td>2</td><td>1</td></tr>
+<tr><td><code>ProfileScreen.tsx</code></td><td>A temporary profile page (no design yet), laid out to fit one screen with no scrolling: who the learner is, their streak, gems and progress, the plan they picked in onboarding, and a way to run onboarding again. It follows the app's light / dark theme.</td><td>160</td><td>1</td></tr>
+</table>
+<h3>3.109 <code>src/hooks/</code></h3>
+<p>Hooks for the old intro game (ported from the website), plus full screen.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>useFullscreen.ts</code></td><td>Whether the page is fullscreen, kept in sync however it's left — the toggle, Esc or the Android back gesture. Browsers only allow entering from a user gesture, so <code>toggle</code> must be called from a tap/click handler.</td><td>88</td><td>5</td></tr>
+<tr><td><code>useGameExecution.ts</code></td><td>Runs the learner's program in the old intro game, step by step.</td><td>189</td><td>1</td></tr>
+<tr><td><code>useGameState.ts</code></td><td>State of the old intro game (position, direction, commands).</td><td>107</td><td>2</td></tr>
+<tr><td><code>useSound.ts</code></td><td>Short beeps of the old intro game.</td><td>67</td><td>4</td></tr>
+</table>
+<h3>3.110 <code>src/lib/</code></h3>
+<p>Shared logic, no screens: routes, module flow and score, fonts, haptics, and the Rive hosts.</p>
+<p><b>Folders inside:</b> <code>constants/</code>, <code>rive/</code></p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>adaptiveFlow.ts</code></td><td>A module's way through its screens that adapts to the learner: a strong learner skips the repeats, and one who struggled is sent back (once) to the screen that taught the idea, then on from where they were. Read in the browser only (it uses session storage).</td><td>106</td><td>4</td></tr>
+<tr><td><code>fonts.ts</code></td><td>The app's typeface — this file is the only place a font is chosen. To change the font of the whole app, swap <code>Poppins</code> here for another <code>next/font/google</code> family (and adjust <code>weight</code> to what it ships), keeping <code>variable: "--font-app"</code>.</td><td>25</td><td>2</td></tr>
+<tr><td><code>haptics.ts</code></td><td>A strong, pulsing buzz for claiming a reward.</td><td>40</td><td>51</td></tr>
+<tr><td><code>levelProgress.ts</code></td><td>Which modules are done on the level path, and the address of each module.</td><td>75</td><td>3</td></tr>
+<tr><td><code>moduleAudio.ts</code></td><td>The module's voice clips, in <code>public/audios/moduleAudios/</code>.</td><td>104</td><td>24</td></tr>
+<tr><td><code>moduleFlow.ts</code></td><td>Module 1's screen list and numbers.</td><td>16</td><td>5</td></tr>
+<tr><td><code>moduleReview.ts</code></td><td>The review at the end of a module: asks again what was missed the first time.</td><td>164</td><td>9</td></tr>
+<tr><td><code>moduleScore.ts</code></td><td>What a learner needed on a screen: a wrong attempt, or the hint button.</td><td>87</td><td>6</td></tr>
+<tr><td><code>moduleStreak.ts</code></td><td>The module's run of right answers, which the progress bar celebrates with a strike and the battery with a charge. Each checked right answer adds 1; a wrong answer puts it back to 0. Opening or leaving a screen never touches it.</td><td>150</td><td>3</td></tr>
+<tr><td><code>onboardingAnswers.ts</code></td><td>Forwards to <code>src/features/onboarding/constants/onboardingAnswers.ts</code> (kept so old imports work).</td><td>2</td><td>2</td></tr>
+<tr><td><code>questionColumn.ts</code></td><td>The margin (px on the screen itself) a question and its answers keep from the screen's left and right edge.</td><td>17</td><td>18</td></tr>
+<tr><td><code>routes.ts</code></td><td>Every address of the app as a function (<code>datatypesHref(3)</code>), aware of the <code>/kit/play</code> player.</td><td>51</td><td>22</td></tr>
+</table>
+<h3>3.111 <code>src/lib/constants/</code></h3>
+<p>Shared constants (texts of the intro, learner stats).</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>instructionsIntro.ts</code></td><td>Per-screen slide types, so each screen component can be strictly typed to its own slide.</td><td>380</td><td>11</td></tr>
+<tr><td><code>learnerStats.ts</code></td><td>The learner's streak, gems and battery: one place, so every screen that shows them (the top bar, the home, the dashboard) shows the same numbers.</td><td>9</td><td>7</td></tr>
+<tr><td><code>onboarding.ts</code></td><td>Forwards to <code>src/features/onboarding/constants/onboarding.ts</code> (kept so old imports work).</td><td>2</td><td>5</td></tr>
+</table>
+<h3>3.112 <code>src/lib/rive/</code></h3>
+<p>Rive engine setup and the "hosts": one canvas kept for the whole visit (progress bar, battery, button, robot, room, module scenes), moved into whichever screen shows it.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>batteryHost.ts</code></td><td>One battery canvas for the whole visit, moved into each screen's header.</td><td>137</td><td>3</td></tr>
+<tr><td><code>bleed.ts</code></td><td>Rive clips what it draws at the canvas edge, not at the artboard's, so anything an animation puts outside the artboard (glows, sparks) shows only if the canvas has spare room around it.</td><td>108</td><td>6</td></tr>
+<tr><td><code>buttonStyle.ts</code></td><td>Picks the look the "AllButton" artboard draws (<code>switchStyle</code>): module or onboarding.</td><td>12</td><td>2</td></tr>
+<tr><td><code>datatypesHost.ts</code></td><td>Data Types' Rive scenes: one canvas each, kept for the whole module.</td><td>275</td><td>8</td></tr>
+<tr><td><code>fastForward.ts</code></td><td>Plays what a Rive is playing to its end at once, without it being watched: its state machines are stepped on by <code>seconds</code>, in small steps, in one go.</td><td>19</td><td>2</td></tr>
+<tr><td><code>moduleButtonHost.ts</code></td><td>One main-button canvas for the whole visit, moved into each screen.</td><td>148</td><td>3</td></tr>
+<tr><td><code>operatorsHost.ts</code></td><td>Operators' Rive scenes: one canvas each, kept for the whole module.</td><td>209</td><td>5</td></tr>
+<tr><td><code>progressBarHost.ts</code></td><td>One progress-bar canvas for the whole visit, moved into each screen's header.</td><td>324</td><td>2</td></tr>
+<tr><td><code>riveCache.ts</code></td><td>Every <code>.riv</code> the app draws, downloaded and parsed ONCE, up front, before any screen mounts (see <code>RiveAssetsGate</code>, which sits in the root layout, so it holds for whichever route the app is opened on).</td><td>275</td><td>22</td></tr>
+<tr><td><code>robotHost.ts</code></td><td>One robot-arm canvas for Module 1, moved into each screen.</td><td>207</td><td>8</td></tr>
+<tr><td><code>roomHost.ts</code></td><td>One bedroom canvas for the Sequence module.</td><td>130</td><td>2</td></tr>
+<tr><td><code>runtime.ts</code></td><td>Point the Rive runtime at a same-origin copy of its WebAssembly binary. By default <code>@rive-app/canvas</code> downloads <code>rive.wasm</code> (~1.9 MB) from unpkg.com the first time a canvas mounts.</td><td>1086</td><td>92</td></tr>
+<tr><td><code>variableHost.ts</code></td><td>Variable's Rive scenes: one canvas each, kept for the whole module.</td><td>255</td><td>9</td></tr>
+</table>
+<h3>3.113 <code>src/services/</code></h3>
+<p>The battery store (energy level, kept in sessionStorage).</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>batteryStore.ts</code></td><td>The battery (energy): its level, unlimited mode, charging; kept in sessionStorage.</td><td>184</td><td>12</td></tr>
+</table>
+<h3>3.114 <code>src/utils/</code></h3>
+<p>Old helpers from the website (game data and types) and the click sound.</p>
+<p><b>Folders inside:</b> <code>data/</code>, <code>types/</code></p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>clickSound.ts</code></td><td>The tap click sound (load once, play, mute).</td><td>43</td><td>38</td></tr>
+</table>
+<h3>3.115 <code>src/utils/data/</code></h3>
+<p>Game levels and commands of the old intro game.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>commands.ts</code></td><td>The commands of the old intro game (label, picture).</td><td>12</td><td>2</td></tr>
+<tr><td><code>levels.ts</code></td><td>The levels of the old intro game.</td><td>68</td><td>3</td></tr>
+</table>
+<h3>3.116 <code>src/utils/types/</code></h3>
+<p>Types of the old intro game.</p>
+<table><tr><th style="width:26%">File</th><th>What it is for</th><th style="width:7%">Lines</th><th style="width:7%">Used by</th></tr>
+<tr><td><code>index.ts</code></td><td>Lists what this folder offers to the rest of the app (Position, Direction, Obstacle, GridDimensions, LevelConfig, CommandType…), so others import from the folder, not from each file.</td><td>57</td><td>11</td></tr>
+</table>
+<h2>4. Files nothing uses, and old copies</h2>
+<p>Files no other file imports (pages are left out: Next.js opens them by address). Check before deleting: some are waiting to be wired in.</p><table><tr><th>File</th><th>Why</th></tr>
+<tr><td><code>src/components/kit/index.ts</code></td><td>The kit's public list. Kept on purpose: screens are meant to import from it.</td></tr>
+<tr><td><code>src/components/kit/inputs/BlockBuilder.tsx</code></td><td>Kit activity written but not wired in yet (planned).</td></tr>
+<tr><td><code>src/components/kit/inputs/PredictRows.tsx</code></td><td>Kit activity written but not wired in yet (planned).</td></tr>
+<tr><td><code>src/components/kit/inputs/SwitchTable.tsx</code></td><td>Kit activity written but not wired in yet (planned).</td></tr>
+<tr><td><code>src/components/level-one/index.ts</code></td><td>Folder list; others import the files directly.</td></tr>
+<tr><td><code>src/components/level-two/index.ts</code></td><td>Folder list; others import the files directly.</td></tr>
+<tr><td><code>src/components/onboarding/OnboardingHeader.tsx</code></td><td>Old copy of <code>src/features/onboarding/components/OnboardingHeader.tsx</code>: safe to delete.</td></tr>
+<tr><td><code>src/app/module1/combined</code>, <code>old-home</code>, <code>review</code></td><td>Old addresses that only forward to <code>/module1/intro</code>.</td></tr>
+<tr><td><code>src/lib/constants/onboarding.ts</code>, <code>src/lib/onboardingAnswers.ts</code></td><td>Two-line files that forward to <code>src/features/onboarding/constants/</code>, kept so old imports work. Could be removed by pointing the imports at the new place.</td></tr>
+<tr><td><code>src/components/instructions</code>, <code>src/hooks</code>, <code>src/utils/data</code>, <code>src/utils/types</code></td><td>The old Instructions Intro and its game, ported from the website. Still used by <code>/module1/intro</code>; not part of the kit plan.</td></tr>
+</table>
+</body></html>
