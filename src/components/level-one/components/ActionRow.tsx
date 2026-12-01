@@ -1,11 +1,9 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
 import { Button3D } from "@/components/ui/Button3D";
 import { RIVE_BUTTON_H, RIVE_BUTTON_W } from "@/components/ui/RiveButtonFace";
 import type { AnswerResult } from "@/components/ui/RiveProgressBar";
-import { playClickSound } from "@/utils/clickSound";
-import { moduleButtonHeld, subscribeModuleButtonHold } from "@/lib/rive/moduleButtonHost";
+import { playClickSound } from "@/components/onboarding/clickSound";
 import { BUTTON } from "@/lib/rive/runtime";
 import { HintButton, type HintSize } from "./HintButton";
 
@@ -36,6 +34,12 @@ const ART_WIDTH_FITTED = 327.7 / 358;
 const ART_WIDTH_STRETCHED = 355.7 / 358;
 /** How much narrower the drawn button is than the row, which is 6px in from each edge. */
 const CTA_SOLO_TRIM = 2 * CTA_SOLO_GAP - 12;
+/**
+ * The drawn Continue button's width (a CSS length, in the stage's px) with no hint, for a row at most `maxWidth` wide: the stage's
+ * width (so far) less `CTA_SOLO_GAP` from each edge. The header is drawn to the same width (its cross and its battery count stand
+ * as far in), so this is the width a module's content is stretched to when it is to line up with both.
+ */
+export const soloDrawnWidth = (maxWidth: number) => `calc(min(var(--stage-w, 390px), ${maxWidth}px) - ${2 * CTA_SOLO_GAP}px)`;
 const CTA_SOLO_WIDTH = `calc((100% - ${CTA_SOLO_TRIM}px) / ${ART_WIDTH_FITTED})`;
 const CTA_SOLO_WIDTH_STRETCHED = `calc((100% - ${CTA_SOLO_TRIM}px) / ${ART_WIDTH_STRETCHED})`;
 const CTA_SOLO_HEIGHT = `calc((100% - ${CTA_SOLO_TRIM * (RIVE_BUTTON_H / RIVE_BUTTON_W)}px) / ${ART_WIDTH_FITTED})`;
@@ -85,7 +89,7 @@ type ActionRowProps = {
   /** The row's widest width (px) — it keeps its phone size on a desktop. */
   maxWidth: number;
   /** Shows the hint button at the left end of the row; `visible` slides it in / out. */
-  hint?: { visible: boolean; onUse: () => void };
+  hint?: { visible: boolean; onUse: () => void; /** Shown dimmed, and takes no taps. */ disabled?: boolean };
   answer?: AnswerResult | null;
   /** Label of the main button. */
   ctaLabel: string;
@@ -96,6 +100,8 @@ type ActionRowProps = {
   ctaLight?: boolean;
   /** The `cube` property of the main button's artboard is on. */
   ctaCube?: boolean;
+  /** The main button is not there (faded and dropped a little, taking no taps): it slides up into place when this turns off. */
+  ctaHidden?: boolean;
   onContinue?: () => void;
 };
 
@@ -108,10 +114,8 @@ type ActionRowProps = {
  * of its height, standing on the row's bottom edge like the hint does, and the
  * two sit centred in the row together.
  */
-export function ActionRow({ maxWidth, hint, answer, ctaLabel, ctaDisabled, ctaLocked, ctaLight, ctaCube, onContinue }: ActionRowProps) {
+export function ActionRow({ maxWidth, hint, answer, ctaLabel, ctaDisabled, ctaLocked, ctaLight, ctaCube, ctaHidden, onContinue }: ActionRowProps) {
   const withHint = !!hint?.visible;
-  // A strike is playing for the answer just checked: the button takes no clicks, but is drawn as it was.
-  const held = useSyncExternalStore(subscribeModuleButtonHold, moduleButtonHeld, () => false);
   // The row is the stage's width (capped at `maxWidth`) less the padding at each
   // side. With the hint the button is shorter, so its art ends higher in the row.
   const rowWidth = `(min(var(--stage-w, 390px), ${maxWidth}px) - 12px)`;
@@ -120,12 +124,18 @@ export function ActionRow({ maxWidth, hint, answer, ctaLabel, ctaDisabled, ctaLo
       className="relative z-10 mx-auto w-full shrink-0 px-1.5 transition-[margin] duration-500 ease-out"
       style={{ maxWidth, marginBottom: buttonBottomMargin(rowWidth, withHint ? CTA_HEIGHT_WITH_HINT : 1) }}
     >
-      <div className="flex w-full items-end justify-center" style={{ aspectRatio: `${RIVE_BUTTON_W} / ${RIVE_BUTTON_H}` }}>
+      {/* Hidden: no transform is set when shown (a transform would make this a containing block for the button's effects). */}
+      <div
+        inert={ctaHidden}
+        className="flex w-full items-end justify-center transition-[opacity,transform] duration-300 ease-out"
+        style={{ aspectRatio: `${RIVE_BUTTON_W} / ${RIVE_BUTTON_H}`, ...(ctaHidden ? { opacity: 0, transform: "translateY(24px)", pointerEvents: "none" } : null) }}
+      >
         {hint && (
           <HintButton
             visible={hint.visible}
             count={HINTS_LEFT}
             size={HINT_SIZE}
+            disabled={hint.disabled}
             onPress={() => {
               playClickSound();
               hint.onUse();
@@ -141,7 +151,7 @@ export function ActionRow({ maxWidth, hint, answer, ctaLabel, ctaDisabled, ctaLo
           onClick={() => onContinue?.()}
           onPress={playClickSound}
           disabled={ctaDisabled}
-          locked={ctaLocked || held}
+          locked={ctaLocked}
           className={hint ? "z-2 min-w-0 shrink-0 transition-[width,height] duration-500 ease-out" : "min-w-0 shrink-0"}
           style={{
             aspectRatio: "auto",

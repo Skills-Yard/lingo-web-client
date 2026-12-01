@@ -58,6 +58,8 @@ interface LevelOneShellProps {
   ctaCube?: boolean;
   /** Label of the main button (default "Continue"). */
   ctaLabel?: string;
+  /** The main button is not shown (a question whose button comes in once an answer is picked). */
+  ctaHidden?: boolean;
   /** Content between the header and the Continue button. */
   children: ReactNode;
   /** Drops the padding under the content, so it runs right down to Continue. */
@@ -78,11 +80,11 @@ interface LevelOneShellProps {
   /** The latest checked answer — plays the progress bar's correct / wrong reaction. */
   answer?: AnswerResult | null;
   /** Shows the hint button left of the main button; `visible` slides it in / out. */
-  hint?: { visible: boolean; onUse: () => void };
+  hint?: { visible: boolean; onUse: () => void; /** Shown dimmed, and takes no taps. */ disabled?: boolean };
 }
 
 /** The frame every Level 1 screen shares: header, scrolling body, Continue. */
-export function LevelOneShell({ step, total = MODULE_STEPS, action, onContinue, onBack, ctaDisabled, ctaLocked, ctaLight, ctaWaitsForVoice, ctaCube, ctaLabel = "Continue", children, overlay, flush, voiceover, fit, answer, wash, hint, backdrop }: LevelOneShellProps) {
+export function LevelOneShell({ step, total = MODULE_STEPS, action, onContinue, onBack, ctaDisabled, ctaLocked, ctaLight, ctaWaitsForVoice, ctaCube, ctaLabel = "Continue", ctaHidden, children, overlay, flush, voiceover, fit, answer, wash, hint, backdrop }: LevelOneShellProps) {
   const router = useRouter();
   // A question being asked again (see `moduleReview`): the bar is the review's, and
   // Back leaves the module rather than going to the screen before it.
@@ -264,11 +266,12 @@ export function LevelOneShell({ step, total = MODULE_STEPS, action, onContinue, 
           <LessonFooter
             hint={hint}
             answer={answer}
-            label={ctaLabel}
-            disabled={ctaDisabled || (ctaWaitsForVoice && !isVoiceoverSettled(voice.status))}
-            locked={ctaLocked}
-            light={ctaLight}
-            cube={ctaCube}
+            ctaLabel={ctaLabel}
+            ctaDisabled={ctaDisabled || (ctaWaitsForVoice && !isVoiceoverSettled(voice.status))}
+            ctaLocked={ctaLocked}
+            ctaLight={ctaLight}
+            ctaCube={ctaCube}
+            ctaHidden={ctaHidden}
             onContinue={handleContinue}
           />
         )}

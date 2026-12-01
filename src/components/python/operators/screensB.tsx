@@ -1,13 +1,29 @@
 "use client";
 
-import { MultiPickStage } from "@/components/kit/content/from-datatypes/interactions";
-import { at, neutral, options, quiz, yesNo } from "@/components/kit/content/from-operators/helpers";
-import { CompareHeader, GateHeader } from "@/components/kit/content/from-operators/headers";
-import { ExpressionStage, StepStage, SymbolStage, sumOfProducts } from "@/components/kit/content/from-operators/interactions";
+import { MultiPickStage } from "@/components/datatypes/interactions";
+import { at, cardQuiz, neutral, operatorCards, quiz, yesNoCards } from "./helpers";
+import { ExpressionStage, SymbolStage, sumOfProducts } from "./interactions";
+import { OPERATOR_CASES, OPERATOR_COMPARE, OPERATOR_COMPARE_LAB } from "@/lib/rive/runtime";
 import { STEP } from "./operators";
-import { P } from "@/components/kit/content/from-operators/pictures";
-import type { ScreenDef } from "@/components/kit/content/from-operators/screen";
-import { ExprBig, LineScale, SideBySide, ValueCards, Versus } from "@/components/kit/content/from-operators/visuals";
+import { P } from "./pictures";
+import type { ScreenDef } from "./screen";
+import { OperatorScene } from "./OperatorScene";
+import { SceneTurn } from "./StudioStage";
+import { GateCard, LineScale, Versus } from "./visuals";
+
+/** The three marks 99, 100 and 101 (or 145, 150, 155) with the gate stood at the middle one. */
+const gateLine = (marks: readonly number[], limit: string, picked: number | null) => (
+  <LineScale marks={marks} picked={picked === null ? [] : [picked]} gate={marks[1]} gateLabel={limit} />
+);
+
+/** One picture of the cases artboard (see `OPERATOR_CASES`): screens 15-18 each have a mode of it, on every stage. */
+const caseScene = (mode: number) => <OperatorScene scene="cases" values={{ mode }} />;
+
+/** One picture of the compare artboard (see `OPERATOR_COMPARE`): screens 21-26 each have a mode of it, on every stage. */
+const compareScene = (mode: number) => <OperatorScene scene="compare" values={{ mode }} />;
+
+/** One picture of the compare lab artboard (see `OPERATOR_COMPARE_LAB`): screen 19 has its mode 0 on both stages. */
+const compareLab = (mode: number) => <OperatorScene scene="compareLab" values={{ mode }} />;
 
 /** Screens 15-28 (phases 4 to 6: combining operators, then comparison). */
 export const SCREENS_B: Readonly<Record<number, ScreenDef>> = {
@@ -22,14 +38,7 @@ export const SCREENS_B: Readonly<Record<number, ScreenDef>> = {
         render: (api) => (
           <ExpressionStage
             api={api}
-            lead={
-              <ValueCards
-                items={[
-                  { pic: P.notebook, label: "3 notebooks", value: "₹20 each" },
-                  { pic: P.pen, label: "2 pens", value: "₹10 each" },
-                ]}
-              />
-            }
+            lead={caseScene(OPERATOR_CASES.mode.bill)}
             tokens={["3", "20", "2", "10", "*", "*", "+"]}
             accept={sumOfProducts(["3", "20"], ["2", "10"])}
             hint="Equal items are multiplied. Then the two totals are added."
@@ -40,6 +49,7 @@ export const SCREENS_B: Readonly<Record<number, ScreenDef>> = {
       },
       quiz({
         line: "Both ways give 80. What does the * do in 3 * 20?",
+        visual: () => caseScene(OPERATOR_CASES.mode.bill),
         options: neutral(["Finds the cost of equal items.", "Combines the two totals.", "Finds what is left."]),
         correctId: at(0),
         rightTitle: "Exactly!",
@@ -54,11 +64,10 @@ export const SCREENS_B: Readonly<Record<number, ScreenDef>> = {
     step: STEP.order,
     title: "Does Calculation *Order Matter?*",
     stages: [
-      quiz({
+      cardQuiz({
         line: "Do both expressions give the same result?",
-        visual: () => <SideBySide left={["2", "+", "3", "*", "4"]} right={["(", "2", "+", "3", ")", "*", "4"]} />,
-        layout: "grid",
-        options: yesNo(),
+        visual: () => caseScene(OPERATOR_CASES.mode.order),
+        options: yesNoCards(),
         correctId: at(1),
         rightTitle: "No!",
         right: "Same numbers, different results. Let's see how each is worked out.",
@@ -66,34 +75,14 @@ export const SCREENS_B: Readonly<Record<number, ScreenDef>> = {
       }),
       {
         kind: "interaction",
-        line: "Watch how 2 + 3 * 4 is worked out.",
-        render: (api) => (
-          <StepStage
-            api={api}
-            tokens={["2", "+", "3", "*", "4"]}
-            steps={[
-              { lit: [2, 3, 4], text: "First, 3 * 4 is picked out." },
-              { lit: [2, 3, 4], text: "3 * 4 = 12." },
-              { lit: [0, 1], text: "Then add 2: 2 + 12.", result: "14" },
-            ]}
-          />
-        ),
+        line: "Watch how 2 + 3 * 4 is worked out: 3 * 4 = 12 first, then 2 + 12 = 14.",
+        render: (api) => <SceneTurn api={api} scene="cases" mode={OPERATOR_CASES.mode.order} />,
       },
       {
         kind: "interaction",
-        line: "Now (2 + 3) * 4.",
-        render: (api) => (
-          <StepStage
-            api={api}
-            tokens={["(", "2", "+", "3", ")", "*", "4"]}
-            steps={[
-              { lit: [0, 1, 2, 3, 4], text: "First, the part inside the parentheses." },
-              { lit: [1, 2, 3], text: "2 + 3 = 5." },
-              { lit: [5, 6], text: "Then multiply 5 by 4.", result: "20" },
-            ]}
-          />
-        ),
-        finishPanel: { title: "14 and 20!", text: "Parentheses group values. They can change what is calculated first, and so the result." },
+        line: "Now (2 + 3) * 4. Parentheses go first, so the answer is 20, not 14.",
+        // The order artboard (mode 1) draws exactly this expression and its two steps, so it replaces the stepping.
+        render: (api) => <SceneTurn api={api} scene="cases" mode={OPERATOR_CASES.mode.order} />,
       },
     ],
   },
@@ -109,14 +98,7 @@ export const SCREENS_B: Readonly<Record<number, ScreenDef>> = {
         render: (api) => (
           <ExpressionStage
             api={api}
-            lead={
-              <ValueCards
-                items={[
-                  { pic: P.gift, label: "2 gift boxes", value: "₹50 each" },
-                  { pic: P.notebook, label: "1 card", value: "₹20" },
-                ]}
-              />
-            }
+            lead={caseScene(OPERATOR_CASES.mode.bundles)}
             tokens={["2", "50", "20", "*", "+", "(", ")"]}
             accept={[
               ["2", "*", "50", "+", "20"],
@@ -136,15 +118,7 @@ export const SCREENS_B: Readonly<Record<number, ScreenDef>> = {
         render: (api) => (
           <ExpressionStage
             api={api}
-            lead={
-              <ValueCards
-                items={[
-                  { pic: P.gift, label: "Box", value: "₹50" },
-                  { pic: P.notebook, label: "Card", value: "₹20" },
-                  { pic: P.money, label: "Bundles", value: "2" },
-                ]}
-              />
-            }
+            lead={caseScene(OPERATOR_CASES.mode.bundles)}
             tokens={["2", "50", "20", "*", "+", "(", ")"]}
             accept={[
               ["2", "*", "(", "50", "+", "20", ")"],
@@ -160,6 +134,7 @@ export const SCREENS_B: Readonly<Record<number, ScreenDef>> = {
       },
       quiz({
         line: "The two expressions are different. Why?",
+        visual: () => caseScene(OPERATOR_CASES.mode.bundles),
         options: neutral(["The second adds each bundle first, using ( ).", "They are really the same.", "The second one is written wrongly."]),
         correctId: at(0),
         rightTitle: "Exactly!",
@@ -174,33 +149,53 @@ export const SCREENS_B: Readonly<Record<number, ScreenDef>> = {
     step: STEP.makesSense,
     title: "Understand the *Situation!*",
     stages: [
-      quiz({
+      cardQuiz({
         line: "A student has ₹200 and spends ₹75. Which expression finds what remains?",
-        options: neutral(["200 + 75", "200 - 75", "200 * 75"]),
+        visual: () => caseScene(OPERATOR_CASES.mode.situations),
+        options: operatorCards([
+          ["+", "200 + 75"],
+          ["-", "200 - 75"],
+          ["*", "200 * 75"],
+        ]),
         correctId: at(1),
         rightTitle: "Exactly!",
         right: "Spending takes money away: 200 - 75.",
         wrong: "Does the money grow, or go away?",
       }),
-      quiz({
+      cardQuiz({
         line: "There are 6 boxes, each with 8 pencils. Which expression finds all the pencils?",
-        options: neutral(["6 + 8", "6 // 8", "6 * 8"]),
+        visual: () => caseScene(OPERATOR_CASES.mode.situations),
+        options: operatorCards([
+          ["+", "6 + 8"],
+          ["//", "6 // 8"],
+          ["*", "6 * 8"],
+        ]),
         correctId: at(2),
         rightTitle: "Exactly!",
         right: "Equal boxes repeat: 6 * 8.",
         wrong: "Six equal groups of 8. Which operator repeats a group?",
       }),
-      quiz({
+      cardQuiz({
         line: "17 chocolates shared among 5 students. Whole chocolates each?",
-        options: neutral(["17 % 5", "17 // 5", "17 / 5"]),
+        visual: () => caseScene(OPERATOR_CASES.mode.situations),
+        options: operatorCards([
+          ["%", "17 % 5"],
+          ["//", "17 // 5"],
+          ["/", "17 / 5"],
+        ]),
         correctId: at(1),
         rightTitle: "Exactly!",
         right: "17 // 5 = 3 complete chocolates each.",
         wrong: "Which operator counts complete groups?",
       }),
-      quiz({
+      cardQuiz({
         line: "Same 17 chocolates and 5 students. How many chocolates remain?",
-        options: neutral(["17 // 5", "17 / 5", "17 % 5"]),
+        visual: () => caseScene(OPERATOR_CASES.mode.situations),
+        options: operatorCards([
+          ["//", "17 // 5"],
+          ["/", "17 / 5"],
+          ["%", "17 % 5"],
+        ]),
         correctId: at(2),
         rightTitle: "Exactly!",
         right: "17 % 5 = 2 remain. You chose by meaning, not just by symbol.",
@@ -214,21 +209,19 @@ export const SCREENS_B: Readonly<Record<number, ScreenDef>> = {
     step: STEP.older,
     title: "Who Is *Older?*",
     stages: [
-      quiz({
+      cardQuiz({
         line: "Is your teacher older than you?",
-        visual: ({ attempt }) => <Versus replay={attempt} left={{ pic: P.teacher, label: "Teacher", value: "35 years" }} right={{ pic: P.student, label: "Student", value: "13 years" }} />,
-        layout: "grid",
-        options: yesNo(),
+        visual: () => compareLab(OPERATOR_COMPARE_LAB.mode.everyday),
+        options: yesNoCards(),
         correctId: at(0),
         rightTitle: "Yes!",
         right: "“My teacher is older than me” is correct. So the statement is True.",
         wrong: "Compare the two ages on the cards.",
       }),
-      quiz({
+      cardQuiz({
         line: "“My age is greater than my teacher's age.” Is that correct?",
-        visual: ({ attempt }) => <Versus replay={attempt} left={{ pic: P.teacher, label: "Teacher", value: "35 years" }} right={{ pic: P.student, label: "Student", value: "13 years" }} />,
-        layout: "grid",
-        options: yesNo(),
+        visual: () => compareLab(OPERATOR_COMPARE_LAB.mode.everyday),
+        options: yesNoCards(),
         correctId: at(1),
         rightTitle: "No!",
         right: "The statement is incorrect. So it is False. We compare things and decide if a statement is correct.",
@@ -242,45 +235,41 @@ export const SCREENS_B: Readonly<Record<number, ScreenDef>> = {
     step: STEP.trueFalse,
     title: "True or *False?*",
     stages: [
-      quiz({
+      cardQuiz({
         line: "My teacher is older than me.",
         question: "Is this statement correct?",
         visual: ({ attempt }) => <Versus replay={attempt} left={{ pic: P.teacher, label: "Teacher", value: "35 years" }} right={{ pic: P.student, label: "Me", value: "13 years" }} />,
-        layout: "grid",
-        options: yesNo(),
+        options: yesNoCards(),
         correctId: at(0),
         rightTitle: "True!",
         right: "Yes means the statement is True.",
         wrong: "Compare the ages on the cards.",
       }),
-      quiz({
+      cardQuiz({
         line: "A bicycle is faster than a walking person.",
         question: "Is this statement correct?",
         visual: ({ attempt }) => <Versus replay={attempt} left={{ pic: P.person, label: "Bicycle" }} right={{ pic: P.student, label: "Walking person" }} />,
-        layout: "grid",
-        options: yesNo(),
+        options: yesNoCards(),
         correctId: at(0),
         rightTitle: "True!",
         right: "Yes → True.",
         wrong: "Think about how fast each one goes.",
       }),
-      quiz({
+      cardQuiz({
         line: "A school bag is heavier than a pencil.",
         question: "Is this statement correct?",
         visual: ({ attempt }) => <Versus replay={attempt} left={{ pic: P.bag, label: "School bag" }} right={{ pic: P.pen, label: "Pencil" }} />,
-        layout: "grid",
-        options: yesNo(),
+        options: yesNoCards(),
         correctId: at(0),
         rightTitle: "True!",
         right: "Yes → True.",
         wrong: "Which one is harder to lift?",
       }),
-      quiz({
+      cardQuiz({
         line: "A 5-metre rope is shorter than a 2-metre rope.",
         question: "Is this statement correct?",
         visual: ({ attempt }) => <Versus replay={attempt} left={{ pic: P.gift, label: "Rope", value: "5 m" }} right={{ pic: P.gift, label: "Rope", value: "2 m" }} />,
-        layout: "grid",
-        options: yesNo(),
+        options: yesNoCards(),
         correctId: at(1),
         rightTitle: "False!",
         right: "No → False. True and False are Boolean values.",
@@ -296,28 +285,8 @@ export const SCREENS_B: Readonly<Record<number, ScreenDef>> = {
     stages: [
       {
         kind: "interaction",
-        line: "A computer compares with symbols. Tap each one.",
-        render: (api) => (
-          <SymbolStage
-            api={api}
-            need={3}
-            header={(current) => <CompareHeader current={current} fallback="35 > 13" />}
-            groups={[
-              {
-                columns: 3,
-                items: [
-                  { id: "gt", symbol: ">", title: "Greater than", example: "35 > 13", say: "Thirty-five is greater than thirteen.", result: true },
-                  { id: "lt", symbol: "<", title: "Less than", example: "13 < 35", say: "Thirteen is less than thirty-five.", result: true },
-                  { id: "eq", symbol: "==", title: "Equal to", example: "10 == 10", say: "Ten is equal to ten.", result: true },
-                  { id: "ne", symbol: "!=", title: "Not equal to", example: "10 != 5", say: "Ten is not equal to five.", result: true },
-                  { id: "ge", symbol: ">=", title: "Greater than or equal to", example: "35 >= 35", say: "Thirty-five is greater than or equal to thirty-five.", result: true },
-                  { id: "le", symbol: "<=", title: "Less than or equal to", example: "13 <= 35", say: "Thirteen is less than or equal to thirty-five.", result: true },
-                ],
-              },
-            ]}
-          />
-        ),
-        finishPanel: { title: "Comparisons!", text: "Each symbol compares two values. The next screens explain them one by one." },
+        line: "A computer compares with symbols. 35 > 13 is True: 35 is greater than 13.",
+        render: (api) => <SceneTurn api={api} scene="compare" mode={OPERATOR_COMPARE.mode.scale} />,
       },
     ],
   },
@@ -329,38 +298,16 @@ export const SCREENS_B: Readonly<Record<number, ScreenDef>> = {
     stages: [
       {
         kind: "interaction",
-        line: "First, look at the left side!",
-        render: (api) => (
-          <StepStage
-            api={api}
-            tokens={["8", ">", "5"]}
-            steps={[
-              { lit: [0], text: "Start with the number on the left: 8." },
-              { lit: [1], text: "The side of the symbol touching 8 is open." },
-              { lit: [0, 1, 2], text: "So the left number is greater: “Eight is greater than five.”" },
-            ]}
-          />
-        ),
+        line: "Start from the left. In 8 > 5 the side touching 8 is open, so 8 is greater.",
+        render: (api) => <SceneTurn api={api} scene="compare" mode={OPERATOR_COMPARE.mode.numberLine} />,
       },
       {
         kind: "interaction",
-        line: "Now a second example.",
-        render: (api) => (
-          <StepStage
-            api={api}
-            tokens={["5", "<", "8"]}
-            steps={[
-              { lit: [0], text: "Start with the number on the left: 5." },
-              { lit: [1], text: "The side of the symbol touching 5 is closed." },
-              { lit: [0, 1, 2], text: "So the left number is smaller: “Five is less than eight.”" },
-            ]}
-          />
-        ),
-        finishPanel: { title: "The rule", text: "Left side open: the left number is greater. Left side closed: the left number is smaller." },
+        line: "In 5 < 8 the side touching 5 is closed, so 5 is smaller.",
+        render: (api) => <SceneTurn api={api} scene="compare" mode={OPERATOR_COMPARE.mode.numberLine} />,
       },
       quiz({
         line: "In 6 < 11 the left side is closed. What does that tell us?",
-        visual: () => <ExprBig tokens={["6", "<", "11"]} size={40} />,
         options: neutral(["6 is smaller than 11.", "6 is greater than 11."]),
         correctId: at(0),
         rightTitle: "Exactly!",
@@ -377,7 +324,8 @@ export const SCREENS_B: Readonly<Record<number, ScreenDef>> = {
     stages: [
       quiz({
         line: "Read the complete expression. What does it say?",
-        visual: () => <ExprBig tokens={["8", ">", "5"]} size={44} />,
+        question: "8 > 5",
+        visual: () => compareScene(OPERATOR_COMPARE.mode.numberLine),
         options: neutral(["Eight is greater than five.", "Eight is less than five.", "Five is greater than eight."]),
         correctId: at(0),
         rightTitle: "Exactly!",
@@ -386,7 +334,9 @@ export const SCREENS_B: Readonly<Record<number, ScreenDef>> = {
       }),
       quiz({
         line: "What does this one say?",
-        visual: () => <ExprBig tokens={["5", "<", "8"]} size={44} />,
+        question: "5 < 8",
+        keepLine: true,
+        keepAnswers: true,
         options: neutral(["Five is less than eight.", "Five is greater than eight.", "Eight is less than five."]),
         correctId: at(0),
         rightTitle: "Exactly!",
@@ -395,7 +345,9 @@ export const SCREENS_B: Readonly<Record<number, ScreenDef>> = {
       }),
       quiz({
         line: "And this one?",
-        visual: () => <ExprBig tokens={["12", ">", "7"]} size={44} />,
+        question: "12 > 7",
+        keepLine: true,
+        keepAnswers: true,
         options: neutral(["Seven is greater than twelve.", "Twelve is greater than seven.", "Twelve is less than seven."]),
         correctId: at(1),
         rightTitle: "Exactly!",
@@ -404,7 +356,9 @@ export const SCREENS_B: Readonly<Record<number, ScreenDef>> = {
       }),
       quiz({
         line: "Read this one.",
-        visual: () => <ExprBig tokens={["4", "<", "9"]} size={44} />,
+        question: "4 < 9",
+        keepLine: true,
+        keepAnswers: true,
         options: neutral(["Four is less than nine.", "Four is greater than nine.", "Nine is less than four."]),
         correctId: at(0),
         rightTitle: "Exactly!",
@@ -413,7 +367,9 @@ export const SCREENS_B: Readonly<Record<number, ScreenDef>> = {
       }),
       quiz({
         line: "Read this one.",
-        visual: () => <ExprBig tokens={["15", ">", "10"]} size={44} />,
+        question: "15 > 10",
+        keepLine: true,
+        keepAnswers: true,
         options: neutral(["Fifteen is less than ten.", "Ten is greater than fifteen.", "Fifteen is greater than ten."]),
         correctId: at(2),
         rightTitle: "Exactly!",
@@ -422,7 +378,9 @@ export const SCREENS_B: Readonly<Record<number, ScreenDef>> = {
       }),
       quiz({
         line: "Read this one, even if it looks odd.",
-        visual: () => <ExprBig tokens={["6", "<", "3"]} size={44} />,
+        question: "6 < 3",
+        keepLine: true,
+        keepAnswers: true,
         options: neutral(["Six is greater than three.", "Six is less than three.", "Three is less than six."]),
         correctId: at(1),
         rightTitle: "Well read!",
@@ -440,31 +398,31 @@ export const SCREENS_B: Readonly<Record<number, ScreenDef>> = {
       {
         kind: "interaction",
         line: "“Twenty is greater than ten.”",
-        render: (api) => <ExpressionStage api={api} prompt="Build the expression for the sentence." tokens={["10", "20", ">", "<"]} accept={[["20", ">", "10"]]} hint="Start with the number the sentence starts with." result="True" />,
+        render: (api) => <ExpressionStage api={api} lead={compareScene(OPERATOR_COMPARE.mode.six)} prompt="Build the expression for the sentence." tokens={["10", "20", ">", "<"]} accept={[["20", ">", "10"]]} hint="Start with the number the sentence starts with." result="True" />,
         finishPanel: { title: "That's right!", text: "20 > 10." },
       },
       {
         kind: "interaction",
         line: "“Five is less than twelve.”",
-        render: (api) => <ExpressionStage api={api} prompt="Build the expression for the sentence." tokens={["12", "<", ">", "5"]} accept={[["5", "<", "12"]]} hint="Start with the number the sentence starts with." result="True" />,
+        render: (api) => <ExpressionStage api={api} lead={compareScene(OPERATOR_COMPARE.mode.six)} prompt="Build the expression for the sentence." tokens={["12", "<", ">", "5"]} accept={[["5", "<", "12"]]} hint="Start with the number the sentence starts with." result="True" />,
         finishPanel: { title: "That's right!", text: "5 < 12." },
       },
       {
         kind: "interaction",
         line: "“Thirty is greater than twenty-five.”",
-        render: (api) => <ExpressionStage api={api} prompt="Build the expression for the sentence." tokens={["25", ">", "30", "<"]} accept={[["30", ">", "25"]]} hint="Start with the number the sentence starts with." result="True" />,
+        render: (api) => <ExpressionStage api={api} lead={compareScene(OPERATOR_COMPARE.mode.six)} prompt="Build the expression for the sentence." tokens={["25", ">", "30", "<"]} accept={[["30", ">", "25"]]} hint="Start with the number the sentence starts with." result="True" />,
         finishPanel: { title: "That's right!", text: "30 > 25." },
       },
       {
         kind: "interaction",
         line: "“Four is less than nine.”",
-        render: (api) => <ExpressionStage api={api} prompt="Build the expression for the sentence." tokens={["<", "9", "4", ">"]} accept={[["4", "<", "9"]]} hint="Start with the number the sentence starts with." result="True" />,
+        render: (api) => <ExpressionStage api={api} lead={compareScene(OPERATOR_COMPARE.mode.six)} prompt="Build the expression for the sentence." tokens={["<", "9", "4", ">"]} accept={[["4", "<", "9"]]} hint="Start with the number the sentence starts with." result="True" />,
         finishPanel: { title: "That's right!", text: "4 < 9." },
       },
       {
         kind: "interaction",
         line: "“Fifteen is less than eight.”",
-        render: (api) => <ExpressionStage api={api} prompt="Build the expression for the sentence." tokens={["8", "15", "<", ">"]} accept={[["15", "<", "8"]]} hint="Start with the number the sentence starts with." result="False" />,
+        render: (api) => <ExpressionStage api={api} lead={compareScene(OPERATOR_COMPARE.mode.six)} prompt="Build the expression for the sentence." tokens={["8", "15", "<", ">"]} accept={[["15", "<", "8"]]} hint="Start with the number the sentence starts with." result="False" />,
         finishPanel: { title: "Well written!", text: "15 < 8 matches the sentence, even though the statement is False. You can go both ways now." },
       },
     ],
@@ -477,29 +435,12 @@ export const SCREENS_B: Readonly<Record<number, ScreenDef>> = {
     stages: [
       {
         kind: "interaction",
-        line: "Tap each card: its meaning, an example and how it reads.",
-        render: (api) => (
-          <SymbolStage
-            api={api}
-            groups={[
-              {
-                columns: 3,
-                items: [
-                  { id: "eq", symbol: "==", title: "Equal to", example: "10 == 10", say: "Ten is equal to ten.", result: true },
-                  { id: "ne", symbol: "!=", title: "Not equal to", example: "10 != 5", say: "Ten is not equal to five.", result: true },
-                  { id: "gt", symbol: ">", title: "Greater than", example: "10 > 5", say: "Ten is greater than five.", result: true },
-                  { id: "lt", symbol: "<", title: "Less than", example: "5 < 10", say: "Five is less than ten.", result: true },
-                  { id: "ge", symbol: ">=", title: "Greater than or equal to", example: "10 >= 10", say: "Ten is greater than or equal to ten.", result: true },
-                  { id: "le", symbol: "<=", title: "Less than or equal to", example: "5 <= 10", say: "Five is less than or equal to ten.", result: true },
-                ],
-              },
-            ]}
-          />
-        ),
-        finishPanel: { title: "Six operators!", text: "Each symbol asks a different question about two values." },
+        line: "Six symbols compare two values: == != > < >= <=. Each asks a different question.",
+        render: (api) => <SceneTurn api={api} scene="compare" mode={OPERATOR_COMPARE.mode.six} />,
       },
       quiz({
         line: "In Python, = gives a value a name. Which symbol checks if two values are equal?",
+        visual: () => compareScene(OPERATOR_COMPARE.mode.six),
         options: neutral(["=", "==", "!="]),
         correctId: at(1),
         rightTitle: "Exactly!",
@@ -520,7 +461,7 @@ export const SCREENS_B: Readonly<Record<number, ScreenDef>> = {
         render: (api) => (
           <ExpressionStage
             api={api}
-            lead={<LineScale marks={[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]} picked={[8]} second={[5]} small />}
+            lead={compareScene(OPERATOR_COMPARE.mode.numberLine)}
             tokens={["8", "5", ">", "<"]}
             accept={[
               ["8", ">", "5"],
@@ -538,7 +479,7 @@ export const SCREENS_B: Readonly<Record<number, ScreenDef>> = {
         render: (api) => (
           <ExpressionStage
             api={api}
-            lead={<LineScale marks={[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]} picked={[3]} second={[7]} small />}
+            lead={compareScene(OPERATOR_COMPARE.mode.numberLine)}
             tokens={["3", "7", ">", "<"]}
             accept={[
               ["7", ">", "3"],
@@ -556,7 +497,7 @@ export const SCREENS_B: Readonly<Record<number, ScreenDef>> = {
         render: (api) => (
           <ExpressionStage
             api={api}
-            lead={<LineScale marks={[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]} picked={[9]} second={[2]} small />}
+            lead={compareScene(OPERATOR_COMPARE.mode.numberLine)}
             tokens={["9", "2", ">", "<"]}
             accept={[
               ["9", ">", "2"],
@@ -568,14 +509,14 @@ export const SCREENS_B: Readonly<Record<number, ScreenDef>> = {
         ),
         finishPanel: { title: "Right!", text: "9 > 2: “Nine is greater than two.”" },
       },
-      quiz({
+      cardQuiz({
         line: "Place the right symbol between 4 and 6.",
-        visual: () => <LineScale marks={[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]} picked={[4]} second={[6]} small />,
+        visual: () => compareScene(OPERATOR_COMPARE.mode.numberLine),
         question: "4 ? 6",
-        layout: "grid",
-        options: options([
-          [">", P.order],
-          ["<", P.actions],
+        // Two picture cards: each one's symbol on its coin, with its name under it.
+        options: operatorCards([
+          [">", "Greater"],
+          ["<", "Less"],
         ]),
         correctId: at(1),
         rightTitle: "Exactly!",

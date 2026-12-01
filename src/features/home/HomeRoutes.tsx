@@ -3,7 +3,10 @@
 import { useMemo, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import { resetReview } from "@/lib/moduleReview";
-import { parseOnboardingAnswers, readOnboardingAnswersJson } from "@/lib/onboardingAnswers";
+import {
+  parseOnboardingAnswers,
+  readOnboardingAnswersJson,
+} from "@/lib/onboardingAnswers";
 import {
   conditionsHref,
   datatypesHref,
@@ -11,25 +14,36 @@ import {
   commandsHref,
   onboardingHref,
   operatorsHref,
-  sequenceHref,
   variableHref,
 } from "@/lib/routes";
-import { resetLevelOneScore } from "@/components/level-one/utils/levelOneScore";
-import { SEQUENCE_LEVEL } from "@/components/python/sequence/sequence";
-import { resetFirstTry } from "@/components/python/sequence/sequenceScore";
-import { VARIABLE_LEVEL } from "@/components/python/variable/variable";
-import { resetVariableScore } from "@/components/python/variable/variableScore";
-import { DATATYPES_LEVEL, resetDatatypesFlow } from "@/components/python/datatypes/datatypes";
-import { resetDatatypesScore } from "@/components/python/datatypes/datatypesScore";
-import { OPERATORS_LEVEL, resetOperatorsFlow } from "@/components/python/operators/operators";
-import { resetOperatorsScore } from "@/components/python/operators/operatorsScore";
-import { CONDITIONS_LEVEL, resetConditionsFlow } from "@/components/python/conditions/conditions";
-import { resetConditionsScore } from "@/components/python/conditions/conditionsScore";
-import { CareerDetailScreen, careerById, CareersScreen } from "@/features/careers";
-import { DashboardScreen } from "@/features/dashboard";
-import { EnergyScreen } from "@/features/energy";
-import { HomeScreen } from "@/features/level";
-import { LeagueScreen } from "@/features/league";
+import { resetLevelOneScore } from "@/components/level-one/levelOneScore";
+import { SEQUENCE_LEVEL } from "@/components/sequence/sequence";
+import { sequence3dHref } from "@/components/sequence/sequence3d";
+import { resetFirstTry } from "@/components/sequence/sequenceScore";
+import { VARIABLE_LEVEL } from "@/components/variable/variable";
+import { resetVariableScore } from "@/components/variable/variableScore";
+import {
+  DATATYPES_LEVEL,
+  resetDatatypesFlow,
+} from "@/components/datatypes/datatypes";
+import { resetDatatypesScore } from "@/components/datatypes/datatypesScore";
+import {
+  OPERATORS_LEVEL,
+  resetOperatorsFlow,
+} from "@/components/operators/operators";
+import { resetOperatorsScore } from "@/components/operators/operatorsScore";
+import {
+  CONDITIONS_LEVEL,
+  resetConditionsFlow,
+} from "@/components/conditions/conditions";
+import { resetConditionsScore } from "@/components/conditions/conditionsScore";
+import { CareerDetailScreen } from "./CareerDetailScreen";
+import { careerById } from "./careersData";
+import { CareersScreen } from "./CareersScreen";
+import { DashboardScreen } from "./DashboardScreen";
+import { EnergyScreen } from "./EnergyScreen";
+import { HomeScreen } from "./HomeScreen";
+import { LeagueScreen } from "./LeagueScreen";
 import { MainHomeScreen } from "./MainHomeScreen";
 import { ProfileScreen } from "@/features/profile";
 
@@ -55,14 +69,14 @@ export function LevelRoute() {
           module === CONDITIONS_LEVEL
             ? conditionsHref(1)
             : module === OPERATORS_LEVEL
-              ? operatorsHref(1)
+              ? operatorsHref(0)
               : module === DATATYPES_LEVEL
-                ? datatypesHref(1)
+                ? datatypesHref(0)
                 : module === VARIABLE_LEVEL
-                  ? variableHref(1)
+                  ? variableHref(0)
                   : module === SEQUENCE_LEVEL
-                    ? sequenceHref(1)
-                    : commandsHref(1);
+                    ? sequence3dHref(1)
+                    : commandsHref(0);
         router.push(open);
       }}
     />
@@ -72,7 +86,11 @@ export function LevelRoute() {
 /** `/home` — the main home; Continue resumes the learner's path. */
 export function MainHomeRoute() {
   const router = useRouter();
-  const json = useSyncExternalStore(subscribeNever, readOnboardingAnswersJson, () => "");
+  const json = useSyncExternalStore(
+    subscribeNever,
+    readOnboardingAnswersJson,
+    () => "",
+  );
   const name = useMemo(() => parseOnboardingAnswers(json).name?.trim(), [json]);
   return (
     <MainHomeScreen
@@ -99,7 +117,11 @@ export function CareerRoute({ id }: { id: string }) {
 
 /** `/dashboard` — the dashboard tab, greeting the learner by their onboarding name. */
 export function DashboardRoute() {
-  const json = useSyncExternalStore(subscribeNever, readOnboardingAnswersJson, () => "");
+  const json = useSyncExternalStore(
+    subscribeNever,
+    readOnboardingAnswersJson,
+    () => "",
+  );
   const name = useMemo(() => parseOnboardingAnswers(json).name?.trim(), [json]);
   return <DashboardScreen name={name || undefined} />;
 }
@@ -133,7 +155,11 @@ export function ProfileRoute() {
   // Session storage only exists in the browser (server snapshot: none), and
   // nothing changes it while this page is open, so there is nothing to
   // subscribe to.
-  const json = useSyncExternalStore(subscribeNever, readOnboardingAnswersJson, () => "");
+  const json = useSyncExternalStore(
+    subscribeNever,
+    readOnboardingAnswersJson,
+    () => "",
+  );
   const answers = useMemo(() => parseOnboardingAnswers(json), [json]);
 
   return (
