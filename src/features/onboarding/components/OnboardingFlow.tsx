@@ -27,7 +27,7 @@ import { playClickSound, preloadClickSound, setClickSoundMuted } from "@/utils/c
 import { Button3D } from "@/components/ui/Button3D";
 
 /** The frame the module screens are laid out in, and its largest scale (see
- * LevelOneShell) — the header borrows both so its size matches theirs. */
+ * LessonShell) — the header borrows both so its size matches theirs. */
 const HEADER_FRAME_W = 390;
 const HEADER_FRAME_H = 844;
 const HEADER_MAX_SCALE = 1.5;

@@ -4,11 +4,11 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { CircleAlert } from "lucide-react";
-import { useAnswerHint } from "@/components/level-one/answerHint";
-import { Confetti } from "@/components/level-one/components/Confetti";
-import { FeedbackPanel, XpBurst } from "@/components/level-one/components/FeedbackPanel";
-import { HexBubble } from "@/components/level-two/components/HexBubble";
-import { LevelTwoShell, ScreenTitle, SoftBackdrop } from "@/components/level-two/LevelTwoShell";
+import { useAnswerHint } from "@/components/lesson/answerHint";
+import { Confetti } from "@/components/lesson/components/Confetti";
+import { FeedbackPanel, XpBurst } from "@/components/lesson/components/FeedbackPanel";
+import { HexBubble } from "@/components/stage/components/HexBubble";
+import { StageShell, ScreenTitle, SoftBackdrop } from "@/components/stage/StageShell";
 import { playClickSound } from "@/utils/clickSound";
 import { ArrangeBoard, ArrangeDock, arrangeGeometry, useArrange, type ArrangeCardDef } from "@/components/python/sequence/ArrangeBoard";
 import type { AnswerResult } from "@/components/ui/RiveProgressBar";
@@ -153,7 +153,7 @@ export function PlanAppScreen() {
   };
 
   return (
-    <LevelTwoShell
+    <StageShell
       step={STEP.plan}
       total={VARIABLE_STEPS}
       onBack={() => router.push(variablePrevious(STEP.plan))}
@@ -232,6 +232,6 @@ export function PlanAppScreen() {
       {answerHint.hand}
       <Confetti active={complete} />
       <XpBurst show={complete} />
-    </LevelTwoShell>
+    </StageShell>
   );
 }

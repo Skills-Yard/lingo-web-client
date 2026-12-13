@@ -1,7 +1,11 @@
 "use client";
 
 import { Canvas } from "@react-three/fiber";
-import { AnimatedCharacter, SceneLights } from "./CharacterScene";
+import {
+  AnimatedCharacter,
+  SceneLights,
+  StaticCharacter,
+} from "./CharacterScene";
 import { retryCachedCharacter, useCachedCharacter } from "./characterCache";
 import type { CharacterId } from "./characterLook";
 
@@ -33,21 +37,45 @@ type MentorStageProps = {
 export function MentorStage({ id, name, accent }: MentorStageProps) {
   const preview = useCachedCharacter(id);
   const character = preview.status === "ready" ? preview.character : null;
-  const fraction = preview.status === "loading" ? (preview.phase === "download" ? preview.fraction * DOWNLOAD_SHARE : DOWNLOAD_SHARE) : 0;
+  const fraction =
+    preview.status === "loading"
+      ? preview.phase === "download"
+        ? preview.fraction * DOWNLOAD_SHARE
+        : DOWNLOAD_SHARE
+      : 0;
 
   return (
     <div className="absolute inset-0">
       <Canvas
-        dpr={[1, 2]}
-        camera={{ fov: 32, near: 0.1, far: 50, position: CAMERA_POSITION, rotation: NO_ROTATION }}
-        gl={{ antialias: true, alpha: true }}
-        // No tone mapping, as on the other canvases: the textures keep their own colours.
-        flat
+        dpr={1}
+        camera={{
+          fov: 32,
+          near: 0.1,
+          far: 50,
+          position: CAMERA_POSITION,
+          rotation: NO_ROTATION,
+        }}
+        gl={{
+          antialias: false,
+          alpha: true,
+          powerPreference: "low-power",
+        }}
       >
         {character && <SceneLights lights={character.lights} />}
-        {character && (
-          <AnimatedCharacter key={id} character={character} animationId="idle-b" runToken={0} playing lipSync={false} onLoop={ignoreLoop} />
-        )}
+        {character &&
+          (id === "male" ? (
+            <StaticCharacter key={id} character={character} />
+          ) : (
+            <AnimatedCharacter
+              key={id}
+              character={character}
+              animationId="idle-b"
+              runToken={0}
+              playing
+              lipSync={false}
+              onLoop={ignoreLoop}
+            />
+          ))}
       </Canvas>
 
       {!character && (

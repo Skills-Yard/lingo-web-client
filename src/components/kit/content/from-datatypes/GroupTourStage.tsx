@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { HexBubble } from "@/components/level-two/components/HexBubble";
+import { HexBubble } from "@/components/stage/components/HexBubble";
 import { playClickSound } from "@/utils/clickSound";
 import { vibrateForTap } from "@/lib/haptics";
 import { CARD_LOOK, EDGE_READING, TINTS, type GroupTint } from "@/components/kit/content/from-datatypes/look";

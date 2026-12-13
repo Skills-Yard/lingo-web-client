@@ -3,7 +3,12 @@
 import { useEffect, useMemo, useRef, type ComponentRef } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
-import { AnimationMixer, CanvasTexture, LoopRepeat, type AnimationAction } from "three";
+import {
+  AnimationMixer,
+  CanvasTexture,
+  LoopRepeat,
+  type AnimationAction,
+} from "three";
 import type { Character, LightRig } from "./character";
 
 type Vec3 = [number, number, number];
@@ -40,7 +45,14 @@ type AnimatedCharacterProps = {
 /** What plays for one animation: the body, and the mouth when it has a lip-sync clip. */
 type Playback = { body: AnimationAction; lips: AnimationAction | null };
 
-export const AnimatedCharacter = ({ character, animationId, runToken, playing, onLoop, lipSync = true }: AnimatedCharacterProps) => {
+export const AnimatedCharacter = ({
+  character,
+  animationId,
+  runToken,
+  playing,
+  onLoop,
+  lipSync = true,
+}: AnimatedCharacterProps) => {
   const { mixer, playbacks } = useMemo(() => {
     const mixer = new AnimationMixer(character.model);
     const playbacks = new Map<string, Playback>();
@@ -99,8 +111,18 @@ export const AnimatedCharacter = ({ character, animationId, runToken, playing, o
   );
 
   // Paused is a clock that doesn't advance: the pose stays, the camera still moves.
-  useFrame((_, delta) => mixer.update(playing ? Math.min(delta, MAX_FRAME_SECONDS) : 0));
+  useFrame((_, delta) =>
+    mixer.update(playing ? Math.min(delta, MAX_FRAME_SECONDS) : 0),
+  );
 
+  return <primitive object={character.scene} />;
+};
+
+/**
+ * Renders a character without an animation mixer.
+ * Used for GLB models that contain no animation clips.
+ */
+export const StaticCharacter = ({ character }: { character: Character }) => {
   return <primitive object={character.scene} />;
 };
 
@@ -109,7 +131,11 @@ export const SceneLights = ({ lights }: { lights: LightRig }) => (
   <>
     <hemisphereLight args={["#ffffff", lights.ground, lights.ambient]} />
     <directionalLight position={[3, 5, 4]} intensity={lights.key} />
-    <directionalLight position={[-4, 3, -3]} intensity={lights.rim} color="#7fe0c8" />
+    <directionalLight
+      position={[-4, 3, -3]}
+      intensity={lights.rim}
+      color="#7fe0c8"
+    />
   </>
 );
 
@@ -124,7 +150,14 @@ export const GroundShadow = () => {
     const context = canvas.getContext("2d");
     if (context) {
       const middle = SHADOW_TEXTURE_SIZE / 2;
-      const gradient = context.createRadialGradient(middle, middle, 0, middle, middle, middle);
+      const gradient = context.createRadialGradient(
+        middle,
+        middle,
+        0,
+        middle,
+        middle,
+        middle,
+      );
       gradient.addColorStop(0, "rgba(0, 0, 0, 0.5)");
       gradient.addColorStop(0.5, "rgba(0, 0, 0, 0.22)");
       gradient.addColorStop(1, "rgba(0, 0, 0, 0)");
@@ -139,7 +172,12 @@ export const GroundShadow = () => {
   return (
     <mesh rotation-x={-Math.PI / 2} position-y={0.003}>
       <planeGeometry args={[1.2, 1.2]} />
-      <meshBasicMaterial map={texture} transparent depthWrite={false} toneMapped={false} />
+      <meshBasicMaterial
+        map={texture}
+        transparent
+        depthWrite={false}
+        toneMapped={false}
+      />
     </mesh>
   );
 };

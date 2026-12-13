@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { Teal } from "@/components/level-two/LevelTwoShell";
+import { Teal } from "@/components/stage/StageShell";
 import { HexBoard } from "./HexBoard";
 import { HexScreen } from "./HexScreen";
 import { ROW_START } from "./hexGrid";

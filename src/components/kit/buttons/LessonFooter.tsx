@@ -1,6 +1,6 @@
 "use client";
 
-import { ActionRow } from "@/components/level-one/components/ActionRow";
+import { ActionRow } from "@/components/lesson/components/ActionRow";
 import type { AnswerResult } from "../types";
 
 export type LessonFooterProps = {

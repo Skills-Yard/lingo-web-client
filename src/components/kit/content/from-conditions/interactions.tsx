@@ -2,7 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { LOOKS } from "@/components/level-one/screens/TeacherFlow";
+import { LOOKS } from "@/components/lesson/screens/TeacherFlow";
 import { playClickSound } from "@/utils/clickSound";
 import { vibrateForTap } from "@/lib/haptics";
 import { PillButton } from "@/components/kit/buttons/PillButton";

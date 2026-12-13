@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { Choice } from "@/components/level-two/utils/levelTwo";
+import type { Choice } from "@/components/stage/utils/stage";
 import type { SceneIntro, SceneTexts, SceneValues } from "@/lib/rive/datatypesHost";
 import type { DatatypesSceneName } from "@/lib/rive/runtime";
 

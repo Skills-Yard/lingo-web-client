@@ -6,8 +6,8 @@ import { motion } from "framer-motion";
 import { useRive } from "@rive-app/react-canvas";
 import { Alignment, Fit, Layout } from "@rive-app/canvas";
 import { Volume2 } from "lucide-react";
-import { useLevelMuted } from "@/components/level-one/utils/levelMuted";
-import { LevelTwoShell, ScreenTitle, SoftBackdrop, Teal } from "@/components/level-two/LevelTwoShell";
+import { useLevelMuted } from "@/components/lesson/utils/levelMuted";
+import { StageShell, ScreenTitle, SoftBackdrop, Teal } from "@/components/stage/StageShell";
 import { playClickSound } from "@/utils/clickSound";
 import { vibrateForTap } from "@/lib/haptics";
 import { applyArtboardBleed, artboardBleedBox } from "@/lib/rive/bleed";
@@ -125,7 +125,7 @@ export function RevealCardScreen() {
   };
 
   return (
-    <LevelTwoShell
+    <StageShell
       step={flow.position(STEP.reveal)}
       total={flow.total}
       onBack={() => router.push(flow.previous(STEP.reveal))}
@@ -157,6 +157,6 @@ export function RevealCardScreen() {
           <Volume2 aria-hidden className="size-[18px]" /> Replay
         </motion.button>
       </div>
-    </LevelTwoShell>
+    </StageShell>
   );
 }

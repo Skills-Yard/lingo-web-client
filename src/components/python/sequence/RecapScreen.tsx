@@ -3,8 +3,8 @@
 import { useCallback, useState } from "react";
 import { useRouter } from "next/navigation";
 import { CheckCircle2, Maximize, Play, Sparkles } from "lucide-react";
-import { GemPopup } from "@/components/level-one/components/GemPopup";
-import { LevelTwoShell, ScreenTitle, SoftBackdrop } from "@/components/level-two/LevelTwoShell";
+import { GemPopup } from "@/components/lesson/components/GemPopup";
+import { StageShell, ScreenTitle, SoftBackdrop } from "@/components/stage/StageShell";
 import { playClickSound } from "@/utils/clickSound";
 import { EDGE, RAISED } from "@/components/ui/raised";
 import { STEP } from "./sequence";
@@ -37,7 +37,7 @@ export function RecapScreen() {
   }, [router, flow]);
 
   return (
-    <LevelTwoShell
+    <StageShell
       step={flow.position(STEP.recap)}
       total={flow.total}
       onBack={() => router.push(flow.previous(STEP.recap))}
@@ -94,6 +94,6 @@ export function RecapScreen() {
           </div>
         </div>
       </div>
-    </LevelTwoShell>
+    </StageShell>
   );
 }

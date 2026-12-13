@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { Route } from "lucide-react";
-import { LevelTwoShell, ScreenTitle, SoftBackdrop } from "@/components/level-two/LevelTwoShell";
+import { StageShell, ScreenTitle, SoftBackdrop } from "@/components/stage/StageShell";
 import { CARD, LAVENDER } from "@/components/kit/content/from-operators/visuals";
 import { conditionsHref } from "@/lib/routes";
 import { CONDITIONS_STEPS, STEP, conditionsPrevious } from "./conditions";
@@ -29,7 +29,7 @@ const CAN = ["Construct simple conditions.", "Check mathematical requirements.",
 export function NextScreen() {
   const router = useRouter();
   return (
-    <LevelTwoShell
+    <StageShell
       step={STEP.next}
       total={CONDITIONS_STEPS}
       onBack={() => router.push(conditionsPrevious(STEP.next))}
@@ -101,6 +101,6 @@ export function NextScreen() {
         </motion.div>
         <p className="text-center text-[13px] leading-[18px] font-medium text-[#6B7480] dark:text-white/70">What can a program do with these results? We will explore that in the next chapter.</p>
       </div>
-    </LevelTwoShell>
+    </StageShell>
   );
 }

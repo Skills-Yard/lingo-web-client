@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, type ReactNode } from "react";
-import { HexStandInKeepsBubble, HexStandInProvider } from "@/components/level-two/HexStandIn";
+import { HexStandInKeepsBubble, HexStandInProvider } from "@/components/stage/HexStandIn";
 import { OPTION_GAP } from "./AnswerTray";
 import { CharacterAvatar } from "./CharacterAvatar";
 import { SEQUENCE_STEPS, sequenceNext, sequencePrevious } from "./sequence";

@@ -2,22 +2,22 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Confetti } from "@/components/level-one/components/Confetti";
+import { Confetti } from "@/components/lesson/components/Confetti";
 import {
   FeedbackPanel,
   XpBurst,
-} from "@/components/level-one/components/FeedbackPanel";
-import { HexBubble } from "@/components/level-two/components/HexBubble";
+} from "@/components/lesson/components/FeedbackPanel";
+import { HexBubble } from "@/components/stage/components/HexBubble";
 import {
   CentredRow,
-  LevelTwoShell,
+  StageShell,
   ScreenTitle,
   SoftBackdrop,
   stageTop,
   Teal,
-} from "@/components/level-two/LevelTwoShell";
-import type { BubbleSize, Span } from "@/components/level-two/utils/levelTwo";
-import { robotBelowDialogue } from "@/components/level-two/components/RobotBackdrop";
+} from "@/components/stage/StageShell";
+import type { BubbleSize, Span } from "@/components/stage/utils/stage";
+import { robotBelowDialogue } from "@/components/stage/components/RobotBackdrop";
 import type { AnswerResult } from "@/components/ui/RiveProgressBar";
 import { vibrateForAnswer } from "@/lib/haptics";
 import { HEX_ONBOARDING_TRIGGER } from "@/lib/rive/runtime";
@@ -125,7 +125,7 @@ export function TeaScreen() {
   };
 
   return (
-    <LevelTwoShell
+    <StageShell
       step={flow.position(STEP.tea)}
       total={flow.total}
       onBack={() => router.push(flow.previous(STEP.tea))}
@@ -180,6 +180,6 @@ export function TeaScreen() {
       </ArrangeDock>
       <Confetti active={checked && correct} />
       <XpBurst show={checked && correct} />
-    </LevelTwoShell>
+    </StageShell>
   );
 }

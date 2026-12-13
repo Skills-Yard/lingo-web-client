@@ -1,6 +1,6 @@
 "use client";
 
-import { stageTop } from "@/components/level-two/LevelTwoShell";
+import { stageTop } from "@/components/stage/StageShell";
 
 /*
  * The background of the 3D question screens' "tray" look (Figma `sequence_3`): a lavender

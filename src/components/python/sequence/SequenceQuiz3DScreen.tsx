@@ -3,19 +3,19 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { useAnswerHint } from "@/components/level-one/answerHint";
-import { Confetti } from "@/components/level-one/components/Confetti";
-import { FeedbackPanel, XpBurst } from "@/components/level-one/components/FeedbackPanel";
-import { AnswerCards } from "@/components/level-two/components/AnswerCards";
+import { useAnswerHint } from "@/components/lesson/answerHint";
+import { Confetti } from "@/components/lesson/components/Confetti";
+import { FeedbackPanel, XpBurst } from "@/components/lesson/components/FeedbackPanel";
+import { AnswerCards } from "@/components/stage/components/AnswerCards";
 import {
-  LevelTwoShell,
+  StageShell,
   ScreenTitle,
   SoftBackdrop,
   stageTop,
   TitleText,
-} from "@/components/level-two/LevelTwoShell";
-import { SlotImage } from "@/components/level-two/components/SlotImage";
-import { TileCards } from "@/components/level-two/components/TileCards";
+} from "@/components/stage/StageShell";
+import { SlotImage } from "@/components/stage/components/SlotImage";
+import { TileCards } from "@/components/stage/components/TileCards";
 import type { AnswerResult } from "@/components/ui/RiveProgressBar";
 import { vibrateForAnswer } from "@/lib/haptics";
 import { HEX_ONBOARDING_TRIGGER } from "@/lib/rive/runtime";
@@ -193,7 +193,7 @@ export function SequenceQuiz3DScreen({
       : audio.question;
 
   return (
-    <LevelTwoShell
+    <StageShell
       step={position}
       total={SEQUENCE_3D_STEPS}
       voiceover={voiceover}
@@ -349,6 +349,6 @@ export function SequenceQuiz3DScreen({
       {answerHint.hand}
       <Confetti active={checked && correct} />
       <XpBurst show={checked && correct} />
-    </LevelTwoShell>
+    </StageShell>
   );
 }

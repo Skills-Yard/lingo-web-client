@@ -3,20 +3,20 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { Confetti } from "@/components/level-one/components/Confetti";
-import { FeedbackPanel, XpBurst } from "@/components/level-one/components/FeedbackPanel";
-import { PointedLook, useAnswerHint } from "@/components/level-one/answerHint";
-import { LOOKS, optionState } from "@/components/level-one/screens/TeacherFlow";
-import { AnswerCards } from "@/components/level-two/components/AnswerCards";
-import { HexBubble } from "@/components/level-two/components/HexBubble";
-import { RightBounce } from "@/components/level-two/RightBounce";
-import { aboveButtons, LevelTwoShell, ScreenTitle, stageTop } from "@/components/level-two/LevelTwoShell";
-import { TileCards } from "@/components/level-two/components/TileCards";
+import { Confetti } from "@/components/lesson/components/Confetti";
+import { FeedbackPanel, XpBurst } from "@/components/lesson/components/FeedbackPanel";
+import { PointedLook, useAnswerHint } from "@/components/lesson/answerHint";
+import { LOOKS, optionState } from "@/components/lesson/screens/TeacherFlow";
+import { AnswerCards } from "@/components/stage/components/AnswerCards";
+import { HexBubble } from "@/components/stage/components/HexBubble";
+import { RightBounce } from "@/components/stage/RightBounce";
+import { aboveButtons, StageShell, ScreenTitle, stageTop } from "@/components/stage/StageShell";
+import { TileCards } from "@/components/stage/components/TileCards";
 import { AnswerTray, TRAY_CARD_GAP, TRAY_CHARACTER, TRAY_TRIO } from "@/components/python/sequence/AnswerTray";
 import { CharacterOnStage, Column } from "@/components/python/sequence/CharacterStage";
 import { PatternBackdrop } from "@/components/python/sequence/PatternBackdrop";
 import { BELOW_TITLE, BottleBackdrop, BottleWalletBackdrop, ClassroomBackdrop, GAP_BELOW_SCENE, HEX_LIFT, ItemsBackdrop, MiniAppBackdrop, NamesBackdrop, SCENE_BOTTOM_LIFTED_PHONE, ShopBackdrop, TrekBackdrop, VarCardBackdrop, WalletBackdrop } from "./scenes";
-import { COLUMN_LEFT, type Choice } from "@/components/level-two/utils/levelTwo";
+import { COLUMN_LEFT, type Choice } from "@/components/stage/utils/stage";
 import { playClickSound } from "@/utils/clickSound";
 import { RAISED } from "@/components/ui/raised";
 import type { AnswerResult } from "@/components/ui/RiveProgressBar";
@@ -390,7 +390,7 @@ export function VariableQuizScreen({ screen }: { screen: ScreenDef }) {
   const celebrate = checked && right;
 
   return (
-    <LevelTwoShell
+    <StageShell
       step={screen.step}
       total={VARIABLE_STEPS}
       onBack={() => router.push(variablePrevious(screen.step))}
@@ -568,6 +568,6 @@ export function VariableQuizScreen({ screen }: { screen: ScreenDef }) {
 
       <Confetti active={celebrate || (finished && !!panel)} />
       <XpBurst show={celebrate || (finished && !!panel)} />
-    </LevelTwoShell>
+    </StageShell>
   );
 }

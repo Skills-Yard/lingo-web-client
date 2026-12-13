@@ -3,11 +3,11 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
-import { useAnswerHint } from "@/components/level-one/answerHint";
-import { Confetti } from "@/components/level-one/components/Confetti";
-import { FeedbackPanel, XpBurst } from "@/components/level-one/components/FeedbackPanel";
-import { AnswerCards } from "@/components/level-two/components/AnswerCards";
-import { LevelTwoShell, ScreenTitle, SoftBackdrop, stageTop, TitleText } from "@/components/level-two/LevelTwoShell";
+import { useAnswerHint } from "@/components/lesson/answerHint";
+import { Confetti } from "@/components/lesson/components/Confetti";
+import { FeedbackPanel, XpBurst } from "@/components/lesson/components/FeedbackPanel";
+import { AnswerCards } from "@/components/stage/components/AnswerCards";
+import { StageShell, ScreenTitle, SoftBackdrop, stageTop, TitleText } from "@/components/stage/StageShell";
 import type { AnswerResult } from "@/components/ui/RiveProgressBar";
 import { vibrateForAnswer } from "@/lib/haptics";
 import { HEX_ONBOARDING_TRIGGER } from "@/lib/rive/runtime";
@@ -89,7 +89,7 @@ export function Compare3DScreen({ quiz, position }: { quiz: SequenceQuiz; positi
   const wrongNote = !correct && selectedId ? quiz.wrongBy?.[selectedId] : undefined;
 
   return (
-    <LevelTwoShell
+    <StageShell
       step={position}
       total={SEQUENCE_3D_STEPS}
       voiceover={checked ? quiz.resultVoiceover : quiz.voiceover}
@@ -153,6 +153,6 @@ export function Compare3DScreen({ quiz, position }: { quiz: SequenceQuiz; positi
       {answerHint.hand}
       <Confetti active={checked && correct} />
       <XpBurst show={checked && correct} />
-    </LevelTwoShell>
+    </StageShell>
   );
 }

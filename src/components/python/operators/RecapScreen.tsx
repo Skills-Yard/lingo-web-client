@@ -4,8 +4,8 @@ import { useCallback, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { Quote } from "lucide-react";
-import { GemPopup } from "@/components/level-one/components/GemPopup";
-import { LevelTwoShell, ScreenTitle, SoftBackdrop } from "@/components/level-two/LevelTwoShell";
+import { GemPopup } from "@/components/lesson/components/GemPopup";
+import { StageShell, ScreenTitle, SoftBackdrop } from "@/components/stage/StageShell";
 import { operatorsHref } from "@/lib/routes";
 import { BAR_W } from "./column";
 import { OPERATORS_STEPS, STEP, operatorsPrevious } from "./operators";
@@ -111,7 +111,7 @@ export function RecapScreen() {
   }, [router]);
 
   return (
-    <LevelTwoShell
+    <StageShell
       step={STEP.decision}
       total={OPERATORS_STEPS}
       onBack={() => router.push(operatorsPrevious(STEP.decision))}
@@ -199,6 +199,6 @@ export function RecapScreen() {
           Conditions: teaching a program to make decisions.
         </p>
       </div>
-    </LevelTwoShell>
+    </StageShell>
   );
 }

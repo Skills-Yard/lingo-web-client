@@ -6,7 +6,7 @@ import { animate, motion } from "framer-motion";
 import { BatteryLow, Infinity as InfinityIcon, Play, X, Zap } from "lucide-react";
 import { PersistentBattery } from "@/components/ui/PersistentBattery";
 import { RiveProgressBar } from "@/components/ui/RiveProgressBar";
-import { Confetti } from "@/components/level-one/components/Confetti";
+import { Confetti } from "@/components/lesson/components/Confetti";
 import { vibrateForClaim } from "@/lib/haptics";
 import { addBatteryUnits, RECHARGE_COST, refillBattery, setBatteryUnits, setBatteryUnlimited, useBattery } from "@/services/batteryStore";
 import { HEADING } from "@/features/home/homeFonts";

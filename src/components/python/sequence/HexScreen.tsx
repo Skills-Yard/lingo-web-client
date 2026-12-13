@@ -4,11 +4,11 @@ import type { ComponentProps, ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { Lightbulb, RotateCcw } from "lucide-react";
-import { Confetti } from "@/components/level-one/components/Confetti";
-import { FeedbackPanel, XpBurst } from "@/components/level-one/components/FeedbackPanel";
-import { MeadowBackdrop } from "@/components/level-one/screens/MoveHexScreen";
-import { LevelTwoShell, ScreenTitle } from "@/components/level-two/LevelTwoShell";
-import { SlotImage } from "@/components/level-two/components/SlotImage";
+import { Confetti } from "@/components/lesson/components/Confetti";
+import { FeedbackPanel, XpBurst } from "@/components/lesson/components/FeedbackPanel";
+import { MeadowBackdrop } from "@/components/lesson/screens/MoveHexScreen";
+import { StageShell, ScreenTitle } from "@/components/stage/StageShell";
+import { SlotImage } from "@/components/stage/components/SlotImage";
 import { playClickSound } from "@/utils/clickSound";
 import { vibrateForTap } from "@/lib/haptics";
 import { HEX_ONBOARDING_TRIGGER } from "@/lib/rive/runtime";
@@ -110,7 +110,7 @@ type HexScreenProps = {
   celebrate?: boolean;
   /** Things that stand on the stage: the controls. */
   children?: ReactNode;
-} & Pick<ComponentProps<typeof LevelTwoShell>, "answer" | "ctaLabel" | "ctaDisabled" | "ctaLocked" | "hint" | "onContinue" | "onBack">;
+} & Pick<ComponentProps<typeof StageShell>, "answer" | "ctaLabel" | "ctaDisabled" | "ctaLocked" | "hint" | "onContinue" | "onBack">;
 
 /**
  * The frame the Hex board screens share: the meadow, a title, the board, a tip
@@ -121,7 +121,7 @@ export function HexScreen({ step, title, titleSize, wrapTitle = false, board, bo
   const router = useRouter();
   const flow = useSequenceFlow();
   return (
-    <LevelTwoShell
+    <StageShell
       step={flow.position(step)}
       total={flow.total}
       onBack={onBack ?? (() => router.push(flow.previous(step)))}
@@ -154,6 +154,6 @@ export function HexScreen({ step, title, titleSize, wrapTitle = false, board, bo
       {children}
       <Confetti active={celebrate} />
       <XpBurst show={celebrate} />
-    </LevelTwoShell>
+    </StageShell>
   );
 }

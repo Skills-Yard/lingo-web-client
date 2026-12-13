@@ -3,15 +3,15 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
-import { useAnswerHint } from "@/components/level-one/answerHint";
-import { Confetti } from "@/components/level-one/components/Confetti";
-import { FeedbackPanel, XpBurst } from "@/components/level-one/components/FeedbackPanel";
-import { GemPopup } from "@/components/level-one/components/GemPopup";
-import { AnswerCards, CARDS_RISE, GAP_ABOVE_BUTTONS } from "@/components/level-two/components/AnswerCards";
-import { HexBubble } from "@/components/level-two/components/HexBubble";
-import { aboveButtons, LevelTwoShell, ScreenTitle, SoftBackdrop } from "@/components/level-two/LevelTwoShell";
-import { COLUMN_LEFT, type BubbleSize } from "@/components/level-two/utils/levelTwo";
-import { TileCards } from "@/components/level-two/components/TileCards";
+import { useAnswerHint } from "@/components/lesson/answerHint";
+import { Confetti } from "@/components/lesson/components/Confetti";
+import { FeedbackPanel, XpBurst } from "@/components/lesson/components/FeedbackPanel";
+import { GemPopup } from "@/components/lesson/components/GemPopup";
+import { AnswerCards, CARDS_RISE, GAP_ABOVE_BUTTONS } from "@/components/stage/components/AnswerCards";
+import { HexBubble } from "@/components/stage/components/HexBubble";
+import { aboveButtons, StageShell, ScreenTitle, SoftBackdrop } from "@/components/stage/StageShell";
+import { COLUMN_LEFT, type BubbleSize } from "@/components/stage/utils/stage";
+import { TileCards } from "@/components/stage/components/TileCards";
 import type { AnswerResult } from "@/components/ui/RiveProgressBar";
 import { COLUMN_W } from "@/lib/questionColumn";
 import { vibrateForAnswer } from "@/lib/haptics";
@@ -209,7 +209,7 @@ export function ConditionsScreen({ screen }: { screen: ScreenDef }) {
   const celebrate = panel?.right === true && (quiz ? checked : finished);
 
   return (
-    <LevelTwoShell
+    <StageShell
       step={screen.step}
       total={CONDITIONS_STEPS}
       onBack={() => router.push(conditionsPrevious(screen.step))}
@@ -343,6 +343,6 @@ export function ConditionsScreen({ screen }: { screen: ScreenDef }) {
 
       <Confetti active={celebrate} />
       <XpBurst show={celebrate} />
-    </LevelTwoShell>
+    </StageShell>
   );
 }

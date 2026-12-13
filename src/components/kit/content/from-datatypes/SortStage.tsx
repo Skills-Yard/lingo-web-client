@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { animate, motion, useMotionValue } from "framer-motion";
-import { LOOKS } from "@/components/level-one/screens/TeacherFlow";
-import { RightBounce } from "@/components/level-two/RightBounce";
+import { LOOKS } from "@/components/lesson/screens/TeacherFlow";
+import { RightBounce } from "@/components/stage/RightBounce";
 import { playClickSound } from "@/utils/clickSound";
 import { EDGE, RAISED_DRAG } from "@/components/ui/raised";
 import { OPTION } from "@/components/kit/content/from-variable/quiz";

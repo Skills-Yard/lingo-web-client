@@ -2,10 +2,10 @@
 
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { useAnswerHint } from "@/components/level-one/answerHint";
-import { Teal } from "@/components/level-two/LevelTwoShell";
-import { TileCards } from "@/components/level-two/components/TileCards";
-import type { Choice } from "@/components/level-two/utils/levelTwo";
+import { useAnswerHint } from "@/components/lesson/answerHint";
+import { Teal } from "@/components/stage/StageShell";
+import { TileCards } from "@/components/stage/components/TileCards";
+import type { Choice } from "@/components/stage/utils/stage";
 import type { AnswerResult } from "@/components/ui/RiveProgressBar";
 import { vibrateForAnswer } from "@/lib/haptics";
 import { boardHeight, HexBoard } from "./HexBoard";

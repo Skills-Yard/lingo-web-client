@@ -1,6 +1,6 @@
 "use client";
 
-import { LessonCompleteScreen } from "@/components/level-one/screens/LessonCompleteScreen";
+import { LessonCompleteScreen } from "@/components/lesson/screens/LessonCompleteScreen";
 import { ConditionsScreen } from "./ConditionsScreen";
 import { NextScreen } from "./NextScreen";
 import { CONDITIONS_LEVEL, STEP } from "./conditions";

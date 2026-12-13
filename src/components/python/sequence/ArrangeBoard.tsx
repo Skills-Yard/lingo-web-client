@@ -2,9 +2,9 @@
 
 import { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { animate, motion, useMotionValue } from "framer-motion";
-import { PointedLook } from "@/components/level-one/answerHint";
-import { FILL_S, HintFloat } from "@/components/level-one/components/HintFloat";
-import { aboveButtons, underAbove } from "@/components/level-two/LevelTwoShell";
+import { PointedLook } from "@/components/lesson/answerHint";
+import { FILL_S, HintFloat } from "@/components/lesson/components/HintFloat";
+import { aboveButtons, underAbove } from "@/components/stage/StageShell";
 import { playClickSound } from "@/utils/clickSound";
 import { EDGE, RAISED_DRAG } from "@/components/ui/raised";
 import { vibrateForTap } from "@/lib/haptics";

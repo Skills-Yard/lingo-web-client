@@ -2,8 +2,8 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { CharacterPortrait } from "@/components/character3d/CharacterPortrait";
-import { useLevelVoice } from "@/components/level-one/utils/LevelVoice";
-import { HEX_SLOT } from "@/components/level-two/components/HexBubble";
+import { useLevelVoice } from "@/components/lesson/utils/LevelVoice";
+import { HEX_SLOT } from "@/components/stage/components/HexBubble";
 
 /*
  * The 3D character's face in a small rounded box, where Hex stands beside his bubble on

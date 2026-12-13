@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { LevelTwoShell, ScreenTitle, SoftBackdrop, stageTop, Teal } from "@/components/level-two/LevelTwoShell";
+import { StageShell, ScreenTitle, SoftBackdrop, stageTop, Teal } from "@/components/stage/StageShell";
 import { SEQUENCE_AUDIO } from "@/lib/moduleAudio";
 import { CharacterOnStage, Column } from "./CharacterStage";
 import { FLAT_CARDS, PictureCards } from "./PictureCards";
@@ -38,7 +38,7 @@ const ignore = () => {};
 export function Meet3DScreen({ position }: { position: number }) {
   const router = useRouter();
   return (
-    <LevelTwoShell
+    <StageShell
       step={position}
       total={SEQUENCE_3D_STEPS}
       voiceover={VOICEOVER}
@@ -55,6 +55,6 @@ export function Meet3DScreen({ position }: { position: number }) {
       <div className="absolute inset-x-0 flex justify-center" style={{ top: stageTop(CARDS_TOP) }}>
         <PictureCards cards={CARDS} height={FLAT_CARDS.height} flat />
       </div>
-    </LevelTwoShell>
+    </StageShell>
   );
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { aboveButtons } from "@/components/level-two/LevelTwoShell";
+import { aboveButtons } from "@/components/stage/StageShell";
 
 /*
  * The "tray" look of a 3D question (Figma `sequence_3` and `sequence_7`): the answers stand on a

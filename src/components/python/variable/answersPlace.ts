@@ -1,4 +1,4 @@
-import { underAbove } from "@/components/level-two/LevelTwoShell";
+import { underAbove } from "@/components/stage/StageShell";
 import { GAP_BELOW_SCENE, liftTransition, SCENE_BOTTOM, SCENE_BOTTOM_LIFTED } from "./scenes";
 import { OPTION } from "../../kit/content/from-variable/quiz";
 

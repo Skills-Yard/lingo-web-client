@@ -3,10 +3,10 @@
 import { useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
 import { animate, motion, useMotionValue } from "framer-motion";
 import { CharacterPortrait } from "@/components/character3d/CharacterPortrait";
-import { useLevelVoice } from "@/components/level-one/utils/LevelVoice";
-import { useTyped } from "@/components/level-one/hooks/useTyped";
-import type { Span } from "@/components/level-two/utils/levelTwo";
-import { aboveButtons } from "@/components/level-two/LevelTwoShell";
+import { useLevelVoice } from "@/components/lesson/utils/LevelVoice";
+import { useTyped } from "@/components/lesson/hooks/useTyped";
+import type { Span } from "@/components/stage/utils/stage";
+import { aboveButtons } from "@/components/stage/StageShell";
 import type { PortraitFraming } from "@/components/character3d/portraitHost";
 
 /*

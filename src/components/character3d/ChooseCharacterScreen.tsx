@@ -4,7 +4,12 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button3D } from "@/components/ui/Button3D";
-import { MENTORS, setCharacter, useCharacterLook, type CharacterId } from "./characterLook";
+import {
+  MENTORS,
+  setCharacter,
+  useCharacterLook,
+  type CharacterId,
+} from "./characterLook";
 import { MentorStage } from "./MentorStage";
 
 /*
@@ -42,6 +47,11 @@ const THEMES: Record<CharacterId, Theme> = {
     light: "linear-gradient(180deg,#FCD8BE 0%,#FEEADB 52%,#FFFBF7 100%)",
     dark: "linear-gradient(180deg,#523219 0%,#30251F 55%,#17181F 100%)",
   },
+  male: {
+    accent: "#EE8438",
+    light: "linear-gradient(180deg,#FCD8BE 0%,#FEEADB 52%,#FFFBF7 100%)",
+    dark: "linear-gradient(180deg,#523219 0%,#30251F 55%,#17181F 100%)",
+  },
 };
 
 const SLIDE = { duration: 0.18, ease: "easeOut" } as const;
@@ -57,7 +67,10 @@ export function ChooseCharacterScreen({ onClose }: ChooseCharacterScreenProps) {
   // the store each render, so a page that was server-rendered shows the stored one once it is known).
   const [picked, setPicked] = useState<CharacterId | null>(null);
   const [direction, setDirection] = useState(1);
-  const index = Math.max(0, MENTORS.findIndex(({ id }) => id === (picked ?? character)));
+  const index = Math.max(
+    0,
+    MENTORS.findIndex(({ id }) => id === (picked ?? character)),
+  );
   const mentor = MENTORS[index];
   const theme = THEMES[mentor.id];
 
@@ -82,7 +95,12 @@ export function ChooseCharacterScreen({ onClose }: ChooseCharacterScreenProps) {
   return (
     <main
       className="h-dvh w-full overflow-hidden bg-(image:--mentor-light) font-sans text-[#444444] dark:bg-(image:--mentor-dark) dark:text-white"
-      style={{ "--mentor-light": theme.light, "--mentor-dark": theme.dark } as React.CSSProperties}
+      style={
+        {
+          "--mentor-light": theme.light,
+          "--mentor-dark": theme.dark,
+        } as React.CSSProperties
+      }
     >
       <div className="mx-auto flex h-full w-full max-w-[430px] flex-col px-5 pt-[calc(var(--screen-top)+env(safe-area-inset-top))] pb-[calc(1rem+env(safe-area-inset-bottom))]">
         <header className="relative flex h-10 shrink-0 items-center justify-center">
@@ -94,7 +112,9 @@ export function ChooseCharacterScreen({ onClose }: ChooseCharacterScreenProps) {
           >
             <ChevronLeft aria-hidden className="size-6" strokeWidth={2.5} />
           </button>
-          <h1 className="text-[18px] leading-6 font-semibold">Select your Mentor</h1>
+          <h1 className="text-[18px] leading-6 font-semibold">
+            Select your Mentor
+          </h1>
         </header>
 
         <div className="mt-4 flex shrink-0 justify-center">
@@ -116,10 +136,22 @@ export function ChooseCharacterScreen({ onClose }: ChooseCharacterScreenProps) {
         <div className="relative mt-3 min-h-0 flex-1">
           {/* The model is framed to the thighs: the canvas's straight bottom edge fades out instead of cutting it. */}
           <div className="absolute inset-0 [mask-image:linear-gradient(to_bottom,#000_82%,transparent)]">
-            <MentorStage id={mentor.id} name={mentor.name} accent={theme.accent} />
+            <MentorStage
+              id={mentor.id}
+              name={mentor.name}
+              accent={theme.accent}
+            />
           </div>
-          <ArrowButton side="left" accent={theme.accent} onPress={() => go(-1)} />
-          <ArrowButton side="right" accent={theme.accent} onPress={() => go(1)} />
+          <ArrowButton
+            side="left"
+            accent={theme.accent}
+            onPress={() => go(-1)}
+          />
+          <ArrowButton
+            side="right"
+            accent={theme.accent}
+            onPress={() => go(1)}
+          />
         </div>
 
         <div className="mt-4 shrink-0">
@@ -132,7 +164,15 @@ export function ChooseCharacterScreen({ onClose }: ChooseCharacterScreenProps) {
   );
 }
 
-function ArrowButton({ side, accent, onPress }: { side: "left" | "right"; accent: string; onPress: () => void }) {
+function ArrowButton({
+  side,
+  accent,
+  onPress,
+}: {
+  side: "left" | "right";
+  accent: string;
+  onPress: () => void;
+}) {
   const Icon = side === "left" ? ChevronLeft : ChevronRight;
   return (
     <motion.button

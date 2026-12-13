@@ -1,9 +1,9 @@
 import type { CSSProperties } from "react";
-import { soloDrawnWidth } from "@/components/level-one/components/ActionRow";
+import { soloDrawnWidth } from "@/components/lesson/components/ActionRow";
 
 /**
  * The width of the Operators module's content (a CSS length, in the stage's px): the same as the top bar's and the Continue button's
- * drawn width, so the cards, boxes, answers and pictures line up with both. `LevelOneShell` gives the button's row `FRAME_W + 60` (450)
+ * drawn width, so the cards, boxes, answers and pictures line up with both. `LessonShell` gives the button's row `FRAME_W + 60` (450)
  * at most; on a phone this is the 390px frame less 20.4px at each side (349.2), where the module's content used to be 340 or 316 wide.
  */
 export const BAR_W = soloDrawnWidth(450);

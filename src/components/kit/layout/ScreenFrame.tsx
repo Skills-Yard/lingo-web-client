@@ -1,9 +1,9 @@
 "use client";
 
 import type { ComponentProps, ReactNode } from "react";
-import { GAP_ABOVE_BUTTONS } from "@/components/level-two/components/AnswerCards";
-import { aboveButtons, LevelTwoShell, stageTop } from "@/components/level-two/LevelTwoShell";
-import { COLUMN_LEFT } from "@/components/level-two/utils/levelTwo";
+import { GAP_ABOVE_BUTTONS } from "@/components/stage/components/AnswerCards";
+import { aboveButtons, StageShell, stageTop } from "@/components/stage/StageShell";
+import { COLUMN_LEFT } from "@/components/stage/utils/stage";
 import { COLUMN_W } from "@/lib/questionColumn";
 import { Backdrop, type BackdropKind } from "./Backdrop";
 
@@ -46,7 +46,7 @@ export function ScreenBody({ top = TITLE_TOP, gap = GAP_ABOVE_BUTTONS, hint = fa
   );
 }
 
-export type ScreenFrameProps = Omit<ComponentProps<typeof LevelTwoShell>, "scene" | "children" | "backdrop"> & {
+export type ScreenFrameProps = Omit<ComponentProps<typeof StageShell>, "scene" | "children" | "backdrop"> & {
   /** The picture behind everything: a built-in one, or your own node. */
   backdrop?: BackdropKind | ReactNode;
   /** Raises the bottom of the body (px) to make room for a result sheet: `RESULT_LIFT` while one is showing. */
@@ -72,12 +72,12 @@ export type ScreenFrameProps = Omit<ComponentProps<typeof LevelTwoShell>, "scene
 export function ScreenFrame({ backdrop = "soft", bare = false, lift = 0, gap, spacing, full, hint, children, ...shell }: ScreenFrameProps) {
   const scene = typeof backdrop === "string" ? <Backdrop kind={backdrop as BackdropKind} /> : backdrop;
   return (
-    <LevelTwoShell hint={hint} scene={scene} {...shell}>
+    <StageShell hint={hint} scene={scene} {...shell}>
       {bare ? children : (
         <ScreenBody hint={!!hint} lift={lift} gap={gap} spacing={spacing} full={full}>
           {children}
         </ScreenBody>
       )}
-    </LevelTwoShell>
+    </StageShell>
   );
 }

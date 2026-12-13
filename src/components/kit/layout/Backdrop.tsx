@@ -1,4 +1,4 @@
-import { SoftBackdrop } from "@/components/level-two/LevelTwoShell";
+import { SoftBackdrop } from "@/components/stage/StageShell";
 
 export type BackdropKind = "soft" | "meadow" | "room" | "none";
 

@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { AudioPlayer } from "@/components/level-two/components/AudioPlayer";
-import { HexBubble } from "@/components/level-two/components/HexBubble";
-import { CentredRow, LevelTwoShell, ScreenTitle, SoftBackdrop, stageTop, Teal } from "@/components/level-two/LevelTwoShell";
+import { AudioPlayer } from "@/components/stage/components/AudioPlayer";
+import { HexBubble } from "@/components/stage/components/HexBubble";
+import { CentredRow, StageShell, ScreenTitle, SoftBackdrop, stageTop, Teal } from "@/components/stage/StageShell";
 import { SEQUENCE_AUDIO } from "@/lib/moduleAudio";
 import { PictureCards } from "./PictureCards";
 import { PICK_UP_ICON, PLACE_IN_TARGET_ICON, STEP, type PictureCard } from "./sequence";
@@ -48,7 +48,7 @@ export function MeetSequenceScreen() {
   const [progress, setProgress] = useState(0);
   const heard = Math.round(progress * WORDS.length);
   return (
-    <LevelTwoShell
+    <StageShell
       step={flow.position(STEP.meet)}
       total={flow.total}
       voiceover={SEQUENCE_AUDIO.meetSequence}
@@ -83,6 +83,6 @@ export function MeetSequenceScreen() {
           })}
         </p>
       </div>
-    </LevelTwoShell>
+    </StageShell>
   );
 }

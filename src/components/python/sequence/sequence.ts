@@ -1,4 +1,4 @@
-import type { BubbleSize, Choice, Span, TitleLines } from "@/components/level-two/utils/levelTwo";
+import type { BubbleSize, Choice, Span, TitleLines } from "@/components/stage/utils/stage";
 import { SEQUENCE_AUDIO } from "@/lib/moduleAudio";
 import { sequenceHref } from "@/lib/routes";
 import type { RoomDress } from "./SequenceRoom";

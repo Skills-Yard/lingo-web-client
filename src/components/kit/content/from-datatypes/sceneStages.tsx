@@ -3,12 +3,12 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Check, Lightbulb, LogIn, UserCheck, Wallet, type LucideIcon } from "lucide-react";
-import { LOOKS } from "@/components/level-one/screens/TeacherFlow";
-import { BounceIn } from "@/components/level-two/components/BounceIn";
-import { OnboardingHex } from "@/components/level-one/components/FeedbackPanel";
-import { HEX_SLOT, SpeechBubble } from "@/components/level-two/components/HexBubble";
-import { useHexStandIn } from "@/components/level-two/HexStandIn";
-import { RightBounce, WAVE_S } from "@/components/level-two/RightBounce";
+import { LOOKS } from "@/components/lesson/screens/TeacherFlow";
+import { BounceIn } from "@/components/stage/components/BounceIn";
+import { OnboardingHex } from "@/components/lesson/components/FeedbackPanel";
+import { HEX_SLOT, SpeechBubble } from "@/components/stage/components/HexBubble";
+import { useHexStandIn } from "@/components/stage/HexStandIn";
+import { RightBounce, WAVE_S } from "@/components/stage/RightBounce";
 import { playClickSound } from "@/utils/clickSound";
 import { EDGE, RAISED } from "@/components/ui/raised";
 import { vibrateForTap } from "@/lib/haptics";

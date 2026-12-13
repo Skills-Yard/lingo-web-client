@@ -2,9 +2,9 @@
 
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { MOVES, MoveTile, type MoveId } from "@/components/level-one/screens/MoveHexScreen";
-import { Teal } from "@/components/level-two/LevelTwoShell";
-import { useBatteryClaim } from "@/components/level-one/hooks/useBatteryClaim";
+import { MOVES, MoveTile, type MoveId } from "@/components/lesson/screens/MoveHexScreen";
+import { Teal } from "@/components/stage/StageShell";
+import { useBatteryClaim } from "@/components/lesson/hooks/useBatteryClaim";
 import { playClickSound } from "@/utils/clickSound";
 import type { AnswerResult } from "@/components/ui/RiveProgressBar";
 import { vibrateForAnswer, vibrateForTap } from "@/lib/haptics";

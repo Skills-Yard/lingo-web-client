@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { stageTop } from "@/components/level-two/LevelTwoShell";
+import { stageTop } from "@/components/stage/StageShell";
 import { SequenceRoom, type RoomDress } from "./SequenceRoom";
 
 /** The 390px frame every screen is laid out in; the board's `left` is from this column's left edge (the column is centred on a wider screen). */

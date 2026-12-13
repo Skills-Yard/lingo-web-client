@@ -1,12 +1,12 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { PointedLook } from "@/components/level-one/answerHint";
-import { LOOKS, optionState } from "@/components/level-one/screens/TeacherFlow";
-import { BounceIn } from "@/components/level-two/components/BounceIn";
-import { aboveButtons } from "@/components/level-two/LevelTwoShell";
-import { COLUMN_LEFT } from "@/components/level-two/utils/levelTwo";
-import { RightBounce } from "@/components/level-two/RightBounce";
+import { PointedLook } from "@/components/lesson/answerHint";
+import { LOOKS, optionState } from "@/components/lesson/screens/TeacherFlow";
+import { BounceIn } from "@/components/stage/components/BounceIn";
+import { aboveButtons } from "@/components/stage/StageShell";
+import { COLUMN_LEFT } from "@/components/stage/utils/stage";
+import { RightBounce } from "@/components/stage/RightBounce";
 import { playClickSound } from "@/utils/clickSound";
 import { RAISED } from "@/components/ui/raised";
 import { IDLE_LINE, IDLE_LOOK, OPTION } from "@/components/kit/content/from-variable/quiz";

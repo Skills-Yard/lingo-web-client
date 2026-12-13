@@ -2,12 +2,12 @@
 
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Confetti } from "@/components/level-one/components/Confetti";
-import { FeedbackPanel, XpBurst } from "@/components/level-one/components/FeedbackPanel";
-import { HexBubble } from "@/components/level-two/components/HexBubble";
-import { aboveButtons, CentredRow, LevelTwoShell, ScreenTitle, SoftBackdrop, stageTop, Teal } from "@/components/level-two/LevelTwoShell";
-import { SlotImage } from "@/components/level-two/components/SlotImage";
-import type { BubbleSize, Span } from "@/components/level-two/utils/levelTwo";
+import { Confetti } from "@/components/lesson/components/Confetti";
+import { FeedbackPanel, XpBurst } from "@/components/lesson/components/FeedbackPanel";
+import { HexBubble } from "@/components/stage/components/HexBubble";
+import { aboveButtons, CentredRow, StageShell, ScreenTitle, SoftBackdrop, stageTop, Teal } from "@/components/stage/StageShell";
+import { SlotImage } from "@/components/stage/components/SlotImage";
+import type { BubbleSize, Span } from "@/components/stage/utils/stage";
 import type { AnswerResult } from "@/components/ui/RiveProgressBar";
 import { vibrateForAnswer } from "@/lib/haptics";
 import { HEX_ONBOARDING_TRIGGER } from "@/lib/rive/runtime";
@@ -98,7 +98,7 @@ export function Tea3DScreen({ position }: { position: number }) {
   };
 
   return (
-    <LevelTwoShell
+    <StageShell
       step={position}
       total={SEQUENCE_3D_STEPS}
       onBack={() => router.push(sequence3dPrevious(position))}
@@ -138,6 +138,6 @@ export function Tea3DScreen({ position }: { position: number }) {
       </div>
       <Confetti active={checked && correct} />
       <XpBurst show={checked && correct} />
-    </LevelTwoShell>
+    </StageShell>
   );
 }

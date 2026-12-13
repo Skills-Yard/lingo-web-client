@@ -10,6 +10,6 @@ export const GRADED_STEPS = [3, 4, 5, 8, 11, 13, 16] as const;
  * number there. Its 1st and 2nd are not in the module, its 7th ("What are
  * instructions known as?") is the module's 11th, and its reward screen is
  * not in it. */
-export const LEVEL_ONE_STEP = { 3: 12, 4: 13, 5: 14, 6: 15, 8: 16 } as const;
+export const LESSON_STEP = { 3: 12, 4: 13, 5: 14, 6: 15, 8: 16 } as const;
 
-export type LevelOneStepKey = keyof typeof LEVEL_ONE_STEP;
+export type LessonStepKey = keyof typeof LESSON_STEP;

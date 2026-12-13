@@ -2,14 +2,14 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Confetti } from "@/components/level-one/components/Confetti";
-import { FeedbackPanel, XpBurst } from "@/components/level-one/components/FeedbackPanel";
-import { HexBubble } from "@/components/level-two/components/HexBubble";
-import { CentredRow, LevelTwoShell, ScreenTitle, stageTop, Teal } from "@/components/level-two/LevelTwoShell";
+import { Confetti } from "@/components/lesson/components/Confetti";
+import { FeedbackPanel, XpBurst } from "@/components/lesson/components/FeedbackPanel";
+import { HexBubble } from "@/components/stage/components/HexBubble";
+import { CentredRow, StageShell, ScreenTitle, stageTop, Teal } from "@/components/stage/StageShell";
 import { SEQUENCE_AUDIO } from "@/lib/moduleAudio";
-import { RobotBackdrop, robotBelowDialogue, robotUnder } from "@/components/level-two/components/RobotBackdrop";
-import { SlotImage } from "@/components/level-two/components/SlotImage";
-import type { BubbleSize, Span } from "@/components/level-two/utils/levelTwo";
+import { RobotBackdrop, robotBelowDialogue, robotUnder } from "@/components/stage/components/RobotBackdrop";
+import { SlotImage } from "@/components/stage/components/SlotImage";
+import type { BubbleSize, Span } from "@/components/stage/utils/stage";
 import type { AnswerResult } from "@/components/ui/RiveProgressBar";
 import { vibrateForAnswer } from "@/lib/haptics";
 import { fireRobot } from "@/lib/rive/robotHost";
@@ -114,7 +114,7 @@ export function ArrangeScreen() {
   };
 
   return (
-    <LevelTwoShell
+    <StageShell
       step={flow.position(STEP.arrange)}
       total={flow.total}
       voiceover={checked ? undefined : SEQUENCE_AUDIO.arrange}
@@ -154,6 +154,6 @@ export function ArrangeScreen() {
       </ArrangeDock>
       <Confetti active={checked && correct} />
       <XpBurst show={checked && correct} />
-    </LevelTwoShell>
+    </StageShell>
   );
 }

@@ -1,8 +1,8 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { HexBubble } from "@/components/level-two/components/HexBubble";
-import { CentredRow, LevelTwoShell, ScreenTitle, Teal } from "@/components/level-two/LevelTwoShell";
+import { HexBubble } from "@/components/stage/components/HexBubble";
+import { CentredRow, StageShell, ScreenTitle, Teal } from "@/components/stage/StageShell";
 import { useBubbleSize } from "./bubbleWidth";
 import { HEX_ROW_TOP, TrekBackdrop } from "./scenes";
 import { STEP, variableNext, variablePrevious, VARIABLE_STEPS } from "./variable";
@@ -14,7 +14,7 @@ export function TrekScreen() {
   const router = useRouter();
   const bubble = useBubbleSize(LINE);
   return (
-    <LevelTwoShell
+    <StageShell
       step={STEP.trek}
       total={VARIABLE_STEPS}
       onBack={() => router.push(variablePrevious(STEP.trek))}
@@ -27,6 +27,6 @@ export function TrekScreen() {
       <CentredRow top={HEX_ROW_TOP}>
         <HexBubble entryKey="trek" hex="left" line={[{ text: LINE }]} size={bubble} />
       </CentredRow>
-    </LevelTwoShell>
+    </StageShell>
   );
 }

@@ -4,7 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { ChevronRight } from "lucide-react";
-import { OnboardingHex } from "@/components/level-one/components/FeedbackPanel";
+import { OnboardingHex } from "@/components/lesson/components/FeedbackPanel";
 import { PlatformBattery } from "@/components/ui/PlatformBattery";
 import type { Dir, HexState } from "./hexGrid";
 

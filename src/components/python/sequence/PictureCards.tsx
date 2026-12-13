@@ -1,4 +1,4 @@
-import { SlotImage } from "@/components/level-two/components/SlotImage";
+import { SlotImage } from "@/components/stage/components/SlotImage";
 import { COLUMN_W } from "@/lib/questionColumn";
 import type { PictureCard } from "./sequence";
 

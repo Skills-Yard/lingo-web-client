@@ -2,12 +2,12 @@
 
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
-import { Confetti } from "@/components/level-one/components/Confetti";
-import { FeedbackPanel, XpBurst } from "@/components/level-one/components/FeedbackPanel";
-import { HexBubble } from "@/components/level-two/components/HexBubble";
-import { CentredRow, LevelTwoShell, ScreenTitle, stageTop, Teal } from "@/components/level-two/LevelTwoShell";
-import { SlotImage } from "@/components/level-two/components/SlotImage";
-import type { BubbleSize } from "@/components/level-two/utils/levelTwo";
+import { Confetti } from "@/components/lesson/components/Confetti";
+import { FeedbackPanel, XpBurst } from "@/components/lesson/components/FeedbackPanel";
+import { HexBubble } from "@/components/stage/components/HexBubble";
+import { CentredRow, StageShell, ScreenTitle, stageTop, Teal } from "@/components/stage/StageShell";
+import { SlotImage } from "@/components/stage/components/SlotImage";
+import type { BubbleSize } from "@/components/stage/utils/stage";
 import type { AnswerResult } from "@/components/ui/RiveProgressBar";
 import { vibrateForAnswer } from "@/lib/haptics";
 import { parseOnboardingAnswers, readOnboardingAnswersJson } from "@/lib/onboardingAnswers";
@@ -111,7 +111,7 @@ export function DressArrangeScreen() {
   const line = useMemo(() => [{ text: `Help ${name || "your friend"} get ready` }], [name]);
 
   return (
-    <LevelTwoShell
+    <StageShell
       step={flow.position(STEP.dress)}
       total={flow.total}
       onBack={() => router.push(flow.previous(STEP.dress))}
@@ -154,6 +154,6 @@ export function DressArrangeScreen() {
       </ArrangeDock>
       <Confetti active={checked && correct} />
       <XpBurst show={checked && correct} />
-    </LevelTwoShell>
+    </StageShell>
   );
 }

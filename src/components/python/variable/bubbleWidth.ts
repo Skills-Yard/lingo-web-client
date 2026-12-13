@@ -1,7 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useState } from "react";
-import type { BubbleSize } from "@/components/level-two/utils/levelTwo";
+import type { BubbleSize } from "@/components/stage/utils/stage";
 
 /** The narrowest a Variable bubble is: the width every short line has always had. */
 const MIN_WIDTH = 190;

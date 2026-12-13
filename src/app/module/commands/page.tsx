@@ -1,24 +1,24 @@
 import { notFound } from "next/navigation";
-import { ExamplesScreen } from "@/components/level-one/screens/ExamplesScreen";
-import { LessonCompleteScreen } from "@/components/level-one/screens/LessonCompleteScreen";
-import { MoveHexScreen } from "@/components/level-one/screens/MoveHexScreen";
-import { ReviewIntroScreen } from "@/components/level-one/screens/ReviewIntroScreen";
-import { TeacherFlow } from "@/components/level-one/screens/TeacherFlow";
-import { VideoScreen } from "@/components/level-one/screens/VideoScreen";
-import { InstructionsAreScreen, WhatJustHappenedScreen } from "@/components/level-two/CharacterQuizScreen";
-import { CommandIntroScreen } from "@/components/level-two/CommandIntroScreen";
-import { FlipCardScreen } from "@/components/level-two/screens/FlipCardScreen";
-import { GiveCommandScreen } from "@/components/level-two/screens/GiveCommandScreen";
-import { MatchScreen } from "@/components/level-two/screens/MatchScreen";
-import { MeetCommand3DScreen } from "@/components/level-two/MeetCommand3DScreen";
-import { MeetRobotScreen } from "@/components/level-two/screens/MeetRobotScreen";
-import { QuizScreen } from "@/components/level-two/screens/QuizScreen";
-import { TargetScreen } from "@/components/level-two/screens/TargetScreen";
+import { ExamplesScreen } from "@/components/lesson/screens/ExamplesScreen";
+import { LessonCompleteScreen } from "@/components/lesson/screens/LessonCompleteScreen";
+import { MoveHexScreen } from "@/components/lesson/screens/MoveHexScreen";
+import { ReviewIntroScreen } from "@/components/lesson/screens/ReviewIntroScreen";
+import { TeacherFlow } from "@/components/lesson/screens/TeacherFlow";
+import { VideoScreen } from "@/components/lesson/screens/VideoScreen";
+import { InstructionsAreScreen, WhatJustHappenedScreen } from "@/components/stage/CharacterQuizScreen";
+import { CommandIntroScreen } from "@/components/stage/CommandIntroScreen";
+import { FlipCardScreen } from "@/components/stage/screens/FlipCardScreen";
+import { GiveCommandScreen } from "@/components/stage/screens/GiveCommandScreen";
+import { MatchScreen } from "@/components/stage/screens/MatchScreen";
+import { MeetCommand3DScreen } from "@/components/stage/MeetCommand3DScreen";
+import { MeetRobotScreen } from "@/components/stage/screens/MeetRobotScreen";
+import { QuizScreen } from "@/components/stage/screens/QuizScreen";
+import { TargetScreen } from "@/components/stage/screens/TargetScreen";
 import {
   ROBOT_PICKED_UP,
   WHAT_NEXT,
   WHERE_SHOULD_GO,
-} from "@/components/level-two/utils/levelTwo";
+} from "@/components/stage/utils/stage";
 
 /** The Command module's screen for `?step=`: its title screen, Level 2's meeting the
  * robot and the command, then Level 1's instructions, then "Lesson complete!". The

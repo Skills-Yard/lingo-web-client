@@ -3,15 +3,15 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { useAnswerHint } from "@/components/level-one/answerHint";
-import { Confetti } from "@/components/level-one/components/Confetti";
-import { FeedbackPanel, XpBurst } from "@/components/level-one/components/FeedbackPanel";
-import { AnswerCards, GAP_ABOVE_BUTTONS } from "@/components/level-two/components/AnswerCards";
-import { HexBubble } from "@/components/level-two/components/HexBubble";
-import { CentredRow, LevelTwoShell, ScreenTitle, SoftBackdrop, stageTop, TitleText, underAbove } from "@/components/level-two/LevelTwoShell";
-import { RobotBackdrop, robotBelowDialogue, robotUnder } from "@/components/level-two/components/RobotBackdrop";
-import { SlotImage } from "@/components/level-two/components/SlotImage";
-import { TILE_HEIGHT, TileCards } from "@/components/level-two/components/TileCards";
+import { useAnswerHint } from "@/components/lesson/answerHint";
+import { Confetti } from "@/components/lesson/components/Confetti";
+import { FeedbackPanel, XpBurst } from "@/components/lesson/components/FeedbackPanel";
+import { AnswerCards, GAP_ABOVE_BUTTONS } from "@/components/stage/components/AnswerCards";
+import { HexBubble } from "@/components/stage/components/HexBubble";
+import { CentredRow, StageShell, ScreenTitle, SoftBackdrop, stageTop, TitleText, underAbove } from "@/components/stage/StageShell";
+import { RobotBackdrop, robotBelowDialogue, robotUnder } from "@/components/stage/components/RobotBackdrop";
+import { SlotImage } from "@/components/stage/components/SlotImage";
+import { TILE_HEIGHT, TileCards } from "@/components/stage/components/TileCards";
 import type { AnswerResult } from "@/components/ui/RiveProgressBar";
 import { vibrateForAnswer } from "@/lib/haptics";
 import { fireRobot } from "@/lib/rive/robotHost";
@@ -180,7 +180,7 @@ export function SequenceQuizScreen({ quiz, withBubble = false }: { quiz: Sequenc
   // (Where the picture leaves with the result, `flow.clearsPictures`, the rows do not use this rise: `riseTo` takes them up to the header.)
 
   return (
-    <LevelTwoShell
+    <StageShell
       step={flow.position(quiz.step)}
       total={flow.total}
       voiceover={checked ? quiz.resultVoiceover : quiz.voiceover}
@@ -347,6 +347,6 @@ export function SequenceQuizScreen({ quiz, withBubble = false }: { quiz: Sequenc
       {answerHint.hand}
       <Confetti active={checked && correct} />
       <XpBurst show={checked && correct} />
-    </LevelTwoShell>
+    </StageShell>
   );
 }

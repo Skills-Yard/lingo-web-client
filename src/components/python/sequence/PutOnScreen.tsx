@@ -2,11 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Confetti } from "@/components/level-one/components/Confetti";
-import { XpBurst } from "@/components/level-one/components/FeedbackPanel";
-import { HexBubble } from "@/components/level-two/components/HexBubble";
-import { CentredRow, LevelTwoShell, ScreenTitle, stageTop, TitleText } from "@/components/level-two/LevelTwoShell";
-import type { BubbleSize, Span, TitleLines } from "@/components/level-two/utils/levelTwo";
+import { Confetti } from "@/components/lesson/components/Confetti";
+import { XpBurst } from "@/components/lesson/components/FeedbackPanel";
+import { HexBubble } from "@/components/stage/components/HexBubble";
+import { CentredRow, StageShell, ScreenTitle, stageTop, TitleText } from "@/components/stage/StageShell";
+import type { BubbleSize, Span, TitleLines } from "@/components/stage/utils/stage";
 import { DressScene, type DressStage } from "./DressScene";
 import { STEP } from "./sequence";
 import { useSequenceFlow } from "./sequenceFlow";
@@ -84,7 +84,7 @@ export function PutOnScreen({ stage }: { stage: PutOnStage }) {
   const shoes: DressStage = stage === "ready" ? "worn" : stage === "socks" || phase === "wait" ? "rug" : phase === "playing" ? "hop" : "worn";
 
   return (
-    <LevelTwoShell
+    <StageShell
       step={flow.position(config.step)}
       total={flow.total}
       onBack={() => router.push(flow.previous(config.step))}
@@ -103,6 +103,6 @@ export function PutOnScreen({ stage }: { stage: PutOnStage }) {
       </CentredRow>
       <Confetti active={stage === "ready"} />
       <XpBurst show={stage === "ready"} />
-    </LevelTwoShell>
+    </StageShell>
   );
 }

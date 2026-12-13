@@ -3,14 +3,14 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
-import { PointedLook, useAnswerHint } from "@/components/level-one/answerHint";
-import { Confetti } from "@/components/level-one/components/Confetti";
-import { FeedbackPanel, XpBurst } from "@/components/level-one/components/FeedbackPanel";
-import { LOOKS, optionState } from "@/components/level-one/screens/TeacherFlow";
-import { HexBubble } from "@/components/level-two/components/HexBubble";
-import { RightBounce } from "@/components/level-two/RightBounce";
-import { CentredRow, LevelTwoShell, ScreenTitle, Teal } from "@/components/level-two/LevelTwoShell";
-import { COLUMN_LEFT } from "@/components/level-two/utils/levelTwo";
+import { PointedLook, useAnswerHint } from "@/components/lesson/answerHint";
+import { Confetti } from "@/components/lesson/components/Confetti";
+import { FeedbackPanel, XpBurst } from "@/components/lesson/components/FeedbackPanel";
+import { LOOKS, optionState } from "@/components/lesson/screens/TeacherFlow";
+import { HexBubble } from "@/components/stage/components/HexBubble";
+import { RightBounce } from "@/components/stage/RightBounce";
+import { CentredRow, StageShell, ScreenTitle, Teal } from "@/components/stage/StageShell";
+import { COLUMN_LEFT } from "@/components/stage/utils/stage";
 import { playClickSound } from "@/utils/clickSound";
 import { RAISED } from "@/components/ui/raised";
 import type { AnswerResult } from "@/components/ui/RiveProgressBar";
@@ -95,7 +95,7 @@ export function ThirstyScreen() {
   const celebrate = checked && right;
 
   return (
-    <LevelTwoShell
+    <StageShell
       step={STEP.thirsty}
       total={VARIABLE_STEPS}
       onBack={() => router.push(variablePrevious(STEP.thirsty))}
@@ -177,6 +177,6 @@ export function ThirstyScreen() {
 
       <Confetti active={celebrate} />
       <XpBurst show={celebrate} />
-    </LevelTwoShell>
+    </StageShell>
   );
 }

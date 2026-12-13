@@ -3,9 +3,9 @@
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Quote } from "lucide-react";
-import { GemPopup } from "@/components/level-one/components/GemPopup";
-import { GAP_ABOVE_BUTTONS } from "@/components/level-two/components/AnswerCards";
-import { aboveButtons, LevelTwoShell, ScreenTitle } from "@/components/level-two/LevelTwoShell";
+import { GemPopup } from "@/components/lesson/components/GemPopup";
+import { GAP_ABOVE_BUTTONS } from "@/components/stage/components/AnswerCards";
+import { aboveButtons, StageShell, ScreenTitle } from "@/components/stage/StageShell";
 import { variableHref } from "@/lib/routes";
 import { fireSceneTrigger } from "@/lib/rive/variableHost";
 import { CompleteBackdrop, GAP_BELOW_SCENE, SCENE_BOTTOM_LIFTED } from "./scenes";
@@ -50,7 +50,7 @@ export function RecapScreen() {
   }, []);
 
   return (
-    <LevelTwoShell
+    <StageShell
       step={STEP.recap}
       total={VARIABLE_STEPS}
       onBack={() => router.push(variablePrevious(STEP.recap))}
@@ -91,6 +91,6 @@ export function RecapScreen() {
           {FINAL_THOUGHT}
         </p>
       </div>
-    </LevelTwoShell>
+    </StageShell>
   );
 }

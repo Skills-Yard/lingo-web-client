@@ -2,10 +2,10 @@
 
 import { useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, animate, motion, useMotionValue } from "framer-motion";
-import { LOOKS } from "@/components/level-one/screens/TeacherFlow";
+import { LOOKS } from "@/components/lesson/screens/TeacherFlow";
 import { playClickSound } from "@/utils/clickSound";
 import { vibrateForTap } from "@/lib/haptics";
-import { RightBounce, WAVE_ROLL_S } from "@/components/level-two/RightBounce";
+import { RightBounce, WAVE_ROLL_S } from "@/components/stage/RightBounce";
 import { SeenBadge } from "./FlipCarousel";
 import type { InteractionApi } from "./screen";
 import { EDGE, RAISED, RAISED_SMALL } from "@/components/ui/raised";

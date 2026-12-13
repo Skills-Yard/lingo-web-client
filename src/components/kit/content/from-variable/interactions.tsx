@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { Check, Sparkles } from "lucide-react";
 import { TipCard } from "@/components/python/sequence/HexScreen";
 import { ArrangeBoard, arrangeGeometry, DESIGN_BADGE, useArrange, type ArrangeCardDef } from "@/components/python/sequence/ArrangeBoard";
-import { HexBubble } from "@/components/level-two/components/HexBubble";
+import { HexBubble } from "@/components/stage/components/HexBubble";
 import { playClickSound } from "@/utils/clickSound";
 import { vibrateForTap } from "@/lib/haptics";
 import { fireSceneTrigger, openBottleCap, rampBottleLevel, setBottleLevel, setSceneValues } from "@/lib/rive/variableHost";

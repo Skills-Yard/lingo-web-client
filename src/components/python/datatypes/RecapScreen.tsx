@@ -3,8 +3,8 @@
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Quote } from "lucide-react";
-import { GemPopup } from "@/components/level-one/components/GemPopup";
-import { aboveButtons, LevelTwoShell, ScreenTitle } from "@/components/level-two/LevelTwoShell";
+import { GemPopup } from "@/components/lesson/components/GemPopup";
+import { aboveButtons, StageShell, ScreenTitle } from "@/components/stage/StageShell";
 import { fireSceneTrigger } from "@/lib/rive/datatypesHost";
 import { COMPLETE_TEXT } from "@/lib/rive/runtime";
 import { datatypesHref } from "@/lib/routes";
@@ -58,7 +58,7 @@ export function RecapScreen() {
   }, []);
 
   return (
-    <LevelTwoShell
+    <StageShell
       step={STEP.recap}
       total={DATATYPES_STEPS}
       onBack={() => router.push(datatypesPrevious(STEP.recap))}
@@ -96,6 +96,6 @@ export function RecapScreen() {
           {FINAL_THOUGHT}
         </p>
       </div>
-    </LevelTwoShell>
+    </StageShell>
   );
 }

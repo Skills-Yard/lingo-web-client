@@ -1,6 +1,6 @@
 "use client";
 
-import { AudioPlayer as VoiceClipPill } from "@/components/level-two/components/AudioPlayer";
+import { AudioPlayer as VoiceClipPill } from "@/components/stage/components/AudioPlayer";
 
 export type AudioClipProps = {
   /** The clip: a path under `public/` (`/audios/...`). */

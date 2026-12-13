@@ -2,7 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
 import { motion, type Transition } from "framer-motion";
-import { HEX_SLOT } from "@/components/level-two/components/HexBubble";
+import { HEX_SLOT } from "@/components/stage/components/HexBubble";
 import { VARIABLE_SCENES } from "@/lib/rive/runtime";
 import { attachScene, detachScene, setSceneValues, type SceneName } from "@/lib/rive/variableHost";
 

@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { CharacterPortrait } from "@/components/character3d/CharacterPortrait";
-import { aboveButtons, LevelTwoShell, ScreenTitle } from "@/components/level-two/LevelTwoShell";
+import { aboveButtons, StageShell, ScreenTitle } from "@/components/stage/StageShell";
 import { Column } from "./CharacterStage";
 import { positionOf, SEQUENCE_3D_STEPS, sequence3dNext, sequence3dPrevious } from "./sequence3d";
 
@@ -70,7 +70,7 @@ export function CharacterIntro({
   children?: ReactNode;
 }) {
   return (
-    <LevelTwoShell step={step} total={total} onBack={onBack} scene={<IntroBackdrop />} ctaLabel="Continue" onContinue={onContinue}>
+    <StageShell step={step} total={total} onBack={onBack} scene={<IntroBackdrop />} ctaLabel="Continue" onContinue={onContinue}>
       <Column>
         <div aria-hidden className="absolute inset-x-0 overflow-hidden" style={{ top: CHARACTER.top, bottom: aboveButtons(2) }}>
           <div className="absolute inset-x-0 top-0" style={{ height: CHARACTER.height }}>
@@ -86,7 +86,7 @@ export function CharacterIntro({
           <Sparkle className="absolute -top-[6px] -right-[30px] size-[26px]" />
         </span>
       </ScreenTitle>
-    </LevelTwoShell>
+    </StageShell>
   );
 }
 

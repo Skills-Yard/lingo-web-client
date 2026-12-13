@@ -8,6 +8,12 @@ headless Chrome on 2026-11-13; "not verified" says what wasn't.
 Stack: Next 16.2.9, React 19, three 0.187, @react-three/fiber 9, @react-three/drei 10
 (`OrbitControls` only), lucide-react, Tailwind v4 with the project's theme tokens.
 
+> **Folder rename (2026-12-06):** `components/level-one` is now `components/lesson` (`LevelOneShell` → `LessonShell`,
+> `levelOneHref/levelOneStep/LEVEL_ONE_STEP` → `lessonHref/lessonStep/LESSON_STEP`) and `components/level-two` is now
+> `components/stage` (`LevelTwoShell` → `StageShell`, `utils/levelTwo.ts` → `utils/stage.ts`, `levelTwoHref` →
+> `commandsStepHref`). Older notes below were updated to the new paths. Not renamed: the image folders `public/images/level-one`
+> and `level-two`, and the score's storage key `lingo.level-one`.
+
 > **Three characters now: `girl.glb`, `Male.glb` (Boy) and `Male_anime.glb` (Anime)** (2026-11-20; between 11-19 and 11-20 the
 > "male" was the anime file and `Male.glb` was unused; `Character_Final.glb` is still unused). Everything below that says
 > "Character_Final" / Levitate / Sitting / Gesture / lip-sync describes the old model. What changed, and why:
@@ -146,7 +152,7 @@ next and back, so it works in both routes; the character's face is in its bubble
 Why does order matter?, Let's guess first. The Figma flow has no Hex-board frames; they are here because the user asked for every screen.)
 `/module/sequence?step=9` (the 2D route) is unchanged and still shows Hex; the 3D one's arrange is `/module/sequence-3d?step=12`.
 - On the 2D screens reused here, **the character's face replaces Hex beside his bubble**: `HexBubble` shows what `HexStandIn`
-  (a context in `level-two`) holds; `Sequence3dFlow` (in the route's layout) puts `CharacterAvatar` there (the shared canvas, cropped
+  (a context in `stage`) holds; `Sequence3dFlow` (in the route's layout) puts `CharacterAvatar` there (the shared canvas, cropped
   to the head by a 412 px slot at top -34 inside a 100 px box). The same provider gives those screens the 3D flow's next/previous/progress
   (`useSequenceFlow` in `sequenceFlow.tsx`; outside the route it is the original module's). The result panel still has Hex.
 - **Step 3 is the Figma `sequence_3` frame (CSS pasted by the user), `look="tray"`:** the character stays in the middle, close up,
@@ -233,7 +239,7 @@ Why does order matter?, Let's guess first. The Figma flow has no Hex-board frame
   `sequence3dAssets.ts` preloads in place of the old webp pictures). After a check the cards pull in (scale .8, from their top) and the rows rise 55 so
   the result panel never covers them. Checked in headless Chrome (Girl, light) 390×844 open, right ("Exactly!") and wrong ("Not quite"), 360×640 open.
   Not checked: 412×915 beyond the numbers, dark, Try again, the voice, a real phone.
-- **The right answer bounces on the 3D route (2026-11-22, "the OG bounce" = `RightBounce`, copied from `dev`, `level-two/RightBounce.tsx`):** the
+- **The right answer bounces on the 3D route (2026-11-22, "the OG bounce" = `RightBounce`, copied from `dev`, `stage/RightBounce.tsx`):** the
   right card/row squeezes, jumps with a shine and two stars, 0.2 s after Check, only on a right pick. `AnswerCards` and `TileCards` got
   `bounceRight`; `SequenceQuiz3DScreen` (3, 10) and `Compare3DScreen` (8) pass it, and the shared screens (`SequenceQuizScreen`: 7, 11, 25, 26; `PredictScreen`:
   19, 20) take it from `useSequenceFlow().bounceRight`, which is true only on the 3D route (the 2D route has no bounce, as before). Checked in headless
@@ -297,7 +303,7 @@ Why does order matter?, Let's guess first. The Figma flow has no Hex-board frame
 - **`feat/3d` merged into `variable-module` (commit `e3f797c`, 2026-11-22) was committed with conflict markers and a mangled `ArrangeBoard`; repaired on `variable-module` (uncommitted):** the real three-way merge (base `b9e30dc`) was recomputed for every file both sides changed and
   resolved keeping both: `SequenceQuizScreen` (variable-module's `optionsTop` / `underAbove` / `useBottomEdge` and `listRise`, plus `riseTo`, `gap`, `bounceRight`, `withBubble`, `clearsPictures`), `HexOrderScreen` / `ArrangeScreen` / `DressArrangeScreen` / `TeaScreen`
   (`ArrangeDock slotsTop` from variable-module with `hideShadows`, `fadeDelay`, `dropUnused`), `ArrangeBoard` (variable-module's `DockGeometry` / `slotsTop` split dock with the 3D `designSlots`, `cardCount`, `dropUnused`, `hideShadows`, `behindPanel`, `fadeDelay`),
-  `AnswerCards` (`top` is `number | string`), and `PlanScreen` (the real `MoveTile` from `level-one/MoveHexScreen`, so `sequence/MoveTile.tsx`, which was a stand-in for `feat/3d`, is deleted here). `tsc`, eslint and `next build` pass. Looked at in headless Chrome 390×844: 12, 22 (chips and the real `MoveTile`s), 7 (the rows now hang under the picture, 12 apart,
+  `AnswerCards` (`top` is `number | string`), and `PlanScreen` (the real `MoveTile` from `lesson/MoveHexScreen`, so `sequence/MoveTile.tsx`, which was a stand-in for `feat/3d`, is deleted here). `tsc`, eslint and `next build` pass. Looked at in headless Chrome 390×844: 12, 22 (chips and the real `MoveTile`s), 7 (the rows now hang under the picture, 12 apart,
   with the bubble), 24 (open). Not rechecked: 15, 18, 19, 21, 23, 25, 26, the popup states, the 2D route, dark mode. `next.config.ts`'s `allowedDevOrigins` is the user's own resolution and was left alone.
 - **Steps 10-12 (2026-11-21)** are the original screens `MeetSequenceScreen` (10), `RevealCardScreen` (11) and `DressArrangeScreen` (12), each
   asking `useSequenceFlow` for its place/next/back like `ArrangeScreen`; 10 and 11 are otherwise as they are (the face in the bubble on 10).
@@ -355,7 +361,7 @@ empty drag slots, and the rest exactly as it was. Done **in the original route**
 - `src/app/module/variable/layout.tsx` wraps the route in `VariableCharacterGate` (a loading bar until the shared character and its canvas
   have drawn; `PortraitHost` mounted here) and `CharacterLook` (`sequenceFlow.tsx`: the 3D flow flags + `HexStandInProvider` with
   `CharacterAvatar` + `HexStandInKeepsBubble`).
-- `HexStandInKeepsBubble` (`level-two/HexStandIn.tsx`) is a context that makes `HexBubble` draw its bubble **beside** the stand-in (the
+- `HexStandInKeepsBubble` (`stage/HexStandIn.tsx`) is a context that makes `HexBubble` draw its bubble **beside** the stand-in (the
   Sequence 3D route has the face alone, so there the bubble stays suppressed). Without the provider nothing changes.
 - `ArrangeBoard`: with `designed` (the 3D flag or `geo.designSlots`) an empty slot has the design look even when the board asks for
   `highlightEmpty` (the breathing ring is still added), so Variable 19 (prices) and 27 (steps) get the grey dashed slot, green dashed for the open one.
@@ -404,10 +410,10 @@ pictures). Only those four screens changed; Hex and the robot stay on every othe
   `CommandTag` is still on screen 9). Step 0 on purpose, as in Variable:
   screens keep their numbers, `MODULE_STEPS` stays 16, the bar starts empty, the battery spends from screen 1. `/module/commands` with no `?step` and the home path
   (`HomeRoutes`, `commandsHref(0)`) open it; screen 1's Back goes to it.
-- **Screens 3 and 11** = `CharacterQuizScreen` (`level-two/`), the Sequence tray look (pattern backdrop, close-up character that opens low and rises as the answers come
+- **Screens 3 and 11** = `CharacterQuizScreen` (`stage/`), the Sequence tray look (pattern backdrop, close-up character that opens low and rises as the answers come
   in at 75 % of the voice, grey `AnswerTray`, three 76 px rows, rows go on Check) with the Command module's rules: `noteAnswer` / `nextAfter`
   (a miss is not retried, it is asked again in the review), Check then Continue. **(2026-11-27, asked for) There is no main button until an answer is picked**
-  (`ctaHidden` on `LevelOneShell` / `ActionRow`, a new optional prop: faded and dropped 24 px, `inert`, slides up on the pick; no other screen passes it), and **the hint is the unchanged
+  (`ctaHidden` on `LessonShell` / `ActionRow`, a new optional prop: faded and dropped 24 px, `inert`, slides up on the pick; no other screen passes it), and **the hint is the unchanged
   `HintButton` (57 px, orange bulb, badge) standing over the tray's top right** (right edge 16 from the column's, 16 over the tray's top edge, popped in with the tray, folds
   away on Check), not beside the main button. So the shell gets no `hint` here: the button is the full-width one and `withHint` is false in every `aboveButtons` call of the screen
   (rows and tray stand about 7 px higher than the Sequence tray's). Screen 3's answers have no full stops (the design's), its icons are the old `step-4.x.svg`;
@@ -415,9 +421,9 @@ pictures). Only those four screens changed; Hex and the robot stay on every othe
 - **Screen 9** = `MeetCommand3DScreen`: title, the pale circle (`IntroBackdrop` now exported with a `circle` prop), the character head to belt fading into the voice clip's pill,
   the tag at the upper right. The design has no sentence under the clip, so "In Programming Languages, instructions are known as command." is only in the clip now.
   The character only stands: no thumbs-up clip exists (as for Variable's intro), and it does not talk while the clip plays.
-- `MeetCommandScreen`, `InstructionQuizScreen` and `WHAT_JUST_HAPPENED` (`levelTwo.ts`) are no longer used by the route; left in place.
+- `MeetCommandScreen`, `InstructionQuizScreen` and `WHAT_JUST_HAPPENED` (`stage.ts`) are no longer used by the route; left in place.
 - Checked in headless Chrome (girl, light, battery unlimited): 0, 3, 9, 11 at 390×844 (3 and 9 also 360×640); 3 right → panel → Continue → 4; 11 wrong → panel → Continue → 12;
-  `/module/commands` → 0 → Continue → 1; 9 → Continue → 10; 4 unchanged. `tsc` and eslint on the touched files pass (eslint reports `react-hooks/immutability` on `LevelOneShell.tsx` line 165, `stageScaleRef.current = …`: old, not from this work).
+  `/module/commands` → 0 → Continue → 1; 9 → Continue → 10; 4 unchanged. `tsc` and eslint on the touched files pass (eslint reports `react-hooks/immutability` on `LessonShell.tsx` line 165, `stageScaleRef.current = …`: old, not from this work).
   The hidden button and the hint over the tray were looked at on 3 and 11 at 390×844 (open: no button, hint in place; pick → Check up; Check → panel, hint gone; the hint pressed on 11: hand + tint on Command) and 3 at 360×640.
   **Not checked:** dark mode, Boy/Anime, the voices
   (headless has no sound), the review pass for a missed 3 / 11, Back from 1 to 0, a real phone, `next build`.

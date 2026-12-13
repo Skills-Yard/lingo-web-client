@@ -2,9 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { MOVES, MoveTile } from "@/components/level-one/screens/MoveHexScreen";
-import { useBatteryClaim } from "@/components/level-one/hooks/useBatteryClaim";
-import { Teal } from "@/components/level-two/LevelTwoShell";
+import { MOVES, MoveTile } from "@/components/lesson/screens/MoveHexScreen";
+import { useBatteryClaim } from "@/components/lesson/hooks/useBatteryClaim";
+import { Teal } from "@/components/stage/StageShell";
 import { HexBoard } from "./HexBoard";
 import { HexScreen } from "./HexScreen";
 import { ROW_START, type HexState } from "./hexGrid";

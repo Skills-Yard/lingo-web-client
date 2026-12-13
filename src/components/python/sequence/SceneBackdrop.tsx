@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { stageTop } from "@/components/level-two/LevelTwoShell";
+import { stageTop } from "@/components/stage/StageShell";
 import { SequenceRoom, type RoomDress } from "./SequenceRoom";
 
 /** Where the room starts in the Figma frame, on every screen: Hex stands clear above the boy's head. */

@@ -17,6 +17,7 @@ import {
 } from "three";
 import { GLTFLoader, type GLTF } from "three/addons/loaders/GLTFLoader.js";
 import type { CharacterId } from "./characterLook";
+import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
 
 type AnimationBase = {
   id: string;
@@ -53,7 +54,13 @@ type AnimationId = (typeof ANIMATIONS)[number]["id"];
 const clipsOf = (
   clips: Readonly<Record<AnimationId, string>>,
   lipSync: Readonly<Partial<Record<AnimationId, string>>> = {},
-): AnimationSpec[] => ANIMATIONS.map(({ id, label }) => ({ id, label, clip: clips[id], lipSync: lipSync[id] }));
+): AnimationSpec[] =>
+  ANIMATIONS.map(({ id, label }) => ({
+    id,
+    label,
+    clip: clips[id],
+    lipSync: lipSync[id],
+  }));
 
 /**
  * The light a character is seen in: a hemisphere light (`ambient`, from above in white, from
@@ -68,7 +75,12 @@ export type LightRig = {
 };
 
 /** The original rig, tuned on the girl and the boy: their textures have the shading painted in. */
-const DEFAULT_LIGHTS: LightRig = { ambient: 1.3, ground: "#8a94a6", key: 2.8, rim: 1.6 };
+const DEFAULT_LIGHTS: LightRig = {
+  ambient: 1.3,
+  ground: "#8a94a6",
+  key: 2.8,
+  rim: 1.6,
+};
 
 /**
  * The anime model's textures are flat "lit" colours (VRoid): a skin of #FADFCB is meant to be
@@ -77,7 +89,12 @@ const DEFAULT_LIGHTS: LightRig = { ambient: 1.3, ground: "#8a94a6", key: 2.8, ri
  * the colours a glTF viewer shows (an even, all-round light). This rig is mostly ambient,
  * so the colours come out near the texture's own.
  */
-const FLAT_LIGHTS: LightRig = { ambient: 2.6, ground: "#f2ece6", key: 1.1, rim: 0.8 };
+const FLAT_LIGHTS: LightRig = {
+  ambient: 2.6,
+  ground: "#f2ece6",
+  key: 1.1,
+  rim: 0.8,
+};
 
 type Model = {
   /** The file: a Mixamo-rigged avatar with its textures and its clips. */
@@ -116,7 +133,16 @@ const MODELS: Readonly<Record<CharacterId, Model>> = {
   anime: {
     src: "/animations/Male_anime.glb",
     bytes: 11_394_316,
-    animations: clipsOf({ "idle-b": "Breathing", talking: "Talking" }, { talking: "Face.001-LipSyncAction" }),
+    animations: clipsOf(
+      { "idle-b": "Breathing", talking: "Talking" },
+      { talking: "Face.001-LipSyncAction" },
+    ),
+    lights: FLAT_LIGHTS,
+  },
+  male: {
+    src: "/animations/Male_v1_flutter_web.glb",
+    bytes: 11_394_316,
+    animations: [],
     lights: FLAT_LIGHTS,
   },
 };
@@ -162,7 +188,10 @@ type LoadOptions = {
  */
 const versions: Record<string, string> = (() => {
   try {
-    return JSON.parse(process.env.NEXT_PUBLIC_RIVE_VERSIONS ?? "{}") as Record<string, string>;
+    return JSON.parse(process.env.NEXT_PUBLIC_RIVE_VERSIONS ?? "{}") as Record<
+      string,
+      string
+    >;
   } catch {
     return {};
   }
@@ -180,17 +209,28 @@ type DownloadOptions = {
   progress?: { bytes: number; onProgress: (fraction: number) => void };
 };
 
-const download = async ({ src, signal, progress }: DownloadOptions): Promise<ArrayBuffer> => {
+const download = async ({
+  src,
+  signal,
+  progress,
+}: DownloadOptions): Promise<ArrayBuffer> => {
   // The headers in next.config.ts let the browser keep an animation for a day. A
   // versioned URL changes with the file, so it can; an unversioned one (dev) is
   // checked with the server every time, or a replaced file would show up a day late.
-  const response = await fetch(versionedUrl(src), { signal, cache: versions[src] ? "default" : "no-cache" });
-  if (!response.ok) throw new Error(`${src} didn't load (HTTP ${response.status}).`);
+  const response = await fetch(versionedUrl(src), {
+    signal,
+    cache: versions[src] ? "default" : "no-cache",
+  });
+  if (!response.ok)
+    throw new Error(`${src} didn't load (HTTP ${response.status}).`);
   if (!progress || !response.body) return response.arrayBuffer();
 
   // A compressed response streams more (decoded) bytes than `Content-Length` counts.
   const length = Number(response.headers.get("Content-Length"));
-  const total = length && !response.headers.get("Content-Encoding") ? length : progress.bytes;
+  const total =
+    length && !response.headers.get("Content-Encoding")
+      ? length
+      : progress.bytes;
 
   const reader = response.body.getReader();
   const chunks: Uint8Array<ArrayBuffer>[] = [];
@@ -213,10 +253,19 @@ const download = async ({ src, signal, progress }: DownloadOptions): Promise<Arr
 
 /** Lets the browser paint (the "Preparing" message) before the heavy parse starts. */
 const nextPaint = () =>
-  new Promise<void>((resolve) => requestAnimationFrame(() => setTimeout(resolve, 0)));
+  new Promise<void>((resolve) =>
+    requestAnimationFrame(() => setTimeout(resolve, 0)),
+  );
 
 /** Parses a GLB; resolves once its textures have decoded, so the character never appears untextured. */
-const parseGlb = (buffer: ArrayBuffer) => new GLTFLoader().parseAsync(buffer, "");
+const dracoLoader = new DRACOLoader();
+
+dracoLoader.setDecoderPath("/draco/");
+
+const gltfLoader = new GLTFLoader();
+gltfLoader.setDRACOLoader(dracoLoader);
+
+const parseGlb = (buffer: ArrayBuffer) => gltfLoader.parseAsync(buffer, "");
 
 /**
  * The hips bone. Files name it `mixamorig_Hips`, `mixamorig1_Hips` or `mixamorig:Hips`;
@@ -231,7 +280,8 @@ const findHips = (root: Object3D) => {
 };
 
 /** The rotation of the space the hips live in, i.e. of the rig node above them (Blender's export turns it 90° about X). */
-const hipsFrame = (hips: Object3D) => hips.parent?.getWorldQuaternion(new Quaternion()) ?? new Quaternion();
+const hipsFrame = (hips: Object3D) =>
+  hips.parent?.getWorldQuaternion(new Quaternion()) ?? new Quaternion();
 
 /**
  * Makes a clip exported with another Mixamo skeleton play on this one. The two
@@ -245,11 +295,18 @@ const hipsFrame = (hips: Object3D) => hips.parent?.getWorldQuaternion(new Quater
  * 90° turn the other exporters don't have) they are turned into the target's space,
  * so the character doesn't end up lying down.
  */
-const retarget = (clip: AnimationClip, source: Object3D, target: Object3D, id: string) => {
+const retarget = (
+  clip: AnimationClip,
+  source: Object3D,
+  target: Object3D,
+  id: string,
+) => {
   const from = findHips(source);
   const to = findHips(target);
   if (!from || !to) {
-    throw new Error(`The ${id} animation needs a Mixamo skeleton (bones named mixamorig…Hips).`);
+    throw new Error(
+      `The ${id} animation needs a Mixamo skeleton (bones named mixamorig…Hips).`,
+    );
   }
   const fromPrefix = from.name.replace(/Hips$/, "");
   const toPrefix = to.name.replace(/Hips$/, "");
@@ -274,7 +331,11 @@ const retarget = (clip: AnimationClip, source: Object3D, target: Object3D, id: s
     const out = new Float32Array(values.length);
     const position = new Vector3();
     for (let i = 0; i < values.length; i += 3) {
-      position.fromArray(values, i).applyQuaternion(intoTarget).multiplyScalar(hipsScale).toArray(out, i);
+      position
+        .fromArray(values, i)
+        .applyQuaternion(intoTarget)
+        .multiplyScalar(hipsScale)
+        .toArray(out, i);
     }
     return out;
   };
@@ -289,15 +350,29 @@ const retarget = (clip: AnimationClip, source: Object3D, target: Object3D, id: s
     const name = `${toPrefix}${bone.slice(fromPrefix.length)}.${property}`;
     const isHips = bone === from.name;
     if (property === "quaternion") {
-      tracks.push(new QuaternionKeyframeTrack(name, track.times, isHips ? hipsRotations(track.values) : track.values));
+      tracks.push(
+        new QuaternionKeyframeTrack(
+          name,
+          track.times,
+          isHips ? hipsRotations(track.values) : track.values,
+        ),
+      );
     } else if (property === "position" && isHips) {
-      tracks.push(new VectorKeyframeTrack(name, track.times, hipsMovement(track.values)));
+      tracks.push(
+        new VectorKeyframeTrack(name, track.times, hipsMovement(track.values)),
+      );
     }
   }
   return new AnimationClip(id, clip.duration, tracks);
 };
 
-const loadAnimations = async (specs: readonly AnimationSpec[], source: string, model: Group, files: Map<string, ArrayBuffer>, own: AnimationClip[]) =>
+const loadAnimations = async (
+  specs: readonly AnimationSpec[],
+  source: string,
+  model: Group,
+  files: Map<string, ArrayBuffer>,
+  own: AnimationClip[],
+) =>
   Promise.all(
     specs.map(async (spec): Promise<CharacterAnimation> => {
       const { id, label } = spec;
@@ -306,17 +381,29 @@ const loadAnimations = async (specs: readonly AnimationSpec[], source: string, m
           const found = own.find(({ name }) => name === clipName);
           if (!found) {
             const available = own.map(({ name }) => `"${name}"`).join(", ");
-            throw new Error(`${source} has no "${clipName}" animation (it has ${available || "none"}).`);
+            throw new Error(
+              `${source} has no "${clipName}" animation (it has ${available || "none"}).`,
+            );
           }
           return found;
         };
-        return { id, label, clip: named(spec.clip), lipSync: spec.lipSync ? named(spec.lipSync) : null };
+        return {
+          id,
+          label,
+          clip: named(spec.clip),
+          lipSync: spec.lipSync ? named(spec.lipSync) : null,
+        };
       }
       const buffer = files.get(spec.src);
       if (!buffer) throw new Error(`${spec.src} was not downloaded.`);
       const gltf = await parseGlb(buffer);
       if (!gltf.animations[0]) throw new Error(`${spec.src} has no animation.`);
-      return { id, label, clip: retarget(gltf.animations[0], gltf.scene, model, id), lipSync: null };
+      return {
+        id,
+        label,
+        clip: retarget(gltf.animations[0], gltf.scene, model, id),
+        lipSync: null,
+      };
     }),
   );
 
@@ -332,15 +419,27 @@ const MATTE_METALNESS = 0;
 const MATTE_ROUGHNESS = 0.9;
 
 const applyMatteDefaults = (gltf: GLTF) => {
-  const definitions: { materials?: { pbrMetallicRoughness?: { metallicFactor?: number; roughnessFactor?: number } }[] } = gltf.parser.json;
+  const definitions: {
+    materials?: {
+      pbrMetallicRoughness?: {
+        metallicFactor?: number;
+        roughnessFactor?: number;
+      };
+    }[];
+  } = gltf.parser.json;
   gltf.scene.traverse((object) => {
     if (!(object instanceof Mesh)) return;
     for (const material of materialsOf(object)) {
       if (!(material instanceof MeshStandardMaterial)) continue;
       const index = gltf.parser.associations.get(material)?.materials;
-      const pbr = index === undefined ? undefined : definitions.materials?.[index]?.pbrMetallicRoughness;
-      if (pbr?.metallicFactor === undefined) material.metalness = MATTE_METALNESS;
-      if (pbr?.roughnessFactor === undefined) material.roughness = MATTE_ROUGHNESS;
+      const pbr =
+        index === undefined
+          ? undefined
+          : definitions.materials?.[index]?.pbrMetallicRoughness;
+      if (pbr?.metallicFactor === undefined)
+        material.metalness = MATTE_METALNESS;
+      if (pbr?.roughnessFactor === undefined)
+        material.roughness = MATTE_ROUGHNESS;
     }
   });
 };
@@ -352,7 +451,8 @@ const applyMatteDefaults = (gltf: GLTF) => {
 const removeProps = (model: Group) => {
   const props: Mesh[] = [];
   model.traverse((object) => {
-    if (object instanceof Mesh && !(object instanceof SkinnedMesh)) props.push(object);
+    if (object instanceof Mesh && !(object instanceof SkinnedMesh))
+      props.push(object);
   });
   for (const prop of props) {
     prop.removeFromParent();
@@ -387,7 +487,8 @@ const stand = (model: Group, pose: AnimationClip | undefined) => {
   const box = boundsIn(model, pose);
   const size = box.getSize(new Vector3());
   const center = box.getCenter(new Vector3());
-  const scale = Number.isFinite(size.y) && size.y > 0 ? CHARACTER_HEIGHT / size.y : 1;
+  const scale =
+    Number.isFinite(size.y) && size.y > 0 ? CHARACTER_HEIGHT / size.y : 1;
 
   model.position.x -= center.x;
   model.position.z -= center.z;
@@ -405,12 +506,17 @@ const stand = (model: Group, pose: AnimationClip | undefined) => {
   return scene;
 };
 
-export const loadCharacter = async ({ id, signal, onProgress }: LoadOptions): Promise<Character> => {
+export const loadCharacter = async ({
+  id,
+  signal,
+  onProgress,
+}: LoadOptions): Promise<Character> => {
   const { src, bytes, animations: specs, lights = DEFAULT_LIGHTS } = MODELS[id];
   // The small animation files first: one that's missing fails now, not after the big model.
   const files = new Map<string, ArrayBuffer>();
   for (const spec of specs) {
-    if ("src" in spec) files.set(spec.src, await download({ src: spec.src, signal }));
+    if ("src" in spec)
+      files.set(spec.src, await download({ src: spec.src, signal }));
   }
 
   const modelBuffer = await download({
@@ -430,8 +536,19 @@ export const loadCharacter = async ({ id, signal, onProgress }: LoadOptions): Pr
   const gltf = await parseGlb(modelBuffer);
   removeProps(gltf.scene);
   applyMatteDefaults(gltf);
-  const animations = await loadAnimations(specs, src, gltf.scene, files, gltf.animations);
-  return { scene: stand(gltf.scene, animations[0]?.clip), model: gltf.scene, animations, lights };
+  const animations = await loadAnimations(
+    specs,
+    src,
+    gltf.scene,
+    files,
+    gltf.animations,
+  );
+  return {
+    scene: stand(gltf.scene, animations[0]?.clip),
+    model: gltf.scene,
+    animations,
+    lights,
+  };
 };
 
 const materialsOf = (mesh: Mesh): Material[] =>

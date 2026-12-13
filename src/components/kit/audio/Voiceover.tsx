@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useRef, type ReactNode } from "react";
-import { LevelVoiceContext } from "@/components/level-one/utils/LevelVoice";
-import { useLevelMuted } from "@/components/level-one/utils/levelMuted";
+import { LevelVoiceContext } from "@/components/lesson/utils/LevelVoice";
+import { useLevelMuted } from "@/components/lesson/utils/levelMuted";
 import { questionSpoken } from "@/features/onboarding/components/QuestionHeading";
 import { isVoiceoverSettled, useVoiceover } from "@/features/onboarding/hooks/useVoiceover";
 

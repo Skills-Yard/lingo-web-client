@@ -3,12 +3,12 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
-import { useAnswerHint } from "@/components/level-one/answerHint";
-import { FeedbackPanel } from "@/components/level-one/components/FeedbackPanel";
-import { AnswerCards } from "@/components/level-two/components/AnswerCards";
-import { HexBubble } from "@/components/level-two/components/HexBubble";
-import { aboveButtons, LevelTwoShell, ScreenTitle, SoftBackdrop, underAbove } from "@/components/level-two/LevelTwoShell";
-import { COLUMN_LEFT, type BubbleSize } from "@/components/level-two/utils/levelTwo";
+import { useAnswerHint } from "@/components/lesson/answerHint";
+import { FeedbackPanel } from "@/components/lesson/components/FeedbackPanel";
+import { AnswerCards } from "@/components/stage/components/AnswerCards";
+import { HexBubble } from "@/components/stage/components/HexBubble";
+import { aboveButtons, StageShell, ScreenTitle, SoftBackdrop, underAbove } from "@/components/stage/StageShell";
+import { COLUMN_LEFT, type BubbleSize } from "@/components/stage/utils/stage";
 import type { AnswerResult } from "@/components/ui/RiveProgressBar";
 import { IDLE_LOOK, OPTION } from "@/components/kit/content/from-variable/quiz";
 import { COLUMN_W } from "@/lib/questionColumn";
@@ -342,7 +342,7 @@ export function DataTypesScreen({ screen }: { screen: ScreenDef }) {
   const answersMove = liftCss("top", gone);
 
   return (
-    <LevelTwoShell
+    <StageShell
       step={screen.step}
       total={DATATYPES_STEPS}
       onBack={() => router.push(datatypesPrevious(screen.step))}
@@ -508,6 +508,6 @@ export function DataTypesScreen({ screen }: { screen: ScreenDef }) {
           {answerHint.hand}
         </>
       )}
-    </LevelTwoShell>
+    </StageShell>
   );
 }

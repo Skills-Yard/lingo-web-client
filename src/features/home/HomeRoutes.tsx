@@ -16,7 +16,7 @@ import {
   operatorsHref,
   variableHref,
 } from "@/lib/routes";
-import { resetLevelOneScore } from "@/components/level-one/utils/levelOneScore";
+import { resetLessonScore } from "@/components/lesson/utils/lessonScore";
 import { SEQUENCE_LEVEL } from "@/components/python/sequence/sequence";
 import { sequence3dHref } from "@/components/python/sequence/sequence3d";
 import { resetFirstTry } from "@/components/python/sequence/sequenceScore";
@@ -54,7 +54,7 @@ export function LevelRoute() {
     <HomeScreen
       onStart={(module) => {
         resetReview();
-        resetLevelOneScore();
+        resetLessonScore();
         resetFirstTry();
         resetVariableScore();
         resetDatatypesScore();

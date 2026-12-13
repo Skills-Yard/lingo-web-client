@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { stageTop } from "@/components/level-two/LevelTwoShell";
+import { stageTop } from "@/components/stage/StageShell";
 import { Classroom, AttendanceBoard, NameValue, ShopItem, useChange, CARD } from "@/components/kit/content/from-variable/visuals";
 import type { VisualContext } from "@/components/kit/content/from-variable/quiz";
 import { fireSceneTrigger, openBottleCap, rampBottleLevel, setBottleLevel, setSceneValues } from "@/lib/rive/variableHost";

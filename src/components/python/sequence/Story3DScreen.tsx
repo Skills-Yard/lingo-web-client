@@ -1,9 +1,9 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { HEX_SLOT } from "@/components/level-two/components/HexBubble";
-import { CentredRow, LevelTwoShell, ScreenTitle, stageTop, TitleText } from "@/components/level-two/LevelTwoShell";
-import type { TitleLines } from "@/components/level-two/utils/levelTwo";
+import { HEX_SLOT } from "@/components/stage/components/HexBubble";
+import { CentredRow, StageShell, ScreenTitle, stageTop, TitleText } from "@/components/stage/StageShell";
+import type { TitleLines } from "@/components/stage/utils/stage";
 import { CharacterAvatar } from "./CharacterAvatar";
 import { SceneBackdrop } from "./SceneBackdrop";
 import type { RoomDress } from "./SequenceRoom";
@@ -33,7 +33,7 @@ type Story3DScreenProps = {
 export function Story3DScreen({ position, title, titleSize, dress, voiceover }: Story3DScreenProps) {
   const router = useRouter();
   return (
-    <LevelTwoShell
+    <StageShell
       step={position}
       total={SEQUENCE_3D_STEPS}
       voiceover={voiceover}
@@ -55,6 +55,6 @@ export function Story3DScreen({ position, title, titleSize, dress, voiceover }: 
           </div>
         </div>
       </CentredRow>
-    </LevelTwoShell>
+    </StageShell>
   );
 }
