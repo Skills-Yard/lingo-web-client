@@ -13,6 +13,8 @@ export const MENTORS = [
   { id: "girl", name: "Veena", label: "Normal Female" },
   { id: "anime", name: "Zane", label: "Anime Male" },
   { id: "anime-girl", name: "Anime Female", label: "Anime Female" },
+  // Named after its file (`A1_Character_…`): it has not been given a name yet.
+  { id: "a1", name: "A1", label: "A1" },
 ] as const;
 
 export type CharacterId = (typeof MENTORS)[number]["id"];

@@ -34,15 +34,18 @@ const ControlButton = ({ label, pressed, onClick, children }: ControlButtonProps
   </button>
 );
 
+type AnimationChoice = { id: string; label: string };
+
 type AnimationPickerProps = {
+  animations: readonly AnimationChoice[];
   selectedId: string;
   onSelect: (id: string) => void;
 };
 
 /** Tapping the animation that is already chosen plays it again from the start. */
-const AnimationPicker = ({ selectedId, onSelect }: AnimationPickerProps) => (
+const AnimationPicker = ({ animations, selectedId, onSelect }: AnimationPickerProps) => (
   <div role="group" aria-label="Animation" className="flex w-full max-w-2xl flex-wrap justify-center gap-2 text-sm">
-    {ANIMATIONS.map(({ id, label }) => (
+    {animations.map(({ id, label }) => (
       <button
         key={id}
         type="button"
@@ -142,7 +145,9 @@ export const CharacterViewer = () => {
     dispatch({ type: "playAll" });
   };
 
-  const animationLabel = ANIMATIONS.find(({ id }) => id === show.animationId)?.label;
+  // What the character on show can do: the animations every character has, and any its own file adds (A1's three talk lines).
+  const animations: readonly AnimationChoice[] = state.status === "ready" ? state.character.animations : ANIMATIONS;
+  const animationLabel = animations.find(({ id }) => id === show.animationId)?.label;
 
   return (
     <main className="flex min-h-screen flex-col items-center gap-5 bg-background px-4 pt-(--screen-top) pb-10 text-foreground">
@@ -180,7 +185,7 @@ export const CharacterViewer = () => {
 
       {state.status === "ready" && (
         <>
-          <AnimationPicker selectedId={show.animationId} onSelect={(id) => dispatch({ type: "pick", id })} />
+          <AnimationPicker animations={animations} selectedId={show.animationId} onSelect={(id) => dispatch({ type: "pick", id })} />
           <div className="flex flex-wrap items-center justify-center gap-3">
             <ControlButton label={touring ? "Stop tour" : "Play all"} pressed={touring} onClick={toggleTour}>
               {touring ? <Square className="size-5" aria-hidden /> : <ListVideo className="size-5" aria-hidden />}

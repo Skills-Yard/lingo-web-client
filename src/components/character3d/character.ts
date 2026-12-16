@@ -29,9 +29,11 @@ type AnimationSpec =
   /**
    * One of the clips stored in the model's own file, by the name it was exported with.
    * `lipSync` names another of its clips, one that only moves the mouth (the face's
-   * morph targets); it plays together with this one.
+   * morph targets); it plays together with this one. `still` holds its first frame as a
+   * pose; `holdAt` (seconds) holds one chosen moment of it instead, with the mouth shut
+   * (both for a file that has no idle clip of its own).
    */
-  | (AnimationBase & { clip: string; lipSync?: string; still?: boolean })
+  | (AnimationBase & { clip: string; lipSync?: string; still?: boolean; holdAt?: number })
   /** A Mixamo animation exported "without skin", in a file of its own. */
   | (AnimationBase & { src: string });
 
@@ -123,6 +125,21 @@ const MODELS: Readonly<Record<CharacterId, Model>> = {
       { ...ANIMATIONS[1], src: "/animations/RGBMoCap_Body_Recording.glb" },
     ],
     lights: FLAT_LIGHTS,
+  },
+  // A Character Creator model (bones `CC_Base_…`, so no `retarget`). Its file has five talking-with-hands mocap clips and no idle; the mouth
+  // and blink morph targets are keyed inside them. Talking is `Full_Mocap_And_Speech`. Idle is one still moment of `RGB_Mocap_Full`: 17.6 s,
+  // hands together in front, facing the camera, almost no motion (picked by measuring every frame, then looking at the best ones).
+  // `Talk_Line01`-`03` are three of its own short lines (2.4, 4.4 and 1.8 s, the mouth keyed inside), one chip each on `/character`; no voice goes with them.
+  a1: {
+    src: "/animations/A1_Character_animated_web_flutter.glb",
+    bytes: 35_900_112,
+    animations: [
+      { ...ANIMATIONS[0], clip: "RGB_Mocap_Full", holdAt: 17.6 },
+      { ...ANIMATIONS[1], clip: "Full_Mocap_And_Speech" },
+      { id: "talk-line-1", label: "Talk Line 1", clip: "Talk_Line01" },
+      { id: "talk-line-2", label: "Talk Line 2", clip: "Talk_Line02" },
+      { id: "talk-line-3", label: "Talk Line 3", clip: "Talk_Line03" },
+    ],
   },
 };
 
@@ -321,6 +338,20 @@ const retarget = (clip: AnimationClip, source: Object3D, target: Object3D, id: s
   return new AnimationClip(id, clip.duration, tracks);
 };
 
+type TrackOf = new (name: string, times: ArrayLike<number>, values: ArrayLike<number>) => KeyframeTrack;
+/** What a track makes its values with (the library has it on every track, but not in its types): the right blend for its kind, a turn for a rotation. */
+type Sampled = { createInterpolant(): { evaluate(time: number): ArrayLike<number> } };
+
+/** One moment of `clip` as a pose that stays: every track cut to a single key (the value at `at` seconds), and the morph targets left out, so the mouth is shut. */
+const heldPose = (clip: AnimationClip, at: number, id: string) =>
+  new AnimationClip(
+    id,
+    1,
+    clip.tracks
+      .filter((track) => !track.name.endsWith(".morphTargetInfluences"))
+      .map((track) => new (track.constructor as TrackOf)(track.name, [0], Array.from((track as unknown as Sampled).createInterpolant().evaluate(at)))),
+  );
+
 const loadAnimations = async (specs: readonly AnimationSpec[], source: string, model: Group, files: Map<string, ArrayBuffer>, own: AnimationClip[]) =>
   Promise.all(
     specs.map(async (spec): Promise<CharacterAnimation> => {
@@ -335,10 +366,13 @@ const loadAnimations = async (specs: readonly AnimationSpec[], source: string, m
           return found;
         };
         const clip = named(spec.clip);
-        // Keep the first pose on models that ship without a separate idle clip.
-        const body = spec.still
-          ? new AnimationClip(id, 1, clip.tracks.map((track) => track.clone().trim(track.times[0], track.times[0]).shift(-track.times[0])))
-          : clip;
+        // Keep one pose (the first, or the moment `holdAt` names) on models that ship without a separate idle clip.
+        const body =
+          spec.holdAt !== undefined
+            ? heldPose(clip, spec.holdAt, id)
+            : spec.still
+              ? new AnimationClip(id, 1, clip.tracks.map((track) => track.clone().trim(track.times[0], track.times[0]).shift(-track.times[0])))
+              : clip;
         return { id, label, clip: body, lipSync: spec.lipSync ? named(spec.lipSync) : null };
       }
       const buffer = files.get(spec.src);

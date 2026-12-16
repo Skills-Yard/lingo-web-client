@@ -48,6 +48,11 @@ const THEMES: Record<CharacterId, Theme> = {
     light: "linear-gradient(180deg,#FCD8BE 0%,#FEEADB 52%,#FFFBF7 100%)",
     dark: "linear-gradient(180deg,#523219 0%,#30251F 55%,#17181F 100%)",
   },
+  a1: {
+    accent: "#2F7DD1",
+    light: "linear-gradient(180deg,#C5DEF7 0%,#E2EEFB 52%,#F9FCFF 100%)",
+    dark: "linear-gradient(180deg,#1E3F63 0%,#1E2C40 55%,#17181F 100%)",
+  },
 };
 
 const SLIDE = { duration: 0.18, ease: "easeOut" } as const;
