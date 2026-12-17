@@ -17,6 +17,14 @@ export const CHARACTER_CHOICES = [
 
 export type CharacterId = (typeof CHARACTER_CHOICES)[number]["id"];
 
+/** File path per character id (kept here without three.js so lightweight menus can warm browser cache ahead of navigation). */
+export const CHARACTER_MODEL_SRCS: Readonly<Record<CharacterId, string>> = {
+  girl: "/animations/girl.glb",
+  boy: "/animations/Male.glb",
+  anime: "/animations/Male_anime.glb",
+  male: "/animations/Male_v1_flutter_web.glb",
+};
+
 /** The mentors `/choose-character` (the battery's hold menu, "Change character") offers, in the order its arrows go. */
 export const MENTORS = [
   { id: "boy", name: "Rio" },
@@ -40,8 +48,6 @@ const read = (): Look => {
     );
     if (typeof saved !== "object" || saved === null) return DEFAULT_LOOK;
     const { character } = saved as Record<string, unknown>;
-    // "male" was the anime model's id before there were three choices.
-    if (character === "male") return { character: "anime" };
     return {
       character: isCharacterId(character) ? character : DEFAULT_LOOK.character,
     };

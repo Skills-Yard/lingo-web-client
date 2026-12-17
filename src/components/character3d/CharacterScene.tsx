@@ -56,15 +56,15 @@ export const AnimatedCharacter = ({
   const { mixer, playbacks } = useMemo(() => {
     const mixer = new AnimationMixer(character.model);
     const playbacks = new Map<string, Playback>();
-    for (const { id, clip, lipSync } of character.animations) {
+    for (const { id, clip, lipSync: lipClip } of character.animations) {
       const body = mixer.clipAction(clip);
       body.setLoop(LoopRepeat, Infinity);
-      const lips = lipSync ? mixer.clipAction(lipSync) : null;
+      const lips = lipSync && lipClip ? mixer.clipAction(lipClip) : null;
       lips?.setLoop(LoopRepeat, Infinity);
       playbacks.set(id, { body, lips });
     }
     return { mixer, playbacks };
-  }, [character]);
+  }, [character, lipSync]);
   const current = useRef<Playback | null>(null);
 
   // Start the chosen animation, blending out of the one that was playing.
@@ -111,9 +111,11 @@ export const AnimatedCharacter = ({
   );
 
   // Paused is a clock that doesn't advance: the pose stays, the camera still moves.
-  useFrame((_, delta) =>
-    mixer.update(playing ? Math.min(delta, MAX_FRAME_SECONDS) : 0),
-  );
+  useFrame((_, delta) => {
+    if (playbacks.size > 0) {
+      mixer.update(playing ? Math.min(delta, MAX_FRAME_SECONDS) : 0);
+    }
+  });
 
   return <primitive object={character.scene} />;
 };
@@ -250,8 +252,12 @@ export const CharacterScene = ({
     gl={{ antialias: true, alpha: true }}
     // No tone mapping: the skin texture shows in its own colours instead of ACES' dimmer, flatter ones.
     flat
-    // Nothing moves while paused: stop drawing frames until the user does something.
-    frameloop={playing || autoRotate ? "always" : "demand"}
+    // Nothing moves while paused (or on a static character): stop drawing frames until the user does something.
+    frameloop={
+      (playing && character.animations.length > 0) || autoRotate
+        ? "always"
+        : "demand"
+    }
   >
     <SceneLights lights={character.lights} />
 
