@@ -6,6 +6,7 @@ import { playClickSound } from "@/utils/clickSound";
 import { EDGE, RAISED_SMALL } from "@/components/ui/raised";
 import { useLevelMuted } from "@/components/lesson/utils/levelMuted";
 import { vibrateForTap } from "@/lib/haptics";
+import { clearVoiceAudio, setVoiceAudio } from "@/components/character3d/voiceClock";
 
 /** Shown until the clip has told its own length. */
 const DEFAULT_SECONDS = 4;
@@ -91,6 +92,7 @@ export function AudioPlayer({ src, standInSeconds, onProgress, onPlayingChange }
     audio.addEventListener("error", onError);
     return () => {
       audio.pause();
+      clearVoiceAudio(audio);
       audio.removeEventListener("loadedmetadata", onMeta);
       audio.removeEventListener("timeupdate", onTime);
       audio.removeEventListener("ended", onEnd);
@@ -138,7 +140,10 @@ export function AudioPlayer({ src, standInSeconds, onProgress, onPlayingChange }
     if (!audio) return;
     // A missing / blocked clip just leaves the button where it was, unless it has a stand-in.
     audio.play().then(
-      () => setPlaying(true),
+      () => {
+        setVoiceAudio(audio);
+        setPlaying(true);
+      },
       () => (standInSeconds ? playStandIn(standInSeconds) : setPlaying(false)),
     );
   };

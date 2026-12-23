@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { clearVoiceAudio, setVoiceAudio } from "@/components/character3d/voiceClock";
 
 /** How long the voice takes to fade away when stopped early. */
 const STOP_FADE_MS = 250;
@@ -135,6 +136,7 @@ export function useVoiceover(
             return;
           }
           setStatus("playing");
+          setVoiceAudio(audio);
           window.cancelAnimationFrame(frame);
           frame = window.requestAnimationFrame(tick);
         })
@@ -200,6 +202,7 @@ export function useVoiceover(
       window.cancelAnimationFrame(fadeFrame);
       audio.removeEventListener("ended", playNext);
       audio.pause();
+      clearVoiceAudio(audio);
       audioRef.current = null;
     };
   }, [start, key]);

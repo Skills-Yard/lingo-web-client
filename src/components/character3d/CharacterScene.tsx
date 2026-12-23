@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, type ComponentRef } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
+import { voiceTime } from "./voiceClock";
 import {
   AnimationMixer,
   CanvasTexture,
@@ -24,6 +25,8 @@ const CAMERA_TARGET: Vec3 = [0, 1.05, 0];
 /** A frame this long (a hidden tab, or the loop resuming after a pause) is treated as 100 ms. */
 const MAX_FRAME_SECONDS = 0.1;
 
+/** The blend into a voice line's clip. */
+const SPEECH_FADE_SECONDS = 0.08;
 /** How long one animation blends into the next. */
 const FADE_SECONDS = 0.3;
 
@@ -84,7 +87,8 @@ export const AnimatedCharacter = ({
     }
     next.body.reset().play();
     if (previous && previous !== next) {
-      previous.body.crossFadeTo(next.body, FADE_SECONDS, false);
+      // A voice line starts almost at once, so it begins with the sound.
+      previous.body.crossFadeTo(next.body, animationId.startsWith("speech:") ? SPEECH_FADE_SECONDS : FADE_SECONDS, false);
       previous.lips?.fadeOut(FADE_SECONDS);
     }
     current.current = next;
@@ -117,6 +121,13 @@ export const AnimatedCharacter = ({
 
   // Paused is a clock that doesn't advance: the pose stays, the camera still moves.
   useFrame((_, delta) => {
+    // A voice line follows the audio's own time; with no audio playing it runs on its own clock.
+    const line = current.current;
+    if (line && animationId.startsWith("speech:")) {
+      const heard = voiceTime();
+      line.body.paused = heard !== undefined;
+      if (heard !== undefined) line.body.time = Math.min(heard, line.body.getClip().duration);
+    }
     if (playbacks.size > 0) {
       mixer.update(playing ? Math.min(delta, MAX_FRAME_SECONDS) : 0);
     }
