@@ -65,7 +65,8 @@ export function CharacterQuizScreen({ quiz }: { quiz: CharacterQuiz }) {
   const [stage, setStage] = useState<SpeechStage>(SPEECH_STAGE.opening);
   const [reached, setReached] = useState<SpeechStage>(SPEECH_STAGE.opening);
   if (stage > reached) setReached(stage);
-  const spoken = stage === SPEECH_STAGE.done;
+  // Checked: Continue never waits for a result clip (Camila says one there), only for the question.
+  const spoken = checked || stage === SPEECH_STAGE.done;
   const optionsShown = reached >= SPEECH_STAGE.options;
   const correct = selectedId === quiz.correctId;
   const voiceover = checked ? undefined : quiz.voiceover;

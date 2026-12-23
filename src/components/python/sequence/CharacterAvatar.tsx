@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { CharacterPortrait } from "@/components/character3d/CharacterPortrait";
 import { useLevelVoice } from "@/components/lesson/utils/LevelVoice";
+import { useSpeechPose } from "@/components/character3d/camilaSpeech";
 import { HEX_SLOT } from "@/components/stage/components/HexBubble";
 
 /*
@@ -32,13 +33,14 @@ const DOT_STAGGER_S = 0.18;
 export function CharacterAvatar({ framing = "full" }: { framing?: "full" | "face" }) {
   const { speaking } = useLevelVoice();
   const slot = SLOTS[framing];
+  const pose = useSpeechPose(speaking);
   return (
     <div
       className="relative overflow-hidden rounded-[26px] border-[3px] border-white bg-[linear-gradient(160deg,#DDF6F4_0%,#E4E7FD_100%)] shadow-[0_3px_0_rgba(1,161,127,0.5)] dark:border-[#818185] dark:bg-[linear-gradient(160deg,#17353A_0%,#1F2347_100%)]"
       style={{ width: HEX_SLOT - 10, height: HEX_SLOT - 10, margin: 5 }}
     >
       <div className="absolute inset-x-0" style={{ top: slot.top, height: slot.height }}>
-        <CharacterPortrait animationId={speaking ? "talking" : "idle-b"} lipSync={speaking} framing={framing === "face" ? "face" : "full"} />
+        <CharacterPortrait animationId={pose.animationId} lipSync={pose.lipSync} framing={framing === "face" ? "face" : "full"} />
       </div>
       <AnimatePresence>{speaking && <TalkingDots />}</AnimatePresence>
     </div>

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
+import { useCamilaVoice } from "@/lib/commandVoice";
 import { MODULE_AUDIO } from "@/lib/moduleAudio";
 import {
   CENTRED_HEX_BOX,
@@ -44,6 +45,8 @@ export function GiveCommandScreen() {
   const router = useRouter();
   const [given, setGiven] = useState(false);
   const [nice, setNice] = useState(false);
+  // Only Camila has a line for the "Yayyy!" panel; for the others the first voice stays as it was.
+  const camila = useCamilaVoice();
   // Opened again (Back, or from the next screen): the robot starts from rest every time.
   useEffect(() => {
     resetRobot();
@@ -57,12 +60,12 @@ export function GiveCommandScreen() {
   return (
     <StageShell
       step={2}
-      voiceover={MODULE_AUDIO.giveInstruction}
+      voiceover={nice && camila ? MODULE_AUDIO.gaveInstruction : MODULE_AUDIO.giveInstruction}
       scene={<RobotBackdrop bottom={`calc(${QUESTION_BOTTOM} + ${HEX_SLOT + ROBOT_GAP}px)`} pose="idle" />}
       ctaLabel={nice ? "Next" : "Pick Up"}
       ctaLocked={given && !nice}
       ctaLight={!nice}
-      ctaWaitsForVoice
+      ctaWaitsForVoice={!nice}
       ctaCube={!nice}
       onContinue={() => {
         if (nice) {

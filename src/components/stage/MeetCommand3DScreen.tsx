@@ -1,9 +1,12 @@
 "use client";
 
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { CharacterPortrait } from "@/components/character3d/CharacterPortrait";
 import { Column } from "@/components/python/sequence/CharacterStage";
 import { IntroBackdrop } from "@/components/python/sequence/Intro3DScreen";
+import { speechAnimationId } from "@/components/character3d/camilaSpeech";
+import { camilaClip, useCamilaVoice } from "@/lib/commandVoice";
 import { MODULE_AUDIO } from "@/lib/moduleAudio";
 import { AudioPlayer } from "./components/AudioPlayer";
 import { CommandTag } from "./CommandTag";
@@ -29,6 +32,11 @@ const FADE = "linear-gradient(180deg, #000 0%, #000 80%, transparent 100%)";
 
 export function MeetCommand3DScreen() {
   const router = useRouter();
+  // Camila has her own clip for this screen and moves with it while the pill plays it.
+  const camila = useCamilaVoice();
+  const [playing, setPlaying] = useState(false);
+  const src = camila ? camilaClip("step9") : MODULE_AUDIO.meetCommand[0];
+  const speech = camila && playing ? speechAnimationId(src) : undefined;
   return (
     <StageShell step={9} scene={<IntroBackdrop circle={CIRCLE} />} onContinue={() => router.push(commandsStepHref(10))}>
       <Column>
@@ -38,7 +46,7 @@ export function MeetCommand3DScreen() {
           style={{ top: 0, bottom: aboveButtons(PLAYER.gap + PLAYER.height - 6), maskImage: FADE, WebkitMaskImage: FADE }}
         >
           <div className="absolute inset-x-0" style={{ top: CHARACTER.top, height: CHARACTER.height }}>
-            <CharacterPortrait animationId="idle-b" framing="bust" />
+            <CharacterPortrait animationId={speech ?? "idle-b"} framing="bust" />
           </div>
         </div>
         <CommandTag {...TAG} />
@@ -47,7 +55,7 @@ export function MeetCommand3DScreen() {
         Meet the <Teal>Command.</Teal>
       </ScreenTitle>
       <div className="absolute inset-x-0 flex justify-center" style={{ bottom: aboveButtons(PLAYER.gap) }}>
-        <AudioPlayer src={MODULE_AUDIO.meetCommand[0]} />
+        <AudioPlayer src={src} onPlayingChange={setPlaying} />
       </div>
     </StageShell>
   );

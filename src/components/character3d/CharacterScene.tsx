@@ -6,6 +6,7 @@ import { OrbitControls } from "@react-three/drei";
 import {
   AnimationMixer,
   CanvasTexture,
+  LoopOnce,
   LoopRepeat,
   type AnimationAction,
 } from "three";
@@ -58,7 +59,11 @@ export const AnimatedCharacter = ({
     const playbacks = new Map<string, Playback>();
     for (const { id, clip, lipSync: lipClip } of character.animations) {
       const body = mixer.clipAction(clip);
-      body.setLoop(LoopRepeat, Infinity);
+      // A voice line's clip (Camila's `speech:…`) is as long as its audio: played once and held, never started over.
+      if (id.startsWith("speech:")) {
+        body.setLoop(LoopOnce, 1);
+        body.clampWhenFinished = true;
+      } else body.setLoop(LoopRepeat, Infinity);
       const lips = lipSync && lipClip ? mixer.clipAction(lipClip) : null;
       lips?.setLoop(LoopRepeat, Infinity);
       playbacks.set(id, { body, lips });

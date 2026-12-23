@@ -4,6 +4,8 @@ const moduleAudio = (file: string) => encodeURI(`/audios/moduleAudios/${file}`);
 export const MODULE_AUDIO = {
   meetRobot: [moduleAudio("meet_your_robot.mp3")],
   giveInstruction: [moduleAudio("give_instruction_to_pick _the_cube.mp3")],
+  /** "You gave an instruction and the robot did it." (Camila's voice plays it on the "Yayyy!" panel; the others stay silent there.) */
+  gaveInstruction: [moduleAudio("you_gave_an_instruction_and_the_robot_did_it.mp3")],
   whatJustHappened: [
     moduleAudio("what_just_happened.mp3"),
     moduleAudio("what_did_the_robot_do_after_pick_up.mp3"),

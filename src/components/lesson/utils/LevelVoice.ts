@@ -15,6 +15,8 @@ export type LevelVoice = {
   /** How many clips the screen's voiceover has (0 with no voice). */
   clipCount: number;
   status: VoiceoverStatus;
+  /** The file of the current clip (without any `#…` part), when a clip is queued. */
+  src?: string;
 };
 
 /** The voiceover the shell is playing, for whatever on the screen reacts to

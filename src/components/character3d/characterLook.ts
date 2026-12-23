@@ -13,6 +13,7 @@ export const CHARACTER_CHOICES = [
   { id: "boy", label: "Boy" },
   { id: "anime", label: "Anime" },
   { id: "male", label: "Male" },
+  { id: "camila", label: "Camila" },
 ] as const;
 
 export type CharacterId = (typeof CHARACTER_CHOICES)[number]["id"];
@@ -23,6 +24,7 @@ export const CHARACTER_MODEL_SRCS: Readonly<Record<CharacterId, string>> = {
   boy: "/animations/Male.glb",
   anime: "/animations/Male_anime.glb",
   male: "/animations/Male_v1_flutter_web.glb",
+  camila: "/animations/Camila_full_v7.glb",
 };
 
 /** The mentors `/choose-character` (the battery's hold menu, "Change character") offers, in the order its arrows go. */
@@ -31,6 +33,7 @@ export const MENTORS = [
   { id: "girl", name: "Veena" },
   { id: "anime", name: "Zane" },
   { id: "male", name: "Deepak" },
+  { id: "camila", name: "Camila" },
 ] as const satisfies readonly { id: CharacterId; name: string }[];
 
 type Look = { character: CharacterId };

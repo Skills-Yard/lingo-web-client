@@ -48,6 +48,11 @@ const THEMES: Record<CharacterId, Theme> = {
     light: "linear-gradient(180deg,#FCD8BE 0%,#FEEADB 52%,#FFFBF7 100%)",
     dark: "linear-gradient(180deg,#523219 0%,#30251F 55%,#17181F 100%)",
   },
+  camila: {
+    accent: "#D6568A",
+    light: "linear-gradient(180deg,#F8D3E2 0%,#FCE9F1 52%,#FFFAFC 100%)",
+    dark: "linear-gradient(180deg,#5A2339 0%,#33202A 55%,#17181F 100%)",
+  },
   male: {
     accent: "#EE8438",
     light: "linear-gradient(180deg,#FCD8BE 0%,#FEEADB 52%,#FFFBF7 100%)",

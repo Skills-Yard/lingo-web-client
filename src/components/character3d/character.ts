@@ -17,6 +17,7 @@ import {
 } from "three";
 import { GLTFLoader, type GLTF } from "three/addons/loaders/GLTFLoader.js";
 import { CHARACTER_MODEL_SRCS, type CharacterId } from "./characterLook";
+import { CAMILA_SPEECH_CLIPS } from "./camilaSpeech";
 import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
 
 type AnimationBase = {
@@ -30,7 +31,7 @@ type AnimationSpec =
    * `lipSync` names another of its clips, one that only moves the mouth (the face's
    * morph targets); it plays together with this one.
    */
-  | (AnimationBase & { clip: string; lipSync?: string })
+  | (AnimationBase & { clip: string; lipSync?: string; still?: boolean; bodyFrom?: string })
   /** A Mixamo animation exported "without skin", in a file of its own. */
   | (AnimationBase & { src: string });
 
@@ -51,6 +52,43 @@ type AnimationId = (typeof ANIMATIONS)[number]["id"];
  * The clips of a character's own file that play for each of `ANIMATIONS`, and (for the
  * ones that have it) the clip that moves the mouth with them.
  */
+/**
+ * A clip held on its first frame (a 1 s loop of one pose). Camila's idle is `Body`, a minute of
+ * gestures, so standing still is its first frame, held (the pose every voice clip starts from).
+ */
+const frozen = (clip: AnimationClip): AnimationClip =>
+  new AnimationClip(
+    `${clip.name}.still`,
+    1,
+    clip.tracks.map((track) => {
+      const size = track.getValueSize();
+      const first = Array.from(track.values.slice(0, size));
+      const Track = track.constructor as new (name: string, times: number[], values: number[]) => KeyframeTrack;
+      return new Track(track.name, [0, 1], [...first, ...first]);
+    }),
+  );
+
+/** The tracks of a voice clip that are the face (the jaw, teeth, tongue and the morph targets). */
+const FACE_TRACK = /JawRoot|Teeth|Tongue|morphTargetInfluences/;
+
+/**
+ * Camila's voice clips (`Speech_…`) move only the face (jaw, teeth, tongue, morph targets), as long as
+ * their mp3. The rest of the rig is held in `body`'s first frame (the standing pose the idle holds), so
+ * a line moves exactly what its audio says and no gesture of `Body` (a minute of unrelated ones) plays.
+ */
+const withBody = (speech: AnimationClip, body: AnimationClip): AnimationClip => {
+  const held = frozen(body).tracks.filter((track) => !FACE_TRACK.test(track.name));
+  const stretched = held.map((track) => {
+    const size = track.getValueSize();
+    const Track = track.constructor as new (name: string, times: number[], values: number[]) => KeyframeTrack;
+    return new Track(track.name, [0, speech.duration], Array.from(track.values.slice(0, size)).concat(Array.from(track.values.slice(0, size))));
+  });
+  return new AnimationClip(speech.name, speech.duration, [
+    ...speech.tracks.filter((track) => FACE_TRACK.test(track.name)),
+    ...stretched,
+  ]);
+};
+
 const clipsOf = (
   clips: Readonly<Record<AnimationId, string>>,
   lipSync: Readonly<Partial<Record<AnimationId, string>>> = {},
@@ -119,6 +157,14 @@ type Model = {
  * for some line we don't have, so a stand-in) that plays with his Talking. `Male.glb` and
  * `Male_anime.glb` are spelt exactly so: a host that cares about case needs it.
  */
+/** Camila's PBR textures are dark under the default rig: more ambient and a gentler key. */
+const CAMILA_LIGHTS: LightRig = {
+  ambient: 2.6,
+  ground: "#f2ece6",
+  key: 2.2,
+  rim: 1.0,
+};
+
 const MODELS: Readonly<Record<CharacterId, Model>> = {
   girl: {
     src: CHARACTER_MODEL_SRCS.girl,
@@ -138,6 +184,16 @@ const MODELS: Readonly<Record<CharacterId, Model>> = {
       { talking: "Face.001-LipSyncAction" },
     ),
     lights: FLAT_LIGHTS,
+  },
+  camila: {
+    src: CHARACTER_MODEL_SRCS.camila,
+    bytes: 42_968_812,
+    animations: [
+      ...ANIMATIONS.map(({ id, label }) => ({ id, label, clip: "Body", still: true })),
+      // One clip per voice line of the Command module (body and mouth in one), picked by `speech:<mp3 name>`.
+      ...CAMILA_SPEECH_CLIPS.map((name) => ({ id: `speech:${name}`, label: name, clip: `Speech_${name}`, bodyFrom: "Body" })),
+    ],
+    lights: CAMILA_LIGHTS,
   },
   male: {
     src: CHARACTER_MODEL_SRCS.male,
@@ -400,7 +456,11 @@ const loadAnimations = async (
         return {
           id,
           label,
-          clip: named(spec.clip),
+          clip: spec.still
+            ? frozen(named(spec.clip))
+            : spec.bodyFrom
+              ? withBody(named(spec.clip), named(spec.bodyFrom))
+              : named(spec.clip),
           lipSync: spec.lipSync ? named(spec.lipSync) : null,
         };
       }

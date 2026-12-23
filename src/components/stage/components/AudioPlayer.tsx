@@ -28,6 +28,8 @@ type AudioPlayerProps = {
   standInSeconds?: number;
   /** Told how far (0-1) the clip has played, as it plays, and 1 when it has ended. */
   onProgress?: (fraction: number) => void;
+  /** Told when the clip starts and stops playing. */
+  onPlayingChange?: (playing: boolean) => void;
 };
 
 /**
@@ -35,7 +37,7 @@ type AudioPlayerProps = {
  * where the clip is) and its length. Tapping plays / pauses the clip; the
  * time counts down while it plays.
  */
-export function AudioPlayer({ src, standInSeconds, onProgress }: AudioPlayerProps) {
+export function AudioPlayer({ src, standInSeconds, onProgress, onPlayingChange }: AudioPlayerProps) {
   const [muted] = useLevelMuted();
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const standIn = useRef<number | null>(null);
@@ -48,6 +50,14 @@ export function AudioPlayer({ src, standInSeconds, onProgress }: AudioPlayerProp
   useEffect(() => {
     progressRef.current = onProgress;
   }, [onProgress]);
+
+  const playingChange = useRef(onPlayingChange);
+  useEffect(() => {
+    playingChange.current = onPlayingChange;
+  }, [onPlayingChange]);
+  useEffect(() => {
+    playingChange.current?.(playing);
+  }, [playing]);
 
   const move = (seconds: number, length: number) => {
     positionRef.current = seconds;

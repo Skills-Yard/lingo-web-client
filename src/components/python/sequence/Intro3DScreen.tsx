@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { CharacterPortrait } from "@/components/character3d/CharacterPortrait";
+import { useSpeechPose } from "@/components/character3d/camilaSpeech";
 import { aboveButtons, StageShell, ScreenTitle } from "@/components/stage/StageShell";
 import { Column } from "./CharacterStage";
 import { positionOf, SEQUENCE_3D_STEPS, sequence3dNext, sequence3dPrevious } from "./sequence3d";
@@ -50,6 +51,12 @@ export const IntroBackdrop = ({ circle = CIRCLE }: { circle?: typeof CIRCLE }) =
   </div>
 );
 
+/** The intro's character: standing, or moving with the voice when it has a clip for it. */
+function IntroPortrait() {
+  const pose = useSpeechPose(false);
+  return <CharacterPortrait animationId={pose.animationId} framing="bust" />;
+}
+
 /**
  * A module's first frame: "Let's Learn <word>" with a sparkle, the pale circle, the character standing (Idle B) in front of it
  * and Continue. `children` are laid out in the 390px column, over the character (stage px).
@@ -61,6 +68,7 @@ export function CharacterIntro({
   onContinue,
   word,
   children,
+  voiceover,
 }: {
   step: number;
   total: number;
@@ -68,13 +76,15 @@ export function CharacterIntro({
   onContinue: () => void;
   word: string;
   children?: ReactNode;
+  /** A voice the screen plays on opening (the character moves with it when it has a clip for it). */
+  voiceover?: readonly string[];
 }) {
   return (
-    <StageShell step={step} total={total} onBack={onBack} scene={<IntroBackdrop />} ctaLabel="Continue" onContinue={onContinue}>
+    <StageShell step={step} total={total} onBack={onBack} voiceover={voiceover} scene={<IntroBackdrop />} ctaLabel="Continue" onContinue={onContinue}>
       <Column>
         <div aria-hidden className="absolute inset-x-0 overflow-hidden" style={{ top: CHARACTER.top, bottom: aboveButtons(2) }}>
           <div className="absolute inset-x-0 top-0" style={{ height: CHARACTER.height }}>
-            <CharacterPortrait animationId="idle-b" framing="bust" />
+            <IntroPortrait />
           </div>
         </div>
         {children}

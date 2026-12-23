@@ -19,6 +19,7 @@ import {
 } from "@/lib/moduleFlow";
 import { useReviewProgress } from "@/lib/moduleReview";
 import { commandsHref } from "@/lib/routes";
+import { useCommandVoice } from "@/lib/commandVoice";
 import { LevelVoiceContext } from "./utils/LevelVoice";
 import { useLevelMuted } from "./utils/levelMuted";
 import {
@@ -136,16 +137,19 @@ export function LessonShell({
   };
   const [muted] = useLevelMuted();
   useEffect(() => setClickSoundMuted(muted), [muted]);
-  const voice = useVoiceover(voiceover, true, muted);
-  const spoken = questionSpoken(voice, !!voiceover?.length);
+  // Camila (in the Command module) has her own clips; for anyone else this is `voiceover`.
+  const clips = useCommandVoice(step, voiceover, answer);
+  const voice = useVoiceover(clips, true, muted);
+  const spoken = questionSpoken(voice, !!clips?.length);
   const levelVoice = useMemo(
     () => ({
       speaking: voice.playing,
       clip: Math.max(0, voice.clip),
       spoken,
       clipProgress: voice.clipProgress,
-      clipCount: voiceover?.length ?? 0,
+      clipCount: clips?.length ?? 0,
       status: voice.status,
+      src: clips?.[Math.max(0, voice.clip)]?.split("#")[0],
     }),
     [
       voice.playing,
@@ -153,7 +157,7 @@ export function LessonShell({
       spoken,
       voice.clipProgress,
       voice.status,
-      voiceover?.length,
+      clips,
     ],
   );
   const mainRef = useRef<HTMLElement>(null);

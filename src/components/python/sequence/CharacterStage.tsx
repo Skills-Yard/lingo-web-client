@@ -4,6 +4,7 @@ import { useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
 import { animate, motion, useMotionValue } from "framer-motion";
 import { CharacterPortrait } from "@/components/character3d/CharacterPortrait";
 import { useLevelVoice } from "@/components/lesson/utils/LevelVoice";
+import { useSpeechPose } from "@/components/character3d/camilaSpeech";
 import { useTyped } from "@/components/lesson/hooks/useTyped";
 import type { Span } from "@/components/stage/utils/stage";
 import { aboveButtons } from "@/components/stage/StageShell";
@@ -81,6 +82,7 @@ const SpeakingCharacter = ({ line, silenced, onStage, framing }: SpeakingCharact
   const unvoiced = useTyped(text, status === "failed" || clipCount === 0);
   const readingAloud = unvoiced.length > 0 && unvoiced.length < text.length;
   const talking = !silenced && (speaking || readingAloud);
+  const pose = useSpeechPose(talking);
 
   // How much has been said: the voice's progress through all its clips, or (it couldn't play) how much of the line has been read out.
   // Nothing to say counts as all of it.
@@ -93,7 +95,7 @@ const SpeakingCharacter = ({ line, silenced, onStage, framing }: SpeakingCharact
   const stage = stageOf(said);
   useEffect(() => onStage(stage), [stage, onStage]);
 
-  return <CharacterPortrait animationId={talking ? "talking" : "idle-b"} lipSync={talking} framing={framing} />;
+  return <CharacterPortrait animationId={pose.animationId} lipSync={pose.lipSync} framing={framing} />;
 };
 
 const fadeMask = ([from, to]: readonly [number, number]) => `linear-gradient(180deg, #000 ${from}%, transparent ${to}%)`;
