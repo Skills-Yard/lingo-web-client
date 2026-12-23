@@ -86,7 +86,7 @@ export interface Point {
 
 export interface RoadConfig {
   id: number;
-  /** The old image's box (`grid-road.svg`, still the dark theme's road) and how it is turned. */
+  /** The old image's box (`grid-road.svg`; both themes now draw the Rive road, see `RoadArt`) and how it is turned. */
   top: number;
   left: number;
   mirrored: boolean;

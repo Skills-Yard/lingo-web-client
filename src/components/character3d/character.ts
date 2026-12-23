@@ -202,8 +202,8 @@ const MODELS: Readonly<Record<CharacterId, Model>> = {
     lights: FLAT_LIGHTS,
   },
   Anime_girl_Character_0: {
-    src: "/animations/Anime_girl_Character_0.1.glb",
-    bytes: 11_394_316,
+    src: CHARACTER_MODEL_SRCS.Anime_girl_Character_0,
+    bytes: 25_574_668,
     animations: [],
     lights: FLAT_LIGHTS,
   },

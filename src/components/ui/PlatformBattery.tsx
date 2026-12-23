@@ -15,7 +15,7 @@ export function PlatformBattery({ className = "" }: { className?: string }) {
   const { rive, RiveComponent } = useRive({
     ...riveSource(BATTERY.src),
     artboard: BATTERY.artboard,
-    stateMachines: BATTERY.stateMachine,
+    stateMachine: BATTERY.stateMachine,
     autoplay: true,
     autoBind: true,
     layout: BATTERY_LAYOUT,

@@ -48,7 +48,6 @@ export function LevelWorld({
   const roads = roadSettings ? computeRoadConfigs(roadSettings) : ROAD_CONFIGS;
   const finalRoad = roadSettings ? computeFinalRoad(roadSettings) : FINAL_ROAD;
   const stageHeight = roadSettings ? computeStageHeight(roadSettings) : WORLD_STAGE_HEIGHT;
-  const roadWidth = roadSettings?.width ?? ROAD_SETTINGS.width;
 
   const getLevelStatus = (id: number): "completed" | "active" | "locked" => {
     if (id <= modulesCompleted) return "completed";
@@ -139,25 +138,9 @@ export function LevelWorld({
       </div>
 
       {/* Roads: the gate to level 1, then each level to the next */}
-      {roads.map((road) =>
-        isDark ? (
-          <img
-            key={road.id}
-            src="/images/level-platfrom/dark-theme-road.svg"
-            alt=""
-            aria-hidden
-            className="pointer-events-none absolute z-5 select-none"
-            style={{
-              top: `${road.top}px`,
-              left: `${road.left}px`,
-              width: `${road.width ?? roadWidth}px`,
-              ...(road.mirrored ? { transform: "scaleX(-1)" } : {}),
-            }}
-          />
-        ) : (
-          <RoadArt key={road.id} className="z-5" from={road.from} to={road.to} />
-        ),
-      )}
+      {roads.map((road) => (
+        <RoadArt key={road.id} className="z-5" from={road.from} to={road.to} />
+      ))}
 
       {/* Buildings beside the first levels' tiles, each with its icon on the roof; tapping one is tapping its level.
           They sit a layer behind the roads (z-5) and the tiles (z-20+), above only the scenery (z-2). */}
@@ -199,25 +182,12 @@ export function LevelWorld({
         className="pointer-events-none absolute z-5 overflow-hidden select-none"
         style={{
           top: `${finalRoad.top}px`,
-          left: isDark ? `${finalRoad.left}px` : 0,
-          width: isDark ? `${finalRoad.width ?? roadWidth}px` : "390px",
+          left: 0,
+          width: "390px",
           height: `${finalRoad.height}px`,
         }}
       >
-        {isDark ? (
-          <img
-            src="/images/level-platfrom/dark-theme-road.svg"
-            alt=""
-            aria-hidden
-            className="select-none"
-            style={{
-              width: `${finalRoad.width ?? roadWidth}px`,
-              ...(finalRoad.mirrored ? { transform: "scaleX(-1)" } : {}),
-            }}
-          />
-        ) : (
-          <RoadArt from={finalRoad.from} to={finalRoad.to} origin={{ x: 0, y: finalRoad.top }} />
-        )}
+        <RoadArt from={finalRoad.from} to={finalRoad.to} origin={{ x: 0, y: finalRoad.top }} />
       </div>
 
       {/* Level Start Popup anchored exactly to the clicked platform */}

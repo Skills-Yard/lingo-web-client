@@ -52,7 +52,7 @@ function FlipCard({ onFlip }: { onFlip: () => void }) {
   const { rive, canvas, RiveComponent } = useRive({
     ...riveSource(FLIP_CARD.src),
     artboard: FLIP_CARD.artboard,
-    stateMachines: FLIP_CARD.stateMachine,
+    stateMachine: FLIP_CARD.stateMachine,
     autoplay: true,
     // The file's `FlipCard` view model decides which turn the machine plays; with it
     // unbound the trigger is ignored and a tap does nothing.

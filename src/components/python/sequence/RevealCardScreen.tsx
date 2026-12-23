@@ -39,7 +39,7 @@ function OrderFlipCard({ onFlip }: { onFlip: () => void }) {
   const { rive, canvas, RiveComponent } = useRive({
     ...riveSource(FLIP_CARD.src),
     artboard: FLIP_CARD.artboard,
-    stateMachines: FLIP_CARD.stateMachine,
+    stateMachine: FLIP_CARD.stateMachine,
     autoplay: true,
     autoBind: true,
     layout: LAYOUT,

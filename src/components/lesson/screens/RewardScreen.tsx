@@ -42,7 +42,7 @@ export function RewardScreen({ onContinue }: { onContinue: () => void }) {
   const { RiveComponent: Backdrop } = useRive({
     ...riveSource(HEX_RIVE_SRC),
     artboard: background.artboard,
-    stateMachines: background.stateMachine,
+    stateMachine: background.stateMachine,
     autoplay: true,
     layout: BACKGROUND_LAYOUT,
   });
