@@ -13,6 +13,7 @@ export const CHARACTER_CHOICES = [
   { id: "boy", label: "Boy" },
   { id: "anime", label: "Anime" },
   { id: "male", label: "Male" },
+  { id: "Anime_girl_Character_0", label: "Anime_girl_Character_0" },
 ] as const;
 
 export type CharacterId = (typeof CHARACTER_CHOICES)[number]["id"];
@@ -23,6 +24,7 @@ export const MENTORS = [
   { id: "girl", name: "Veena" },
   { id: "anime", name: "Zane" },
   { id: "male", name: "Deepak" },
+  { id: "Anime_girl_Character_0", name: "Deepika" },
 ] as const satisfies readonly { id: CharacterId; name: string }[];
 
 type Look = { character: CharacterId };

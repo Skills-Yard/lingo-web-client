@@ -145,6 +145,12 @@ const MODELS: Readonly<Record<CharacterId, Model>> = {
     animations: [],
     lights: FLAT_LIGHTS,
   },
+  Anime_girl_Character_0: {
+    src: "/animations/Anime_girl_Character_0.1.glb",
+    bytes: 11_394_316,
+    animations: [],
+    lights: FLAT_LIGHTS,
+  },
 };
 
 /** The character is scaled to this height, in scene units (metres), whatever units the file is in. */
