@@ -58,6 +58,11 @@ const THEMES: Record<CharacterId, Theme> = {
     light: "linear-gradient(180deg,#FCD8BE 0%,#FEEADB 52%,#FFFBF7 100%)",
     dark: "linear-gradient(180deg,#523219 0%,#30251F 55%,#17181F 100%)",
   },
+  Anime_girl_Character_0: {
+    accent: "#EE8438",
+    light: "linear-gradient(180deg,#FCD8BE 0%,#FEEADB 52%,#FFFBF7 100%)",
+    dark: "linear-gradient(180deg,#523219 0%,#30251F 55%,#17181F 100%)",
+  },
 };
 
 const SLIDE = { duration: 0.18, ease: "easeOut" } as const;
