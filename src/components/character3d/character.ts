@@ -16,7 +16,7 @@ import {
   type Object3D,
 } from "three";
 import { GLTFLoader, type GLTF } from "three/addons/loaders/GLTFLoader.js";
-import type { CharacterId } from "./characterLook";
+import { CHARACTER_MODEL_SRCS, type CharacterId } from "./characterLook";
 import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
 
 type AnimationBase = {
@@ -121,18 +121,18 @@ type Model = {
  */
 const MODELS: Readonly<Record<CharacterId, Model>> = {
   girl: {
-    src: "/animations/girl.glb",
-    bytes: 15_253_060,
+    src: CHARACTER_MODEL_SRCS.girl,
+    bytes: 2_379_412,
     animations: clipsOf({ "idle-b": "mixamo.com", talking: "mixamo.com" }),
   },
   boy: {
-    src: "/animations/Male.glb",
-    bytes: 7_526_420,
+    src: CHARACTER_MODEL_SRCS.boy,
+    bytes: 2_290_080,
     animations: clipsOf({ "idle-b": "Breathing.001", talking: "Talking" }),
   },
   anime: {
-    src: "/animations/Male_anime.glb",
-    bytes: 11_394_316,
+    src: CHARACTER_MODEL_SRCS.anime,
+    bytes: 2_254_560,
     animations: clipsOf(
       { "idle-b": "Breathing", talking: "Talking" },
       { talking: "Face.001-LipSyncAction" },
@@ -140,8 +140,8 @@ const MODELS: Readonly<Record<CharacterId, Model>> = {
     lights: FLAT_LIGHTS,
   },
   male: {
-    src: "/animations/Male_v1_flutter_web.glb",
-    bytes: 11_394_316,
+    src: CHARACTER_MODEL_SRCS.male,
+    bytes: 2_933_016,
     animations: [],
     lights: FLAT_LIGHTS,
   },
@@ -220,12 +220,9 @@ const download = async ({
   signal,
   progress,
 }: DownloadOptions): Promise<ArrayBuffer> => {
-  // The headers in next.config.ts let the browser keep an animation for a day. A
-  // versioned URL changes with the file, so it can; an unversioned one (dev) is
-  // checked with the server every time, or a replaced file would show up a day late.
   const response = await fetch(versionedUrl(src), {
     signal,
-    cache: versions[src] ? "default" : "no-cache",
+    cache: "default",
   });
   if (!response.ok)
     throw new Error(`${src} didn't load (HTTP ${response.status}).`);
@@ -233,19 +230,22 @@ const download = async ({
 
   // A compressed response streams more (decoded) bytes than `Content-Length` counts.
   const length = Number(response.headers.get("Content-Length"));
-  const total =
-    length && !response.headers.get("Content-Encoding")
-      ? length
-      : progress.bytes;
+  const exactTotal = length && !response.headers.get("Content-Encoding") ? length : 0;
+  const total = exactTotal || progress.bytes;
 
   const reader = response.body.getReader();
-  const chunks: Uint8Array<ArrayBuffer>[] = [];
+  const direct = exactTotal > 0 ? new Uint8Array(exactTotal) : null;
+  const chunks: Uint8Array[] = [];
   let received = 0;
   let percent = -1;
   for (;;) {
     const { done, value } = await reader.read();
     if (done) break;
-    chunks.push(value as Uint8Array<ArrayBuffer>);
+    if (direct && received + value.byteLength <= direct.byteLength) {
+      direct.set(value, received);
+    } else {
+      chunks.push(value);
+    }
     received += value.byteLength;
     // One update per whole percent, not one per network chunk.
     const next = Math.min(Math.floor((received / total) * 100), 100);
@@ -254,14 +254,24 @@ const download = async ({
       progress.onProgress(next / 100);
     }
   }
-  return new Blob(chunks).arrayBuffer();
+  if (direct && chunks.length === 0 && received === direct.byteLength) {
+    return direct.buffer;
+  }
+  const combined = new Uint8Array(received);
+  let offset = 0;
+  if (direct && received > 0) {
+    const prefixLen = Math.min(received - chunks.reduce((s, c) => s + c.byteLength, 0), direct.byteLength);
+    if (prefixLen > 0) {
+      combined.set(direct.subarray(0, prefixLen), 0);
+      offset = prefixLen;
+    }
+  }
+  for (const chunk of chunks) {
+    combined.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return combined.buffer;
 };
-
-/** Lets the browser paint (the "Preparing" message) before the heavy parse starts. */
-const nextPaint = () =>
-  new Promise<void>((resolve) =>
-    requestAnimationFrame(() => setTimeout(resolve, 0)),
-  );
 
 /** Parses a GLB; resolves once its textures have decoded, so the character never appears untextured. */
 const dracoLoader = new DRACOLoader();
@@ -472,8 +482,9 @@ const removeProps = (model: Group) => {
  * 0.5 m, so that it stands on the ground), and that is where it is seen.
  */
 const boundsIn = (model: Group, pose: AnimationClip | undefined) => {
-  const mixer = new AnimationMixer(model);
+  let mixer: AnimationMixer | null = null;
   if (pose) {
+    mixer = new AnimationMixer(model);
     mixer.clipAction(pose).play();
     mixer.update(0);
   }
@@ -483,7 +494,7 @@ const boundsIn = (model: Group, pose: AnimationClip | undefined) => {
     if (object instanceof SkinnedMesh) object.computeBoundingBox();
   });
   const box = new Box3().setFromObject(model);
-  mixer.uncacheRoot(model);
+  mixer?.uncacheRoot(model);
   model.updateMatrixWorld(true);
   return box;
 };
@@ -536,10 +547,10 @@ export const loadCharacter = async ({
   signal.throwIfAborted();
 
   onProgress({ phase: "prepare", fraction: 1 });
-  await nextPaint();
   signal.throwIfAborted();
 
   const gltf = await parseGlb(modelBuffer);
+  signal.throwIfAborted();
   removeProps(gltf.scene);
   applyMatteDefaults(gltf);
   const animations = await loadAnimations(

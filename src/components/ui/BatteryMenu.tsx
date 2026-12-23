@@ -8,6 +8,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import type { HTMLMotionProps } from "framer-motion";
 import { ChevronLeft, Infinity as InfinityIcon, Maximize, Minimize, UserRound } from "lucide-react";
 import { setBatteryUnlimited, useBattery } from "@/services/batteryStore";
+import { CHARACTER_MODEL_SRCS, getCharacterLook } from "@/components/character3d/characterLook";
 import { useFullscreen } from "@/hooks/useFullscreen";
 import { chooseCharacterHref, energyHref } from "@/lib/routes";
 
@@ -96,13 +97,17 @@ export function BatteryMenu({ children, className = "", buttonClassName = "", on
 
   useEffect(() => {
     if (!open) return;
+    // Warm route + selected character GLB into browser cache as soon as the menu opens.
+    router.prefetch("/choose-character");
+    const src = CHARACTER_MODEL_SRCS[getCharacterLook().character];
+    if (src) fetch(src, { cache: "default" }).catch(() => {});
     const close = (e: PointerEvent) => {
       if (e.target instanceof Node && (ref.current?.contains(e.target) || panelRef.current?.contains(e.target))) return;
       setOpen(false);
     };
     document.addEventListener("pointerdown", close);
     return () => document.removeEventListener("pointerdown", close);
-  }, [open]);
+  }, [open, router]);
 
   return (
     <div ref={ref} className={className}>

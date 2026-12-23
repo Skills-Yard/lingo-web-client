@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button3D } from "@/components/ui/Button3D";
+import { prefetchCharacters } from "./characterCache";
 import {
   MENTORS,
   setCharacter,
@@ -79,10 +80,27 @@ export function ChooseCharacterScreen({ onClose }: ChooseCharacterScreenProps) {
   const mentor = MENTORS[index];
   const theme = THEMES[mentor.id];
 
+  const [readyMentor, setReadyMentor] = useState<CharacterId | null>(null);
+
   const go = (step: number) => {
     setDirection(step);
     setPicked(MENTORS[(index + step + MENTORS.length) % MENTORS.length].id);
   };
+
+  const handleReady = useCallback(() => {
+    setReadyMentor(mentor.id);
+  }, [mentor.id]);
+
+  useEffect(() => {
+    if (readyMentor !== mentor.id) return;
+    const total = MENTORS.length;
+    const order: CharacterId[] = [
+      MENTORS[(index + 1) % total].id,
+      MENTORS[(index - 1 + total) % total].id,
+      ...MENTORS.map((m) => m.id).filter((id) => id !== mentor.id),
+    ];
+    return prefetchCharacters([...new Set(order)].filter((id) => id !== mentor.id));
+  }, [readyMentor, mentor.id, index]);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -145,6 +163,7 @@ export function ChooseCharacterScreen({ onClose }: ChooseCharacterScreenProps) {
               id={mentor.id}
               name={mentor.name}
               accent={theme.accent}
+              onReady={handleReady}
             />
           </div>
           <ArrowButton

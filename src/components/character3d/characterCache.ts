@@ -25,6 +25,7 @@ export type CachedCharacter =
 type Entry = {
   state: CachedCharacter;
   controller: AbortController;
+  promise: Promise<void>;
   /** Screens showing it now. */
   users: number;
   freeTimer: ReturnType<typeof setTimeout> | undefined;
@@ -41,8 +42,26 @@ const START: CachedCharacter = { status: "loading", phase: "download", fraction:
 
 const entries = new Map<CharacterId, Entry>();
 const listeners = new Set<() => void>();
+let readySnapshot: Character[] = [];
 
-const emit = () => listeners.forEach((listener) => listener());
+const rebuildReadySnapshot = () => {
+  const next: Character[] = [];
+  for (const entry of entries.values()) {
+    if (entry.state.status === "ready") next.push(entry.state.character);
+  }
+  if (
+    next.length === readySnapshot.length &&
+    next.every((char, i) => readySnapshot[i] === char)
+  ) {
+    return;
+  }
+  readySnapshot = next;
+};
+
+const emit = () => {
+  rebuildReadySnapshot();
+  listeners.forEach((listener) => listener());
+};
 
 const subscribe = (listener: () => void) => {
   listeners.add(listener);
@@ -68,7 +87,11 @@ const free = (id: CharacterId, entry: Entry) => {
 /** Starts loading `id`; the entry has no users yet. */
 const start = (id: CharacterId): Entry => {
   const controller = new AbortController();
-  const entry: Entry = { state: START, controller, users: 0, freeTimer: undefined };
+  let resolvePromise!: () => void;
+  const promise = new Promise<void>((resolve) => {
+    resolvePromise = resolve;
+  });
+  const entry: Entry = { state: START, controller, promise, users: 0, freeTimer: undefined };
   entries.set(id, entry);
   loadCharacter({
     id,
@@ -77,16 +100,47 @@ const start = (id: CharacterId): Entry => {
   }).then(
     (character) => {
       // Freed meanwhile (nobody wanted it for `KEEP_MS`).
-      if (entries.get(id) !== entry) return disposeCharacter(character.scene);
+      if (entries.get(id) !== entry) {
+        disposeCharacter(character.scene);
+        return resolvePromise();
+      }
       update(entry, { status: "ready", character });
+      if (entry.users === 0 && !entry.freeTimer) {
+        entry.freeTimer = setTimeout(() => free(id, entry), KEEP_MS);
+      }
+      resolvePromise();
     },
     (error: unknown) => {
-      if (controller.signal.aborted) return;
+      if (controller.signal.aborted) return resolvePromise();
       console.error(`The ${id} character couldn't be loaded.`, error);
       update(entry, { status: "error", message: error instanceof Error ? error.message : "Something went wrong." });
+      resolvePromise();
     },
   );
   return entry;
+};
+
+/** Warms `ids` strictly one at a time in the background with an idle yield between loads (no main-thread contention). */
+export const prefetchCharacters = (ids: readonly CharacterId[]) => {
+  let cancelled = false;
+  (async () => {
+    for (const id of ids) {
+      if (cancelled) return;
+      const existing = entries.get(id);
+      if (existing) {
+        if (existing.state.status === "loading") await existing.promise;
+        continue;
+      }
+      // Small yield so UI animations and active 3D frames stay smooth before starting next download/parse.
+      await new Promise((r) => setTimeout(r, 120));
+      if (cancelled) return;
+      const entry = entries.get(id) ?? start(id);
+      await entry.promise;
+    }
+  })();
+  return () => {
+    cancelled = true;
+  };
 };
 
 /** A screen starts showing `id`: loads it unless it is loaded or loading. Returns what lets go of it. */
@@ -116,6 +170,12 @@ export const useCachedCharacter = (id: CharacterId): CachedCharacter => {
   useEffect(() => acquire(id), [id]);
   return useSyncExternalStore(subscribe, () => entries.get(id)?.state ?? START, () => START);
 };
+
+const EMPTY_READY: Character[] = [];
+
+/** Every character currently ready in cache (for incremental GPU warm-up). */
+export const useReadyCharacters = (): readonly Character[] =>
+  useSyncExternalStore(subscribe, () => readySnapshot, () => EMPTY_READY);
 
 /** Loads a failed character again (the screen showing it keeps its hold on it). */
 export const retryCachedCharacter = (id: CharacterId) => {

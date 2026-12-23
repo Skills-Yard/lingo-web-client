@@ -170,8 +170,8 @@ const FRAMING_CAMERA: Record<PortraitFraming, readonly [number, number, number]>
   face: [0, 1.62, 1.75],
 };
 
-/** The hips bone, whatever the rig calls it (`mixamorigHips`, `J_Bip_C_Hips`). */
-const HIPS_NAME = /hips$/i;
+/** The hips bone, whatever the rig calls it (`mixamorigHips`, `J_Bip_C_Hips`, `CC_Base_Hip`). */
+const HIPS_NAME = /hips?$/i;
 /** The head bone (`mixamorigHead`, `J_Bip_C_Head`; not the `…HeadTop_End` tip). */
 const HEAD_NAME = /head$/i;
 
