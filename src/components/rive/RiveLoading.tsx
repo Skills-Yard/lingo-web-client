@@ -1,11 +1,12 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useRiveFilesProgress } from "@/lib/rive/riveCache";
 
-/** Shown while the app's `.riv` files load at the start: a bar that fills with
+/** Shown while the route's `.riv` files load: a bar that fills with
  * the real download (then parse) progress. */
 export function RiveLoading() {
-  return <LoadingBar progress={useRiveFilesProgress()} />;
+  return <LoadingBar progress={useRiveFilesProgress(usePathname())} />;
 }
 
 /** The full-screen loading bar: `progress` is 0 to 1. */

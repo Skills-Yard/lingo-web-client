@@ -20,9 +20,8 @@ export const MODULE_AUDIO = {
   target: [
     [
       moduleAudio("Move_the_cube_to_target.mp3"),
-      moduleAudio("the_robot_is_holding_the_cube.mp3"),
+      moduleAudio("the_target_aera_is_marked_on_the_table.mp3"),
     ],
-    [moduleAudio("the_target_aera_is_marked_on_the_table.mp3")],
     [moduleAudio("let's_move_the_cube_in_the_target_area.mp3")],
   ],
   reachTarget: [

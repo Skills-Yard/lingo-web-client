@@ -15,9 +15,9 @@ import {
 import.meta.turbopackHot?.decline();
 
 /**
- * Every `.riv` the app draws, downloaded and parsed ONCE, up front, before any
- * screen mounts (see `RiveAssetsGate`, which sits in the root layout, so it holds
- * for whichever route the app is opened on).
+ * Every `.riv` the app draws, downloaded and parsed ONCE. A screen waits only for
+ * the files its route draws (`SKIPPED_BY_ROUTE`, and `RiveAssetsGate` in the root
+ * layout); the others are fetched after those, in the background.
  *
  * Why: a canvas that is given a URL (`useRive({ src })`) downloads the file and
  * parses all of it again — 130–180 ms per file on a desktop (measured), a second
@@ -28,7 +28,7 @@ import.meta.turbopackHot?.decline();
  * (measured), so the parsed `RiveFile` is the whole cache: no artboard needs
  * keeping separately. Every canvas and host takes its file from `riveSource()`.
  *
- * All files download at the same time (not one behind another), and are parsed as
+ * A route's files download at the same time (not one behind another), and are parsed as
  * they land, one at a time. A file that fails to download or parse never blocks
  * the app: `riveSource()` then hands back the URL and that canvas loads it itself.
  *
@@ -39,15 +39,35 @@ import.meta.turbopackHot?.decline();
 export const RIVE_FILES = [
   // `bytes`: the decoded size, used for the progress bar until (or unless) the
   // server reports a usable `Content-Length` (it doesn't for compressed responses).
-  { src: HEX_RIVE_SRC, bytes: 6_160_285 },
-  { src: PROGRESS_BAR.src, bytes: 11_988_609 },
-  { src: BATTERY.src, bytes: 6_830_856 },
-  { src: SEQUENCE_ROOM.src, bytes: 4_399_379 },
+  { src: HEX_RIVE_SRC, bytes: 4_064_878 },
+  { src: PROGRESS_BAR.src, bytes: 3_474_165 },
+  { src: BATTERY.src, bytes: 1_121_540 },
+  { src: SEQUENCE_ROOM.src, bytes: 4_335_859 },
   { src: COMMAND_ROBOT.src, bytes: 264_119 },
   { src: GEM.src, bytes: 96_439 },
 ] as const;
 
-export type RiveFilesStatus = "loading" | "loaded";
+/**
+ * The files a route never draws, so it does not wait for them. A route that is not
+ * listed waits for every file. When a screen starts drawing one of these, take it
+ * out here: until then its canvas would download the file a second time.
+ */
+const SKIPPED_BY_ROUTE: readonly { routes: readonly string[]; skip: readonly string[] }[] = [
+  {
+    routes: ["/home", "/level", "/dashboard", "/league", "/energy", "/profile", "/careers", "/feed", "/events"],
+    skip: [SEQUENCE_ROOM.src, COMMAND_ROBOT.src],
+  },
+  { routes: ["/module/commands", "/module/conditions", "/module1"], skip: [SEQUENCE_ROOM.src] },
+  { routes: ["/onboarding"], skip: [SEQUENCE_ROOM.src, COMMAND_ROBOT.src, BATTERY.src] },
+  { routes: ["/character"], skip: RIVE_FILES.map(({ src }) => src) },
+];
+
+const neededFor = (pathname: string): string[] => {
+  const rule = SKIPPED_BY_ROUTE.find(({ routes }) =>
+    routes.some((route) => pathname === route || pathname.startsWith(`${route}/`)),
+  );
+  return RIVE_FILES.map(({ src }) => src).filter((src) => !rule?.skip.includes(src));
+};
 
 type Entry = {
   src: string;
@@ -74,25 +94,23 @@ const DOWNLOAD_SHARE = 0.9;
 /** A download that gets nothing for this long is given up on (its canvases load it themselves). */
 const STALL_MS = 30_000;
 
-let status: RiveFilesStatus = "loading";
-let progress = 0;
 let preload: Promise<void> | null = null;
-const statusListeners = new Set<() => void>();
-const progressListeners = new Set<() => void>();
+const listeners = new Set<() => void>();
+const notify = () => listeners.forEach((listener) => listener());
 
-const updateProgress = () => {
+const isReady = (pathname: string) => neededFor(pathname).every((src) => entries.get(src)?.settled);
+
+/** How much of the files `pathname` waits for is in, 0 to 1. */
+const progressOf = (pathname: string) => {
   let done = 0;
   let all = 0;
-  entries.forEach((entry) => {
+  for (const src of neededFor(pathname)) {
+    const entry = entries.get(src)!;
     all += entry.total;
     const downloaded = Math.min(entry.received / entry.total, 1);
     done += entry.total * (entry.settled ? 1 : downloaded * DOWNLOAD_SHARE);
-  });
-  const next = all ? done / all : 0;
-  // Never backwards: a real `Content-Length` can replace an estimate mid-way.
-  if (next <= progress) return;
-  progress = next;
-  progressListeners.forEach((listener) => listener());
+  }
+  return all ? done / all : 1;
 };
 
 /**
@@ -134,7 +152,7 @@ const download = async (entry: Entry): Promise<ArrayBuffer> => {
       entry.received += value.length;
       // Past the estimate (a file that has grown): keep the bar just short of full.
       if (entry.received > entry.total) entry.total = entry.received * 1.02;
-      updateProgress();
+      notify();
     }
     const all = new Uint8Array(entry.received);
     let offset = 0;
@@ -173,14 +191,9 @@ const parse = async (entry: Entry, buffer: ArrayBuffer): Promise<void> => {
   entry.parseMs = performance.now() - started;
 };
 
-const finish = (next: RiveFilesStatus) => {
-  status = next;
-  statusListeners.forEach((listener) => listener());
-};
-
 const debugging = () => process.env.NODE_ENV !== "production" || window.location.search.includes("riveDebug");
 
-/** Starts every download (only the first call does anything). */
+/** Starts the downloads, the current route's files first (only the first call does anything). */
 export const preloadRiveFiles = (): Promise<void> => {
   if (preload) return preload;
   configureRiveRuntime();
@@ -189,72 +202,65 @@ export const preloadRiveFiles = (): Promise<void> => {
   // Parsing is serial: the files land in any order, and each waits for the one before.
   let parsing: Promise<void> = Promise.resolve();
 
-  preload = Promise.all(
-    [...entries.values()].map(async (entry) => {
-      const downloadStarted = performance.now();
-      try {
-        const buffer = await download(entry);
-        entry.downloadMs = performance.now() - downloadStarted;
-        entry.buffer = buffer;
-        await runtime;
-        parsing = parsing.then(() => parse(entry, buffer));
-        await parsing;
-      } catch (error) {
-        console.error(`Preloading ${entry.src} failed; each canvas will load it itself.`, error);
-      } finally {
-        // Whatever happened, this file is done; the bar must still be able to finish.
-        entry.settled = true;
-        updateProgress();
-      }
-    }),
-  ).then(() => {
-    progress = 1;
-    progressListeners.forEach((listener) => listener());
-    finish("loaded");
-    if (debugging()) {
-      console.info(
-        `[rive] ${entries.size} files ready in ${Math.round(performance.now() - started)} ms`,
-        [...entries.values()].map((entry) => ({
-          file: entry.src,
-          MB: Number((entry.received / 1e6).toFixed(2)),
-          downloadMs: Math.round(entry.downloadMs),
-          parseMs: Math.round(entry.parseMs),
-          cached: entry.file ? "parsed" : entry.buffer ? "bytes only" : "FAILED",
-        })),
-      );
+  const load = async (entry: Entry) => {
+    const downloadStarted = performance.now();
+    try {
+      const buffer = await download(entry);
+      entry.downloadMs = performance.now() - downloadStarted;
+      entry.buffer = buffer;
+      await runtime;
+      parsing = parsing.then(() => parse(entry, buffer));
+      await parsing;
+    } catch (error) {
+      console.error(`Preloading ${entry.src} failed; each canvas will load it itself.`, error);
+    } finally {
+      // Whatever happened, this file is done; the bar must still be able to finish.
+      entry.settled = true;
+      notify();
     }
-  });
+  };
+
+  const first = neededFor(window.location.pathname);
+  const loadAll = (wanted: boolean) =>
+    Promise.all([...entries.values()].filter((entry) => first.includes(entry.src) === wanted).map(load));
+  // The rest only once the screen has what it draws, so they don't share its bandwidth.
+  preload = loadAll(true)
+    .then(() => loadAll(false))
+    .then(() => {
+      if (debugging()) {
+        console.info(
+          `[rive] ${entries.size} files ready in ${Math.round(performance.now() - started)} ms`,
+          [...entries.values()].map((entry) => ({
+            file: entry.src,
+            MB: Number((entry.received / 1e6).toFixed(2)),
+            downloadMs: Math.round(entry.downloadMs),
+            parseMs: Math.round(entry.parseMs),
+            cached: entry.file ? "parsed" : entry.buffer ? "bytes only" : "FAILED",
+          })),
+        );
+      }
+    });
   return preload;
 };
 
 // Start as the app's code loads, not when the first component subscribes.
 if (typeof window !== "undefined") void preloadRiveFiles();
 
-const subscribeStatus = (listener: () => void) => {
-  statusListeners.add(listener);
+const subscribe = (listener: () => void) => {
+  listeners.add(listener);
   void preloadRiveFiles();
   return () => {
-    statusListeners.delete(listener);
+    listeners.delete(listener);
   };
 };
 
-/** Where the preload stands; subscribing starts it. "loading" on the server. */
-export const useRiveFilesStatus = (): RiveFilesStatus =>
-  useSyncExternalStore(subscribeStatus, () => status, () => "loading");
+/** Whether every file `pathname` draws is in; subscribing starts the preload. False on the server. */
+export const useRiveFilesReady = (pathname: string): boolean =>
+  useSyncExternalStore(subscribe, () => isReady(pathname), () => false);
 
-/** How much of every file is in, 0 to 1 (downloaded, then parsed). 0 on the server. */
-export const useRiveFilesProgress = (): number =>
-  useSyncExternalStore(
-    (listener) => {
-      progressListeners.add(listener);
-      void preloadRiveFiles();
-      return () => {
-        progressListeners.delete(listener);
-      };
-    },
-    () => progress,
-    () => 0,
-  );
+/** How much of those files is in, 0 to 1 (downloaded, then parsed). 0 on the server. */
+export const useRiveFilesProgress = (pathname: string): number =>
+  useSyncExternalStore(subscribe, () => progressOf(pathname), () => 0);
 
 /**
  * What to give `new Rive()` / `useRive()` for `src`: the shared parsed file once

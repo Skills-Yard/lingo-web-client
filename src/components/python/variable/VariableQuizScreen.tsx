@@ -391,6 +391,7 @@ export function VariableQuizScreen({ screen }: { screen: ScreenDef }) {
 
   return (
     <StageShell
+      voiceStage={stageIndex}
       step={screen.step}
       total={VARIABLE_STEPS}
       onBack={() => router.push(variablePrevious(screen.step))}

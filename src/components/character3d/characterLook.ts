@@ -25,7 +25,7 @@ export const CHARACTER_MODEL_SRCS: Readonly<Record<CharacterId, string>> = {
   boy: "/animations/Male.glb",
   anime: "/animations/Male_anime.glb",
   male: "/animations/Male_v1_flutter_web.glb",
-  camila: "/animations/Camila_full_v7.glb",
+  camila: "/animations/Camila_lite.glb",
   Anime_girl_Character_0: "/animations/Anime_girl_Character_0.1.glb",
 };
 

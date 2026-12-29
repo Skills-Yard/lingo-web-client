@@ -343,6 +343,7 @@ export function DataTypesScreen({ screen }: { screen: ScreenDef }) {
 
   return (
     <StageShell
+      voiceStage={stageIndex}
       step={screen.step}
       total={DATATYPES_STEPS}
       onBack={() => router.push(datatypesPrevious(screen.step))}

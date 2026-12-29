@@ -1,14 +1,18 @@
 "use client";
 
-import { useEffect, useMemo, useRef, type ComponentRef } from "react";
+import { useEffect, useMemo, useRef, useState, type ComponentRef } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
+import { PMREMGenerator } from "three";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { voiceTime } from "./voiceClock";
 import {
   AnimationMixer,
   CanvasTexture,
   LoopOnce,
   LoopRepeat,
+  NeutralToneMapping,
+  NoToneMapping,
   type AnimationAction,
 } from "three";
 import type { Character, LightRig } from "./character";
@@ -62,11 +66,7 @@ export const AnimatedCharacter = ({
     const playbacks = new Map<string, Playback>();
     for (const { id, clip, lipSync: lipClip } of character.animations) {
       const body = mixer.clipAction(clip);
-      // A voice line's clip (Camila's `speech:…`) is as long as its audio: played once and held, never started over.
-      if (id.startsWith("speech:")) {
-        body.setLoop(LoopOnce, 1);
-        body.clampWhenFinished = true;
-      } else body.setLoop(LoopRepeat, Infinity);
+      body.setLoop(LoopRepeat, Infinity);
       const lips = lipSync && lipClip ? mixer.clipAction(lipClip) : null;
       lips?.setLoop(LoopRepeat, Infinity);
       playbacks.set(id, { body, lips });
@@ -74,6 +74,28 @@ export const AnimatedCharacter = ({
     return { mixer, playbacks };
   }, [character, lipSync]);
   const current = useRef<Playback | null>(null);
+
+  // A voice line's clip is made from its file the first time it is asked for; until it is ready the last pose carries on.
+  const [built, setBuilt] = useState(0);
+  useEffect(() => {
+    if (!animationId.startsWith("speech:") || playbacks.has(animationId) || !character.speech) return;
+    let cancelled = false;
+    character
+      .speech(animationId.slice("speech:".length))
+      .then((clip) => {
+        if (cancelled) return;
+        // As long as its audio: played once and held, never started over.
+        const body = mixer.clipAction(clip);
+        body.setLoop(LoopOnce, 1);
+        body.clampWhenFinished = true;
+        playbacks.set(animationId, { body, lips: null });
+        setBuilt((count) => count + 1);
+      })
+      .catch((error) => console.error(error));
+    return () => {
+      cancelled = true;
+    };
+  }, [character, mixer, playbacks, animationId]);
 
   // Start the chosen animation, blending out of the one that was playing.
   useEffect(() => {
@@ -92,7 +114,7 @@ export const AnimatedCharacter = ({
       previous.lips?.fadeOut(FADE_SECONDS);
     }
     current.current = next;
-  }, [playbacks, animationId, runToken]);
+  }, [playbacks, animationId, runToken, built]);
 
   // The mouth: starts over with the body, or when `lipSync` turns on, and goes still when it turns off.
   useEffect(() => {
@@ -144,18 +166,48 @@ export const StaticCharacter = ({ character }: { character: Character }) => {
   return <primitive object={character.scene} />;
 };
 
+/**
+ * A glTF viewer's look, for a PBR model: all its light comes from a studio environment (three's own procedural room,
+ * nothing to download), with the Neutral tone mapping at `exposure`. Put back as it was when the character leaves.
+ */
+const Studio = ({ exposure }: { exposure: number }) => {
+  const get = useThree((state) => state.get);
+  useEffect(() => {
+    const { gl, scene, invalidate } = get();
+    const generator = new PMREMGenerator(gl);
+    const room = new RoomEnvironment();
+    const target = generator.fromScene(room, 0.04);
+    scene.environment = target.texture;
+    invalidate();
+    return () => {
+      scene.environment = null;
+      gl.toneMapping = NoToneMapping;
+      gl.toneMappingExposure = 1;
+      room.dispose();
+      target.dispose();
+      generator.dispose();
+    };
+  }, [get]);
+  // Set on every frame drawn: the canvas's own `flat` puts "no tone mapping" back whenever it is configured again.
+  useFrame(({ gl }) => {
+    gl.toneMapping = NeutralToneMapping;
+    gl.toneMappingExposure = exposure;
+  });
+  return null;
+};
+
 /** The light the character is seen in, wherever it is shown: its own rig (`Character.lights`). */
-export const SceneLights = ({ lights }: { lights: LightRig }) => (
-  <>
-    <hemisphereLight args={["#ffffff", lights.ground, lights.ambient]} />
-    <directionalLight position={[3, 5, 4]} intensity={lights.key} />
-    <directionalLight
-      position={[-4, 3, -3]}
-      intensity={lights.rim}
-      color="#7fe0c8"
-    />
-  </>
-);
+export const SceneLights = ({ lights }: { lights: LightRig }) =>
+  lights.studio ? (
+    <Studio exposure={lights.studio.exposure} />
+  ) : (
+    <>
+      <hemisphereLight args={["#ffffff", lights.ground, lights.ambient]} />
+      <directionalLight position={[3, 5, 4]} intensity={lights.key} />
+      <directionalLight position={[-4, 3, -3]} intensity={lights.rim} color="#7fe0c8" />
+      {lights.front !== undefined && <directionalLight position={[0, 1.8, 4]} intensity={lights.front} />}
+    </>
+  );
 
 const SHADOW_TEXTURE_SIZE = 128;
 
@@ -263,7 +315,7 @@ export const CharacterScene = ({
   onLoop,
 }: CharacterSceneProps) => (
   <Canvas
-    dpr={[1, 2]}
+    dpr={2}
     camera={{ fov: 32, near: 0.1, far: 50, position: CAMERA_POSITION }}
     gl={{ antialias: true, alpha: true }}
     // No tone mapping: the skin texture shows in its own colours instead of ACES' dimmer, flatter ones.

@@ -1,4 +1,5 @@
 import { CharacterFace } from "@/components/python/sequence/sequenceFlow";
+import { VoiceScope } from "@/lib/levelVoice";
 import { VariableCharacterGate } from "@/components/python/variable/VariableCharacterGate";
 
 /**
@@ -11,7 +12,9 @@ import { VariableCharacterGate } from "@/components/python/variable/VariableChar
 export default function DataTypesLayout({ children }: { children: React.ReactNode }) {
   return (
     <VariableCharacterGate>
-      <CharacterFace>{children}</CharacterFace>
+      <VoiceScope module="datatypes">
+        <CharacterFace>{children}</CharacterFace>
+      </VoiceScope>
     </VariableCharacterGate>
   );
 }

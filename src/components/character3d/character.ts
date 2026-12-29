@@ -17,7 +17,7 @@ import {
 } from "three";
 import { GLTFLoader, type GLTF } from "three/addons/loaders/GLTFLoader.js";
 import { CHARACTER_MODEL_SRCS, type CharacterId } from "./characterLook";
-import { CAMILA_SPEECH_CLIPS } from "./camilaSpeech";
+import { camilaFaceClip, camilaFaceUrl } from "./camilaFace";
 import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
 
 type AnimationBase = {
@@ -31,7 +31,7 @@ type AnimationSpec =
    * `lipSync` names another of its clips, one that only moves the mouth (the face's
    * morph targets); it plays together with this one.
    */
-  | (AnimationBase & { clip: string; lipSync?: string; still?: boolean; bodyFrom?: string })
+  | (AnimationBase & { clip: string; lipSync?: string; still?: boolean })
   /** A Mixamo animation exported "without skin", in a file of its own. */
   | (AnimationBase & { src: string });
 
@@ -56,6 +56,13 @@ type AnimationId = (typeof ANIMATIONS)[number]["id"];
  * A clip held on its first frame (a 1 s loop of one pose). Camila's idle is `Body`, a minute of
  * gestures, so standing still is its first frame, held (the pose every voice clip starts from).
  */
+/** Radians about the head bone's x; negative is up. */
+const STILL_HEAD_LIFT = -0.37;
+const HEAD_AXIS = new Vector3(1, 0, 0);
+/** Radians about the straight-ahead direction (given here in the neck's space): her eyes are 4.7° off level. */
+const STILL_HEAD_ROLL = -0.082;
+const ROLL_AXIS = new Vector3(0, 0.53, 0.848).normalize();
+
 const frozen = (clip: AnimationClip): AnimationClip =>
   new AnimationClip(
     `${clip.name}.still`,
@@ -63,30 +70,53 @@ const frozen = (clip: AnimationClip): AnimationClip =>
     clip.tracks.map((track) => {
       const size = track.getValueSize();
       const first = Array.from(track.values.slice(0, size));
+      // Her head, as exported, reads as bowed and leans to one side: turned up and levelled here in the pose, so every framing shows the same.
+      if (/CC_Base_Head\.quaternion$/.test(track.name)) new Quaternion().setFromAxisAngle(HEAD_AXIS, STILL_HEAD_LIFT).premultiply(new Quaternion().setFromAxisAngle(ROLL_AXIS, STILL_HEAD_ROLL)).multiply(new Quaternion().fromArray(first)).toArray(first);
       const Track = track.constructor as new (name: string, times: number[], values: number[]) => KeyframeTrack;
       return new Track(track.name, [0, 1], [...first, ...first]);
     }),
   );
 
-/** The tracks of a voice clip that are the face (the jaw, teeth, tongue and the morph targets). */
-const FACE_TRACK = /JawRoot|Teeth|Tongue|morphTargetInfluences/;
+/** Each bone of an arm, and the one it points at. */
+const ARM_CHAIN = [["Clavicle", "Upperarm"], ["Upperarm", "Forearm"], ["Forearm", "Hand"], ["Hand", "Mid1"]] as const;
+
+/** Where each bone points with the arms hanging at the sides, for her left one: out from the body, up, forward. */
+const ARM_AIM: Partial<Record<string, readonly [number, number, number]>> = {
+  Upperarm: [0.2, -0.98, -0.02],
+  Forearm: [0.09, -0.99, 0.08],
+  Hand: [0.02, -0.99, 0.12],
+};
 
 /**
- * Camila's voice clips (`Speech_…`) move only the face (jaw, teeth, tongue, morph targets), as long as
- * their mp3. The rest of the rig is held in `body`'s first frame (the standing pose the idle holds), so
- * a line moves exactly what its audio says and no gesture of `Body` (a minute of unrelated ones) plays.
+ * Lets her arms hang at her sides in the held pose `clip`, both the same (as exported they are held out, and the two shoulders
+ * stand differently: the right clavicle is turned to mirror the left). `clip` is changed in place.
  */
-const withBody = (speech: AnimationClip, body: AnimationClip): AnimationClip => {
-  const held = frozen(body).tracks.filter((track) => !FACE_TRACK.test(track.name));
-  const stretched = held.map((track) => {
-    const size = track.getValueSize();
-    const Track = track.constructor as new (name: string, times: number[], values: number[]) => KeyframeTrack;
-    return new Track(track.name, [0, speech.duration], Array.from(track.values.slice(0, size)).concat(Array.from(track.values.slice(0, size))));
-  });
-  return new AnimationClip(speech.name, speech.duration, [
-    ...speech.tracks.filter((track) => FACE_TRACK.test(track.name)),
-    ...stretched,
-  ]);
+const hangArms = (model: Object3D, clip: AnimationClip) => {
+  const mixer = new AnimationMixer(model);
+  mixer.clipAction(clip).play();
+  mixer.update(0);
+  model.updateMatrixWorld(true);
+  const bone = (name: string) => model.getObjectByName(`CC_Base_${name}`);
+  const direction = (from: Object3D, to: Object3D) => to.getWorldPosition(new Vector3()).sub(from.getWorldPosition(new Vector3())).normalize();
+  const aim = (from: Object3D, to: Object3D, wanted: Vector3) => {
+    if (!from.parent) return;
+    const turned = new Quaternion().setFromUnitVectors(direction(from, to), wanted).multiply(from.getWorldQuaternion(new Quaternion()));
+    from.quaternion.copy(from.parent.getWorldQuaternion(new Quaternion()).invert().multiply(turned));
+    from.updateMatrixWorld(true);
+    const track = clip.tracks.find((candidate) => candidate.name === `${from.name}.quaternion`);
+    if (track) for (let key = 0; key < track.times.length; key += 1) from.quaternion.toArray(track.values, key * 4);
+  };
+  for (const [name, next] of ARM_CHAIN) {
+    const [left, leftNext, right, rightNext] = [`L_${name}`, `L_${next}`, `R_${name}`, `R_${next}`].map(bone);
+    if (!left || !leftNext || !right || !rightNext) continue;
+    const hang = ARM_AIM[name];
+    if (hang) aim(left, leftNext, new Vector3(...hang).normalize());
+    const mirrored = direction(left, leftNext);
+    mirrored.x = -mirrored.x;
+    aim(right, rightNext, mirrored);
+  }
+  mixer.stopAllAction();
+  mixer.uncacheRoot(model);
 };
 
 const clipsOf = (
@@ -110,6 +140,10 @@ export type LightRig = {
   ground: string;
   key: number;
   rim: number;
+  /** A soft white lamp straight in front (none when left out): an even, flattering light on the face. */
+  front?: number;
+  /** Lit by a studio environment with Neutral tone mapping instead of the lamps above, which are then unused (see `Studio`). */
+  studio?: { exposure: number };
 };
 
 /** The original rig, tuned on the girl and the boy: their textures have the shading painted in. */
@@ -142,6 +176,8 @@ type Model = {
   animations: readonly AnimationSpec[];
   /** The light it is seen in; the original rig when left out. */
   lights?: LightRig;
+  /** How far (radians, negative is up) the close-up turns the head from the idle pose; `portraitHost.tsx`'s own when left out. */
+  closeHeadLift?: number;
 };
 
 /**
@@ -157,13 +193,8 @@ type Model = {
  * for some line we don't have, so a stand-in) that plays with his Talking. `Male.glb` and
  * `Male_anime.glb` are spelt exactly so: a host that cares about case needs it.
  */
-/** Camila's PBR textures are dark under the default rig: more ambient and a gentler key. */
-const CAMILA_LIGHTS: LightRig = {
-  ambient: 2.6,
-  ground: "#f2ece6",
-  key: 2.2,
-  rim: 1.0,
-};
+/** Camila's PBR materials are shown as a glTF viewer shows them: studio environment, Neutral tone mapping, exposure 1.8. */
+const CAMILA_LIGHTS: LightRig = { ...DEFAULT_LIGHTS, studio: { exposure: 1.8 } };
 
 const MODELS: Readonly<Record<CharacterId, Model>> = {
   girl: {
@@ -187,13 +218,11 @@ const MODELS: Readonly<Record<CharacterId, Model>> = {
   },
   camila: {
     src: CHARACTER_MODEL_SRCS.camila,
-    bytes: 42_968_812,
-    animations: [
-      ...ANIMATIONS.map(({ id, label }) => ({ id, label, clip: "Body", still: true })),
-      // One clip per voice line of the Command module (body and mouth in one), picked by `speech:<mp3 name>`.
-      ...CAMILA_SPEECH_CLIPS.map((name) => ({ id: `speech:${name}`, label: name, clip: `Speech_${name}`, bodyFrom: "Body" })),
-    ],
+    bytes: 7_715_100,
+    // Her voice lines (`speech:<mp3 name>`) are not clips of the file: see `Character.speech`.
+    animations: ANIMATIONS.map(({ id, label }) => ({ id, label, clip: "Body", still: true })),
     lights: CAMILA_LIGHTS,
+    closeHeadLift: 0,
   },
   male: {
     src: CHARACTER_MODEL_SRCS.male,
@@ -228,6 +257,9 @@ export type Character = {
   animations: CharacterAnimation[];
   /** The light it is seen in (`SceneLights`). */
   lights: LightRig;
+  closeHeadLift?: number;
+  /** Camila only: makes the clip of a voice line (`speech:<name>`) from its JSON file. */
+  speech?: (name: string) => Promise<AnimationClip>;
 };
 
 export type LoadProgress = {
@@ -462,11 +494,7 @@ const loadAnimations = async (
         return {
           id,
           label,
-          clip: spec.still
-            ? frozen(named(spec.clip))
-            : spec.bodyFrom
-              ? withBody(named(spec.clip), named(spec.bodyFrom))
-              : named(spec.clip),
+          clip: spec.still ? frozen(named(spec.clip)) : named(spec.clip),
           lipSync: spec.lipSync ? named(spec.lipSync) : null,
         };
       }
@@ -482,6 +510,35 @@ const loadAnimations = async (
       };
     }),
   );
+
+/** Multiplied over the shirt's brown texture to make it the design's maroon (linear RGB). */
+const SHIRT_TINT = [0.36, 0.004, 0.04] as const;
+/** The brows, darkened as in the design. */
+const BROW_SHADE = 0.35;
+
+/**
+ * Camila's hair, brows and lashes are alpha-cut layers, shown as exported (blending them instead piled the hair up in
+ * patches over her face and thickened the brows). No `alphaToCoverage`: on a see-through canvas it lets the page behind
+ * show through the cut edges, as a pale fringe round the brows and specks on the forehead.
+ */
+const tuneCamila = (scene: Object3D) => {
+  scene.traverse((object) => {
+    if (!(object instanceof Mesh)) return;
+    for (const material of materialsOf(object)) {
+      if (material instanceof MeshStandardMaterial && /shirt/i.test(material.name)) material.color.setRGB(...SHIRT_TINT);
+      if (material instanceof MeshStandardMaterial && /Brow/.test(material.name)) material.color.setScalar(BROW_SHADE);
+      // The brows are blended with their own soft alpha: cut, their thin strands vanish or clot into blocks when she is small.
+      if (/Brow/.test(material.name)) {
+        material.alphaTest = 0.01;
+        material.transparent = true;
+        material.depthWrite = false;
+        material.polygonOffset = true;
+        material.polygonOffsetFactor = -2;
+        material.needsUpdate = true;
+      }
+    }
+  });
+};
 
 /**
  * glTF says a material with no metallic or roughness factor is fully metal and fully
@@ -588,7 +645,7 @@ export const loadCharacter = async ({
   signal,
   onProgress,
 }: LoadOptions): Promise<Character> => {
-  const { src, bytes, animations: specs, lights = DEFAULT_LIGHTS } = MODELS[id];
+  const { src, bytes, animations: specs, lights = DEFAULT_LIGHTS, closeHeadLift } = MODELS[id];
   // The small animation files first: one that's missing fails now, not after the big model.
   const files = new Map<string, ArrayBuffer>();
   for (const spec of specs) {
@@ -613,6 +670,7 @@ export const loadCharacter = async ({
   signal.throwIfAborted();
   removeProps(gltf.scene);
   applyMatteDefaults(gltf);
+  if (id === "camila") tuneCamila(gltf.scene);
   const animations = await loadAnimations(
     specs,
     src,
@@ -620,11 +678,33 @@ export const loadCharacter = async ({
     files,
     gltf.animations,
   );
+  if (id === "camila") for (const clip of new Set(animations.map((animation) => animation.clip))) hangArms(gltf.scene, clip);
   return {
     scene: stand(gltf.scene, animations[0]?.clip),
     model: gltf.scene,
     animations,
     lights,
+    closeHeadLift,
+    speech: id === "camila" ? camilaSpeechClips(gltf.scene, animations[0].clip) : undefined,
+  };
+};
+
+/** Fetches and builds each voice line's clip once. */
+/** `body` is the pose she holds while speaking. */
+const camilaSpeechClips = (model: Group, body: AnimationClip) => {
+  const clips = new Map<string, Promise<AnimationClip>>();
+  return (name: string) => {
+    let clip = clips.get(name);
+    if (!clip) {
+      const url = camilaFaceUrl(name);
+      clip = fetch(url).then(async (response) => {
+        if (!response.ok) throw new Error(`${url} didn't load (HTTP ${response.status}).`);
+        return camilaFaceClip(name, await response.json(), model, body);
+      });
+      clips.set(name, clip);
+      clip.catch(() => clips.delete(name));
+    }
+    return clip;
   };
 };
 

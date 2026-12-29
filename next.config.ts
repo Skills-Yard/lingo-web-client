@@ -59,6 +59,12 @@ export default function config(phase: string): NextConfig {
             "public, max-age=86400, stale-while-revalidate=604800",
           ),
         },
+        // Next (and the usual CDNs) compresses by content type, and leaves the `.riv` and `.glb`
+        // types alone. They are only ever fetched as bytes, so call them a type that is compressed.
+        {
+          source: "/animations/:file(.*\\.(?:riv|glb))",
+          headers: [{ key: "Content-Type", value: "application/wasm" }],
+        },
         // After the rule above, so it wins: a versioned animation URL never changes content.
         {
           source: "/animations/:path*",

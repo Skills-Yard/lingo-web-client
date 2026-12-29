@@ -229,7 +229,7 @@ export function MentorStage({ id, name, accent, onReady }: MentorStageProps) {
   return (
     <div className="absolute inset-0">
       <Canvas
-        dpr={[1, 2]}
+        dpr={2}
         camera={{
           fov: 32,
           near: 0.1,

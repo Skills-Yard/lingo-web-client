@@ -309,6 +309,7 @@ export function OperatorsScreen({ screen }: { screen: ScreenDef }) {
 
   return (
     <StageShell
+      voiceStage={stageIndex}
       step={screen.step}
       total={OPERATORS_STEPS}
       onBack={() => router.push(operatorsPrevious(screen.step))}

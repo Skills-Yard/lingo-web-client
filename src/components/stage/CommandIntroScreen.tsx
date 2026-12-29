@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { CharacterIntro } from "@/components/python/sequence/Intro3DScreen";
-import { camilaClip, useCamilaVoice } from "@/lib/commandVoice";
+import { commandClip } from "@/lib/levelVoice";
 import { MODULE_STEPS } from "@/lib/moduleFlow";
 import { commandsStepHref } from "./utils/stage";
 
@@ -14,16 +14,16 @@ import { commandsStepHref } from "./utils/stage";
  */
 export function CommandIntroScreen() {
   const router = useRouter();
-  // Camila says the title screen's line; the module has no voice here for the other characters.
-  const camila = useCamilaVoice();
   return (
     <CharacterIntro
-      voiceover={camila ? [camilaClip("step0")] : undefined}
+      voiceover={[commandClip("step0")]}
       step={0}
       total={MODULE_STEPS}
       onBack={() => router.push("/level")}
       onContinue={() => router.push(commandsStepHref(1))}
       word="Commands"
+      framing="close"
+      photo="/images/command-background.webp"
     />
   );
 }

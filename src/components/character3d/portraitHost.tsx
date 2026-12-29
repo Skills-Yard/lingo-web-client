@@ -22,11 +22,11 @@ import { useSharedCharacter } from "./sharedCharacter";
  */
 
 /** How much of the character the camera shows: all of it, head to toe, the head and chest, close up, or just the head and neck (`face`, for a small avatar box). */
-export type PortraitFraming = "full" | "bust" | "face";
+export type PortraitFraming = "full" | "bust" | "close" | "face";
 
-type Pose = { animationId: string; lipSync: boolean; framing: PortraitFraming };
+type Pose = { animationId: string; lipSync: boolean; framing: PortraitFraming; sway: boolean };
 
-const REST: Pose = { animationId: "idle-b", lipSync: false, framing: "full" };
+const REST: Pose = { animationId: "idle-b", lipSync: false, framing: "full", sway: false };
 
 let pose = REST;
 /** The canvas has drawn its first frames: shaders compiled, textures uploaded. */
@@ -44,7 +44,7 @@ const subscribe = (listener: () => void) => {
 
 /** What the character does: set by whichever screen has the canvas. */
 export const setPortraitPose = (next: Pose) => {
-  if (next.animationId === pose.animationId && next.lipSync === pose.lipSync && next.framing === pose.framing) return;
+  if (next.animationId === pose.animationId && next.lipSync === pose.lipSync && next.framing === pose.framing && next.sway === pose.sway) return;
   pose = next;
   emit();
 };
@@ -64,7 +64,7 @@ const setDrawn = (next: boolean) => {
  * second or more on a slow one), so moving it into a box of another size would do just
  * that. It is drawn at this size and scaled to its slot's height with CSS instead.
  */
-const HOST_WIDTH = 380;
+const HOST_WIDTH = 640;
 const HOST_HEIGHT = 680;
 
 let parking: HTMLDivElement | null = null;
@@ -91,6 +91,9 @@ const getHost = () => {
  */
 export const placePortrait = (slot: HTMLElement) => {
   const element = getHost();
+  // Unseen until a frame has been drawn for this box (see `FramingCamera`): the canvas still holds the last screen's picture,
+  // or the head-to-toe one it was warmed up with, which showed for a moment before the close-up.
+  element.style.visibility = "hidden";
   slot.appendChild(element);
   const fit = () => {
     element.style.transform = `scale(${slot.clientHeight / HOST_HEIGHT})`;
@@ -124,14 +127,14 @@ const DrawnAfterFrames = () => {
  */
 export function PortraitHost() {
   const { character } = useSharedCharacter();
-  const { animationId, lipSync, framing } = useSyncExternalStore(subscribe, () => pose, () => REST);
+  const { animationId, lipSync } = useSyncExternalStore(subscribe, () => pose, () => REST);
 
   useEffect(() => () => setDrawn(false), []);
 
   if (!character) return null;
   return createPortal(
     <Canvas
-      dpr={[1, 2]}
+      dpr={2}
       camera={{ fov: 32, near: 0.1, far: 50, position: CAMERA_POSITION, rotation: NO_ROTATION }}
       gl={{ antialias: true, alpha: true }}
       // The size is measured from the box's layout, not from what the screen's scale makes of it.
@@ -140,7 +143,7 @@ export function PortraitHost() {
     >
       <SceneLights lights={character.lights} />
       <AnimatedCharacter character={character} animationId={animationId} runToken={0} playing lipSync={lipSync} onLoop={ignoreLoop} />
-      <FramingCamera framing={framing} character={character} />
+      <FramingCamera character={character} />
       <DrawnAfterFrames />
     </Canvas>,
     getHost(),
@@ -167,7 +170,23 @@ const NO_ROTATION: [number, number, number] = [0, 0, 0];
 const FRAMING_CAMERA: Record<PortraitFraming, readonly [number, number, number]> = {
   full: CAMERA_POSITION,
   bust: [0, 1.369, 2.507],
+  /** The title screen with a room behind: head, shoulders and chest, the head's top about a quarter of the way down the stage; follows the head's x. */
+  close: [0, 1.535, 1.334],
   face: [0, 1.62, 1.75],
+};
+
+/** How far (radians) each way, and how fast (radians of the swing per second), the camera goes with `sway`. */
+const SWAY_ANGLE = 0.13;
+const SWAY_SPEED = 0.8;
+
+/** How far (radians) the head is turned up from the idle clip's pose in the `close` framing. */
+const CLOSE_HEAD_LIFT = -0.5;
+
+/** Turns the head up by `CLOSE_HEAD_LIFT` once per frame of the clip (`lifted` holds the value it left, to tell a frame the clip has not rewritten). */
+const liftHead = (head: Object3D, lifted: { current: number }, by: number) => {
+  if (head.rotation.x === lifted.current) return;
+  head.rotation.x += by;
+  lifted.current = head.rotation.x;
 };
 
 /** The hips bone, whatever the rig calls it (`mixamorigHips`, `J_Bip_C_Hips`, `CC_Base_Hip`). */
@@ -188,20 +207,34 @@ const boneOf = (character: Character, name: RegExp): Object3D | undefined => {
  * once). Close up, it also follows the hips across: an idle animation shifts the weight
  * from side to side, which at that distance would take the character out of the middle.
  */
-const FramingCamera = ({ framing, character }: { framing: PortraitFraming; character: Character }) => {
+const FramingCamera = ({ character }: { character: Character }) => {
   const hips = useMemo(() => boneOf(character, HIPS_NAME), [character]);
   const head = useMemo(() => boneOf(character, HEAD_NAME), [character]);
   const boneAt = useMemo(() => new Vector3(), []);
-  useFrame(({ camera }) => {
+  const lifted = useRef(NaN);
+  useFrame(({ camera, clock }) => {
+    // Read here, not passed in as a prop: the canvas's own React root gets a new prop a frame or more after the screen has put
+    // the canvas in its box, and it showed there in the last screen's framing (head to toe, then jumping to the close-up).
+    const { framing, sway } = pose;
+    // This frame is drawn right after, before the browser paints: it can be seen now.
+    if (host) host.style.visibility = "";
     const [x, y, z] = FRAMING_CAMERA[framing];
     // Close up it follows the hips (`bust`) or the head (`face`) across.
-    const follows = framing === "bust" ? hips : framing === "face" ? head : undefined;
+    const follows = framing === "bust" ? hips : framing === "face" || framing === "close" ? head : undefined;
     if (follows) {
       follows.getWorldPosition(boneAt);
       camera.position.set(boneAt.x, y, z);
+      // The idle clip holds the head down: close up, lift it so the face looks at the camera (runs after the mixer's update).
+      // (Only when the clip wrote the head this frame: otherwise the lift is already in it and would pile up.)
+      if (framing === "close" && head) liftHead(head, lifted, character.closeHeadLift ?? CLOSE_HEAD_LIFT);
     } else {
       camera.position.set(x, y, z);
     }
+    // Round the character and looking back at it (the framing's distance away).
+    const turn = sway ? Math.sin(clock.elapsedTime * SWAY_SPEED) * SWAY_ANGLE : 0;
+    camera.position.x += Math.sin(turn) * z;
+    camera.position.z = Math.cos(turn) * z;
+    camera.rotation.y = turn;
   });
   return null;
 };

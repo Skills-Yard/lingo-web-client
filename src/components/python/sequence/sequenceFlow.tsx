@@ -67,7 +67,7 @@ export function Sequence3dFlow({ children }: { children: ReactNode }) {
  */
 export function CharacterFace({ children }: { children: ReactNode }) {
   return (
-    <HexStandInProvider value={<CharacterAvatar framing="face" />}>
+    <HexStandInProvider value={<CharacterAvatar />}>
       <HexStandInKeepsBubble value>{children}</HexStandInKeepsBubble>
     </HexStandInProvider>
   );

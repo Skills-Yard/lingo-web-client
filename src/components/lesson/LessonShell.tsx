@@ -19,7 +19,7 @@ import {
 } from "@/lib/moduleFlow";
 import { useReviewProgress } from "@/lib/moduleReview";
 import { commandsHref } from "@/lib/routes";
-import { useCommandVoice } from "@/lib/commandVoice";
+import { useLevelClips } from "@/lib/levelVoice";
 import { LevelVoiceContext } from "./utils/LevelVoice";
 import { useLevelMuted } from "./utils/levelMuted";
 import {
@@ -88,6 +88,8 @@ interface LessonShellProps {
   fit?: boolean;
   /** Clips played back-to-back once the screen opens; Hex talks meanwhile. */
   voiceover?: readonly string[];
+  /** Which of the screen's stages is on (0-based), for its voice line. */
+  voiceStage?: number;
   /** The latest checked answer — plays the progress bar's correct / wrong reaction. */
   answer?: AnswerResult | null;
   /** Shows the hint button left of the main button; `visible` slides it in / out. */
@@ -116,6 +118,7 @@ export function LessonShell({
   overlay,
   flush,
   voiceover,
+  voiceStage,
   fit,
   answer,
   wash,
@@ -137,8 +140,8 @@ export function LessonShell({
   };
   const [muted] = useLevelMuted();
   useEffect(() => setClickSoundMuted(muted), [muted]);
-  // Camila (in the Command module) has her own clips; for anyone else this is `voiceover`.
-  const clips = useCommandVoice(step, voiceover, answer);
+  // In a module this is its recorded line for the screen; elsewhere `voiceover`.
+  const clips = useLevelClips(voiceover, answer, voiceStage);
   const voice = useVoiceover(clips, true, muted);
   const spoken = questionSpoken(voice, !!clips?.length);
   const levelVoice = useMemo(

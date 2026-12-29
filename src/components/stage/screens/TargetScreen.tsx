@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { MODULE_AUDIO } from "@/lib/moduleAudio";
 import { COMMAND_ROBOT } from "@/lib/rive/runtime";
 import { HexBubble } from "../components/HexBubble";
-import { aboveButtons, CentredRow, StageShell, ScreenTitle, stageTop, Teal } from "../StageShell";
+import { aboveButtons, CentredRow, StageShell, ScreenTitle, Teal } from "../StageShell";
 import { robotPx } from "../components/PersistentRobot";
 import { RobotBackdrop, robotBelowDialogue } from "../components/RobotBackdrop";
 import { commandsStepHref, type Span } from "../utils/stage";
@@ -27,27 +27,25 @@ const ROW_BELOW_ARTBOARD = 69;
 /** Where Hex's row stands: from the top of the stage, or up from its bottom (CSS lengths). */
 type Place = { top: number } | { bottom: string };
 
-/** Hex's three places: above the arm, at the bottom of the artboard, then above the button. */
+/** Hex's two places: at the bottom of the artboard, then above the button. */
 const PLACES = {
-  aboveArm: { top: stageTop(DIALOGUE_TOP) },
   artboardBottom: { bottom: `calc(var(--stage-h, 844px) - ${ARTBOARD_BOTTOM} - ${ROW_BELOW_ARTBOARD}px)` },
   aboveButton: { bottom: aboveButtons(BOTTOM_ABOVE_BUTTONS) },
 } satisfies Record<string, Place>;
 
 /** What Hex says and where he stands, in order: each Continue brings the next, and the robot plays along. */
 const LINES: readonly { text: readonly Span[]; place: Place }[] = [
-  { text: [{ text: "The robot is holding the cube." }], place: PLACES.aboveArm },
   { text: [{ text: "The target area is marked on the table." }], place: PLACES.artboardBottom },
   { text: [{ text: "Let’s move the cube in the target area!" }], place: PLACES.aboveButton },
 ];
 
 /** The line where the target box lights up (it stays lit to the end). */
-const TARGET_LINE = 1;
+const TARGET_LINE = 0;
 /** Hex and his bubble take this long to leave (see `HexBubble`) before the next line comes in at its place. */
 const HEX_LEAVE_MS = 350;
 
 /**
- * `/module/commands?step=7` — "Move cube to target": Hex says three lines, one per
+ * `/module/commands?step=7` — "Move cube to target": Hex says two lines, one per
  * Continue, each from a different place, and the robot behind him follows
  * them: it holds the cube, then the target box is lit up with its label, which
  * stays lit for the last line.

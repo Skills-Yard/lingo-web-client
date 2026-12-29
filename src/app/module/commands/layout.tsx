@@ -1,5 +1,5 @@
 import { CharacterFace } from "@/components/python/sequence/sequenceFlow";
-import { CommandVoiceScope } from "@/lib/commandVoice";
+import { VoiceScope } from "@/lib/levelVoice";
 import { VariableCharacterGate } from "@/components/python/variable/VariableCharacterGate";
 
 /**
@@ -12,9 +12,9 @@ import { VariableCharacterGate } from "@/components/python/variable/VariableChar
 export default function CommandsLayout({ children }: { children: React.ReactNode }) {
   return (
     <VariableCharacterGate>
-      <CommandVoiceScope>
+      <VoiceScope module="commands">
         <CharacterFace>{children}</CharacterFace>
-      </CommandVoiceScope>
+      </VoiceScope>
     </VariableCharacterGate>
   );
 }

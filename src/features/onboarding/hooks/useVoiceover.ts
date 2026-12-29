@@ -140,11 +140,32 @@ export function useVoiceover(
           window.cancelAnimationFrame(frame);
           frame = window.requestAnimationFrame(tick);
         })
-        .catch(() => {
+        .catch((error: unknown) => {
           // Pausing for a hidden tab aborts a still-loading play(); that's
           // resumed on return, not a failure.
-          if (!cancelled && !pausedForHidden) setStatus("failed");
+          if (cancelled || pausedForHidden) return;
+          setStatus("failed");
+          // A reload (or a direct link) has no user activation yet, so the browser
+          // refuses autoplay: start this clip at the first tap / key instead.
+          if ((error as DOMException | undefined)?.name === "NotAllowedError") waitForGesture(index - 1);
         });
+    };
+
+    let removeGestureListeners: (() => void) | null = null;
+    const waitForGesture = (retryIndex: number) => {
+      if (removeGestureListeners) return;
+      const events = ["pointerdown", "keydown", "touchstart"] as const;
+      const retry = () => {
+        removeGestureListeners?.();
+        if (cancelled || stoppedRef.current) return;
+        index = retryIndex;
+        playNext();
+      };
+      removeGestureListeners = () => {
+        events.forEach((e) => document.removeEventListener(e, retry, true));
+        removeGestureListeners = null;
+      };
+      events.forEach((e) => document.addEventListener(e, retry, true));
     };
 
     // Don't keep talking from a background tab / minimized window.
@@ -196,6 +217,7 @@ export function useVoiceover(
     return () => {
       stopRef.current = () => {};
       cancelled = true;
+      removeGestureListeners?.();
       document.removeEventListener("visibilitychange", onVisibilityChange);
       stopRef.current = null;
       window.cancelAnimationFrame(frame);

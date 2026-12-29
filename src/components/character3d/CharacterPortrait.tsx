@@ -10,6 +10,8 @@ type CharacterPortraitProps = {
   lipSync?: boolean;
   /** How much of the character shows: head to toe (default) or head and chest. */
   framing?: PortraitFraming;
+  /** The camera moves slowly from side to side round the character, so it is seen to have depth. */
+  sway?: boolean;
 };
 
 /**
@@ -20,7 +22,7 @@ type CharacterPortraitProps = {
  * this box and scaled to its height, so it is there at once: nothing is made, compiled,
  * uploaded or resized when a screen opens. The screen picks the animation and the framing.
  */
-export const CharacterPortrait = ({ animationId, lipSync = false, framing = "full" }: CharacterPortraitProps) => {
+export const CharacterPortrait = ({ animationId, lipSync = false, framing = "full", sway = false }: CharacterPortraitProps) => {
   const slot = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
@@ -29,7 +31,7 @@ export const CharacterPortrait = ({ animationId, lipSync = false, framing = "ful
   }, []);
 
   // Set in the layout phase, with the canvas's move into this box, so a framing is not first seen in the wrong one.
-  useLayoutEffect(() => setPortraitPose({ animationId, lipSync, framing }), [animationId, lipSync, framing]);
+  useLayoutEffect(() => setPortraitPose({ animationId, lipSync, framing, sway }), [animationId, lipSync, framing, sway]);
 
   return <div ref={slot} aria-hidden className="pointer-events-none relative size-full" />;
 };

@@ -1,5 +1,9 @@
 # 3D character page: context for picking this up
 
+The app loads `public/animations/Camila_lite.glb` (7.7 MB), made from `Camila_full_v7.glb` (43 MB, removed from the folder as unused; `git checkout efaae80 -- public/animations/Camila_full_v7.glb` brings it back), along with `Bouncing Fight Idle.glb`, `Character_Final.glb`, `Female_anime_1.glb` and `Idle.glb`, by `node scripts/shrink-camila.mjs`: re-run it if the source changes. Its `Body` animation holds only two moments; the app holds the one at 0 s, with the arms hung at her sides by `hangArms` in `character.ts`.
+
+Camila is lit like a glTF viewer (`Studio` in `CharacterScene.tsx`): studio environment, Neutral tone mapping, exposure 1.8, no lamps and no emissive glow on skin or hair.
+
 Route `/character` (`src/app/character/page.tsx` renders `CharacterViewer`). Branch `feat/3d`.
 Written at the end of the session that built it, so work can continue on another machine
 (or in a new Claude session) without the chat. Facts here were checked in the code and in
@@ -13,6 +17,12 @@ Stack: Next 16.2.9, React 19, three 0.187, @react-three/fiber 9, @react-three/dr
 > `components/stage` (`LevelTwoShell` → `StageShell`, `utils/levelTwo.ts` → `utils/stage.ts`, `levelTwoHref` →
 > `commandsStepHref`). Older notes below were updated to the new paths. Not renamed: the image folders `public/images/level-one`
 > and `level-two`, and the score's storage key `lingo.level-one`.
+
+> **Every module's voice comes from `public/audios/Variable/<folder>/` (2026-12-26):** mp3s in `Audio/`, one Audio2Face
+> JSON each beside it. `src/lib/levelVoice.tsx` picks a screen's clip from `?step=`, the stage and right / wrong;
+> `src/data/voiceFiles.json` lists what exists (regenerate after adding files). Every character is heard; only Camila
+> lip-syncs (`camilaFace.ts` builds the clip on demand, mapping fitted against the model's baked `Speech_…` clips,
+> blinks added in code). Not wired: the `group-a…d` clips, `lets_move_forward`, `try_again`, the `step-complete` ones.
 
 > **Three characters now: `girl.glb`, `Male.glb` (Boy) and `Male_anime.glb` (Anime)** (2026-11-20; between 11-19 and 11-20 the
 > "male" was the anime file and `Male.glb` was unused; `Character_Final.glb` is still unused). Everything below that says
