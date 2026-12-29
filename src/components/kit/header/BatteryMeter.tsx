@@ -34,7 +34,6 @@ export type BatteryMeterProps = {
   className?: string;
 };
 
-/** The learner's battery (a Rive artboard) with what is left of it written beside it. */
 export function BatteryMeter({ chargeForStep, level, hideCount = false, persistent = true, className = "" }: BatteryMeterProps) {
   const battery = useBattery();
   const shown = level ?? battery.level;
